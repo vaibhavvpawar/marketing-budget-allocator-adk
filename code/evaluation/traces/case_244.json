@@ -1,0 +1,268 @@
+{
+  "case_id": "case_244",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "elapsed_sec": 38.06,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_244"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_244"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-02-21, we allocate the full $140 budget (with $0 unallocated) to ad_150 in scope_146 (US, LinkedIn feed, mobile iOS), which is the only eligible, bookable scope and has a $140 cap. In ab-test_244, ad_150 (arm_02) achieved a confirmed cost per unique confirmed intended guide download of $3.10 (156 downloads on $484.32 spend) vs $6.73 for ad_24 (arm_01, 72 downloads), while both met the <= 8% failed guide delivery rate limit (6.84% vs 7.45%). However, we cannot credit a single creative edit because ad_150 changed two elements at once—adding a new opening line and changing the CTA from 'Download' to 'Learn More'—so their individual effects are confounded. We can repeat the combined winning variant (ad_150) in scope_146, but not in scope_147 (Canada, ad_25), which is ineligible despite its $2.21 CPO. To isolate the CTA effect, a follow-up test comparing ad_149 (new opening line + 'Download') against ad_150 (new opening line + 'Learn More') in scope_146 is proposed.",
+            "creative_recommendations": [],
+            "comparisons": [
+              {
+                "varied": [
+                  "opening line added to ad copy",
+                  "CTA button changed from 'Download' to 'Learn More'"
+                ],
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (LinkedIn feed, US, mobile iOS)",
+                  "delivery date (2026-01-16)",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "total arm spend ($484.32)"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "finding": "Arm B (ad_150) outperformed Arm A (ad_24) in scope_146, improving cost per unique confirmed intended guide download from $6.73 (72 downloads on $484.32 spend) to $3.10 (156 downloads on $484.32 spend), while both arms met the <= 8% failed guide delivery rate limit (6.84% vs 7.45%). However, because Arm B simultaneously added an opening line to the copy and changed the CTA from 'Download' to 'Learn More', the two edits are confounded and the improvement cannot be attributed to a single creative edit.",
+                "comparison_id": "ab-test_244",
+                "status": "analyzed"
+              },
+              {
+                "status": "proposed",
+                "comparison_id": "null",
+                "arms": [
+                  "ad_149 (new opening line + Download CTA)",
+                  "ad_150 (new opening line + Learn More CTA)"
+                ],
+                "held_fixed": [
+                  "audience eligibility (scope_146)",
+                  "platform and placement (LinkedIn feed, US, mobile iOS)",
+                  "media asset",
+                  "full ad copy including new opening line",
+                  "offer",
+                  "delivery dates and equal arm spend"
+                ],
+                "varied": [
+                  "CTA button ('Download' vs 'Learn More')"
+                ],
+                "decision_rule": "Keep the arm with the lower confirmed cost per unique confirmed intended guide download provided failed_guide_delivery_rate remains <= 8%."
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_146"
+                },
+                "allocation_usd": 140,
+                "ad_variant_id": "ad_150"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_146"
+                },
+                "qualifying_outcomes": 156,
+                "secondary": {
+                  "unit": "percent",
+                  "numerator": 40,
+                  "denominator": 585,
+                  "status": "confirmed",
+                  "name": "failed_guide_delivery_rate",
+                  "operator": "<=",
+                  "value": 6.84,
+                  "meets_limit": true,
+                  "limit": 8
+                },
+                "ad_variant_id": "ad_150",
+                "primary": {
+                  "unit": "USD",
+                  "value": 3.1,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 484.32
+              },
+              {
+                "spend_usd": 484.32,
+                "scope": {
+                  "scope_id": "scope_146"
+                },
+                "ad_variant_id": "ad_24",
+                "qualifying_outcomes": 72,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 6.73,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "numerator": 28,
+                  "limit": 8,
+                  "name": "failed_guide_delivery_rate",
+                  "value": 7.45,
+                  "operator": "<=",
+                  "denominator": 376,
+                  "unit": "percent"
+                }
+              },
+              {
+                "spend_usd": 411.6,
+                "primary": {
+                  "value": 2.21,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 186,
+                "secondary": {
+                  "numerator": 42,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "value": 7.29,
+                  "name": "failed_guide_delivery_rate",
+                  "meets_limit": true,
+                  "denominator": 576,
+                  "status": "confirmed",
+                  "limit": 8
+                },
+                "ad_variant_id": "ad_25",
+                "scope": {
+                  "scope_id": "scope_147"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_244",
+                "detail": "Case brief and request: $140 budget, cost_per_outcome objective, unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-02-21."
+              },
+              {
+                "source_id": "scope_146",
+                "detail": "Eligible US LinkedIn feed mobile iOS scope with $140 max spend cap."
+              },
+              {
+                "source_id": "scope_147",
+                "detail": "Ineligible Canada LinkedIn feed mobile Android scope (eligible=0, bookable=false)."
+              },
+              {
+                "source_id": "ab-test_244",
+                "detail": "Randomized A/B test comparing ad_24 (arm_01) vs ad_150 (arm_02) in scope_146; varied both opening line and CTA simultaneously."
+              },
+              {
+                "source_id": "delivery_552",
+                "detail": "Control ad (ad_24) delivery in scope_146: $484.32 spend, 72 confirmed downloads ($6.73 CPO), 7.45% failed delivery rate (28/376)."
+              },
+              {
+                "source_id": "delivery_553",
+                "detail": "Treatment ad (ad_150) delivery in scope_146: $484.32 spend, 156 confirmed downloads ($3.10 CPO), 6.84% failed delivery rate (40/585)."
+              },
+              {
+                "source_id": "delivery_554",
+                "detail": "Canada ad (ad_25) delivery in ineligible scope_147: $411.60 spend, 186 confirmed downloads ($2.21 CPO), 7.29% failed delivery rate (42/576)."
+              },
+              {
+                "detail": "Confirmed outcome report for ad_150 (156 unique confirmed intended guide downloads).",
+                "source_id": "outcome-report_1162"
+              },
+              {
+                "detail": "Confirmed secondary report for ad_150 (40/585 = 6.84% failed guide delivery rate <= 8%).",
+                "source_id": "secondary-report_643"
+              },
+              {
+                "source_id": "ad_149",
+                "detail": "Existing campaign variant with the new opening line and 'Download' CTA, usable to isolate the CTA effect in a follow-up test."
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_150\", \"scope\": {\"scope_id\": \"scope_146\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_150\", \"scope\": {\"scope_id\": \"scope_146\"}, \"spend_usd\": 484.32, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_de"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_244",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3204,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3299
+    },
+    {
+      "case_id": "case_244",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8947,
+      "output_tokens": 1813,
+      "thoughts_tokens": 1473,
+      "cached_tokens": 3205,
+      "total_tokens": 12233
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_244",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_150\",\"scope\":{\"scope_id\":\"scope_146\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_150\",\"scope\":{\"scope_id\":\"scope_146\"},\"spend_usd\":484.32,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":585}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_146\"},\"spend_usd\":484.32,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":376}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_147\"},\"spend_usd\":411.6,\"qualifying_outcomes\":186,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":576}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_244\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to ad copy\",\"CTA button changed from 'Download' to 'Learn More'\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (LinkedIn feed, US, mobile iOS)\",\"delivery date (2026-01-16)\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend ($484.32)\"],\"finding\":\"Arm B (ad_150) outperformed Arm A (ad_24) in scope_146, improving cost per unique confirmed intended guide download from $6.73 (72 downloads on $484.32 spend) to $3.10 (156 downloads on $484.32 spend), while both arms met the <= 8% failed guide delivery rate limit (6.84% vs 7.45%). However, because Arm B simultaneously added an opening line to the copy and changed the CTA from 'Download' to 'Learn More', the two edits are confounded and the improvement cannot be attributed to a single creative edit.\"},{\"status\":\"proposed\",\"comparison_id\":\"null\",\"arms\":[\"ad_149 (new opening line + Download CTA)\",\"ad_150 (new opening line + Learn More CTA)\"],\"varied\":[\"CTA button ('Download' vs 'Learn More')\"],\"held_fixed\":[\"audience eligibility (scope_146)\",\"platform and placement (LinkedIn feed, US, mobile iOS)\",\"media asset\",\"full ad copy including new opening line\",\"offer\",\"delivery dates and equal arm spend\"],\"decision_rule\":\"Keep the arm with the lower confirmed cost per unique confirmed intended guide download provided failed_guide_delivery_rate remains <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_244\",\"detail\":\"Case brief and request: $140 budget, cost_per_outcome objective, unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, cutoff 2026-02-21.\"},{\"source_id\":\"scope_146\",\"detail\":\"Eligible US LinkedIn feed mobile iOS scope with $140 max spend cap.\"},{\"source_id\":\"scope_147\",\"detail\":\"Ineligible Canada LinkedIn feed mobile Android scope (eligible=0, bookable=false).\"},{\"source_id\":\"ab-test_244\",\"detail\":\"Randomized A/B test comparing ad_24 (arm_01) vs ad_150 (arm_02) in scope_146; varied both opening line and CTA simultaneously.\"},{\"source_id\":\"delivery_552\",\"detail\":\"Control ad (ad_24) delivery in scope_146: $484.32 spend, 72 confirmed downloads ($6.73 CPO), 7.45% failed delivery rate (28/376).\"},{\"source_id\":\"delivery_553\",\"detail\":\"Treatment ad (ad_150) delivery in scope_146: $484.32 spend, 156 confirmed downloads ($3.10 CPO), 6.84% failed delivery rate (40/585).\"},{\"source_id\":\"delivery_554\",\"detail\":\"Canada ad (ad_25) delivery in ineligible scope_147: $411.60 spend, 186 confirmed downloads ($2.21 CPO), 7.29% failed delivery rate (42/576).\"},{\"source_id\":\"outcome-report_1162\",\"detail\":\"Confirmed outcome report for ad_150 (156 unique confirmed intended guide downloads).\"},{\"source_id\":\"secondary-report_643\",\"detail\":\"Confirmed secondary report for ad_150 (40/585 = 6.84% failed guide delivery rate <= 8%).\"},{\"source_id\":\"ad_149\",\"detail\":\"Existing campaign variant with the new opening line and 'Download' CTA, usable to isolate the CTA effect in a follow-up test.\"}]",
+    "rationale": "As of 2026-02-21, we allocate the full $140 budget (with $0 unallocated) to ad_150 in scope_146 (US, LinkedIn feed, mobile iOS), which is the only eligible, bookable scope and has a $140 cap. In ab-test_244, ad_150 (arm_02) achieved a confirmed cost per unique confirmed intended guide download of $3.10 (156 downloads on $484.32 spend) vs $6.73 for ad_24 (arm_01, 72 downloads), while both met the <= 8% failed guide delivery rate limit (6.84% vs 7.45%). However, we cannot credit a single creative edit because ad_150 changed two elements at once—adding a new opening line and changing the CTA from 'Download' to 'Learn More'—so their individual effects are confounded. We can repeat the combined winning variant (ad_150) in scope_146, but not in scope_147 (Canada, ad_25), which is ineligible despite its $2.21 CPO. To isolate the CTA effect, a follow-up test comparing ad_149 (new opening line + 'Download') against ad_150 (new opening line + 'Learn More') in scope_146 is proposed."
+  }
+}

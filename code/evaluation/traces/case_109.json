@@ -1,0 +1,258 @@
+{
+  "case_id": "case_109",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "elapsed_sec": 30.9,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_109"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_109"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_58",
+                "reference": "ad_58 copy: 'Schedule a test post / Open on the calendar' vs ad_61 copy: 'Schedule a test post / Open on the scheduled post preview / Scheduling checklist'",
+                "proposed_change": "Replace 'Open on the calendar' with 'Open on the scheduled post preview' and add 'Scheduling checklist' to guide workspaces to verify publication on both assigned channels.",
+                "element": "ad_copy",
+                "reason": "In scope_366, ad_58 recorded 0 confirmed first_confirmed_two_channel_cross_post outcomes despite 378 scheduled announcements, whereas ad_61 (which includes the scheduled post preview and scheduling checklist) achieved 44 confirmed outcomes at $7.33 CPO and 10.11% failure rate.",
+                "source_id": "ad_58"
+              }
+            ],
+            "rationale": "As of 2026-04-07, only ad_61 in eligible scope_366 is bookable with confirmed performance: 44 first_confirmed_two_channel_cross_post outcomes on $322.44 spend ($7.33 cost_per_outcome) and a 10.11% two_channel_publication_failure_rate (36/356), meeting the <=12% limit. We commit the full capped amount of $67 (per ad-limit_79) to ad_61 in scope_366 and hold the remaining $68 unallocated ($67 + $68 = $135). In scope_366, ad_58 has a settled count of 0 confirmed cross-posts (outcome-report_1762, CPO unavailable despite 10.32% failure rate), and ad_58 in scope_367 is ineligible (eligible=0). Because the current scope_366 cohort for ad_58 settled at zero, we recommend revising ad_58's copy/destination cue to include the scheduled post preview and scheduling checklist (mirroring ad_61) and running a proposed follow-up creative test against ad_58 control.",
+            "allocations": [
+              {
+                "allocation_usd": 67,
+                "scope": {
+                  "scope_id": "scope_366"
+                },
+                "ad_variant_id": "ad_61"
+              }
+            ],
+            "comparisons": [
+              {
+                "decision_rule": "Adopt the revised ad_58 variant in scope_366 only if it generates confirmed first_confirmed_two_channel_cross_post outcomes at a lower cost_per_outcome than control while maintaining two_channel_publication_failure_rate <= 12%.",
+                "varied": [
+                  "ad_copy_and_destination_cue"
+                ],
+                "comparison_id": null,
+                "held_fixed": [
+                  "scope_366",
+                  "audience",
+                  "channel",
+                  "cta",
+                  "platform"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_58_control",
+                  "ad_58_revised_preview_checklist"
+                ]
+              }
+            ],
+            "unallocated_budget_usd": 68,
+            "decision_metrics": [
+              {
+                "spend_usd": 271.52,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "unavailable",
+                  "unit": "USD",
+                  "value": null
+                },
+                "ad_variant_id": "ad_58",
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 39,
+                  "unit": "percent",
+                  "denominator": 378,
+                  "name": "two_channel_publication_failure_rate",
+                  "operator": "<=",
+                  "value": 10.32,
+                  "status": "confirmed",
+                  "limit": 12
+                },
+                "scope": {
+                  "scope_id": "scope_366"
+                },
+                "qualifying_outcomes": 0
+              },
+              {
+                "secondary": {
+                  "denominator": 356,
+                  "operator": "<=",
+                  "value": 10.11,
+                  "meets_limit": true,
+                  "numerator": 36,
+                  "limit": 12,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "name": "two_channel_publication_failure_rate"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 7.33,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_366"
+                },
+                "ad_variant_id": "ad_61",
+                "spend_usd": 322.44,
+                "qualifying_outcomes": 44
+              },
+              {
+                "ad_variant_id": "ad_58",
+                "qualifying_outcomes": 8,
+                "spend_usd": 135.76,
+                "secondary": {
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "limit": 12,
+                  "unit": "percent",
+                  "value": 8.77,
+                  "name": "two_channel_publication_failure_rate",
+                  "denominator": 228,
+                  "numerator": 20,
+                  "operator": "<="
+                },
+                "scope": {
+                  "scope_id": "scope_367"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 16.97,
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign request, $135 budget, cost_per_outcome objective, <=12% failure rate limit, as_of 2026-04-07, and account note on ad_58 follow-up test.",
+                "source_id": "case_109"
+              },
+              {
+                "detail": "Eligible US Eastern publishing_checklist scope.",
+                "source_id": "scope_366"
+              },
+              {
+                "source_id": "scope_367",
+                "detail": "Ineligible US Pacific publishing_checklist scope (eligible=0)."
+              },
+              {
+                "source_id": "delivery_872",
+                "detail": "ad_61 in scope_366: $322.44 spend, 44 confirmed outcomes ($7.33 CPO), 36/356 (10.11%) failure rate."
+              },
+              {
+                "detail": "Confirmed 44 first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_366.",
+                "source_id": "outcome-report_1760"
+              },
+              {
+                "source_id": "secondary-report_941",
+                "detail": "Confirmed 10.11% (36/356) two_channel_publication_failure_rate for ad_61 in scope_366, meeting <=12% limit."
+              },
+              {
+                "source_id": "ad-limit_79",
+                "detail": "Approved spend ceiling of $67 for ad_61 in scope_366 effective 2026-04-06."
+              },
+              {
+                "source_id": "delivery_871",
+                "detail": "ad_58 in scope_366: $271.52 spend, 0 confirmed outcomes (CPO unavailable), 39/378 (10.32%) failure rate."
+              },
+              {
+                "source_id": "outcome-report_1762",
+                "detail": "Settled count of 0 first_confirmed_two_channel_cross_post outcomes for ad_58 in scope_366."
+              },
+              {
+                "source_id": "secondary-report_940",
+                "detail": "Confirmed 10.32% (39/378) two_channel_publication_failure_rate for ad_58 in scope_366."
+              },
+              {
+                "source_id": "delivery_873",
+                "detail": "ad_58 in ineligible scope_367: $135.76 spend, 8 confirmed outcomes ($16.97 CPO), 20/228 (8.77%) failure rate."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_366\"}, \"allocation_usd\": 67}], \"unallocated_budget_usd\": 68, \"decision_metrics\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_366\"}, \"spend_usd\": 271.52, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"two_channel_publication_failure"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_109",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3243,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3325
+    },
+    {
+      "case_id": "case_109",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6184,
+      "output_tokens": 1713,
+      "thoughts_tokens": 1575,
+      "cached_tokens": 3244,
+      "total_tokens": 9472
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_109",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_366\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_366\"},\"spend_usd\":271.52,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":39,\"denominator\":378}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_366\"},\"spend_usd\":322.44,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":356}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_367\"},\"spend_usd\":135.76,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":16.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":20,\"denominator\":228}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_58\",\"element\":\"ad_copy\",\"reference\":\"ad_58 copy: 'Schedule a test post / Open on the calendar' vs ad_61 copy: 'Schedule a test post / Open on the scheduled post preview / Scheduling checklist'\",\"proposed_change\":\"Replace 'Open on the calendar' with 'Open on the scheduled post preview' and add 'Scheduling checklist' to guide workspaces to verify publication on both assigned channels.\",\"reason\":\"In scope_366, ad_58 recorded 0 confirmed first_confirmed_two_channel_cross_post outcomes despite 378 scheduled announcements, whereas ad_61 (which includes the scheduled post preview and scheduling checklist) achieved 44 confirmed outcomes at $7.33 CPO and 10.11% failure rate.\",\"source_id\":\"ad_58\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_58_control\",\"ad_58_revised_preview_checklist\"],\"varied\":[\"ad_copy_and_destination_cue\"],\"held_fixed\":[\"scope_366\",\"audience\",\"channel\",\"cta\",\"platform\"],\"decision_rule\":\"Adopt the revised ad_58 variant in scope_366 only if it generates confirmed first_confirmed_two_channel_cross_post outcomes at a lower cost_per_outcome than control while maintaining two_channel_publication_failure_rate <= 12%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_109\",\"detail\":\"Campaign request, $135 budget, cost_per_outcome objective, <=12% failure rate limit, as_of 2026-04-07, and account note on ad_58 follow-up test.\"},{\"source_id\":\"scope_366\",\"detail\":\"Eligible US Eastern publishing_checklist scope.\"},{\"source_id\":\"scope_367\",\"detail\":\"Ineligible US Pacific publishing_checklist scope (eligible=0).\"},{\"source_id\":\"delivery_872\",\"detail\":\"ad_61 in scope_366: $322.44 spend, 44 confirmed outcomes ($7.33 CPO), 36/356 (10.11%) failure rate.\"},{\"source_id\":\"outcome-report_1760\",\"detail\":\"Confirmed 44 first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_366.\"},{\"source_id\":\"secondary-report_941\",\"detail\":\"Confirmed 10.11% (36/356) two_channel_publication_failure_rate for ad_61 in scope_366, meeting <=12% limit.\"},{\"source_id\":\"ad-limit_79\",\"detail\":\"Approved spend ceiling of $67 for ad_61 in scope_366 effective 2026-04-06.\"},{\"source_id\":\"delivery_871\",\"detail\":\"ad_58 in scope_366: $271.52 spend, 0 confirmed outcomes (CPO unavailable), 39/378 (10.32%) failure rate.\"},{\"source_id\":\"outcome-report_1762\",\"detail\":\"Settled count of 0 first_confirmed_two_channel_cross_post outcomes for ad_58 in scope_366.\"},{\"source_id\":\"secondary-report_940\",\"detail\":\"Confirmed 10.32% (39/378) two_channel_publication_failure_rate for ad_58 in scope_366.\"},{\"source_id\":\"delivery_873\",\"detail\":\"ad_58 in ineligible scope_367: $135.76 spend, 8 confirmed outcomes ($16.97 CPO), 20/228 (8.77%) failure rate.\"}]",
+    "rationale": "As of 2026-04-07, only ad_61 in eligible scope_366 is bookable with confirmed performance: 44 first_confirmed_two_channel_cross_post outcomes on $322.44 spend ($7.33 cost_per_outcome) and a 10.11% two_channel_publication_failure_rate (36/356), meeting the <=12% limit. We commit the full capped amount of $67 (per ad-limit_79) to ad_61 in scope_366 and hold the remaining $68 unallocated ($67 + $68 = $135). In scope_366, ad_58 has a settled count of 0 confirmed cross-posts (outcome-report_1762, CPO unavailable despite 10.32% failure rate), and ad_58 in scope_367 is ineligible (eligible=0). Because the current scope_366 cohort for ad_58 settled at zero, we recommend revising ad_58's copy/destination cue to include the scheduled post preview and scheduling checklist (mirroring ad_61) and running a proposed follow-up creative test against ad_58 control."
+  }
+}

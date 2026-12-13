@@ -1,0 +1,282 @@
+{
+  "case_id": "case_388",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-19",
+  "elapsed_sec": 38.61,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_388"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_388"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "proposed_change": "Keep ad_216 live today as served, and test prepending a PIN-code-first English lead-in ('Check delivery for your PIN code before browsing the first-order offer.') while keeping the approved English language, studio black-polo apparel image, offer, destination, and 'Shop Now' CTA fixed.",
+                "element": "English body copy opening line (next A/B test variant)",
+                "reason": "ad_216 already leads on cost_per_outcome ($5.47) and meets the 2026-11-18 English-only placement handoff; leading with PIN-code serviceability inside the approved English language tests whether upfront eligibility framing further lowers CPO and the 7.46% delivery failure rate.",
+                "reference": "ad_216 copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' | image: square studio shot of model in black Nike polo shirt with no on-image text overlay (apparel-first-order-2747340085716616.jpg)",
+                "ad_variant_id": "ad_216",
+                "source_id": "ad_216"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $120 budget, cost_per_outcome objective on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, as_of 2026-11-19.",
+                "source_id": "case_388"
+              },
+              {
+                "source_id": "scope_1273",
+                "detail": "Eligible Hyderabad Facebook feed iOS 35-44 en-IN scope with $120 max spend."
+              },
+              {
+                "detail": "Ineligible Pune Facebook feed Android 35-44 en-IN scope (eligible=0).",
+                "source_id": "scope_1274"
+              },
+              {
+                "source_id": "ad-limit_915",
+                "detail": "Signed 2026-11-18 trafficking handoff approving only English body copy for scope_1273 ($120 cap), superseding the 2026-11-16 Telugu spec (ad-limit_911/ad-limit_913)."
+              },
+              {
+                "source_id": "ab-test_388",
+                "detail": "Completed randomized A/B test comparing Telugu (arm_01, ad_217) vs English (arm_02, ad_216) body copy."
+              },
+              {
+                "source_id": "delivery_2226",
+                "detail": "ad_216 delivery ($509.04 spend, 93 confirmed qualifying outcomes, $5.47 CPO; 35/469 = 7.46% delivery failure rate)."
+              },
+              {
+                "detail": "Confirmed outcome report for ad_216 (93 first_paid_delivered_eligible_app_order).",
+                "source_id": "outcome-report_5266"
+              },
+              {
+                "detail": "Confirmed secondary report for ad_216 (35/469 = 7.46% delivery failure rate).",
+                "source_id": "secondary-report_2254"
+              },
+              {
+                "detail": "ad_217 delivery ($509.04 spend, 69 confirmed qualifying outcomes, $7.38 CPO; 35/448 = 7.81% delivery failure rate).",
+                "source_id": "delivery_2227"
+              },
+              {
+                "detail": "Confirmed outcome report for ad_217 (69 first_paid_delivered_eligible_app_order).",
+                "source_id": "outcome-report_5267"
+              },
+              {
+                "detail": "Confirmed secondary report for ad_217 (35/448 = 7.81% delivery failure rate).",
+                "source_id": "secondary-report_2255"
+              }
+            ],
+            "rationale": "Allocate the full $120 budget to ad_216 in scope_1273 (Hyderabad, Facebook feed, iOS, 35-44, en-IN) with $0 unallocated as of 2026-11-19. In the completed randomized test (ab-test_388), both arms used the exact same studio apparel image (model in a black Nike polo shirt with no on-image text overlay) and 'Shop Now' CTA, isolating only body-copy language. arm_02 (ad_216, English copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.') outperformed arm_01 (ad_217, Telugu copy) on cost per first paid delivered eligible app order ($5.47 vs $7.38; 93 vs 69 outcomes on $509.04 spend) while both satisfied the <=10% delivery failure limit (7.46% vs 7.81%). Moreover, the current 2026-11-18 signed placement handoff (ad-limit_915/ad-limit_916) supersedes the 2026-11-16 Telugu spec and approves only English body copy, making ad_216 the sole rollout-ready creative today. ad_90 in scope_1274 (Pune) is ineligible (eligible=0) and receives $0. For the next test inside the approved English language, test a PIN-code-first opening line against ad_216's current English copy while holding the image, audience, placement, offer, destination, and 'Shop Now' CTA fixed.",
+            "allocations": [
+              {
+                "ad_variant_id": "ad_216",
+                "allocation_usd": 120,
+                "scope": {
+                  "scope_id": "scope_1273"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 93,
+                "scope": {
+                  "scope_id": "scope_1273"
+                },
+                "spend_usd": 509.04,
+                "primary": {
+                  "value": 5.47,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_216",
+                "secondary": {
+                  "status": "confirmed",
+                  "limit": 10,
+                  "name": "first_order_delivery_failure_rate",
+                  "numerator": 35,
+                  "value": 7.46,
+                  "denominator": 469,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true
+                }
+              },
+              {
+                "primary": {
+                  "value": 7.38,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 509.04,
+                "scope": {
+                  "scope_id": "scope_1273"
+                },
+                "secondary": {
+                  "value": 7.81,
+                  "meets_limit": true,
+                  "name": "first_order_delivery_failure_rate",
+                  "limit": 10,
+                  "numerator": 35,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "denominator": 448
+                },
+                "qualifying_outcomes": 69,
+                "ad_variant_id": "ad_217"
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.57,
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "limit": 10,
+                  "numerator": 49,
+                  "denominator": 665,
+                  "value": 7.37,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "first_order_delivery_failure_rate",
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 154,
+                "spend_usd": 549.57,
+                "ad_variant_id": "ad_90",
+                "scope": {
+                  "scope_id": "scope_1274"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "status": "analyzed",
+                "finding": "Cleanly isolated body-copy language test with shared image (apparel-first-order-2747340085716616.jpg) and 'Shop Now' CTA. arm_02 (ad_216, English body copy) outperformed arm_01 (ad_217, Telugu body copy) on cost per first paid delivered eligible app order ($5.47 vs $7.38; 93 vs 69 qualifying outcomes on $509.04 spend each). Both arms met the <=10% first_order_delivery_failure_rate limit (7.46% [35/469] for arm_02 vs 7.81% [35/448] for arm_01). Combined with the 2026-11-18 signed placement handoff (ad-limit_915/ad-limit_916) approving only English body copy, ad_216 is the rollout-ready winner.",
+                "varied": [
+                  "body copy language (Telugu in arm_01 / ad_217 vs English in arm_02 / ad_216)"
+                ],
+                "held_fixed": [
+                  "eligible randomized audience (Hyderabad, 35-44, iOS, en-IN)",
+                  "placement (Facebook feed)",
+                  "delivery dates (2026-04-02)",
+                  "qualifying cohort",
+                  "offer",
+                  "destination",
+                  "creative image (apparel-first-order-2747340085716616.jpg)",
+                  "CTA ('Shop Now')"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "comparison_id": "ab-test_388"
+              },
+              {
+                "decision_rule": "Promote the variant with lower confirmed cost_per_outcome (cost per first_paid_delivered_eligible_app_order) while maintaining first_order_delivery_failure_rate <= 10%.",
+                "arms": [
+                  "ad_216_control_english",
+                  "ad_216_pin_code_lead_english"
+                ],
+                "held_fixed": [
+                  "approved English language",
+                  "creative image (apparel-first-order-2747340085716616.jpg)",
+                  "audience (scope_1273: Hyderabad, 35-44, iOS, en-IN)",
+                  "placement (Facebook feed)",
+                  "offer",
+                  "destination",
+                  "CTA ('Shop Now')"
+                ],
+                "comparison_id": "",
+                "varied": [
+                  "English opening line: current 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' vs PIN-code-first lead-in ('Check delivery for your PIN code before browsing the first-order offer.') prepended to the approved English body copy"
+                ],
+                "status": "proposed"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_216\", \"scope\": {\"scope_id\": \"scope_1273\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_216\", \"scope\": {\"scope_id\": \"scope_1273\"}, \"spend_usd\": 509.04, \"qualifying_outcomes\": 93, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_d"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_388",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3298,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3412
+    },
+    {
+      "case_id": "case_388",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11769,
+      "output_tokens": 2453,
+      "thoughts_tokens": 2438,
+      "cached_tokens": 3299,
+      "total_tokens": 16660
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_388",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_216\",\"scope\":{\"scope_id\":\"scope_1273\"},\"spend_usd\":509.04,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":469}},{\"ad_variant_id\":\"ad_217\",\"scope\":{\"scope_id\":\"scope_1273\"},\"spend_usd\":509.04,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.81,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":448}},{\"ad_variant_id\":\"ad_90\",\"scope\":{\"scope_id\":\"scope_1274\"},\"spend_usd\":549.57,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.37,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":49,\"denominator\":665}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_216\",\"element\":\"English body copy opening line (next A/B test variant)\",\"reference\":\"ad_216 copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' | image: square studio shot of model in black Nike polo shirt with no on-image text overlay (apparel-first-order-2747340085716616.jpg)\",\"proposed_change\":\"Keep ad_216 live today as served, and test prepending a PIN-code-first English lead-in ('Check delivery for your PIN code before browsing the first-order offer.') while keeping the approved English language, studio black-polo apparel image, offer, destination, and 'Shop Now' CTA fixed.\",\"reason\":\"ad_216 already leads on cost_per_outcome ($5.47) and meets the 2026-11-18 English-only placement handoff; leading with PIN-code serviceability inside the approved English language tests whether upfront eligibility framing further lowers CPO and the 7.46% delivery failure rate.\",\"source_id\":\"ad_216\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_388\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"body copy language (Telugu in arm_01 / ad_217 vs English in arm_02 / ad_216)\"],\"held_fixed\":[\"eligible randomized audience (Hyderabad, 35-44, iOS, en-IN)\",\"placement (Facebook feed)\",\"delivery dates (2026-04-02)\",\"qualifying cohort\",\"offer\",\"destination\",\"creative image (apparel-first-order-2747340085716616.jpg)\",\"CTA ('Shop Now')\"],\"finding\":\"Cleanly isolated body-copy language test with shared image (apparel-first-order-2747340085716616.jpg) and 'Shop Now' CTA. arm_02 (ad_216, English body copy) outperformed arm_01 (ad_217, Telugu body copy) on cost per first paid delivered eligible app order ($5.47 vs $7.38; 93 vs 69 qualifying outcomes on $509.04 spend each). Both arms met the <=10% first_order_delivery_failure_rate limit (7.46% [35/469] for arm_02 vs 7.81% [35/448] for arm_01). Combined with the 2026-11-18 signed placement handoff (ad-limit_915/ad-limit_916) approving only English body copy, ad_216 is the rollout-ready winner.\"},{\"status\":\"proposed\",\"comparison_id\":\"\",\"arms\":[\"ad_216_control_english\",\"ad_216_pin_code_lead_english\"],\"varied\":[\"English opening line: current 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.' vs PIN-code-first lead-in ('Check delivery for your PIN code before browsing the first-order offer.') prepended to the approved English body copy\"],\"held_fixed\":[\"approved English language\",\"creative image (apparel-first-order-2747340085716616.jpg)\",\"audience (scope_1273: Hyderabad, 35-44, iOS, en-IN)\",\"placement (Facebook feed)\",\"offer\",\"destination\",\"CTA ('Shop Now')\"],\"decision_rule\":\"Promote the variant with lower confirmed cost_per_outcome (cost per first_paid_delivered_eligible_app_order) while maintaining first_order_delivery_failure_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_388\",\"detail\":\"Case brief and request: $120 budget, cost_per_outcome objective on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, as_of 2026-11-19.\"},{\"source_id\":\"scope_1273\",\"detail\":\"Eligible Hyderabad Facebook feed iOS 35-44 en-IN scope with $120 max spend.\"},{\"source_id\":\"scope_1274\",\"detail\":\"Ineligible Pune Facebook feed Android 35-44 en-IN scope (eligible=0).\"},{\"source_id\":\"ad-limit_915\",\"detail\":\"Signed 2026-11-18 trafficking handoff approving only English body copy for scope_1273 ($120 cap), superseding the 2026-11-16 Telugu spec (ad-limit_911/ad-limit_913).\"},{\"source_id\":\"ab-test_388\",\"detail\":\"Completed randomized A/B test comparing Telugu (arm_01, ad_217) vs English (arm_02, ad_216) body copy.\"},{\"source_id\":\"delivery_2226\",\"detail\":\"ad_216 delivery ($509.04 spend, 93 confirmed qualifying outcomes, $5.47 CPO; 35/469 = 7.46% delivery failure rate).\"},{\"source_id\":\"outcome-report_5266\",\"detail\":\"Confirmed outcome report for ad_216 (93 first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2254\",\"detail\":\"Confirmed secondary report for ad_216 (35/469 = 7.46% delivery failure rate).\"},{\"source_id\":\"delivery_2227\",\"detail\":\"ad_217 delivery ($509.04 spend, 69 confirmed qualifying outcomes, $7.38 CPO; 35/448 = 7.81% delivery failure rate).\"},{\"source_id\":\"outcome-report_5267\",\"detail\":\"Confirmed outcome report for ad_217 (69 first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2255\",\"detail\":\"Confirmed secondary report for ad_217 (35/448 = 7.81% delivery failure rate).\"}]",
+    "rationale": "Allocate the full $120 budget to ad_216 in scope_1273 (Hyderabad, Facebook feed, iOS, 35-44, en-IN) with $0 unallocated as of 2026-11-19. In the completed randomized test (ab-test_388), both arms used the exact same studio apparel image (model in a black Nike polo shirt with no on-image text overlay) and 'Shop Now' CTA, isolating only body-copy language. arm_02 (ad_216, English copy: 'New to Flipkart? Check the first-order offer in the app and shop styles that can be delivered to your PIN code.') outperformed arm_01 (ad_217, Telugu copy) on cost per first paid delivered eligible app order ($5.47 vs $7.38; 93 vs 69 outcomes on $509.04 spend) while both satisfied the <=10% delivery failure limit (7.46% vs 7.81%). Moreover, the current 2026-11-18 signed placement handoff (ad-limit_915/ad-limit_916) supersedes the 2026-11-16 Telugu spec and approves only English body copy, making ad_216 the sole rollout-ready creative today. ad_90 in scope_1274 (Pune) is ineligible (eligible=0) and receives $0. For the next test inside the approved English language, test a PIN-code-first opening line against ad_216's current English copy while holding the image, audience, placement, offer, destination, and 'Shop Now' CTA fixed."
+  }
+}

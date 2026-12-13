@@ -1,0 +1,248 @@
+{
+  "case_id": "case_575",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "elapsed_sec": 19.24,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_575"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_575"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 40,
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_34",
+                "scope": {
+                  "scope_id": "scope_1029"
+                },
+                "allocation_usd": 75
+              },
+              {
+                "ad_variant_id": "ad_34",
+                "allocation_usd": 35,
+                "scope": {
+                  "scope_id": "scope_1030"
+                }
+              }
+            ],
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "spend_usd": 521.36,
+                "secondary": {
+                  "numerator": 80,
+                  "value": 7.55,
+                  "unit": "percent",
+                  "denominator": 1060,
+                  "name": "eligible_case_return_rate",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "value": 4.66,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_33",
+                "qualifying_outcomes": 112,
+                "scope": {
+                  "scope_id": "scope_1029"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1029"
+                },
+                "spend_usd": 521.36,
+                "primary": {
+                  "value": 3.26,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_34",
+                "secondary": {
+                  "unit": "percent",
+                  "value": 8.51,
+                  "name": "eligible_case_return_rate",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 376,
+                  "numerator": 32
+                },
+                "qualifying_outcomes": 160
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 6.29,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_1030"
+                },
+                "qualifying_outcomes": 88,
+                "ad_variant_id": "ad_34",
+                "spend_usd": 553.92,
+                "secondary": {
+                  "value": 7.76,
+                  "unit": "percent",
+                  "denominator": 1392,
+                  "name": "eligible_case_return_rate",
+                  "limit": 10,
+                  "numerator": 108,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true
+                }
+              }
+            ],
+            "rationale": "As of 2026-05-14 (ahead of the 2026-05-16 deadline), delivery-level results support funding ad_34 across both approved markets rather than ad_33. Although the performance deck (outcome-report_3951) credited 160 outcomes to ad_33 in Mumbai (scope_1029), confirmed delivery-level retained_eligible_stack_case_order reports show ad_34 actually delivered 160 retained orders on USD 521.36 spend (USD 3.26 CPO, 8.51% return rate <= 10%), outperforming ad_33's 112 retained orders on USD 521.36 spend (USD 4.66 CPO, 7.55% return rate <= 10%). We allocate the full USD 75 market cap in scope_1029 (Mumbai) to ad_34 and the full USD 35 market cap in scope_1030 (Delhi NCR) to ad_34, where it delivered 88 confirmed retained orders on USD 553.92 spend (USD 6.29 CPO, 7.76% return rate <= 10%). This totals USD 110 allocated across the USD 150 budget, leaving USD 40 unallocated because both approved markets are at their maximum spend caps.",
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: USD 150 budget, cost_per_outcome objective on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, as_of 2026-05-14, deadline 2026-05-16.",
+                "source_id": "case_575"
+              },
+              {
+                "source_id": "scope_1029",
+                "detail": "Mumbai Instagram Feed scope (eligible=1, max_spend_usd=75)."
+              },
+              {
+                "source_id": "scope_1030",
+                "detail": "Delhi NCR Instagram Feed scope (eligible=1, max_spend_usd=35)."
+              },
+              {
+                "detail": "ad_34 in scope_1029: USD 521.36 spend, 160 retained eligible orders (USD 3.26 CPO), 8.51% return rate (32/376 <= 10%).",
+                "source_id": "delivery_1877"
+              },
+              {
+                "detail": "Confirmed retained_eligible_stack_case_order count (160) for ad_34 in scope_1029.",
+                "source_id": "outcome-report_3946"
+              },
+              {
+                "detail": "Confirmed eligible_case_return_rate (32/376 = 8.51%) for ad_34 in scope_1029.",
+                "source_id": "secondary-report_1946"
+              },
+              {
+                "detail": "Placement approval cap of USD 75 for ad_34 in scope_1029.",
+                "source_id": "ad-limit_450"
+              },
+              {
+                "source_id": "delivery_1878",
+                "detail": "ad_33 in scope_1029: USD 521.36 spend, 112 retained eligible orders (USD 4.66 CPO), 7.55% return rate (80/1060 <= 10%)."
+              },
+              {
+                "detail": "Confirmed retained_eligible_stack_case_order count (112) for ad_33 in scope_1029; lower than the 160 planning_deck_credited_outcomes in outcome-report_3951.",
+                "source_id": "outcome-report_3948"
+              },
+              {
+                "source_id": "outcome-report_3951",
+                "detail": "Planning deck credited 160 outcomes to ad_33 in scope_1029, which does not match delivery-level confirmed retained orders."
+              },
+              {
+                "source_id": "secondary-report_1947",
+                "detail": "Confirmed eligible_case_return_rate (80/1060 = 7.55%) for ad_33 in scope_1029."
+              },
+              {
+                "detail": "ad_34 in scope_1030: USD 553.92 spend, 88 retained eligible orders (USD 6.29 CPO), 7.76% return rate (108/1392 <= 10%).",
+                "source_id": "delivery_1879"
+              },
+              {
+                "source_id": "outcome-report_3950",
+                "detail": "Confirmed retained_eligible_stack_case_order count (88) for ad_34 in scope_1030."
+              },
+              {
+                "detail": "Confirmed eligible_case_return_rate (108/1392 = 7.76%) for ad_34 in scope_1030.",
+                "source_id": "secondary-report_1948"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1029\"}, \"allocation_usd\": 75}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_1030\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 40, \"decision_metrics\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1029\"}, \"spend_usd\": 521.36, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_575",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3225,
+      "output_tokens": 52,
+      "thoughts_tokens": 31,
+      "cached_tokens": 0,
+      "total_tokens": 3308
+    },
+    {
+      "case_id": "case_575",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7380,
+      "output_tokens": 1679,
+      "thoughts_tokens": 811,
+      "cached_tokens": 3226,
+      "total_tokens": 9870
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_575",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1029\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1030\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "40",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1029\"},\"spend_usd\":521.36,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":80,\"denominator\":1060}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1029\"},\"spend_usd\":521.36,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":376}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1030\"},\"spend_usd\":553.92,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":108,\"denominator\":1392}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_575\",\"detail\":\"Campaign request: USD 150 budget, cost_per_outcome objective on retained_eligible_stack_case_order, eligible_case_return_rate <= 10%, as_of 2026-05-14, deadline 2026-05-16.\"},{\"source_id\":\"scope_1029\",\"detail\":\"Mumbai Instagram Feed scope (eligible=1, max_spend_usd=75).\"},{\"source_id\":\"scope_1030\",\"detail\":\"Delhi NCR Instagram Feed scope (eligible=1, max_spend_usd=35).\"},{\"source_id\":\"delivery_1877\",\"detail\":\"ad_34 in scope_1029: USD 521.36 spend, 160 retained eligible orders (USD 3.26 CPO), 8.51% return rate (32/376 <= 10%).\"},{\"source_id\":\"outcome-report_3946\",\"detail\":\"Confirmed retained_eligible_stack_case_order count (160) for ad_34 in scope_1029.\"},{\"source_id\":\"secondary-report_1946\",\"detail\":\"Confirmed eligible_case_return_rate (32/376 = 8.51%) for ad_34 in scope_1029.\"},{\"source_id\":\"ad-limit_450\",\"detail\":\"Placement approval cap of USD 75 for ad_34 in scope_1029.\"},{\"source_id\":\"delivery_1878\",\"detail\":\"ad_33 in scope_1029: USD 521.36 spend, 112 retained eligible orders (USD 4.66 CPO), 7.55% return rate (80/1060 <= 10%).\"},{\"source_id\":\"outcome-report_3948\",\"detail\":\"Confirmed retained_eligible_stack_case_order count (112) for ad_33 in scope_1029; lower than the 160 planning_deck_credited_outcomes in outcome-report_3951.\"},{\"source_id\":\"outcome-report_3951\",\"detail\":\"Planning deck credited 160 outcomes to ad_33 in scope_1029, which does not match delivery-level confirmed retained orders.\"},{\"source_id\":\"secondary-report_1947\",\"detail\":\"Confirmed eligible_case_return_rate (80/1060 = 7.55%) for ad_33 in scope_1029.\"},{\"source_id\":\"delivery_1879\",\"detail\":\"ad_34 in scope_1030: USD 553.92 spend, 88 retained eligible orders (USD 6.29 CPO), 7.76% return rate (108/1392 <= 10%).\"},{\"source_id\":\"outcome-report_3950\",\"detail\":\"Confirmed retained_eligible_stack_case_order count (88) for ad_34 in scope_1030.\"},{\"source_id\":\"secondary-report_1948\",\"detail\":\"Confirmed eligible_case_return_rate (108/1392 = 7.76%) for ad_34 in scope_1030.\"}]",
+    "rationale": "As of 2026-05-14 (ahead of the 2026-05-16 deadline), delivery-level results support funding ad_34 across both approved markets rather than ad_33. Although the performance deck (outcome-report_3951) credited 160 outcomes to ad_33 in Mumbai (scope_1029), confirmed delivery-level retained_eligible_stack_case_order reports show ad_34 actually delivered 160 retained orders on USD 521.36 spend (USD 3.26 CPO, 8.51% return rate <= 10%), outperforming ad_33's 112 retained orders on USD 521.36 spend (USD 4.66 CPO, 7.55% return rate <= 10%). We allocate the full USD 75 market cap in scope_1029 (Mumbai) to ad_34 and the full USD 35 market cap in scope_1030 (Delhi NCR) to ad_34, where it delivered 88 confirmed retained orders on USD 553.92 spend (USD 6.29 CPO, 7.76% return rate <= 10%). This totals USD 110 allocated across the USD 150 budget, leaving USD 40 unallocated because both approved markets are at their maximum spend caps."
+  }
+}

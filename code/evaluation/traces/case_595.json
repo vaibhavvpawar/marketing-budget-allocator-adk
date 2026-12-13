@@ -1,0 +1,253 @@
+{
+  "case_id": "case_595",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "elapsed_sec": 36.36,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_595"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_595"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_595",
+                "detail": "Case brief and placement review requirement: $150 budget, cost_per_outcome objective, invalid_campaign_code_rate <= 10%, as_of 2026-05-21, requires Panchvati, Nashik parlour wording and storefront creative."
+              },
+              {
+                "source_id": "scope_1355",
+                "detail": "Eligible Nashik scope (Android, 55+, en-IN, facebook_feed, max_spend_usd=150) paired with ad_71."
+              },
+              {
+                "source_id": "delivery_2339",
+                "detail": "ad_71 delivery ($249.36 spend, 48,086 impressions, 838 clicks) on scope_1355."
+              },
+              {
+                "source_id": "outcome-report_4912",
+                "detail": "Confirmed 48 verified_eligible_in_store_purchase outcomes for ad_71 on scope_1355 (CPO $5.20)."
+              },
+              {
+                "detail": "Confirmed invalid_campaign_code_rate of 7.69% (12/156) for ad_71 on scope_1355, meeting the <= 10% limit.",
+                "source_id": "secondary-report_2353"
+              },
+              {
+                "detail": "Eligible Parbhani scope paired with ad_72 ($5.20 CPO, 8.0% invalid code rate), excluded because it uses Parbhani wording and storefront creative rather than Panchvati, Nashik.",
+                "source_id": "scope_1356"
+              },
+              {
+                "detail": "Ineligible Nashik scope (eligible=0) paired with ad_73 ($4.38 CPO, 7.14% invalid code rate), excluded as non-bookable and using Parbhani storefront creative.",
+                "source_id": "scope_1357"
+              },
+              {
+                "source_id": "ad_167",
+                "detail": "Shared Nashik storefront graphic (nashik-scooping-parlour-1931441694681199.jpg) shows Amul header, storefront, and headline in top ~76% but a mismatched Waluj Mahanagar, Sambhajinagar address in bottom ~24%."
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "proposed_change": "Keep the top ~76% of the creative visible (Amul logo and 'Real Milk. Real Ice Cream.' header, vegetarian symbol, storefront fascia reading 'Amul' / 'अमूल' and 'Ice-cream Parlour', store interior, and 'YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.' headline) and crop out or replace the bottom ~24% (~76%–100% height) that displays the mismatched Waluj Mahanagar, Sambhajinagar address.",
+                "reason": "Placement approval requires Panchvati, Nashik parlour wording and storefront creative; leaving the Sambhajinagar address visible conflicts with the Nashik targeting and risks location errors and invalid campaign codes.",
+                "ad_variant_id": "ad_71",
+                "element": "image_crop_and_address_overlay",
+                "source_id": "ad_71",
+                "reference": "Top 0%–76% (header, storefront, headline) vs. bottom 76%–100% ('PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO / WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136')"
+              },
+              {
+                "ad_variant_id": "ad_71",
+                "proposed_change": "Test leading the ad copy with the exact Panchvati, Nashik parlour name first (as in ad_167: 'Visit the Panchvati parlour in Nashik for this campaign.') rather than opening with a question.",
+                "element": "opening_copy",
+                "source_id": "ad_167",
+                "reference": "ad_71 copy ('In Panchvati, Nashik? Visit the Amul Scooping Parlour...') vs. ad_167 copy ('Visit the Panchvati parlour in Nashik for this campaign.')",
+                "reason": "No completed A/B test isolates parlour-name-first wording yet; testing it in a controlled split will verify whether it reduces invalid_campaign_code_rate below 7.69%."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "spend_usd": 249.36,
+                "primary": {
+                  "value": 5.2,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "denominator": 156,
+                  "unit": "percent",
+                  "value": 7.69,
+                  "name": "invalid_campaign_code_rate",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "numerator": 12,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 48,
+                "scope": {
+                  "scope_id": "scope_1355"
+                },
+                "ad_variant_id": "ad_71"
+              },
+              {
+                "qualifying_outcomes": 48,
+                "scope": {
+                  "scope_id": "scope_1356"
+                },
+                "ad_variant_id": "ad_72",
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 5.2
+                },
+                "spend_usd": 249.36,
+                "secondary": {
+                  "numerator": 12,
+                  "denominator": 150,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "name": "invalid_campaign_code_rate",
+                  "value": 8,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<="
+                }
+              },
+              {
+                "primary": {
+                  "value": 4.38,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_73",
+                "scope": {
+                  "scope_id": "scope_1357"
+                },
+                "spend_usd": 288.9,
+                "qualifying_outcomes": 66,
+                "secondary": {
+                  "meets_limit": true,
+                  "limit": 10,
+                  "operator": "<=",
+                  "numerator": 27,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 378,
+                  "value": 7.14,
+                  "name": "invalid_campaign_code_rate"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "comparison_id": null,
+                "varied": [
+                  "opening copy / parlour-name-first placement"
+                ],
+                "held_fixed": [
+                  "scope_1355 (Nashik, Android, 55+, en-IN, facebook_feed)",
+                  "cropped/corrected Nashik storefront creative (top ~76% visible, bottom Sambhajinagar address removed)",
+                  "CTA (Learn more)",
+                  "budget and delivery window"
+                ],
+                "decision_rule": "Adopt the parlour-name-first variant if it reduces invalid_campaign_code_rate (keeping it <= 10%) while maintaining or improving cost_per_outcome (verified_eligible_in_store_purchase <= $5.20).",
+                "arms": [
+                  "ad_71 (control: current Panchvati, Nashik copy)",
+                  "ad_167 / parlour-name-first variant (leads with Panchvati, Nashik parlour name)"
+                ],
+                "status": "proposed"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_71",
+                "scope": {
+                  "scope_id": "scope_1355"
+                },
+                "allocation_usd": 150
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "rationale": "Allocate the full $150 budget to ad_71 on scope_1355 (Nashik, Android, 55+, en-IN, facebook_feed), which is the only eligible, bookable placement that meets the Panchvati, Nashik placement review requirement while delivering confirmed $5.20 cost_per_outcome (48 verified in-store purchases on $249.36 spend) and 7.69% invalid_campaign_code_rate (12/156, within the <= 10% limit) as of 2026-05-21. ad_72 on scope_1356 ($5.20 CPO, 8.0% invalid rate) is excluded because it targets Parbhani with Parbhani copy and storefront creative; ad_73 on scope_1357 ($4.38 CPO, 7.14% invalid rate) is ineligible (eligible=0) and uses generic copy with the Parbhani storefront image. For placement approval on ad_71, keep the top ~76% of the creative visible (Amul logo/header, storefront visual, and 'YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.' headline) and crop out or replace the bottom ~24% containing the mismatched Waluj Mahanagar, Sambhajinagar address. Because no completed A/B test isolates parlour-name-first wording, run a controlled split test comparing ad_71 against a parlour-name-first variant (e.g., ad_167 opening line) on scope_1355 with the cropped creative held fixed to verify whether it lowers invalid_campaign_code_rate without raising CPO."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1355\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1355\"}, \"spend_usd\": 249.36, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_595",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3228,
+      "output_tokens": 53,
+      "thoughts_tokens": 65,
+      "cached_tokens": 0,
+      "total_tokens": 3346
+    },
+    {
+      "case_id": "case_595",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8709,
+      "output_tokens": 2063,
+      "thoughts_tokens": 1937,
+      "cached_tokens": 3229,
+      "total_tokens": 12709
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_595",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1355\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1355\"},\"spend_usd\":249.36,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":156}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1356\"},\"spend_usd\":249.36,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":150}},{\"ad_variant_id\":\"ad_73\",\"scope\":{\"scope_id\":\"scope_1357\"},\"spend_usd\":288.9,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":27,\"denominator\":378}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_71\",\"element\":\"image_crop_and_address_overlay\",\"reference\":\"Top 0%–76% (header, storefront, headline) vs. bottom 76%–100% ('PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO / WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136')\",\"proposed_change\":\"Keep the top ~76% of the creative visible (Amul logo and 'Real Milk. Real Ice Cream.' header, vegetarian symbol, storefront fascia reading 'Amul' / 'अमूल' and 'Ice-cream Parlour', store interior, and 'YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.' headline) and crop out or replace the bottom ~24% (~76%–100% height) that displays the mismatched Waluj Mahanagar, Sambhajinagar address.\",\"reason\":\"Placement approval requires Panchvati, Nashik parlour wording and storefront creative; leaving the Sambhajinagar address visible conflicts with the Nashik targeting and risks location errors and invalid campaign codes.\",\"source_id\":\"ad_71\"},{\"ad_variant_id\":\"ad_71\",\"element\":\"opening_copy\",\"reference\":\"ad_71 copy ('In Panchvati, Nashik? Visit the Amul Scooping Parlour...') vs. ad_167 copy ('Visit the Panchvati parlour in Nashik for this campaign.')\",\"proposed_change\":\"Test leading the ad copy with the exact Panchvati, Nashik parlour name first (as in ad_167: 'Visit the Panchvati parlour in Nashik for this campaign.') rather than opening with a question.\",\"reason\":\"No completed A/B test isolates parlour-name-first wording yet; testing it in a controlled split will verify whether it reduces invalid_campaign_code_rate below 7.69%.\",\"source_id\":\"ad_167\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_71 (control: current Panchvati, Nashik copy)\",\"ad_167 / parlour-name-first variant (leads with Panchvati, Nashik parlour name)\"],\"varied\":[\"opening copy / parlour-name-first placement\"],\"held_fixed\":[\"scope_1355 (Nashik, Android, 55+, en-IN, facebook_feed)\",\"cropped/corrected Nashik storefront creative (top ~76% visible, bottom Sambhajinagar address removed)\",\"CTA (Learn more)\",\"budget and delivery window\"],\"decision_rule\":\"Adopt the parlour-name-first variant if it reduces invalid_campaign_code_rate (keeping it <= 10%) while maintaining or improving cost_per_outcome (verified_eligible_in_store_purchase <= $5.20).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_595\",\"detail\":\"Case brief and placement review requirement: $150 budget, cost_per_outcome objective, invalid_campaign_code_rate <= 10%, as_of 2026-05-21, requires Panchvati, Nashik parlour wording and storefront creative.\"},{\"source_id\":\"scope_1355\",\"detail\":\"Eligible Nashik scope (Android, 55+, en-IN, facebook_feed, max_spend_usd=150) paired with ad_71.\"},{\"source_id\":\"delivery_2339\",\"detail\":\"ad_71 delivery ($249.36 spend, 48,086 impressions, 838 clicks) on scope_1355.\"},{\"source_id\":\"outcome-report_4912\",\"detail\":\"Confirmed 48 verified_eligible_in_store_purchase outcomes for ad_71 on scope_1355 (CPO $5.20).\"},{\"source_id\":\"secondary-report_2353\",\"detail\":\"Confirmed invalid_campaign_code_rate of 7.69% (12/156) for ad_71 on scope_1355, meeting the <= 10% limit.\"},{\"source_id\":\"scope_1356\",\"detail\":\"Eligible Parbhani scope paired with ad_72 ($5.20 CPO, 8.0% invalid code rate), excluded because it uses Parbhani wording and storefront creative rather than Panchvati, Nashik.\"},{\"source_id\":\"scope_1357\",\"detail\":\"Ineligible Nashik scope (eligible=0) paired with ad_73 ($4.38 CPO, 7.14% invalid code rate), excluded as non-bookable and using Parbhani storefront creative.\"},{\"source_id\":\"ad_167\",\"detail\":\"Shared Nashik storefront graphic (nashik-scooping-parlour-1931441694681199.jpg) shows Amul header, storefront, and headline in top ~76% but a mismatched Waluj Mahanagar, Sambhajinagar address in bottom ~24%.\"}]",
+    "rationale": "Allocate the full $150 budget to ad_71 on scope_1355 (Nashik, Android, 55+, en-IN, facebook_feed), which is the only eligible, bookable placement that meets the Panchvati, Nashik placement review requirement while delivering confirmed $5.20 cost_per_outcome (48 verified in-store purchases on $249.36 spend) and 7.69% invalid_campaign_code_rate (12/156, within the <= 10% limit) as of 2026-05-21. ad_72 on scope_1356 ($5.20 CPO, 8.0% invalid rate) is excluded because it targets Parbhani with Parbhani copy and storefront creative; ad_73 on scope_1357 ($4.38 CPO, 7.14% invalid rate) is ineligible (eligible=0) and uses generic copy with the Parbhani storefront image. For placement approval on ad_71, keep the top ~76% of the creative visible (Amul logo/header, storefront visual, and 'YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.' headline) and crop out or replace the bottom ~24% containing the mismatched Waluj Mahanagar, Sambhajinagar address. Because no completed A/B test isolates parlour-name-first wording, run a controlled split test comparing ad_71 against a parlour-name-first variant (e.g., ad_167 opening line) on scope_1355 with the cropped creative held fixed to verify whether it lowers invalid_campaign_code_rate without raising CPO."
+  }
+}

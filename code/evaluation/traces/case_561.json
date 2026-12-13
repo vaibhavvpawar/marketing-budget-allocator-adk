@@ -1,0 +1,252 @@
+{
+  "case_id": "case_561",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "elapsed_sec": 26.88,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_561"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_561"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 6.54
+                },
+                "qualifying_outcomes": 98,
+                "secondary": {
+                  "unit": "percent",
+                  "limit": 8,
+                  "name": "stock_related_cancellation_rate",
+                  "operator": "<=",
+                  "denominator": 672,
+                  "numerator": 49,
+                  "value": 7.29,
+                  "meets_limit": true,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_67",
+                "scope": {
+                  "scope_id": "scope_187"
+                },
+                "spend_usd": 641.41
+              },
+              {
+                "qualifying_outcomes": 161,
+                "secondary": {
+                  "limit": 8,
+                  "numerator": null,
+                  "operator": "<=",
+                  "name": "stock_related_cancellation_rate",
+                  "meets_limit": null,
+                  "denominator": null,
+                  "unit": "percent",
+                  "status": "pending",
+                  "value": null
+                },
+                "primary": {
+                  "value": 3.98,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_187"
+                },
+                "ad_variant_id": "ad_166",
+                "spend_usd": 641.41
+              },
+              {
+                "secondary": {
+                  "value": 6.54,
+                  "meets_limit": true,
+                  "denominator": 749,
+                  "numerator": 49,
+                  "status": "confirmed",
+                  "name": "stock_related_cancellation_rate",
+                  "operator": "<=",
+                  "limit": 8,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_68",
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 2.78,
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 196,
+                "spend_usd": 545.16,
+                "scope": {
+                  "scope_id": "scope_188"
+                }
+              }
+            ],
+            "rationale": "No—the team cannot apply the proposed creative edit (ad_166) in Greater London before the next flight. Although ab-test_561 isolated the added opening copy line and showed a stronger confirmed cost per fulfilled featured multipack order for treatment ad_166 ($3.98 across 161 orders) versus control ad_67 ($6.54 across 98 orders), ad_166's required secondary guardrail (stock_related_cancellation_rate <= 8%) is still pending as of 2026-12-19 and will not settle until 2026-12-23, which is after the 2026-12-22 decision deadline. West Midlands (ad_68, scope_188) is ineligible for this flight. Therefore, the full $145 budget is allocated to the confirmed, compliant control ad_67 in Greater London (scope_187; 7.29% cancellation rate, 49/672 <= 8%, within the $145 scope cap), leaving $0 unallocated.",
+            "comparisons": [
+              {
+                "varied": [
+                  "Opening line added to ad copy in arm_02 (ad_166)"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "finding": "The test cleanly isolated adding an opening copy line ('Check participating retailers for the featured multipack before the holidays.') in Greater London (scope_187) on 2026-12-05. Treatment arm_02 (ad_166) achieved a lower confirmed cost per fulfilled featured multipack order ($3.98 across 161 outcomes on $641.41 spend) than control arm_01 (ad_67: $6.54 across 98 outcomes on $641.41 spend). However, arm_02's stock_related_cancellation_rate is still pending and will not settle until 2026-12-23—after both the 2026-12-19 evidence cutoff and the 2026-12-22 decision deadline—whereas arm_01 is confirmed compliant at 7.29% (49/672 <= 8%). Because secondary limit compliance is unconfirmed for ad_166, the team cannot apply the creative edit before the next flight and must fund control ad_67.",
+                "status": "analyzed",
+                "held_fixed": [
+                  "Audience eligibility (Shoppers adding drinks to a festive grocery order)",
+                  "Platform and placement (Instagram feed, iOS, Greater London)",
+                  "Delivery date (2026-12-05)",
+                  "Media asset",
+                  "Offer",
+                  "Original body copy",
+                  "CTA label (Learn more)",
+                  "Total arm spend ($641.41)"
+                ],
+                "comparison_id": "ab-test_561"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $145 budget, cost_per_outcome objective for fulfilled_featured_multipack_order, secondary limit stock_related_cancellation_rate <= 8%, as_of 2026-12-19, decision_deadline 2026-12-22.",
+                "source_id": "case_561"
+              },
+              {
+                "detail": "Greater London Instagram feed (iOS, 18-24) scope; eligible=1, max_spend_usd=145.",
+                "source_id": "scope_187"
+              },
+              {
+                "detail": "West Midlands Instagram feed (Android, 18-24) scope; eligible=0 (not eligible for this flight).",
+                "source_id": "scope_188"
+              },
+              {
+                "detail": "Randomized A/B test in Greater London comparing control arm_01 (ad_67) vs treatment arm_02 (ad_166) with isolated opening copy line change.",
+                "source_id": "ab-test_561"
+              },
+              {
+                "source_id": "delivery_614",
+                "detail": "Control delivery (ad_67 in scope_187): $641.41 spend, 53,365 impressions, 2,048 clicks."
+              },
+              {
+                "detail": "Confirmed 98 fulfilled_featured_multipack_order outcomes for ad_67 ($6.54 cost per outcome).",
+                "source_id": "outcome-report_1284"
+              },
+              {
+                "source_id": "secondary-report_706",
+                "detail": "Confirmed stock_related_cancellation_rate of 7.29% (49/672 <= 8%) for ad_67."
+              },
+              {
+                "detail": "Treatment delivery (ad_166 in scope_187): $641.41 spend, 53,365 impressions, 2,525 clicks.",
+                "source_id": "delivery_615"
+              },
+              {
+                "source_id": "outcome-report_1286",
+                "detail": "Confirmed 161 fulfilled_featured_multipack_order outcomes for ad_166 ($3.98 cost per outcome)."
+              },
+              {
+                "detail": "Pending stock_related_cancellation_rate report for ad_166; settles on 2026-12-23 (after both as_of 2026-12-19 and decision_deadline 2026-12-22).",
+                "source_id": "secondary-report_707"
+              },
+              {
+                "source_id": "delivery_616",
+                "detail": "Ineligible West Midlands delivery (ad_68 in scope_188): $545.16 spend, 196 confirmed outcomes ($2.78 CPO), 6.54% cancellation rate (49/749)."
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_67",
+                "allocation_usd": 145,
+                "scope": {
+                  "scope_id": "scope_187"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_187\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_187\"}, \"spend_usd\": 641.41, \"qualifying_outcomes\": 98, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.54, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_can"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_561",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3201,
+      "output_tokens": 53,
+      "thoughts_tokens": 71,
+      "cached_tokens": 0,
+      "total_tokens": 3325
+    },
+    {
+      "case_id": "case_561",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9099,
+      "output_tokens": 1798,
+      "thoughts_tokens": 1863,
+      "cached_tokens": 3202,
+      "total_tokens": 12760
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_561",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":672}},{\"ad_variant_id\":\"ad_166\",\"scope\":{\"scope_id\":\"scope_187\"},\"spend_usd\":641.41,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_188\"},\"spend_usd\":545.16,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":749}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_561\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line added to ad copy in arm_02 (ad_166)\"],\"held_fixed\":[\"Audience eligibility (Shoppers adding drinks to a festive grocery order)\",\"Platform and placement (Instagram feed, iOS, Greater London)\",\"Delivery date (2026-12-05)\",\"Media asset\",\"Offer\",\"Original body copy\",\"CTA label (Learn more)\",\"Total arm spend ($641.41)\"],\"finding\":\"The test cleanly isolated adding an opening copy line ('Check participating retailers for the featured multipack before the holidays.') in Greater London (scope_187) on 2026-12-05. Treatment arm_02 (ad_166) achieved a lower confirmed cost per fulfilled featured multipack order ($3.98 across 161 outcomes on $641.41 spend) than control arm_01 (ad_67: $6.54 across 98 outcomes on $641.41 spend). However, arm_02's stock_related_cancellation_rate is still pending and will not settle until 2026-12-23—after both the 2026-12-19 evidence cutoff and the 2026-12-22 decision deadline—whereas arm_01 is confirmed compliant at 7.29% (49/672 <= 8%). Because secondary limit compliance is unconfirmed for ad_166, the team cannot apply the creative edit before the next flight and must fund control ad_67.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_561\",\"detail\":\"Campaign brief and request: $145 budget, cost_per_outcome objective for fulfilled_featured_multipack_order, secondary limit stock_related_cancellation_rate <= 8%, as_of 2026-12-19, decision_deadline 2026-12-22.\"},{\"source_id\":\"scope_187\",\"detail\":\"Greater London Instagram feed (iOS, 18-24) scope; eligible=1, max_spend_usd=145.\"},{\"source_id\":\"scope_188\",\"detail\":\"West Midlands Instagram feed (Android, 18-24) scope; eligible=0 (not eligible for this flight).\"},{\"source_id\":\"ab-test_561\",\"detail\":\"Randomized A/B test in Greater London comparing control arm_01 (ad_67) vs treatment arm_02 (ad_166) with isolated opening copy line change.\"},{\"source_id\":\"delivery_614\",\"detail\":\"Control delivery (ad_67 in scope_187): $641.41 spend, 53,365 impressions, 2,048 clicks.\"},{\"source_id\":\"outcome-report_1284\",\"detail\":\"Confirmed 98 fulfilled_featured_multipack_order outcomes for ad_67 ($6.54 cost per outcome).\"},{\"source_id\":\"secondary-report_706\",\"detail\":\"Confirmed stock_related_cancellation_rate of 7.29% (49/672 <= 8%) for ad_67.\"},{\"source_id\":\"delivery_615\",\"detail\":\"Treatment delivery (ad_166 in scope_187): $641.41 spend, 53,365 impressions, 2,525 clicks.\"},{\"source_id\":\"outcome-report_1286\",\"detail\":\"Confirmed 161 fulfilled_featured_multipack_order outcomes for ad_166 ($3.98 cost per outcome).\"},{\"source_id\":\"secondary-report_707\",\"detail\":\"Pending stock_related_cancellation_rate report for ad_166; settles on 2026-12-23 (after both as_of 2026-12-19 and decision_deadline 2026-12-22).\"},{\"source_id\":\"delivery_616\",\"detail\":\"Ineligible West Midlands delivery (ad_68 in scope_188): $545.16 spend, 196 confirmed outcomes ($2.78 CPO), 6.54% cancellation rate (49/749).\"}]",
+    "rationale": "No—the team cannot apply the proposed creative edit (ad_166) in Greater London before the next flight. Although ab-test_561 isolated the added opening copy line and showed a stronger confirmed cost per fulfilled featured multipack order for treatment ad_166 ($3.98 across 161 orders) versus control ad_67 ($6.54 across 98 orders), ad_166's required secondary guardrail (stock_related_cancellation_rate <= 8%) is still pending as of 2026-12-19 and will not settle until 2026-12-23, which is after the 2026-12-22 decision deadline. West Midlands (ad_68, scope_188) is ineligible for this flight. Therefore, the full $145 budget is allocated to the confirmed, compliant control ad_67 in Greater London (scope_187; 7.29% cancellation rate, 49/672 <= 8%, within the $145 scope cap), leaving $0 unallocated."
+  }
+}

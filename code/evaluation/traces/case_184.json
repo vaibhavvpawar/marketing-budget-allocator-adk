@@ -1,0 +1,265 @@
+{
+  "case_id": "case_184",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-25",
+  "elapsed_sec": 25.76,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_184"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_184"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_184",
+                "detail": "Campaign brief and request parameters: $155 budget, cost_per_outcome objective for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, as_of 2026-04-25."
+              },
+              {
+                "detail": "Eligible Greater London Instagram feed (iOS) scope with max_spend_usd 155.",
+                "source_id": "scope_196"
+              },
+              {
+                "source_id": "scope_197",
+                "detail": "Ineligible West Midlands Instagram feed (Android) scope (eligible = 0); cannot receive budget."
+              },
+              {
+                "detail": "Randomized A/B test in scope_196 comparing arm_01 (ad_75) vs arm_02 (ad_169); varied both opening copy line and CTA button simultaneously (confounded).",
+                "source_id": "ab-test_184"
+              },
+              {
+                "detail": "Confirmed outcomes (156 attended eligible test drives, $4.71 cost_per_outcome) and secondary metric (105/605 = 17.36% dealer_no_show_rate <= 18%) for ad_169 in scope_196.",
+                "source_id": "delivery_629"
+              },
+              {
+                "source_id": "outcome-report_1314",
+                "detail": "Confirmed outcomes for ad_169 in scope_196 (156 attended eligible test drives)."
+              },
+              {
+                "source_id": "secondary-report_722",
+                "detail": "Confirmed dealer_no_show_rate for ad_169 in scope_196 (105/605 = 17.36%)."
+              },
+              {
+                "source_id": "delivery_628",
+                "detail": "Confirmed outcomes (72 attended eligible test drives, $10.20 cost_per_outcome) and secondary metric (80/480 = 16.67% dealer_no_show_rate <= 18%) for ad_75 in scope_196."
+              },
+              {
+                "source_id": "delivery_630",
+                "detail": "Confirmed outcomes (186 attended eligible test drives, $3.36 cost_per_outcome) and secondary metric (121/704 = 17.19% dealer_no_show_rate <= 18%) for ad_76 in ineligible scope_197."
+              }
+            ],
+            "comparisons": [
+              {
+                "comparison_id": "ab-test_184",
+                "varied": [
+                  "opening_copy_line",
+                  "cta_button"
+                ],
+                "status": "analyzed",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "finding": "In Greater London Instagram feed (scope_196), arm_02 (ad_169) reduced cost per attended eligible test drive from $10.20 (arm_01, ad_75; 72 outcomes on $734.34) to $4.71 (156 outcomes on $734.34), with both arms meeting the <= 18% dealer no-show rate limit (17.36% [105/605] vs 16.67% [80/480]). However, because arm_02 changed two elements simultaneously—adding the opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" and changing the CTA from \"Learn More\" to \"See Details\"—the elements are confounded. We can only claim lift for the combined package, not for a single creative edit, and we can repeat it in eligible scope_196 (Greater London, Instagram feed, iOS) but not in ineligible scope_197 (West Midlands).",
+                "held_fixed": [
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "media_asset",
+                  "offer",
+                  "original_body_copy",
+                  "total_arm_spend"
+                ]
+              },
+              {
+                "comparison_id": "",
+                "varied": [
+                  "cta_button"
+                ],
+                "arms": [
+                  "ad_168 (added opening line + Learn More CTA)",
+                  "ad_169 (added opening line + See Details CTA)"
+                ],
+                "decision_rule": "Run a randomized split in scope_196 holding the added opening line and all other variables fixed to isolate the CTA effect; adopt the arm with lower confirmed cost_per_outcome provided dealer_no_show_rate <= 18%.",
+                "held_fixed": [
+                  "opening_copy_line",
+                  "original_body_copy",
+                  "media_asset",
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "total_arm_spend"
+                ],
+                "status": "proposed"
+              }
+            ],
+            "rationale": "All $155 of the budget is allocated to ad_169 in scope_196 (Greater London, Instagram feed, iOS), leaving $0 unallocated. As of 2026-04-25, all outcome and secondary reports are confirmed: ad_169 achieved the lowest eligible cost per attended Kangoo E-Tech test drive at $4.71 (156 qualifying outcomes on $734.34 spend) versus $10.20 for ad_75 (72 outcomes on $734.34), while staying within the <= 18% dealer no-show rate limit (17.36% vs 16.67%) and respecting scope_196's $155 cap. Although ad_76 in scope_197 (West Midlands) recorded a lower cost per outcome ($3.36, 17.19% no-show rate), scope_197 is ineligible (eligible = 0) and cannot be funded. Regarding the account team's claim, ab-test_184 varied two creative elements at once—adding the opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" and changing the CTA from \"Learn More\" to \"See Details\"—so the improvement is confounded and can only be attributed to the combined package, not a single edit. We can repeat the winning package (ad_169) in eligible scope_196, and if the team wants to isolate the CTA effect from the opening line, they should run a future single-variable test comparing ad_168 (added opening line + \"Learn More\") against ad_169 (added opening line + \"See Details\").",
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 155,
+                "ad_variant_id": "ad_169",
+                "scope": {
+                  "scope_id": "scope_196"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "denominator": 605,
+                  "value": 17.36,
+                  "limit": 18,
+                  "numerator": 105,
+                  "name": "dealer_no_show_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 156,
+                "scope": {
+                  "scope_id": "scope_196"
+                },
+                "ad_variant_id": "ad_169",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.71,
+                  "status": "confirmed"
+                },
+                "spend_usd": 734.34
+              },
+              {
+                "ad_variant_id": "ad_75",
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "dealer_no_show_rate",
+                  "numerator": 80,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 16.67,
+                  "denominator": 480,
+                  "limit": 18
+                },
+                "qualifying_outcomes": 72,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 10.2
+                },
+                "spend_usd": 734.34,
+                "scope": {
+                  "scope_id": "scope_196"
+                }
+              },
+              {
+                "spend_usd": 624.24,
+                "ad_variant_id": "ad_76",
+                "primary": {
+                  "value": 3.36,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 186,
+                "scope": {
+                  "scope_id": "scope_197"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "numerator": 121,
+                  "unit": "percent",
+                  "limit": 18,
+                  "denominator": 704,
+                  "operator": "<=",
+                  "name": "dealer_no_show_rate",
+                  "value": 17.19
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_169\", \"scope\": {\"scope_id\": \"scope_196\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_169\", \"scope\": {\"scope_id\": \"scope_196\"}, \"spend_usd\": 734.34, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_184",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3216,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3311
+    },
+    {
+      "case_id": "case_184",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12358,
+      "output_tokens": 1965,
+      "thoughts_tokens": 1461,
+      "cached_tokens": 3217,
+      "total_tokens": 15784
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_184",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_196\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":17.36,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":105,\"denominator\":605}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_196\"},\"spend_usd\":734.34,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":80,\"denominator\":480}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_197\"},\"spend_usd\":624.24,\"qualifying_outcomes\":186,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":17.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":121,\"denominator\":704}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_184\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening_copy_line\",\"cta_button\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"original_body_copy\",\"total_arm_spend\"],\"finding\":\"In Greater London Instagram feed (scope_196), arm_02 (ad_169) reduced cost per attended eligible test drive from $10.20 (arm_01, ad_75; 72 outcomes on $734.34) to $4.71 (156 outcomes on $734.34), with both arms meeting the <= 18% dealer no-show rate limit (17.36% [105/605] vs 16.67% [80/480]). However, because arm_02 changed two elements simultaneously—adding the opening line \\\"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\\\" and changing the CTA from \\\"Learn More\\\" to \\\"See Details\\\"—the elements are confounded. We can only claim lift for the combined package, not for a single creative edit, and we can repeat it in eligible scope_196 (Greater London, Instagram feed, iOS) but not in ineligible scope_197 (West Midlands).\"},{\"status\":\"proposed\",\"comparison_id\":\"\",\"arms\":[\"ad_168 (added opening line + Learn More CTA)\",\"ad_169 (added opening line + See Details CTA)\"],\"varied\":[\"cta_button\"],\"held_fixed\":[\"opening_copy_line\",\"original_body_copy\",\"media_asset\",\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"total_arm_spend\"],\"decision_rule\":\"Run a randomized split in scope_196 holding the added opening line and all other variables fixed to isolate the CTA effect; adopt the arm with lower confirmed cost_per_outcome provided dealer_no_show_rate <= 18%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_184\",\"detail\":\"Campaign brief and request parameters: $155 budget, cost_per_outcome objective for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, as_of 2026-04-25.\"},{\"source_id\":\"scope_196\",\"detail\":\"Eligible Greater London Instagram feed (iOS) scope with max_spend_usd 155.\"},{\"source_id\":\"scope_197\",\"detail\":\"Ineligible West Midlands Instagram feed (Android) scope (eligible = 0); cannot receive budget.\"},{\"source_id\":\"ab-test_184\",\"detail\":\"Randomized A/B test in scope_196 comparing arm_01 (ad_75) vs arm_02 (ad_169); varied both opening copy line and CTA button simultaneously (confounded).\"},{\"source_id\":\"delivery_629\",\"detail\":\"Confirmed outcomes (156 attended eligible test drives, $4.71 cost_per_outcome) and secondary metric (105/605 = 17.36% dealer_no_show_rate <= 18%) for ad_169 in scope_196.\"},{\"source_id\":\"outcome-report_1314\",\"detail\":\"Confirmed outcomes for ad_169 in scope_196 (156 attended eligible test drives).\"},{\"source_id\":\"secondary-report_722\",\"detail\":\"Confirmed dealer_no_show_rate for ad_169 in scope_196 (105/605 = 17.36%).\"},{\"source_id\":\"delivery_628\",\"detail\":\"Confirmed outcomes (72 attended eligible test drives, $10.20 cost_per_outcome) and secondary metric (80/480 = 16.67% dealer_no_show_rate <= 18%) for ad_75 in scope_196.\"},{\"source_id\":\"delivery_630\",\"detail\":\"Confirmed outcomes (186 attended eligible test drives, $3.36 cost_per_outcome) and secondary metric (121/704 = 17.19% dealer_no_show_rate <= 18%) for ad_76 in ineligible scope_197.\"}]",
+    "rationale": "All $155 of the budget is allocated to ad_169 in scope_196 (Greater London, Instagram feed, iOS), leaving $0 unallocated. As of 2026-04-25, all outcome and secondary reports are confirmed: ad_169 achieved the lowest eligible cost per attended Kangoo E-Tech test drive at $4.71 (156 qualifying outcomes on $734.34 spend) versus $10.20 for ad_75 (72 outcomes on $734.34), while staying within the <= 18% dealer no-show rate limit (17.36% vs 16.67%) and respecting scope_196's $155 cap. Although ad_76 in scope_197 (West Midlands) recorded a lower cost per outcome ($3.36, 17.19% no-show rate), scope_197 is ineligible (eligible = 0) and cannot be funded. Regarding the account team's claim, ab-test_184 varied two creative elements at once—adding the opening line \"Ask a participating dealer to book a Kangoo E-Tech electric test drive.\" and changing the CTA from \"Learn More\" to \"See Details\"—so the improvement is confounded and can only be attributed to the combined package, not a single edit. We can repeat the winning package (ad_169) in eligible scope_196, and if the team wants to isolate the CTA effect from the opening line, they should run a future single-variable test comparing ad_168 (added opening line + \"Learn More\") against ad_169 (added opening line + \"See Details\")."
+  }
+}

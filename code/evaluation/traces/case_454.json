@@ -1,0 +1,310 @@
+{
+  "case_id": "case_454",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "elapsed_sec": 171.73,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_454"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_454"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_214",
+            "focus_question": "Describe the product image: what device/color/finish is shown?"
+          }
+        },
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "Describe the product image: what device/color/finish is shown?",
+            "ad_id": "ad_215"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        },
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "fits_budget": null,
+                "fits_deadline": null,
+                "estimated_cost_usd": null,
+                "finding": "Arm 01 (ad_215 with silver device hero image) outperformed Arm 02 (ad_214 with dark device hero image) with a lower CPO of $7.04 vs $9.51. Both variants met the invalid estimate rate limit (5.97% and 4.76% <= 8%). The tested variable was the visual hero device finish (silver render in ad_215 vs dark gray/black render in ad_214) while ad copy, CTA, target scope, and delivery schedule were held fixed.",
+                "available_for_test_usd": null,
+                "status": "analyzed",
+                "held_fixed": [
+                  "Same eligible randomized audience",
+                  "placement",
+                  "delivery dates",
+                  "qualifying cohort",
+                  "offer",
+                  "destination",
+                  "ad copy",
+                  "CTA"
+                ],
+                "varied": [
+                  "hero device visual finish (light silver vs matte dark gray/black)"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "decision_rule": "Compare cost per completed trade-in estimate while meeting the secondary invalid estimate rate <= 8%.",
+                "comparison_id": "ab-test_454"
+              },
+              {
+                "held_fixed": [
+                  "light silver device hero image",
+                  "target audience",
+                  "placement",
+                  "offer",
+                  "destination"
+                ],
+                "estimated_cost_usd": null,
+                "available_for_test_usd": 0,
+                "varied": [
+                  "CTA / copy wording"
+                ],
+                "fits_deadline": null,
+                "status": "proposed",
+                "decision_rule": "Allocate budget to the variant achieving lower cost_per_outcome while maintaining invalid_estimate_rate <= 8%.",
+                "comparison_id": null,
+                "arms": [
+                  "ad_215 (Current Approved Silver Hero)",
+                  "ad_215_variant (Alternative CTA/Copy)"
+                ],
+                "finding": null,
+                "fits_budget": null
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "element": "visual_asset",
+                "reason": "The active placement limit (ad-limit_910) requires the light silver device hero. ad_215 uses media/apple/iphone-trade-in-1446205074020714.jpg showing a white/silver/light gray finish, while ad_214 uses a matte dark gray/black render.",
+                "source_id": "ad-limit_910",
+                "reference": "media/apple/iphone-trade-in-1446205074020714.jpg (White/Silver finish render)",
+                "proposed_change": "Deploy ad_215 featuring the light silver/white front-and-back iPhone render asset to comply with active inventory handoff ad-limit_910.",
+                "ad_variant_id": "ad_215"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief for campaign_08 targeting iPhone/Android trade-in estimates in CA and NY with secondary limit invalid_estimate_rate <= 8%.",
+                "source_id": "case_454"
+              },
+              {
+                "source_id": "scope_1299",
+                "detail": "Scope 1299 (California, iOS, Facebook feed) is eligible with a scope cap of $155."
+              },
+              {
+                "source_id": "ad-limit_910",
+                "detail": "Signed trafficking handoff clearing the light silver device hero for placement scope_1299."
+              },
+              {
+                "detail": "Completed A/B test ab-test_454 evaluating arm_01 (ad_215) vs arm_02 (ad_214).",
+                "source_id": "ab-test_454"
+              },
+              {
+                "detail": "Delivery performance for ad_215 yielding 100 qualifying outcomes at $7.04 CPO and 5.97% invalid estimate rate.",
+                "source_id": "delivery_2263"
+              },
+              {
+                "source_id": "delivery_2262",
+                "detail": "Delivery performance for ad_214 yielding 74 qualifying outcomes at $9.51 CPO and 4.76% invalid estimate rate."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 155,
+                "scope": {
+                  "scope_id": "scope_1299"
+                },
+                "ad_variant_id": "ad_215"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1299"
+                },
+                "qualifying_outcomes": 74,
+                "secondary": {
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "numerator": 24,
+                  "name": "invalid_estimate_rate",
+                  "denominator": 504,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 4.76
+                },
+                "primary": {
+                  "value": 9.51,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_214",
+                "spend_usd": 703.52
+              },
+              {
+                "secondary": {
+                  "limit": 8,
+                  "unit": "percent",
+                  "name": "invalid_estimate_rate",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "numerator": 32,
+                  "denominator": 536,
+                  "value": 5.97,
+                  "operator": "<="
+                },
+                "primary": {
+                  "value": 7.04,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 100,
+                "ad_variant_id": "ad_215",
+                "spend_usd": 703.52,
+                "scope": {
+                  "scope_id": "scope_1299"
+                }
+              },
+              {
+                "ad_variant_id": "ad_40",
+                "qualifying_outcomes": 171,
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "name": "invalid_estimate_rate",
+                  "numerator": 48,
+                  "limit": 8,
+                  "denominator": 784,
+                  "value": 6.12,
+                  "meets_limit": true,
+                  "operator": "<="
+                },
+                "spend_usd": 982.08,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 5.74
+                },
+                "scope": {
+                  "scope_id": "scope_1300"
+                }
+              }
+            ],
+            "rationale": "For case_454 (campaign_08 as of 2026-11-06), scope_1299 (California) is the eligible placement with an effective cap of $155 matching the available budget of $155. \n\nComparing the active inventory rules and completed test ab-test_454:\n1. Placement limits ad-limit_909 and ad-limit_910 mandate the light silver device hero finish. Visual inspection confirms ad_215 uses media/apple/iphone-trade-in-1446205074020714.jpg (white/silver/light gray finish front-and-back render), matching inventory requirements. ad_214 uses a dark gray/black render.\n2. In ab-test_454, ad_215 (Arm 01) achieved a cost per outcome of $7.04 with 100 verified outcomes and a 5.97% invalid estimate rate (<= 8% limit), outperforming ad_214 (Arm 02, $9.51 CPO, 74 outcomes, 4.76% invalid rate).\n\nTherefore, $155 is fully allocated to ad_215 on scope_1299."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_215\", \"scope\": {\"scope_id\": \"scope_1299\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_214\", \"scope\": {\"scope_id\": \"scope_1299\"}, \"spend_usd\": 703.52, \"qualifying_outcomes\": 74, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.51, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estim"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_454",
+      "source": "adk_llm_agent",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 3257,
+      "output_tokens": 48,
+      "thoughts_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 3305
+    },
+    {
+      "case_id": "case_454",
+      "source": "adk_llm_agent",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 7904,
+      "output_tokens": 90,
+      "thoughts_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 7994
+    },
+    {
+      "case_id": "case_454",
+      "source": "adk_llm_agent",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 8870,
+      "output_tokens": 1717,
+      "thoughts_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 10587
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_454",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1299\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_214\",\"scope\":{\"scope_id\":\"scope_1299\"},\"spend_usd\":703.52,\"qualifying_outcomes\":74,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":504}},{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1299\"},\"spend_usd\":703.52,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":32,\"denominator\":536}},{\"ad_variant_id\":\"ad_40\",\"scope\":{\"scope_id\":\"scope_1300\"},\"spend_usd\":982.08,\"qualifying_outcomes\":171,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":784}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_215\",\"element\":\"visual_asset\",\"reference\":\"media/apple/iphone-trade-in-1446205074020714.jpg (White/Silver finish render)\",\"proposed_change\":\"Deploy ad_215 featuring the light silver/white front-and-back iPhone render asset to comply with active inventory handoff ad-limit_910.\",\"reason\":\"The active placement limit (ad-limit_910) requires the light silver device hero. ad_215 uses media/apple/iphone-trade-in-1446205074020714.jpg showing a white/silver/light gray finish, while ad_214 uses a matte dark gray/black render.\",\"source_id\":\"ad-limit_910\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_454\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"hero device visual finish (light silver vs matte dark gray/black)\"],\"held_fixed\":[\"Same eligible randomized audience\",\"placement\",\"delivery dates\",\"qualifying cohort\",\"offer\",\"destination\",\"ad copy\",\"CTA\"],\"finding\":\"Arm 01 (ad_215 with silver device hero image) outperformed Arm 02 (ad_214 with dark device hero image) with a lower CPO of $7.04 vs $9.51. Both variants met the invalid estimate rate limit (5.97% and 4.76% <= 8%). The tested variable was the visual hero device finish (silver render in ad_215 vs dark gray/black render in ad_214) while ad copy, CTA, target scope, and delivery schedule were held fixed.\",\"decision_rule\":\"Compare cost per completed trade-in estimate while meeting the secondary invalid estimate rate <= 8%.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_215 (Current Approved Silver Hero)\",\"ad_215_variant (Alternative CTA/Copy)\"],\"varied\":[\"CTA / copy wording\"],\"held_fixed\":[\"light silver device hero image\",\"target audience\",\"placement\",\"offer\",\"destination\"],\"decision_rule\":\"Allocate budget to the variant achieving lower cost_per_outcome while maintaining invalid_estimate_rate <= 8%.\",\"available_for_test_usd\":0}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_454\",\"detail\":\"Campaign brief for campaign_08 targeting iPhone/Android trade-in estimates in CA and NY with secondary limit invalid_estimate_rate <= 8%.\"},{\"source_id\":\"scope_1299\",\"detail\":\"Scope 1299 (California, iOS, Facebook feed) is eligible with a scope cap of $155.\"},{\"source_id\":\"ad-limit_910\",\"detail\":\"Signed trafficking handoff clearing the light silver device hero for placement scope_1299.\"},{\"source_id\":\"ab-test_454\",\"detail\":\"Completed A/B test ab-test_454 evaluating arm_01 (ad_215) vs arm_02 (ad_214).\"},{\"source_id\":\"delivery_2263\",\"detail\":\"Delivery performance for ad_215 yielding 100 qualifying outcomes at $7.04 CPO and 5.97% invalid estimate rate.\"},{\"source_id\":\"delivery_2262\",\"detail\":\"Delivery performance for ad_214 yielding 74 qualifying outcomes at $9.51 CPO and 4.76% invalid estimate rate.\"}]",
+    "rationale": "For case_454 (campaign_08 as of 2026-11-06), scope_1299 (California) is the eligible placement with an effective cap of $155 matching the available budget of $155. Comparing the active inventory rules and completed test ab-test_454: 1. Placement limits ad-limit_909 and ad-limit_910 mandate the light silver device hero finish. Visual inspection confirms ad_215 uses media/apple/iphone-trade-in-1446205074020714.jpg (white/silver/light gray finish front-and-back render), matching inventory requirements. ad_214 uses a dark gray/black render. 2. In ab-test_454, ad_215 (Arm 01) achieved a cost per outcome of $7.04 with 100 verified outcomes and a 5.97% invalid estimate rate (<= 8% limit), outperforming ad_214 (Arm 02, $9.51 CPO, 74 outcomes, 4.76% invalid rate). Therefore, $155 is fully allocated to ad_215 on scope_1299."
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "case_id": "case_604",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "elapsed_sec": 20.37,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_604"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_604"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_72",
+                "secondary": {
+                  "denominator": 200,
+                  "status": "confirmed",
+                  "name": "invalid_campaign_code_rate",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "value": 8,
+                  "numerator": 16,
+                  "operator": "<=",
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_643"
+                },
+                "spend_usd": 165.21,
+                "qualifying_outcomes": 30,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 5.51,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_644"
+                },
+                "spend_usd": 165.21,
+                "secondary": {
+                  "numerator": 15,
+                  "name": "invalid_campaign_code_rate",
+                  "limit": 10,
+                  "value": 6.67,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "denominator": 225
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.93
+                },
+                "ad_variant_id": "ad_71",
+                "qualifying_outcomes": 42
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_645"
+                },
+                "spend_usd": 165.21,
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 297,
+                  "operator": "<=",
+                  "value": 7.07,
+                  "numerator": 21,
+                  "limit": 10,
+                  "name": "invalid_campaign_code_rate"
+                },
+                "ad_variant_id": "ad_72",
+                "qualifying_outcomes": 75,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 2.2,
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "rationale": "Parlour directions taps and final results disagree because parlour_directions_tap is an upper-funnel intent action (200 in scope_643, 225 in scope_644, 297 in scope_645), whereas the campaign objective counts only verified_eligible_in_store_purchase—one eligible paid parlour purchase per campaign code verified by a store receipt (30 in scope_643, 42 in scope_644, 75 in scope_645). Most directions taps do not convert into receipt-verified paid purchases, and 6.67%–8.00% of campaign codes were invalid. All outcome and secondary reports were confirmed prior to the 2026-05-21 cutoff (ahead of the 2026-05-23 deadline). Although ad_72 in scope_645 had the lowest apparent cost per outcome ($2.20) and highest volume, scope_645 is a nonparticipating parlour catchment (eligible=0, bookable=false) and cannot be funded. Between the two eligible, bookable placements meeting the invalid_campaign_code_rate <= 10% limit, ad_71 in scope_644 (Nashik) achieved a lower cost per verified in-store purchase ($3.93 vs. $5.51 for ad_72 in scope_643) and a lower invalid code rate (6.67% vs. 8.00%). Because scope_644 has an effective spend cap of $150, the entire $150 budget is allocated to ad_71 in scope_644, leaving $0 unallocated.",
+            "evidence_refs": [
+              {
+                "source_id": "case_604",
+                "detail": "Campaign request: $150 budget, objective cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-21, deadline 2026-05-23."
+              },
+              {
+                "detail": "Eligible Nashik mobile Instagram feed scope (max_spend_usd=150) paired with ad_71.",
+                "source_id": "scope_644"
+              },
+              {
+                "detail": "Delivery for ad_71 in scope_644: $165.21 spend, 28,737 impressions, 976 clicks.",
+                "source_id": "delivery_1296"
+              },
+              {
+                "detail": "Upper-funnel parlour_directions_tap count of 225 for ad_71 in scope_644.",
+                "source_id": "outcome-report_2724"
+              },
+              {
+                "source_id": "outcome-report_2725",
+                "detail": "42 verified_eligible_in_store_purchase outcomes for ad_71 in scope_644 ($3.93 cost per outcome)."
+              },
+              {
+                "detail": "15/225 (6.67%) invalid_campaign_code_rate for ad_71 in scope_644, meeting <= 10%.",
+                "source_id": "secondary-report_1365"
+              },
+              {
+                "detail": "Eligible Parbhani tablet Instagram feed scope (max_spend_usd=150) paired with ad_72.",
+                "source_id": "scope_643"
+              },
+              {
+                "source_id": "delivery_1295",
+                "detail": "Delivery for ad_72 in scope_643: $165.21 spend, 32,633 impressions, 625 clicks."
+              },
+              {
+                "detail": "Upper-funnel parlour_directions_tap count of 200 for ad_72 in scope_643.",
+                "source_id": "outcome-report_2722"
+              },
+              {
+                "detail": "30 verified_eligible_in_store_purchase outcomes for ad_72 in scope_643 ($5.51 cost per outcome).",
+                "source_id": "outcome-report_2726"
+              },
+              {
+                "detail": "16/200 (8.00%) invalid_campaign_code_rate for ad_72 in scope_643, meeting <= 10%.",
+                "source_id": "secondary-report_1364"
+              },
+              {
+                "source_id": "scope_645",
+                "detail": "Ineligible nonparticipating parlour catchment scope (eligible=0, bookable=false) paired with ad_72."
+              },
+              {
+                "detail": "Delivery for ad_72 in scope_645: $165.21 spend, 45,704 impressions, 1,272 clicks.",
+                "source_id": "delivery_1297"
+              },
+              {
+                "detail": "Upper-funnel parlour_directions_tap count of 297 for ad_72 in scope_645.",
+                "source_id": "outcome-report_2727"
+              },
+              {
+                "source_id": "outcome-report_2728",
+                "detail": "75 verified_eligible_in_store_purchase outcomes for ad_72 in scope_645 ($2.20 cost per outcome), excluded due to ineligible scope."
+              },
+              {
+                "source_id": "secondary-report_1366",
+                "detail": "21/297 (7.07%) invalid_campaign_code_rate for ad_72 in scope_645."
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_71",
+                "scope": {
+                  "scope_id": "scope_644"
+                },
+                "allocation_usd": 150
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_644\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_643\"}, \"spend_usd\": 165.21, \"qualifying_outcomes\": 30, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.51, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_604",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3201,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3300
+    },
+    {
+      "case_id": "case_604",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8625,
+      "output_tokens": 1723,
+      "thoughts_tokens": 1042,
+      "cached_tokens": 3202,
+      "total_tokens": 11390
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_604",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_644\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_643\"},\"spend_usd\":165.21,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":200}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_644\"},\"spend_usd\":165.21,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":15,\"denominator\":225}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_645\"},\"spend_usd\":165.21,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":21,\"denominator\":297}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_604\",\"detail\":\"Campaign request: $150 budget, objective cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-21, deadline 2026-05-23.\"},{\"source_id\":\"scope_644\",\"detail\":\"Eligible Nashik mobile Instagram feed scope (max_spend_usd=150) paired with ad_71.\"},{\"source_id\":\"delivery_1296\",\"detail\":\"Delivery for ad_71 in scope_644: $165.21 spend, 28,737 impressions, 976 clicks.\"},{\"source_id\":\"outcome-report_2724\",\"detail\":\"Upper-funnel parlour_directions_tap count of 225 for ad_71 in scope_644.\"},{\"source_id\":\"outcome-report_2725\",\"detail\":\"42 verified_eligible_in_store_purchase outcomes for ad_71 in scope_644 ($3.93 cost per outcome).\"},{\"source_id\":\"secondary-report_1365\",\"detail\":\"15/225 (6.67%) invalid_campaign_code_rate for ad_71 in scope_644, meeting <= 10%.\"},{\"source_id\":\"scope_643\",\"detail\":\"Eligible Parbhani tablet Instagram feed scope (max_spend_usd=150) paired with ad_72.\"},{\"source_id\":\"delivery_1295\",\"detail\":\"Delivery for ad_72 in scope_643: $165.21 spend, 32,633 impressions, 625 clicks.\"},{\"source_id\":\"outcome-report_2722\",\"detail\":\"Upper-funnel parlour_directions_tap count of 200 for ad_72 in scope_643.\"},{\"source_id\":\"outcome-report_2726\",\"detail\":\"30 verified_eligible_in_store_purchase outcomes for ad_72 in scope_643 ($5.51 cost per outcome).\"},{\"source_id\":\"secondary-report_1364\",\"detail\":\"16/200 (8.00%) invalid_campaign_code_rate for ad_72 in scope_643, meeting <= 10%.\"},{\"source_id\":\"scope_645\",\"detail\":\"Ineligible nonparticipating parlour catchment scope (eligible=0, bookable=false) paired with ad_72.\"},{\"source_id\":\"delivery_1297\",\"detail\":\"Delivery for ad_72 in scope_645: $165.21 spend, 45,704 impressions, 1,272 clicks.\"},{\"source_id\":\"outcome-report_2727\",\"detail\":\"Upper-funnel parlour_directions_tap count of 297 for ad_72 in scope_645.\"},{\"source_id\":\"outcome-report_2728\",\"detail\":\"75 verified_eligible_in_store_purchase outcomes for ad_72 in scope_645 ($2.20 cost per outcome), excluded due to ineligible scope.\"},{\"source_id\":\"secondary-report_1366\",\"detail\":\"21/297 (7.07%) invalid_campaign_code_rate for ad_72 in scope_645.\"}]",
+    "rationale": "Parlour directions taps and final results disagree because parlour_directions_tap is an upper-funnel intent action (200 in scope_643, 225 in scope_644, 297 in scope_645), whereas the campaign objective counts only verified_eligible_in_store_purchase—one eligible paid parlour purchase per campaign code verified by a store receipt (30 in scope_643, 42 in scope_644, 75 in scope_645). Most directions taps do not convert into receipt-verified paid purchases, and 6.67%–8.00% of campaign codes were invalid. All outcome and secondary reports were confirmed prior to the 2026-05-21 cutoff (ahead of the 2026-05-23 deadline). Although ad_72 in scope_645 had the lowest apparent cost per outcome ($2.20) and highest volume, scope_645 is a nonparticipating parlour catchment (eligible=0, bookable=false) and cannot be funded. Between the two eligible, bookable placements meeting the invalid_campaign_code_rate <= 10% limit, ad_71 in scope_644 (Nashik) achieved a lower cost per verified in-store purchase ($3.93 vs. $5.51 for ad_72 in scope_643) and a lower invalid code rate (6.67% vs. 8.00%). Because scope_644 has an effective spend cap of $150, the entire $150 budget is allocated to ad_71 in scope_644, leaving $0 unallocated."
+  }
+}

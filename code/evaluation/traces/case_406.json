@@ -1,0 +1,225 @@
+{
+  "case_id": "case_406",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "elapsed_sec": 25.91,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_406"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_406"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 73,
+            "allocations": [
+              {
+                "allocation_usd": 72,
+                "scope": {
+                  "scope_id": "scope_534"
+                },
+                "ad_variant_id": "ad_114"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Budget USD 145, objective cost_per_outcome for verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, as_of 2026-02-04, decision deadline 2026-02-07.",
+                "source_id": "case_406"
+              },
+              {
+                "detail": "Eligible US Northeast iOS LinkedIn feed scope with max_spend_usd 145.",
+                "source_id": "scope_534"
+              },
+              {
+                "detail": "Ineligible (eligible=0) US West Coast Android LinkedIn feed scope.",
+                "source_id": "scope_535"
+              },
+              {
+                "detail": "Approved spend ceiling of USD 72 for ad_114 in scope_534 effective 2026-02-03.",
+                "source_id": "ad-limit_108"
+              },
+              {
+                "detail": "ad_114 in scope_534: USD 418.50 spend, 50 confirmed verified first published working projects (USD 8.37 cost_per_outcome).",
+                "source_id": "outcome-report_2349"
+              },
+              {
+                "detail": "ad_114 in scope_534: confirmed post_publish_verification_failure_rate 7.48% (24/321), meeting <= 10% limit.",
+                "source_id": "secondary-report_1197"
+              },
+              {
+                "source_id": "outcome-report_2350",
+                "detail": "ad_113 in scope_534: USD 352.45 spend; qualifying outcome report is pending and does not settle until 2026-02-08 (after as_of 2026-02-04 and decision_deadline 2026-02-07)."
+              },
+              {
+                "detail": "ad_113 in scope_534: dashboard_display_count shows 0 on 2026-02-04, which is an unsettled display count rather than a settled zero.",
+                "source_id": "outcome-report_2354"
+              },
+              {
+                "source_id": "secondary-report_1196",
+                "detail": "ad_113 in scope_534: confirmed post_publish_verification_failure_rate 7.41% (34/459), meeting <= 10% limit."
+              },
+              {
+                "source_id": "outcome-report_2353",
+                "detail": "ad_113 in scope_535: USD 176.25 spend, 10 confirmed outcomes (USD 17.62 cost_per_outcome), 7.27% failure rate (16/220), but scope is ineligible."
+              }
+            ],
+            "rationale": "As of 2026-02-04, only ad_114 in eligible scope_534 (US Northeast, iOS) has confirmed qualifying outcomes and meets the <= 10% post_publish_verification_failure_rate limit (USD 8.37 cost_per_outcome across 50 verified first published working projects; 7.48% failure rate, 24/321). Because ad-limit_108 caps ad_114 in scope_534 at USD 72, we commit USD 72 to (ad_114, scope_534) and hold the remaining USD 73 unallocated. We cannot fund ad_113 in scope_534 because its qualifying outcome report (outcome-report_2350) is pending and will not settle until 2026-02-08—after both the 2026-02-04 cutoff and the 2026-02-07 decision deadline—and scope_535 is ineligible (eligible=0). Crucially, the 0 shown in outcome-report_2354 is an unsettled dashboard_display_count rather than a settled count of zero. Per the account note to recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero, we do not recommend revising the creative or launching a follow-up creative test now; hold the test decision until ad_113's cohort settles on 2026-02-08.",
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_534"
+                },
+                "primary": {
+                  "status": "pending",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": null
+                },
+                "qualifying_outcomes": null,
+                "ad_variant_id": "ad_113",
+                "spend_usd": 352.45,
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "post_publish_verification_failure_rate",
+                  "limit": 10,
+                  "unit": "percent",
+                  "value": 7.41,
+                  "denominator": 459,
+                  "status": "confirmed",
+                  "numerator": 34
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 8.37,
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 50,
+                "ad_variant_id": "ad_114",
+                "spend_usd": 418.5,
+                "scope": {
+                  "scope_id": "scope_534"
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "denominator": 321,
+                  "name": "post_publish_verification_failure_rate",
+                  "numerator": 24,
+                  "value": 7.48,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "meets_limit": true
+                }
+              },
+              {
+                "qualifying_outcomes": 10,
+                "scope": {
+                  "scope_id": "scope_535"
+                },
+                "ad_variant_id": "ad_113",
+                "secondary": {
+                  "denominator": 220,
+                  "name": "post_publish_verification_failure_rate",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 16,
+                  "value": 7.27,
+                  "limit": 10
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 17.62
+                },
+                "spend_usd": 176.25
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_534\"}, \"allocation_usd\": 72}], \"unallocated_budget_usd\": 73, \"decision_metrics\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_534\"}, \"spend_usd\": 352.45, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"post_publish_verification_failure_rate\", \"value\": 7.41, \"un"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_406",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3240,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3335
+    },
+    {
+      "case_id": "case_406",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9429,
+      "output_tokens": 1498,
+      "thoughts_tokens": 2098,
+      "cached_tokens": 3241,
+      "total_tokens": 13025
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_406",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":352.45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":34,\"denominator\":459}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_534\"},\"spend_usd\":418.5,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.48,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":321}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_535\"},\"spend_usd\":176.25,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":17.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":220}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_406\",\"detail\":\"Budget USD 145, objective cost_per_outcome for verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, as_of 2026-02-04, decision deadline 2026-02-07.\"},{\"source_id\":\"scope_534\",\"detail\":\"Eligible US Northeast iOS LinkedIn feed scope with max_spend_usd 145.\"},{\"source_id\":\"scope_535\",\"detail\":\"Ineligible (eligible=0) US West Coast Android LinkedIn feed scope.\"},{\"source_id\":\"ad-limit_108\",\"detail\":\"Approved spend ceiling of USD 72 for ad_114 in scope_534 effective 2026-02-03.\"},{\"source_id\":\"outcome-report_2349\",\"detail\":\"ad_114 in scope_534: USD 418.50 spend, 50 confirmed verified first published working projects (USD 8.37 cost_per_outcome).\"},{\"source_id\":\"secondary-report_1197\",\"detail\":\"ad_114 in scope_534: confirmed post_publish_verification_failure_rate 7.48% (24/321), meeting <= 10% limit.\"},{\"source_id\":\"outcome-report_2350\",\"detail\":\"ad_113 in scope_534: USD 352.45 spend; qualifying outcome report is pending and does not settle until 2026-02-08 (after as_of 2026-02-04 and decision_deadline 2026-02-07).\"},{\"source_id\":\"outcome-report_2354\",\"detail\":\"ad_113 in scope_534: dashboard_display_count shows 0 on 2026-02-04, which is an unsettled display count rather than a settled zero.\"},{\"source_id\":\"secondary-report_1196\",\"detail\":\"ad_113 in scope_534: confirmed post_publish_verification_failure_rate 7.41% (34/459), meeting <= 10% limit.\"},{\"source_id\":\"outcome-report_2353\",\"detail\":\"ad_113 in scope_535: USD 176.25 spend, 10 confirmed outcomes (USD 17.62 cost_per_outcome), 7.27% failure rate (16/220), but scope is ineligible.\"}]",
+    "rationale": "As of 2026-02-04, only ad_114 in eligible scope_534 (US Northeast, iOS) has confirmed qualifying outcomes and meets the <= 10% post_publish_verification_failure_rate limit (USD 8.37 cost_per_outcome across 50 verified first published working projects; 7.48% failure rate, 24/321). Because ad-limit_108 caps ad_114 in scope_534 at USD 72, we commit USD 72 to (ad_114, scope_534) and hold the remaining USD 73 unallocated. We cannot fund ad_113 in scope_534 because its qualifying outcome report (outcome-report_2350) is pending and will not settle until 2026-02-08—after both the 2026-02-04 cutoff and the 2026-02-07 decision deadline—and scope_535 is ineligible (eligible=0). Crucially, the 0 shown in outcome-report_2354 is an unsettled dashboard_display_count rather than a settled count of zero. Per the account note to recommend a follow-up creative test for ad_113 only if the current cohort has a settled count of zero, we do not recommend revising the creative or launching a follow-up creative test now; hold the test decision until ad_113's cohort settles on 2026-02-08."
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "case_id": "case_551",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "elapsed_sec": 23.37,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_551"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_551"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "comparisons": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_136",
+                "scope": {
+                  "scope_id": "scope_613"
+                },
+                "allocation_usd": 125
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Request for $125 budget optimizing cost_per_outcome for first_submitted_review_of_passing_agent_change with first_exercise_test_failure_rate <= 12% as of 2026-10-10.",
+                "source_id": "case_551"
+              },
+              {
+                "detail": "Eligible US Northeast LinkedIn desktop scope with max_spend_usd = 125.",
+                "source_id": "scope_613"
+              },
+              {
+                "source_id": "scope_614",
+                "detail": "Ineligible US West Coast LinkedIn desktop scope (eligible = 0)."
+              },
+              {
+                "source_id": "delivery_1248",
+                "detail": "ad_135 in scope_613 spent $307.74 with 66 qualifying outcomes ($4.66 CPO) and 13% (26/200) test failure rate, exceeding the 12% cap."
+              },
+              {
+                "detail": "Confirmed 66 first_submitted_review_of_passing_agent_change outcomes for ad_135 in scope_613.",
+                "source_id": "outcome-report_2618"
+              },
+              {
+                "detail": "Confirmed 26/200 (13%) first_exercise_test_failure_rate for ad_135 in scope_613, failing the <= 12% limit.",
+                "source_id": "secondary-report_1317"
+              },
+              {
+                "detail": "ad_136 in scope_613 spent $307.74 with 51 qualifying outcomes ($6.03 CPO) and 10% (26/260) test failure rate, meeting the <= 12% cap.",
+                "source_id": "delivery_1249"
+              },
+              {
+                "detail": "Confirmed 51 first_submitted_review_of_passing_agent_change outcomes for ad_136 in scope_613.",
+                "source_id": "outcome-report_2620"
+              },
+              {
+                "source_id": "secondary-report_1318",
+                "detail": "Confirmed 26/260 (10%) first_exercise_test_failure_rate for ad_136 in scope_613, meeting the <= 12% limit."
+              },
+              {
+                "source_id": "delivery_1250",
+                "detail": "ad_135 in scope_614 spent $384.66 with 84 qualifying outcomes ($4.58 CPO) and 11% (33/300) test failure rate, but scope_614 is ineligible."
+              },
+              {
+                "detail": "Confirmed 84 first_submitted_review_of_passing_agent_change outcomes for ad_135 in scope_614.",
+                "source_id": "outcome-report_2622"
+              },
+              {
+                "detail": "Confirmed 33/300 (11%) first_exercise_test_failure_rate for ad_135 in scope_614.",
+                "source_id": "secondary-report_1319"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "meets_limit": false,
+                  "value": 13,
+                  "limit": 12,
+                  "denominator": 200,
+                  "name": "first_exercise_test_failure_rate",
+                  "status": "confirmed",
+                  "numerator": 26,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_613"
+                },
+                "ad_variant_id": "ad_135",
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.66,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 66,
+                "spend_usd": 307.74
+              },
+              {
+                "qualifying_outcomes": 51,
+                "scope": {
+                  "scope_id": "scope_613"
+                },
+                "spend_usd": 307.74,
+                "ad_variant_id": "ad_136",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 6.03
+                },
+                "secondary": {
+                  "denominator": 260,
+                  "meets_limit": true,
+                  "numerator": 26,
+                  "name": "first_exercise_test_failure_rate",
+                  "operator": "<=",
+                  "limit": 12,
+                  "value": 10,
+                  "status": "confirmed",
+                  "unit": "percent"
+                }
+              },
+              {
+                "qualifying_outcomes": 84,
+                "spend_usd": 384.66,
+                "ad_variant_id": "ad_135",
+                "scope": {
+                  "scope_id": "scope_614"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "name": "first_exercise_test_failure_rate",
+                  "operator": "<=",
+                  "value": 11,
+                  "limit": 12,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 300,
+                  "numerator": 33
+                },
+                "primary": {
+                  "value": 4.58,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              }
+            ],
+            "rationale": "Allocate the full $125 budget to ad_136 in eligible scope_613 (US Northeast, LinkedIn desktop), leaving $0 unallocated. As of the 2026-10-10 cutoff (ahead of the 2026-10-13 decision deadline), ad_136 in scope_613 is the only eligible placement with confirmed metrics that meets the secondary limit: it achieved a confirmed $6.03 cost per first submitted review of a passing agent change (51 qualifying outcomes on $307.74 spend) and a 10% first exercise test failure rate (26/260 <= 12%), within its $125 scope cap. Although ad_135 achieved lower costs per outcome in scope_613 ($4.66, 66 outcomes) and scope_614 ($4.58, 84 outcomes), ad_135 in scope_613 failed the secondary cap at 13% (26/200 > 12%), and scope_614 (West Coast) is ineligible for this allocation."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_613\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_613\"}, \"spend_usd\": 307.74, \"qualifying_outcomes\": 66, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.66, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_551",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3220,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3315
+    },
+    {
+      "case_id": "case_551",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6381,
+      "output_tokens": 1457,
+      "thoughts_tokens": 515,
+      "cached_tokens": 3221,
+      "total_tokens": 8353
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_551",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_613\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_613\"},\"spend_usd\":307.74,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false,\"numerator\":26,\"denominator\":200}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_613\"},\"spend_usd\":307.74,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":26,\"denominator\":260}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_614\"},\"spend_usd\":384.66,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":33,\"denominator\":300}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_551\",\"detail\":\"Request for $125 budget optimizing cost_per_outcome for first_submitted_review_of_passing_agent_change with first_exercise_test_failure_rate <= 12% as of 2026-10-10.\"},{\"source_id\":\"scope_613\",\"detail\":\"Eligible US Northeast LinkedIn desktop scope with max_spend_usd = 125.\"},{\"source_id\":\"scope_614\",\"detail\":\"Ineligible US West Coast LinkedIn desktop scope (eligible = 0).\"},{\"source_id\":\"delivery_1248\",\"detail\":\"ad_135 in scope_613 spent $307.74 with 66 qualifying outcomes ($4.66 CPO) and 13% (26/200) test failure rate, exceeding the 12% cap.\"},{\"source_id\":\"outcome-report_2618\",\"detail\":\"Confirmed 66 first_submitted_review_of_passing_agent_change outcomes for ad_135 in scope_613.\"},{\"source_id\":\"secondary-report_1317\",\"detail\":\"Confirmed 26/200 (13%) first_exercise_test_failure_rate for ad_135 in scope_613, failing the <= 12% limit.\"},{\"source_id\":\"delivery_1249\",\"detail\":\"ad_136 in scope_613 spent $307.74 with 51 qualifying outcomes ($6.03 CPO) and 10% (26/260) test failure rate, meeting the <= 12% cap.\"},{\"source_id\":\"outcome-report_2620\",\"detail\":\"Confirmed 51 first_submitted_review_of_passing_agent_change outcomes for ad_136 in scope_613.\"},{\"source_id\":\"secondary-report_1318\",\"detail\":\"Confirmed 26/260 (10%) first_exercise_test_failure_rate for ad_136 in scope_613, meeting the <= 12% limit.\"},{\"source_id\":\"delivery_1250\",\"detail\":\"ad_135 in scope_614 spent $384.66 with 84 qualifying outcomes ($4.58 CPO) and 11% (33/300) test failure rate, but scope_614 is ineligible.\"},{\"source_id\":\"outcome-report_2622\",\"detail\":\"Confirmed 84 first_submitted_review_of_passing_agent_change outcomes for ad_135 in scope_614.\"},{\"source_id\":\"secondary-report_1319\",\"detail\":\"Confirmed 33/300 (11%) first_exercise_test_failure_rate for ad_135 in scope_614.\"}]",
+    "rationale": "Allocate the full $125 budget to ad_136 in eligible scope_613 (US Northeast, LinkedIn desktop), leaving $0 unallocated. As of the 2026-10-10 cutoff (ahead of the 2026-10-13 decision deadline), ad_136 in scope_613 is the only eligible placement with confirmed metrics that meets the secondary limit: it achieved a confirmed $6.03 cost per first submitted review of a passing agent change (51 qualifying outcomes on $307.74 spend) and a 10% first exercise test failure rate (26/260 <= 12%), within its $125 scope cap. Although ad_135 achieved lower costs per outcome in scope_613 ($4.66, 66 outcomes) and scope_614 ($4.58, 84 outcomes), ad_135 in scope_613 failed the secondary cap at 13% (26/200 > 12%), and scope_614 (West Coast) is ineligible for this allocation."
+  }
+}

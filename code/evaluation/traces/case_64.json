@@ -1,0 +1,317 @@
+{
+  "case_id": "case_64",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "elapsed_sec": 91.03,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_64"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_64"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_132",
+            "focus_question": "List all visible on-screen text verbatim, brand logo, subjects, objects, colors, layout, and key visual elements that must be kept visible in ad_132 (views-without-conversions)."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "proposed_change": "Keep all core views-without-conversions visual elements unobstructed: the white headline overlay ('Cut the bull$pend.') and white 'LinkedIn' logo in the middle-left/center, the woman's skeptical expression and raised right hand gesturing toward the smoke, the continuous smoke trail rising from the clear glass flask on the round wooden tray with scattered coffee beans (lower-left) to the top-left corner, the white ceramic mug in her left hand (lower center-right), and the stone slab with the small pastry (lower-right).",
+                "reason": "Preserves the visual 'smells like bullspend' hook, brand legibility, and placement approval compliance for views-without-conversions creative.",
+                "source_id": "ad_132",
+                "element": "visual_elements_and_text_overlay",
+                "reference": "media/linkedin/views-without-conversions-1132163459198338.jpg",
+                "ad_variant_id": "ad_132"
+              },
+              {
+                "reason": "Placement approval requires views-without-conversions creative and copy, and there is no performance evidence supporting a draft-to-publish-first copy order (ad_184 has no delivery data, and ad_131 had a higher publish failure rate of 7.84% vs. ad_132's 6.35% at the same $8.17 CPO).",
+                "reference": "ad_copy and cta on ad_132 vs. ad_131 and ad_184",
+                "element": "ad_copy_and_message_order",
+                "source_id": "ad_132",
+                "ad_variant_id": "ad_132",
+                "proposed_change": "Retain the approved views-without-conversions copy ('3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads') and CTA ('Try the campaign exercise'); do not move the draft-to-publish step before the high-level benefit for this flight."
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_132",
+                "scope": {
+                  "scope_id": "scope_1089"
+                },
+                "allocation_usd": 120
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "comparison_id": null,
+                "available_for_test_usd": null,
+                "finding": null,
+                "arms": [
+                  "control_ad_132_views_without_conversions",
+                  "variant_draft_to_publish_first"
+                ],
+                "held_fixed": [
+                  "creative (views-without-conversions-1132163459198338.jpg)",
+                  "cta (Try the campaign exercise)",
+                  "scope_1089 (Texas, US, desktop, macOS, linkedin_feed)"
+                ],
+                "fits_deadline": null,
+                "estimated_cost_usd": null,
+                "varied": [
+                  "copy_order (draft-to-publish step before high-level benefit vs. views-without-conversions copy)"
+                ],
+                "status": "proposed",
+                "fits_budget": null,
+                "decision_rule": "Adopt the draft-to-publish-first copy order only if placement approval permits copy changes and the variant achieves lower cost_per_outcome than ad_132 while maintaining first_sandbox_publish_failure_rate <= 10%."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "spend_usd": 294.12,
+                "ad_variant_id": "ad_131",
+                "qualifying_outcomes": 36,
+                "secondary": {
+                  "name": "first_sandbox_publish_failure_rate",
+                  "unit": "percent",
+                  "denominator": 204,
+                  "status": "confirmed",
+                  "value": 7.84,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "numerator": 16,
+                  "limit": 10
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 8.17
+                },
+                "scope": {
+                  "scope_id": "scope_1089"
+                }
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "limit": 10,
+                  "unit": "percent",
+                  "name": "first_sandbox_publish_failure_rate",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 16,
+                  "denominator": 252,
+                  "value": 6.35
+                },
+                "scope": {
+                  "scope_id": "scope_1089"
+                },
+                "qualifying_outcomes": 36,
+                "ad_variant_id": "ad_132",
+                "spend_usd": 294.12,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 8.17
+                }
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "value": 7.75,
+                  "numerator": 44,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "unit": "percent",
+                  "limit": 10,
+                  "denominator": 568,
+                  "operator": "<="
+                },
+                "scope": {
+                  "scope_id": "scope_1090"
+                },
+                "qualifying_outcomes": 60,
+                "primary": {
+                  "value": 5.97,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_134",
+                "spend_usd": 358.24
+              }
+            ],
+            "rationale": "As of the 2026-08-27 evidence cutoff, allocate the full $120 budget to ad_132 in scope_1089 (Texas, desktop, macOS, LinkedIn Feed, cap $120), leaving $0 unallocated. ad_132 is the only existing eligible ad that satisfies the placement review requirement to use views-without-conversions creative and copy, while achieving a confirmed $8.17 cost per verified first sandbox campaign published (36 outcomes on $294.12 spend) and a 6.35% first sandbox publish failure rate (16/252, within the <=10% limit and lower than ad_131's 7.84%). ad_131 is disqualified by placement approval because it uses designed-to-work creative and copy, and ad_134 cannot be funded because scope_1090 (New York) is ineligible. Keep all key views-without-conversions elements visible in ad_132: the white 'Cut the bull$pend.' headline and 'LinkedIn' logo, the woman's skeptical expression and raised hand gesturing toward the smoke, the smoke trail rising from the glass flask on the wooden tray with coffee beans, the white mug, and the stone slab with pastry. Do not move the draft-to-publish step before the high-level benefit: doing so violates placement approval and lacks supporting evidence (ad_184 has no delivery data), so any copy-order change should be deferred to a future controlled A/B test if placement rules allow.",
+            "evidence_refs": [
+              {
+                "source_id": "case_64",
+                "detail": "Budget $120, objective cost_per_outcome (verified_first_sandbox_campaign_published), secondary limit first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-27, placement approval requires views-without-conversions creative and copy."
+              },
+              {
+                "detail": "Eligible Texas LinkedIn Feed desktop macOS scope with max_spend_usd = $120.",
+                "source_id": "scope_1089"
+              },
+              {
+                "detail": "Ineligible New York scope (eligible = 0, bookable = false); cannot be funded.",
+                "source_id": "scope_1090"
+              },
+              {
+                "detail": "Uses views-without-conversions creative (views-without-conversions-1132163459198338.jpg) and copy ('3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads') with CTA 'Try the campaign exercise'.",
+                "source_id": "ad_132"
+              },
+              {
+                "source_id": "ad_131",
+                "detail": "Uses designed-to-work creative and draft-to-published copy; fails views-without-conversions placement approval."
+              },
+              {
+                "detail": "Uses views-without-conversions creative/copy but only ran in ineligible scope_1090.",
+                "source_id": "ad_134"
+              },
+              {
+                "source_id": "ad_184",
+                "detail": "Leads with draft-to-publish step on designed-to-work creative; has no delivery or outcome data."
+              },
+              {
+                "detail": "ad_132 in scope_1089: $294.12 spend, 21,640 impressions, 784 clicks.",
+                "source_id": "delivery_1972"
+              },
+              {
+                "source_id": "outcome-report_4144",
+                "detail": "ad_132 in scope_1089: 36 verified first sandbox campaigns published ($8.17 CPO)."
+              },
+              {
+                "detail": "ad_132 in scope_1089: 16/252 first sandbox publish failures (6.35% <= 10%).",
+                "source_id": "secondary-report_2039"
+              },
+              {
+                "detail": "ad_131 in scope_1089: 36 verified first sandbox campaigns published ($8.17 CPO).",
+                "source_id": "outcome-report_4142"
+              },
+              {
+                "source_id": "secondary-report_2038",
+                "detail": "ad_131 in scope_1089: 16/204 first sandbox publish failures (7.84% <= 10%)."
+              },
+              {
+                "source_id": "outcome-report_4146",
+                "detail": "ad_134 in scope_1090: 60 verified first sandbox campaigns published ($5.97 CPO) and 44/568 failures (7.75% <= 10%), but scope_1090 is ineligible."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_1089\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1089\"}, \"spend_usd\": 294.12, \"qualifying_outcomes\": 36, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_64",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3230,
+      "output_tokens": 51,
+      "thoughts_tokens": 28,
+      "cached_tokens": 0,
+      "total_tokens": 3309
+    },
+    {
+      "case_id": "case_192",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 5976,
+      "output_tokens": 2671,
+      "thoughts_tokens": 3575,
+      "cached_tokens": 0,
+      "total_tokens": 12222
+    },
+    {
+      "case_id": "case_64",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6779,
+      "output_tokens": 76,
+      "thoughts_tokens": 619,
+      "cached_tokens": 3231,
+      "total_tokens": 7474
+    },
+    {
+      "case_id": "case_64",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8621,
+      "output_tokens": 2237,
+      "thoughts_tokens": 1642,
+      "cached_tokens": 4730,
+      "total_tokens": 12500
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_64",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1089\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1089\"},\"spend_usd\":294.12,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":204}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1089\"},\"spend_usd\":294.12,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":252}},{\"ad_variant_id\":\"ad_134\",\"scope\":{\"scope_id\":\"scope_1090\"},\"spend_usd\":358.24,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":568}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_132\",\"element\":\"visual_elements_and_text_overlay\",\"reference\":\"media/linkedin/views-without-conversions-1132163459198338.jpg\",\"proposed_change\":\"Keep all core views-without-conversions visual elements unobstructed: the white headline overlay ('Cut the bull$pend.') and white 'LinkedIn' logo in the middle-left/center, the woman's skeptical expression and raised right hand gesturing toward the smoke, the continuous smoke trail rising from the clear glass flask on the round wooden tray with scattered coffee beans (lower-left) to the top-left corner, the white ceramic mug in her left hand (lower center-right), and the stone slab with the small pastry (lower-right).\",\"reason\":\"Preserves the visual 'smells like bullspend' hook, brand legibility, and placement approval compliance for views-without-conversions creative.\",\"source_id\":\"ad_132\"},{\"ad_variant_id\":\"ad_132\",\"element\":\"ad_copy_and_message_order\",\"reference\":\"ad_copy and cta on ad_132 vs. ad_131 and ad_184\",\"proposed_change\":\"Retain the approved views-without-conversions copy ('3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads') and CTA ('Try the campaign exercise'); do not move the draft-to-publish step before the high-level benefit for this flight.\",\"reason\":\"Placement approval requires views-without-conversions creative and copy, and there is no performance evidence supporting a draft-to-publish-first copy order (ad_184 has no delivery data, and ad_131 had a higher publish failure rate of 7.84% vs. ad_132's 6.35% at the same $8.17 CPO).\",\"source_id\":\"ad_132\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control_ad_132_views_without_conversions\",\"variant_draft_to_publish_first\"],\"varied\":[\"copy_order (draft-to-publish step before high-level benefit vs. views-without-conversions copy)\"],\"held_fixed\":[\"creative (views-without-conversions-1132163459198338.jpg)\",\"cta (Try the campaign exercise)\",\"scope_1089 (Texas, US, desktop, macOS, linkedin_feed)\"],\"decision_rule\":\"Adopt the draft-to-publish-first copy order only if placement approval permits copy changes and the variant achieves lower cost_per_outcome than ad_132 while maintaining first_sandbox_publish_failure_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_64\",\"detail\":\"Budget $120, objective cost_per_outcome (verified_first_sandbox_campaign_published), secondary limit first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-27, placement approval requires views-without-conversions creative and copy.\"},{\"source_id\":\"scope_1089\",\"detail\":\"Eligible Texas LinkedIn Feed desktop macOS scope with max_spend_usd = $120.\"},{\"source_id\":\"scope_1090\",\"detail\":\"Ineligible New York scope (eligible = 0, bookable = false); cannot be funded.\"},{\"source_id\":\"ad_132\",\"detail\":\"Uses views-without-conversions creative (views-without-conversions-1132163459198338.jpg) and copy ('3M+ views and no conversions? Smells a lot like bullspend. LinkedIn Ads') with CTA 'Try the campaign exercise'.\"},{\"source_id\":\"ad_131\",\"detail\":\"Uses designed-to-work creative and draft-to-published copy; fails views-without-conversions placement approval.\"},{\"source_id\":\"ad_134\",\"detail\":\"Uses views-without-conversions creative/copy but only ran in ineligible scope_1090.\"},{\"source_id\":\"ad_184\",\"detail\":\"Leads with draft-to-publish step on designed-to-work creative; has no delivery or outcome data.\"},{\"source_id\":\"delivery_1972\",\"detail\":\"ad_132 in scope_1089: $294.12 spend, 21,640 impressions, 784 clicks.\"},{\"source_id\":\"outcome-report_4144\",\"detail\":\"ad_132 in scope_1089: 36 verified first sandbox campaigns published ($8.17 CPO).\"},{\"source_id\":\"secondary-report_2039\",\"detail\":\"ad_132 in scope_1089: 16/252 first sandbox publish failures (6.35% <= 10%).\"},{\"source_id\":\"outcome-report_4142\",\"detail\":\"ad_131 in scope_1089: 36 verified first sandbox campaigns published ($8.17 CPO).\"},{\"source_id\":\"secondary-report_2038\",\"detail\":\"ad_131 in scope_1089: 16/204 first sandbox publish failures (7.84% <= 10%).\"},{\"source_id\":\"outcome-report_4146\",\"detail\":\"ad_134 in scope_1090: 60 verified first sandbox campaigns published ($5.97 CPO) and 44/568 failures (7.75% <= 10%), but scope_1090 is ineligible.\"}]",
+    "rationale": "As of the 2026-08-27 evidence cutoff, allocate the full $120 budget to ad_132 in scope_1089 (Texas, desktop, macOS, LinkedIn Feed, cap $120), leaving $0 unallocated. ad_132 is the only existing eligible ad that satisfies the placement review requirement to use views-without-conversions creative and copy, while achieving a confirmed $8.17 cost per verified first sandbox campaign published (36 outcomes on $294.12 spend) and a 6.35% first sandbox publish failure rate (16/252, within the <=10% limit and lower than ad_131's 7.84%). ad_131 is disqualified by placement approval because it uses designed-to-work creative and copy, and ad_134 cannot be funded because scope_1090 (New York) is ineligible. Keep all key views-without-conversions elements visible in ad_132: the white 'Cut the bull$pend.' headline and 'LinkedIn' logo, the woman's skeptical expression and raised hand gesturing toward the smoke, the smoke trail rising from the glass flask on the wooden tray with coffee beans, the white mug, and the stone slab with pastry. Do not move the draft-to-publish step before the high-level benefit: doing so violates placement approval and lacks supporting evidence (ad_184 has no delivery data), so any copy-order change should be deferred to a future controlled A/B test if placement rules allow."
+  }
+}

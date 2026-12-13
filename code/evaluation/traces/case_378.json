@@ -1,0 +1,262 @@
+{
+  "case_id": "case_378",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "elapsed_sec": 24.01,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_378"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_378"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_378",
+                "detail": "Request brief: USD 135 budget, objective cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order, secondary limit paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25."
+              },
+              {
+                "detail": "Eligible, bookable scope: Los Angeles, Instagram feed, mobile iOS, max_spend_usd 135.",
+                "source_id": "scope_215"
+              },
+              {
+                "source_id": "scope_216",
+                "detail": "Ineligible scope (eligible = 0, not bookable): Orange County, Instagram feed, mobile Android."
+              },
+              {
+                "source_id": "ab-test_378",
+                "detail": "Randomized A/B test isolating the added opening line in arm_02 (ad_175) vs. control arm_01 (ad_102) on 2026-07-12 in scope_215."
+              },
+              {
+                "source_id": "outcome-report_1370",
+                "detail": "Control ad_102 in scope_215: $637.14 spend, 78 fulfilled paid featured-drink orders ($8.17 CPO)."
+              },
+              {
+                "source_id": "secondary-report_752",
+                "detail": "Control ad_102 in scope_215: 35/530 (6.60%) paid pickup cancellation rate (<= 8%)."
+              },
+              {
+                "source_id": "outcome-report_1372",
+                "detail": "Treatment ad_175 in scope_215: $637.14 spend, 162 fulfilled paid featured-drink orders ($3.93 CPO)."
+              },
+              {
+                "source_id": "secondary-report_753",
+                "detail": "Treatment ad_175 in scope_215: 40/540 (7.41%) paid pickup cancellation rate (<= 8%)."
+              },
+              {
+                "source_id": "outcome-report_1374",
+                "detail": "ad_101 in ineligible scope_216: $541.56 spend, 192 fulfilled paid featured-drink orders ($2.82 CPO)."
+              },
+              {
+                "detail": "ad_101 in ineligible scope_216: 42/606 (6.93%) paid pickup cancellation rate (<= 8%).",
+                "source_id": "secondary-report_754"
+              }
+            ],
+            "rationale": "As of 2026-07-25, we can validly claim that the single creative edit—adding the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" in ad_175—drove the improvement in fulfilled paid featured-drink orders in Los Angeles Instagram feed (scope_215). In randomized test ab-test_378 (with audience, placement, dates, media asset, offer, body copy, CTA, and spend held fixed), ad_175 delivered 162 fulfilled paid orders at $3.93 CPO versus 78 orders at $8.17 CPO for control ad_102, while both arms satisfied the paid_pickup_cancellation_rate <= 8% limit (7.41% vs. 6.60%). Because scope_215 is the only eligible, bookable placement (max_spend_usd = $135) and scope_216 (Orange County, Android) is ineligible (eligible = 0), we repeat ad_175 in scope_215 with the full USD 135 budget (USD 0 unallocated).",
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_215"
+                },
+                "allocation_usd": 135,
+                "ad_variant_id": "ad_175"
+              }
+            ],
+            "comparisons": [
+              {
+                "varied": [
+                  "ad_copy_opening_line"
+                ],
+                "comparison_id": "ab-test_378",
+                "fits_budget": null,
+                "decision_rule": null,
+                "estimated_cost_usd": null,
+                "fits_deadline": null,
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed",
+                "held_fixed": [
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "media_asset",
+                  "offer",
+                  "original_body_copy",
+                  "cta_label",
+                  "total_arm_spend"
+                ],
+                "available_for_test_usd": null,
+                "finding": "Isolated randomized A/B test on Instagram feed in Los Angeles (scope_215, 2026-07-12). Adding the opening line (\"Picking up one tiramisu tea? Check which drinks your shop has available.\") in arm_02 (ad_175) increased fulfilled paid featured-drink orders from 78 to 162 (+107.7%) and reduced cost per outcome from $8.17 to $3.93 (-51.9%) on identical $637.14 spend. Both arms met the paid_pickup_cancellation_rate <= 8% limit (arm_01: 6.60% [35/530]; arm_02: 7.41% [40/540]). Because all other variables were held fixed, we can validly claim this single copy edit drove the improvement in scope_215 and repeat it there immediately; scope_216 (Orange County, Android) is currently ineligible (eligible = 0) and would require validation if opened later."
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reference": "Picking up one tiramisu tea? Check which drinks your shop has available.",
+                "reason": "Isolated randomized test ab-test_378 proved this single copy edit cut cost per fulfilled paid featured-drink order from $8.17 to $3.93 while keeping paid_pickup_cancellation_rate at 7.41% (<= 8%).",
+                "element": "ad_copy_opening_line",
+                "proposed_change": "Repeat the winning opening line (\"Picking up one tiramisu tea? Check which drinks your shop has available.\") in Los Angeles Instagram feed (scope_215) with the full USD 135 budget.",
+                "ad_variant_id": "ad_175",
+                "source_id": "ab-test_378"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": 8.17,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_102",
+                "spend_usd": 637.14,
+                "qualifying_outcomes": 78,
+                "secondary": {
+                  "value": 6.6,
+                  "unit": "percent",
+                  "numerator": 35,
+                  "status": "confirmed",
+                  "limit": 8,
+                  "denominator": 530,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "paid_pickup_cancellation_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_215"
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": 3.93,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 162,
+                "spend_usd": 637.14,
+                "scope": {
+                  "scope_id": "scope_215"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "limit": 8,
+                  "unit": "percent",
+                  "denominator": 540,
+                  "value": 7.41,
+                  "numerator": 40,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "paid_pickup_cancellation_rate"
+                },
+                "ad_variant_id": "ad_175"
+              },
+              {
+                "spend_usd": 541.56,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 2.82,
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_216"
+                },
+                "secondary": {
+                  "numerator": 42,
+                  "value": 6.93,
+                  "name": "paid_pickup_cancellation_rate",
+                  "status": "confirmed",
+                  "denominator": 606,
+                  "limit": 8,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_101",
+                "qualifying_outcomes": 192
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_175\", \"scope\": {\"scope_id\": \"scope_215\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_215\"}, \"spend_usd\": 637.14, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_can"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_378",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3215,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3310
+    },
+    {
+      "case_id": "case_378",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10347,
+      "output_tokens": 1882,
+      "thoughts_tokens": 1368,
+      "cached_tokens": 3216,
+      "total_tokens": 13597
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_378",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_175\",\"scope\":{\"scope_id\":\"scope_215\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_215\"},\"spend_usd\":637.14,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":35,\"denominator\":530}},{\"ad_variant_id\":\"ad_175\",\"scope\":{\"scope_id\":\"scope_215\"},\"spend_usd\":637.14,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":540}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_216\"},\"spend_usd\":541.56,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":606}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_175\",\"element\":\"ad_copy_opening_line\",\"reference\":\"Picking up one tiramisu tea? Check which drinks your shop has available.\",\"proposed_change\":\"Repeat the winning opening line (\\\"Picking up one tiramisu tea? Check which drinks your shop has available.\\\") in Los Angeles Instagram feed (scope_215) with the full USD 135 budget.\",\"reason\":\"Isolated randomized test ab-test_378 proved this single copy edit cut cost per fulfilled paid featured-drink order from $8.17 to $3.93 while keeping paid_pickup_cancellation_rate at 7.41% (<= 8%).\",\"source_id\":\"ab-test_378\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_378\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy_opening_line\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"original_body_copy\",\"cta_label\",\"total_arm_spend\"],\"finding\":\"Isolated randomized A/B test on Instagram feed in Los Angeles (scope_215, 2026-07-12). Adding the opening line (\\\"Picking up one tiramisu tea? Check which drinks your shop has available.\\\") in arm_02 (ad_175) increased fulfilled paid featured-drink orders from 78 to 162 (+107.7%) and reduced cost per outcome from $8.17 to $3.93 (-51.9%) on identical $637.14 spend. Both arms met the paid_pickup_cancellation_rate <= 8% limit (arm_01: 6.60% [35/530]; arm_02: 7.41% [40/540]). Because all other variables were held fixed, we can validly claim this single copy edit drove the improvement in scope_215 and repeat it there immediately; scope_216 (Orange County, Android) is currently ineligible (eligible = 0) and would require validation if opened later.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_378\",\"detail\":\"Request brief: USD 135 budget, objective cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order, secondary limit paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-25.\"},{\"source_id\":\"scope_215\",\"detail\":\"Eligible, bookable scope: Los Angeles, Instagram feed, mobile iOS, max_spend_usd 135.\"},{\"source_id\":\"scope_216\",\"detail\":\"Ineligible scope (eligible = 0, not bookable): Orange County, Instagram feed, mobile Android.\"},{\"source_id\":\"ab-test_378\",\"detail\":\"Randomized A/B test isolating the added opening line in arm_02 (ad_175) vs. control arm_01 (ad_102) on 2026-07-12 in scope_215.\"},{\"source_id\":\"outcome-report_1370\",\"detail\":\"Control ad_102 in scope_215: $637.14 spend, 78 fulfilled paid featured-drink orders ($8.17 CPO).\"},{\"source_id\":\"secondary-report_752\",\"detail\":\"Control ad_102 in scope_215: 35/530 (6.60%) paid pickup cancellation rate (<= 8%).\"},{\"source_id\":\"outcome-report_1372\",\"detail\":\"Treatment ad_175 in scope_215: $637.14 spend, 162 fulfilled paid featured-drink orders ($3.93 CPO).\"},{\"source_id\":\"secondary-report_753\",\"detail\":\"Treatment ad_175 in scope_215: 40/540 (7.41%) paid pickup cancellation rate (<= 8%).\"},{\"source_id\":\"outcome-report_1374\",\"detail\":\"ad_101 in ineligible scope_216: $541.56 spend, 192 fulfilled paid featured-drink orders ($2.82 CPO).\"},{\"source_id\":\"secondary-report_754\",\"detail\":\"ad_101 in ineligible scope_216: 42/606 (6.93%) paid pickup cancellation rate (<= 8%).\"}]",
+    "rationale": "As of 2026-07-25, we can validly claim that the single creative edit—adding the opening line \"Picking up one tiramisu tea? Check which drinks your shop has available.\" in ad_175—drove the improvement in fulfilled paid featured-drink orders in Los Angeles Instagram feed (scope_215). In randomized test ab-test_378 (with audience, placement, dates, media asset, offer, body copy, CTA, and spend held fixed), ad_175 delivered 162 fulfilled paid orders at $3.93 CPO versus 78 orders at $8.17 CPO for control ad_102, while both arms satisfied the paid_pickup_cancellation_rate <= 8% limit (7.41% vs. 6.60%). Because scope_215 is the only eligible, bookable placement (max_spend_usd = $135) and scope_216 (Orange County, Android) is ineligible (eligible = 0), we repeat ad_175 in scope_215 with the full USD 135 budget (USD 0 unallocated)."
+  }
+}

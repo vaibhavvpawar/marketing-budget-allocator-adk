@@ -1,0 +1,276 @@
+{
+  "case_id": "case_134",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "elapsed_sec": 25.71,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_134"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_134"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 3.37,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 150,
+                "secondary": {
+                  "limit": 8,
+                  "numerator": 42,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "denominator": 642,
+                  "value": 6.54,
+                  "meets_limit": true,
+                  "status": "confirmed"
+                },
+                "spend_usd": 506.16,
+                "ad_variant_id": "ad_148",
+                "scope": {
+                  "scope_id": "scope_142"
+                }
+              },
+              {
+                "qualifying_outcomes": 66,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 7.67,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_21",
+                "scope": {
+                  "scope_id": "scope_142"
+                },
+                "spend_usd": 506.16,
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 7.27,
+                  "unit": "percent",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "numerator": 48,
+                  "denominator": 660,
+                  "meets_limit": true,
+                  "limit": 8
+                }
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 2.39,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 180,
+                "secondary": {
+                  "value": 7.23,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 498,
+                  "limit": 8,
+                  "unit": "percent",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "numerator": 36
+                },
+                "spend_usd": 430.2,
+                "ad_variant_id": "ad_23",
+                "scope": {
+                  "scope_id": "scope_143"
+                }
+              }
+            ],
+            "rationale": "Based on evidence confirmed as of 2026-12-12, we allocate the full $135 budget to ad_148 in scope_142 (Greater London, Facebook feed, mobile iOS), leaving $0 unallocated. In ab-test_134, ad_148 achieved a confirmed cost per eligible gift claim of $3.37 (150 claims on $506.16 spend) versus $7.67 for control ad_21 (66 claims on $506.16 spend), while meeting the <= 8% rejected_eligible_area_claim_rate limit (6.54% vs. 7.27%). However, the account team cannot credit a single creative edit because ab-test_134 changed both the opening copy line and the CTA ('Learn More' to 'See Details') simultaneously; we can only claim lift for the combined bundle and would need a follow-up test (e.g., ad_147 vs. ad_148) to isolate one edit. We can repeat ad_148 in eligible scope_142 (within its $135 cap), but cannot book scope_143 (West Midlands, Android, ad_23 at $2.39 CPO) because scope_143 is ineligible.",
+            "allocations": [
+              {
+                "ad_variant_id": "ad_148",
+                "allocation_usd": 135,
+                "scope": {
+                  "scope_id": "scope_142"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "comparison_id": "ab-test_134",
+                "finding": "In Greater London Facebook feed (scope_142, mobile iOS, 2026-11-25), arm_02 (ad_148) outperformed arm_01 (ad_21) with 150 vs. 66 confirmed eligible gift claims ($3.37 vs. $7.67 cost per outcome on $506.16 spend each), while both met the <= 8% rejected_eligible_area_claim_rate limit (6.54% [42/642] vs. 7.27% [48/660]). However, because two elements were changed simultaneously (adding the opening line 'Find a participating Secret Santa poster to start your gift claim.' AND changing the CTA from 'Learn More' to 'See Details'), the effects are confounded; we can only credit the combined bundle, not a single creative edit.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "held_fixed": [
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "media_asset",
+                  "offer",
+                  "original_body_copy",
+                  "total_arm_spend"
+                ],
+                "varied": [
+                  "opening_copy_line",
+                  "cta_button"
+                ],
+                "status": "analyzed"
+              },
+              {
+                "varied": [
+                  "cta_button"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_147 (opening line + Learn More)",
+                  "ad_148 (opening line + See Details)"
+                ],
+                "comparison_id": "",
+                "held_fixed": [
+                  "opening_copy_line",
+                  "original_body_copy",
+                  "media_asset",
+                  "scope_142",
+                  "delivery_dates",
+                  "equal_arm_spend"
+                ],
+                "decision_rule": "Isolate the CTA effect while holding the added opening line fixed; scale the arm with lower confirmed cost_per_outcome only if rejected_eligible_area_claim_rate <= 8%."
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief, $135 budget, cost_per_outcome objective, <= 8% rejected_eligible_area_claim_rate limit, as_of 2026-12-12.",
+                "source_id": "case_134"
+              },
+              {
+                "detail": "Randomized A/B test in scope_142 (2026-11-25, reported 2026-12-04) varying both opening copy line and CTA simultaneously.",
+                "source_id": "ab-test_134"
+              },
+              {
+                "detail": "Eligible Greater London Facebook feed (mobile iOS, 18+) scope with $135 max spend cap.",
+                "source_id": "scope_142"
+              },
+              {
+                "detail": "Ineligible West Midlands Facebook feed (mobile Android, 18+) scope (eligible=0, not bookable).",
+                "source_id": "scope_143"
+              },
+              {
+                "detail": "Treatment arm (arm_02, ad_148) in scope_142: $506.16 spend, 150 confirmed claims ($3.37 CPO), 42/642 (6.54%) rejected eligible-area claim rate.",
+                "source_id": "delivery_547"
+              },
+              {
+                "detail": "Confirmed outcomes for delivery_547: 150 confirmed_eligible_gift_claim.",
+                "source_id": "outcome-report_1150"
+              },
+              {
+                "detail": "Confirmed secondary metric for delivery_547: 42/642 (6.54% <= 8%).",
+                "source_id": "secondary-report_637"
+              },
+              {
+                "source_id": "delivery_546",
+                "detail": "Control arm (arm_01, ad_21) in scope_142: $506.16 spend, 66 confirmed claims ($7.67 CPO), 48/660 (7.27%) rejected eligible-area claim rate."
+              },
+              {
+                "detail": "Confirmed outcomes for delivery_546: 66 confirmed_eligible_gift_claim.",
+                "source_id": "outcome-report_1148"
+              },
+              {
+                "source_id": "secondary-report_636",
+                "detail": "Confirmed secondary metric for delivery_546: 48/660 (7.27% <= 8%)."
+              },
+              {
+                "source_id": "delivery_548",
+                "detail": "West Midlands delivery (ad_23 in ineligible scope_143): $430.20 spend, 180 confirmed claims ($2.39 CPO), 36/498 (7.23%) rejected rate."
+              },
+              {
+                "source_id": "ad_147",
+                "detail": "Existing campaign variant with the added opening line and 'Learn More' CTA, useful for a follow-up test isolating the CTA change."
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_148\", \"scope\": {\"scope_id\": \"scope_142\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_148\", \"scope\": {\"scope_id\": \"scope_142\"}, \"spend_usd\": 506.16, \"qualifying_outcomes\": 150, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.37, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligi"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_134",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3205,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3304
+    },
+    {
+      "case_id": "case_134",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11517,
+      "output_tokens": 1911,
+      "thoughts_tokens": 1814,
+      "cached_tokens": 3206,
+      "total_tokens": 15242
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_134",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_148\",\"scope\":{\"scope_id\":\"scope_142\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_148\",\"scope\":{\"scope_id\":\"scope_142\"},\"spend_usd\":506.16,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":642}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_142\"},\"spend_usd\":506.16,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":660}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_143\"},\"spend_usd\":430.2,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":498}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_134\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening_copy_line\",\"cta_button\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"original_body_copy\",\"total_arm_spend\"],\"finding\":\"In Greater London Facebook feed (scope_142, mobile iOS, 2026-11-25), arm_02 (ad_148) outperformed arm_01 (ad_21) with 150 vs. 66 confirmed eligible gift claims ($3.37 vs. $7.67 cost per outcome on $506.16 spend each), while both met the <= 8% rejected_eligible_area_claim_rate limit (6.54% [42/642] vs. 7.27% [48/660]). However, because two elements were changed simultaneously (adding the opening line 'Find a participating Secret Santa poster to start your gift claim.' AND changing the CTA from 'Learn More' to 'See Details'), the effects are confounded; we can only credit the combined bundle, not a single creative edit.\"},{\"status\":\"proposed\",\"comparison_id\":\"\",\"arms\":[\"ad_147 (opening line + Learn More)\",\"ad_148 (opening line + See Details)\"],\"varied\":[\"cta_button\"],\"held_fixed\":[\"opening_copy_line\",\"original_body_copy\",\"media_asset\",\"scope_142\",\"delivery_dates\",\"equal_arm_spend\"],\"decision_rule\":\"Isolate the CTA effect while holding the added opening line fixed; scale the arm with lower confirmed cost_per_outcome only if rejected_eligible_area_claim_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_134\",\"detail\":\"Campaign brief, $135 budget, cost_per_outcome objective, <= 8% rejected_eligible_area_claim_rate limit, as_of 2026-12-12.\"},{\"source_id\":\"ab-test_134\",\"detail\":\"Randomized A/B test in scope_142 (2026-11-25, reported 2026-12-04) varying both opening copy line and CTA simultaneously.\"},{\"source_id\":\"scope_142\",\"detail\":\"Eligible Greater London Facebook feed (mobile iOS, 18+) scope with $135 max spend cap.\"},{\"source_id\":\"scope_143\",\"detail\":\"Ineligible West Midlands Facebook feed (mobile Android, 18+) scope (eligible=0, not bookable).\"},{\"source_id\":\"delivery_547\",\"detail\":\"Treatment arm (arm_02, ad_148) in scope_142: $506.16 spend, 150 confirmed claims ($3.37 CPO), 42/642 (6.54%) rejected eligible-area claim rate.\"},{\"source_id\":\"outcome-report_1150\",\"detail\":\"Confirmed outcomes for delivery_547: 150 confirmed_eligible_gift_claim.\"},{\"source_id\":\"secondary-report_637\",\"detail\":\"Confirmed secondary metric for delivery_547: 42/642 (6.54% <= 8%).\"},{\"source_id\":\"delivery_546\",\"detail\":\"Control arm (arm_01, ad_21) in scope_142: $506.16 spend, 66 confirmed claims ($7.67 CPO), 48/660 (7.27%) rejected eligible-area claim rate.\"},{\"source_id\":\"outcome-report_1148\",\"detail\":\"Confirmed outcomes for delivery_546: 66 confirmed_eligible_gift_claim.\"},{\"source_id\":\"secondary-report_636\",\"detail\":\"Confirmed secondary metric for delivery_546: 48/660 (7.27% <= 8%).\"},{\"source_id\":\"delivery_548\",\"detail\":\"West Midlands delivery (ad_23 in ineligible scope_143): $430.20 spend, 180 confirmed claims ($2.39 CPO), 36/498 (7.23%) rejected rate.\"},{\"source_id\":\"ad_147\",\"detail\":\"Existing campaign variant with the added opening line and 'Learn More' CTA, useful for a follow-up test isolating the CTA change.\"}]",
+    "rationale": "Based on evidence confirmed as of 2026-12-12, we allocate the full $135 budget to ad_148 in scope_142 (Greater London, Facebook feed, mobile iOS), leaving $0 unallocated. In ab-test_134, ad_148 achieved a confirmed cost per eligible gift claim of $3.37 (150 claims on $506.16 spend) versus $7.67 for control ad_21 (66 claims on $506.16 spend), while meeting the <= 8% rejected_eligible_area_claim_rate limit (6.54% vs. 7.27%). However, the account team cannot credit a single creative edit because ab-test_134 changed both the opening copy line and the CTA ('Learn More' to 'See Details') simultaneously; we can only claim lift for the combined bundle and would need a follow-up test (e.g., ad_147 vs. ad_148) to isolate one edit. We can repeat ad_148 in eligible scope_142 (within its $135 cap), but cannot book scope_143 (West Midlands, Android, ad_23 at $2.39 CPO) because scope_143 is ineligible."
+  }
+}

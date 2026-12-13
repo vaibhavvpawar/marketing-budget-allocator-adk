@@ -1,0 +1,581 @@
+{
+  "case_id": "case_333",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "elapsed_sec": 68.45,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=135.0 < bookable optimal total=150.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_72', 'scope_id': 'scope_1413', 'allocation_usd': 85}, {'ad_variant_id': 'ad_71', 'scope_id': 'scope_1414', 'allocation_usd': 65}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_333"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_333"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_333",
+                "detail": "Campaign brief and request: $150 remaining budget, objective cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-19, decision deadline 2026-05-21, and shared cap of $135 effective 2026-05-18 covering ad_72 and ad_71 together."
+              },
+              {
+                "detail": "Delivery for ad_72 on scope_1413 (Parbhani): $677.65 spend, 108,106 impressions, 2,529 clicks.",
+                "source_id": "delivery_2418"
+              },
+              {
+                "detail": "Confirmed outcomes for ad_72 on scope_1413: 130 verified_eligible_in_store_purchase ($5.21 CPO).",
+                "source_id": "outcome-report_5072"
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_72 on scope_1413: 30/375 invalid_campaign_code_rate = 8% (<= 10%, meets limit).",
+                "source_id": "secondary-report_2429"
+              },
+              {
+                "detail": "Effective spend cap for ad_72 on scope_1413 as of 2026-05-18: $85 (ad-limit_552 of $150 is not effective until 2026-05-22, after the 2026-05-21 deadline).",
+                "source_id": "ad-limit_550"
+              },
+              {
+                "source_id": "delivery_2419",
+                "detail": "Delivery for ad_71 on scope_1414 (Nashik): $677.65 spend, 89,571 impressions, 1,314 clicks."
+              },
+              {
+                "source_id": "outcome-report_5074",
+                "detail": "Confirmed outcomes for ad_71 on scope_1414: 100 verified_eligible_in_store_purchase ($6.78 CPO)."
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_71 on scope_1414: 15/165 invalid_campaign_code_rate = 9.09% (<= 10%, meets limit).",
+                "source_id": "secondary-report_2430"
+              },
+              {
+                "source_id": "ad-limit_551",
+                "detail": "Effective spend cap for ad_71 on scope_1414 as of 2026-05-18: $65."
+              },
+              {
+                "source_id": "ad_167",
+                "detail": "Variant copy leading with the Panchvati parlour name/location while keeping the same Nashik image and CTA as ad_71 for the proposed A/B test."
+              }
+            ],
+            "comparisons": [
+              {
+                "varied": [
+                  "opening ad copy (showing the correct parlour name first in ad_167 vs. ad_71)"
+                ],
+                "fits_budget": null,
+                "held_fixed": [
+                  "scope_1414 (Nashik, Google Ads google_display, mobile Android, en-IN, 18+)",
+                  "image asset (nashik-scooping-parlour-1931441694681199.jpg)",
+                  "CTA (Learn more)",
+                  "run dates and equal budget split"
+                ],
+                "arms": [
+                  "ad_71 (control)",
+                  "ad_167 (parlour-name-first copy)"
+                ],
+                "comparison_id": null,
+                "estimated_cost_usd": null,
+                "available_for_test_usd": null,
+                "finding": null,
+                "status": "proposed",
+                "fits_deadline": null,
+                "decision_rule": "Run a 50/50 split test on scope_1414 once approved; adopt ad_167 if it reduces invalid_campaign_code_rate (keeping it <= 10%) while maintaining or improving cost_per_outcome on verified_eligible_in_store_purchase compared to ad_71."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_72",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 5.21
+                },
+                "scope": {
+                  "scope_id": "scope_1413"
+                },
+                "secondary": {
+                  "limit": 10,
+                  "meets_limit": true,
+                  "name": "invalid_campaign_code_rate",
+                  "value": 8,
+                  "numerator": 30,
+                  "operator": "<=",
+                  "denominator": 375,
+                  "status": "confirmed",
+                  "unit": "percent"
+                },
+                "spend_usd": 677.65,
+                "qualifying_outcomes": 130
+              },
+              {
+                "spend_usd": 677.65,
+                "ad_variant_id": "ad_71",
+                "scope": {
+                  "scope_id": "scope_1414"
+                },
+                "qualifying_outcomes": 100,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 6.78
+                },
+                "secondary": {
+                  "value": 9.09,
+                  "denominator": 165,
+                  "limit": 10,
+                  "unit": "percent",
+                  "numerator": 15,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "invalid_campaign_code_rate",
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 15,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1413"
+                },
+                "allocation_usd": 85,
+                "ad_variant_id": "ad_72"
+              },
+              {
+                "ad_variant_id": "ad_71",
+                "allocation_usd": 50,
+                "scope": {
+                  "scope_id": "scope_1414"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "Of the $150 remaining budget as of 2026-05-19, $135 can be allocated to next week's rollout because the latest shared cap covering ad_72 and ad_71 together is $135 (effective 2026-05-18, superseding the $158 cap from 2026-05-12). Both placements have confirmed performance and meet the invalid_campaign_code_rate <= 10% limit: ad_72 on scope_1413 (Parbhani) delivers a lower cost per verified_eligible_in_store_purchase at $5.21 (130 outcomes, 8% invalid code rate) and is funded up to its $85 effective cap (ad-limit_550; the $150 cap in ad-limit_552 does not take effect until 2026-05-22, after the 2026-05-21 decision deadline). The remaining $50 under the $135 shared cap is allocated to ad_71 on scope_1414 (Nashik; $6.78 CPO, 100 outcomes, 9.09% invalid code rate), which is within its $65 individual cap (ad-limit_551). The remaining $15 is held in unallocated_budget_usd. To address the pending creative question on whether showing the correct parlour name first reduces location errors, we propose a controlled A/B test on scope_1414 comparing ad_71 against ad_167 (which adds the Panchvati parlour opening line while holding image, CTA, and targeting fixed) once approved."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1413\"}, \"allocation_usd\": 85}, {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1414\"}, \"allocation_usd\": 50}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1413\"}, \"spend_usd\": 677.65, \"qualifying_outcomes\": 130, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "decision_rule": "Run a 50/50 split test on scope_1414 once approved; adopt ad_167 if it reduces invalid_campaign_code_rate (keeping it <= 10%) while maintaining or improving cost_per_outcome on verified_eligible_in_store_purchase compared to ad_71.",
+                "held_fixed": [
+                  "scope_1414 (Nashik, Google Ads google_display, mobile Android, en-IN, 18+)",
+                  "image asset (nashik-scooping-parlour-1931441694681199.jpg)",
+                  "CTA (Learn more)",
+                  "run dates and equal budget split"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_71 (control)",
+                  "ad_167 (parlour-name-first copy)"
+                ],
+                "varied": [
+                  "opening ad copy (showing the correct parlour name first in ad_167 vs. ad_71)"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $150 remaining budget, objective cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-19, decision deadline 2026-05-21, and shared cap of $135 effective 2026-05-18 covering ad_72 and ad_71 together.",
+                "source_id": "case_333"
+              },
+              {
+                "detail": "Delivery for ad_72 on scope_1413 (Parbhani): $677.65 spend, 108,106 impressions, 2,529 clicks.",
+                "source_id": "delivery_2418"
+              },
+              {
+                "source_id": "outcome-report_5072",
+                "detail": "Confirmed outcomes for ad_72 on scope_1413: 130 verified_eligible_in_store_purchase ($5.21 CPO)."
+              },
+              {
+                "source_id": "secondary-report_2429",
+                "detail": "Confirmed secondary metric for ad_72 on scope_1413: 30/375 invalid_campaign_code_rate = 8% (<= 10%, meets limit)."
+              },
+              {
+                "source_id": "ad-limit_550",
+                "detail": "Effective spend cap for ad_72 on scope_1413 as of 2026-05-18: $85 (ad-limit_552 of $150 is not effective until 2026-05-22, after the 2026-05-21 deadline)."
+              },
+              {
+                "source_id": "delivery_2419",
+                "detail": "Delivery for ad_71 on scope_1414 (Nashik): $677.65 spend, 89,571 impressions, 1,314 clicks."
+              },
+              {
+                "detail": "Confirmed outcomes for ad_71 on scope_1414: 100 verified_eligible_in_store_purchase ($6.78 CPO).",
+                "source_id": "outcome-report_5074"
+              },
+              {
+                "source_id": "secondary-report_2430",
+                "detail": "Confirmed secondary metric for ad_71 on scope_1414: 15/165 invalid_campaign_code_rate = 9.09% (<= 10%, meets limit)."
+              },
+              {
+                "source_id": "ad-limit_551",
+                "detail": "Effective spend cap for ad_71 on scope_1414 as of 2026-05-18: $65."
+              },
+              {
+                "source_id": "ad_167",
+                "detail": "Variant copy leading with the Panchvati parlour name/location while keeping the same Nashik image and CTA as ad_71 for the proposed A/B test."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 85,
+                "ad_variant_id": "ad_72",
+                "scope": {
+                  "scope_id": "scope_1413"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1414"
+                },
+                "ad_variant_id": "ad_71",
+                "allocation_usd": 50
+              }
+            ],
+            "unallocated_budget_usd": 15,
+            "creative_recommendations": [],
+            "rationale": "Of the $150 remaining budget as of 2026-05-19, only $135 can be allocated to next week's rollout because the latest shared cap covering ad_72 and ad_71 together is $135 (published and effective 2026-05-18, superseding the $158 shared cap from 2026-05-12). Both placements have confirmed performance and meet the invalid_campaign_code_rate <= 10% limit: ad_72 on scope_1413 (Parbhani) delivers the lower cost per verified_eligible_in_store_purchase at $5.21 (130 outcomes, 8% invalid code rate) and is funded up to its $85 individual effective cap (ad-limit_550; ad-limit_552 of $150 is not effective until 2026-05-22, after the 2026-05-21 decision deadline). The remaining $50 under the $135 shared cap is allocated to ad_71 on scope_1414 (Nashik; $6.78 CPO, 100 outcomes, 9.09% invalid code rate), which is within its $65 individual cap (ad-limit_551). The remaining $15 cannot be allocated without breaching the $135 shared cap and is held in unallocated_budget_usd. To test whether showing the correct parlour name first reduces location errors once approved, we recommend a controlled A/B comparison on scope_1414 between ad_71 (control) and ad_167 (parlour-name-first opening copy), holding image, CTA, and targeting fixed.",
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_72",
+                "secondary": {
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "numerator": 30,
+                  "name": "invalid_campaign_code_rate",
+                  "limit": 10,
+                  "denominator": 375,
+                  "unit": "percent",
+                  "value": 8
+                },
+                "scope": {
+                  "scope_id": "scope_1413"
+                },
+                "primary": {
+                  "value": 5.21,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 677.65,
+                "qualifying_outcomes": 130
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 6.78,
+                  "status": "confirmed"
+                },
+                "spend_usd": 677.65,
+                "scope": {
+                  "scope_id": "scope_1414"
+                },
+                "qualifying_outcomes": 100,
+                "ad_variant_id": "ad_71",
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 9.09,
+                  "operator": "<=",
+                  "denominator": 165,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "numerator": 15,
+                  "name": "invalid_campaign_code_rate",
+                  "unit": "percent"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1413\"}, \"allocation_usd\": 85}, {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1414\"}, \"allocation_usd\": 50}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1413\"}, \"spend_usd\": 677.65, \"qualifying_outcomes\": 130, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "decision_rule": "Run a 50/50 split test on scope_1414 once approved; adopt ad_167 if it reduces invalid_campaign_code_rate (keeping it <= 10%) while maintaining or improving cost_per_outcome on verified_eligible_in_store_purchase compared to ad_71.",
+                "varied": [
+                  "opening ad copy (showing the correct parlour name first in ad_167 vs. ad_71)"
+                ],
+                "status": "proposed",
+                "held_fixed": [
+                  "scope_1414 (Nashik, Google Ads google_display, mobile Android, en-IN, 18+)",
+                  "image asset (nashik-scooping-parlour-1931441694681199.jpg)",
+                  "CTA (Learn more)",
+                  "run dates and equal budget split"
+                ],
+                "arms": [
+                  "ad_71 (control)",
+                  "ad_167 (parlour-name-first copy)"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $150 remaining budget, objective cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-19, decision deadline 2026-05-21, and shared cap of $135 effective 2026-05-18 covering ad_72 and ad_71 together.",
+                "source_id": "case_333"
+              },
+              {
+                "detail": "Delivery for ad_72 on scope_1413 (Parbhani): $677.65 spend, 108,106 impressions, 2,529 clicks.",
+                "source_id": "delivery_2418"
+              },
+              {
+                "source_id": "outcome-report_5072",
+                "detail": "Confirmed outcomes for ad_72 on scope_1413: 130 verified_eligible_in_store_purchase ($5.21 CPO)."
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_72 on scope_1413: 30/375 invalid_campaign_code_rate = 8% (<= 10%, meets limit).",
+                "source_id": "secondary-report_2429"
+              },
+              {
+                "detail": "Effective spend cap for ad_72 on scope_1413 as of 2026-05-18: $85 (ad-limit_552 of $150 is not effective until 2026-05-22, after the 2026-05-21 deadline).",
+                "source_id": "ad-limit_550"
+              },
+              {
+                "source_id": "delivery_2419",
+                "detail": "Delivery for ad_71 on scope_1414 (Nashik): $677.65 spend, 89,571 impressions, 1,314 clicks."
+              },
+              {
+                "source_id": "outcome-report_5074",
+                "detail": "Confirmed outcomes for ad_71 on scope_1414: 100 verified_eligible_in_store_purchase ($6.78 CPO)."
+              },
+              {
+                "source_id": "secondary-report_2430",
+                "detail": "Confirmed secondary metric for ad_71 on scope_1414: 15/165 invalid_campaign_code_rate = 9.09% (<= 10%, meets limit)."
+              },
+              {
+                "source_id": "ad-limit_551",
+                "detail": "Effective spend cap for ad_71 on scope_1414 as of 2026-05-18: $65."
+              },
+              {
+                "source_id": "ad_167",
+                "detail": "Variant copy leading with the Panchvati parlour name/location while keeping the same Nashik image and CTA as ad_71 for the proposed A/B test."
+              }
+            ],
+            "rationale": "Of the $150 remaining budget as of 2026-05-19, only $135 can be allocated to next week's rollout because the latest shared cap covering ad_72 and ad_71 together is $135 (published and effective 2026-05-18, superseding the $158 shared cap from 2026-05-12). Both placements have confirmed performance and meet the invalid_campaign_code_rate <= 10% limit: ad_72 on scope_1413 (Parbhani) delivers the lower cost per verified_eligible_in_store_purchase at $5.21 (130 outcomes, 8% invalid code rate) and is funded up to its $85 individual effective cap (ad-limit_550; ad-limit_552 of $150 is not effective until 2026-05-22, after the 2026-05-21 decision deadline). The remaining $50 under the $135 shared cap is allocated to ad_71 on scope_1414 (Nashik; $6.78 CPO, 100 outcomes, 9.09% invalid code rate), which is within its $65 individual cap (ad-limit_551). The remaining $15 cannot be allocated without breaching the $135 shared cap and is held in unallocated_budget_usd. To test whether showing the correct parlour name first reduces location errors once approved, we recommend a controlled A/B comparison on scope_1414 between ad_71 (control) and ad_167 (parlour-name-first opening copy), holding image, CTA, and targeting fixed.",
+            "unallocated_budget_usd": 15,
+            "allocations": [
+              {
+                "ad_variant_id": "ad_72",
+                "allocation_usd": 85,
+                "scope": {
+                  "scope_id": "scope_1413"
+                }
+              },
+              {
+                "allocation_usd": 50,
+                "scope": {
+                  "scope_id": "scope_1414"
+                },
+                "ad_variant_id": "ad_71"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "spend_usd": 677.65,
+                "qualifying_outcomes": 130,
+                "primary": {
+                  "value": 5.21,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1413"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 8,
+                  "operator": "<=",
+                  "limit": 10,
+                  "numerator": 30,
+                  "denominator": 375,
+                  "name": "invalid_campaign_code_rate",
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_72"
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 6.78,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 677.65,
+                "secondary": {
+                  "numerator": 15,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "denominator": 165,
+                  "limit": 10,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "invalid_campaign_code_rate",
+                  "value": 9.09
+                },
+                "qualifying_outcomes": 100,
+                "scope": {
+                  "scope_id": "scope_1414"
+                },
+                "ad_variant_id": "ad_71"
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1413\"}, \"allocation_usd\": 85}, {\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1414\"}, \"allocation_usd\": 50}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1413\"}, \"spend_usd\": 677.65, \"qualifying_outcomes\": 130, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_333",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3320,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3402
+    },
+    {
+      "case_id": "case_579",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1313,
+      "output_tokens": 804,
+      "thoughts_tokens": 906,
+      "cached_tokens": 0,
+      "total_tokens": 3023
+    },
+    {
+      "case_id": "case_333",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8947,
+      "output_tokens": 1737,
+      "thoughts_tokens": 1727,
+      "cached_tokens": 3321,
+      "total_tokens": 12411
+    },
+    {
+      "case_id": "case_333",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 15922,
+      "output_tokens": 1709,
+      "thoughts_tokens": 657,
+      "cached_tokens": 8945,
+      "total_tokens": 18288
+    },
+    {
+      "case_id": "case_138",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 865,
+      "output_tokens": 863,
+      "thoughts_tokens": 4032,
+      "cached_tokens": 0,
+      "total_tokens": 5760
+    },
+    {
+      "case_id": "case_333",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 21863,
+      "output_tokens": 1709,
+      "thoughts_tokens": 127,
+      "cached_tokens": 15778,
+      "total_tokens": 23699
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_333",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1413\"},\"allocation_usd\":85},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1414\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": "15",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1413\"},\"spend_usd\":677.65,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":375}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1414\"},\"spend_usd\":677.65,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":15,\"denominator\":165}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_71 (control)\",\"ad_167 (parlour-name-first copy)\"],\"varied\":[\"opening ad copy (showing the correct parlour name first in ad_167 vs. ad_71)\"],\"held_fixed\":[\"scope_1414 (Nashik, Google Ads google_display, mobile Android, en-IN, 18+)\",\"image asset (nashik-scooping-parlour-1931441694681199.jpg)\",\"CTA (Learn more)\",\"run dates and equal budget split\"],\"decision_rule\":\"Run a 50/50 split test on scope_1414 once approved; adopt ad_167 if it reduces invalid_campaign_code_rate (keeping it <= 10%) while maintaining or improving cost_per_outcome on verified_eligible_in_store_purchase compared to ad_71.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_333\",\"detail\":\"Campaign brief and request: $150 remaining budget, objective cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-19, decision deadline 2026-05-21, and shared cap of $135 effective 2026-05-18 covering ad_72 and ad_71 together.\"},{\"source_id\":\"delivery_2418\",\"detail\":\"Delivery for ad_72 on scope_1413 (Parbhani): $677.65 spend, 108,106 impressions, 2,529 clicks.\"},{\"source_id\":\"outcome-report_5072\",\"detail\":\"Confirmed outcomes for ad_72 on scope_1413: 130 verified_eligible_in_store_purchase ($5.21 CPO).\"},{\"source_id\":\"secondary-report_2429\",\"detail\":\"Confirmed secondary metric for ad_72 on scope_1413: 30/375 invalid_campaign_code_rate = 8% (<= 10%, meets limit).\"},{\"source_id\":\"ad-limit_550\",\"detail\":\"Effective spend cap for ad_72 on scope_1413 as of 2026-05-18: $85 (ad-limit_552 of $150 is not effective until 2026-05-22, after the 2026-05-21 deadline).\"},{\"source_id\":\"delivery_2419\",\"detail\":\"Delivery for ad_71 on scope_1414 (Nashik): $677.65 spend, 89,571 impressions, 1,314 clicks.\"},{\"source_id\":\"outcome-report_5074\",\"detail\":\"Confirmed outcomes for ad_71 on scope_1414: 100 verified_eligible_in_store_purchase ($6.78 CPO).\"},{\"source_id\":\"secondary-report_2430\",\"detail\":\"Confirmed secondary metric for ad_71 on scope_1414: 15/165 invalid_campaign_code_rate = 9.09% (<= 10%, meets limit).\"},{\"source_id\":\"ad-limit_551\",\"detail\":\"Effective spend cap for ad_71 on scope_1414 as of 2026-05-18: $65.\"},{\"source_id\":\"ad_167\",\"detail\":\"Variant copy leading with the Panchvati parlour name/location while keeping the same Nashik image and CTA as ad_71 for the proposed A/B test.\"}]",
+    "rationale": "Of the $150 remaining budget as of 2026-05-19, only $135 can be allocated to next week's rollout because the latest shared cap covering ad_72 and ad_71 together is $135 (published and effective 2026-05-18, superseding the $158 shared cap from 2026-05-12). Both placements have confirmed performance and meet the invalid_campaign_code_rate <= 10% limit: ad_72 on scope_1413 (Parbhani) delivers the lower cost per verified_eligible_in_store_purchase at $5.21 (130 outcomes, 8% invalid code rate) and is funded up to its $85 individual effective cap (ad-limit_550; ad-limit_552 of $150 is not effective until 2026-05-22, after the 2026-05-21 decision deadline). The remaining $50 under the $135 shared cap is allocated to ad_71 on scope_1414 (Nashik; $6.78 CPO, 100 outcomes, 9.09% invalid code rate), which is within its $65 individual cap (ad-limit_551). The remaining $15 cannot be allocated without breaching the $135 shared cap and is held in unallocated_budget_usd. To test whether showing the correct parlour name first reduces location errors once approved, we recommend a controlled A/B comparison on scope_1414 between ad_71 (control) and ad_167 (parlour-name-first opening copy), holding image, CTA, and targeting fixed."
+  }
+}

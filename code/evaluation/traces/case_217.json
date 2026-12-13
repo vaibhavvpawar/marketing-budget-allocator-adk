@@ -1,0 +1,238 @@
+{
+  "case_id": "case_217",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "elapsed_sec": 19.92,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_217"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_217"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $120 budget, cost_per_outcome on verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-29, deadline 2026-09-01.",
+                "source_id": "case_217"
+              },
+              {
+                "source_id": "delivery_2089",
+                "detail": "Reference extract delivery_2089 (ad_131, scope_1171, ineligible): $488.16 spend, 1,012 outbound clicks (outcome-report_4389), no verified_first_sandbox_campaign_published or failure rate data."
+              },
+              {
+                "source_id": "scope_1171",
+                "detail": "Ineligible Texas scope for delivery_2089; lacks qualifying outcome and secondary metric reports."
+              },
+              {
+                "source_id": "scope_1172",
+                "detail": "Only eligible scope (Texas, desktop, facebook_feed) with $120 max spend cap."
+              },
+              {
+                "detail": "Eligible ad_131 in scope_1172: $516.88 spend, 72 verified first sandbox campaigns published (outcome-report_4383, CPO $7.18), 8.33% failure rate (16/192, secondary-report_2137 <= 10%).",
+                "source_id": "delivery_2086"
+              },
+              {
+                "source_id": "delivery_2087",
+                "detail": "Eligible ad_132 in scope_1172: $516.88 spend, 56 verified first sandbox campaigns published (outcome-report_4385, CPO $9.23), 7.69% failure rate (16/208, secondary-report_2138 <= 10%)."
+              },
+              {
+                "detail": "Ineligible New York scope (scope_1173) for ad_132: $608.76 spend, 112 outcomes (outcome-report_4387, CPO $5.44), 8.00% failure rate (32/400, secondary-report_2139); not bookable.",
+                "source_id": "delivery_2088"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "value": null,
+                  "operator": "<=",
+                  "meets_limit": null,
+                  "status": "unavailable",
+                  "numerator": null,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "denominator": null,
+                  "limit": 10,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_1171"
+                },
+                "ad_variant_id": "ad_131",
+                "spend_usd": 488.16,
+                "primary": {
+                  "status": "unavailable",
+                  "value": null,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": null
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "numerator": 16,
+                  "denominator": 192,
+                  "unit": "percent",
+                  "name": "first_sandbox_publish_failure_rate",
+                  "operator": "<=",
+                  "value": 8.33,
+                  "limit": 10,
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_1172"
+                },
+                "ad_variant_id": "ad_131",
+                "primary": {
+                  "value": 7.18,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 516.88,
+                "qualifying_outcomes": 72
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "denominator": 208,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "numerator": 16,
+                  "limit": 10,
+                  "unit": "percent",
+                  "value": 7.69,
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 9.23
+                },
+                "qualifying_outcomes": 56,
+                "ad_variant_id": "ad_132",
+                "scope": {
+                  "scope_id": "scope_1172"
+                },
+                "spend_usd": 516.88
+              },
+              {
+                "primary": {
+                  "value": 5.44,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 608.76,
+                "qualifying_outcomes": 112,
+                "ad_variant_id": "ad_132",
+                "scope": {
+                  "scope_id": "scope_1173"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 32,
+                  "value": 8,
+                  "limit": 10,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "status": "confirmed",
+                  "denominator": 400,
+                  "unit": "percent"
+                }
+              }
+            ],
+            "comparisons": [],
+            "rationale": "The past campaign reference extract delivery_2089 (ad_131 in ineligible scope_1171) is not a usable benchmark for this client: it only tracks outbound clicks (1,012 clicks on $488.16 spend via outcome-report_4389) and has no verified_first_sandbox_campaign_published outcomes or first_sandbox_publish_failure_rate data. Similarly, delivery_2088 (ad_132 in New York scope_1173) shows a lower CPO ($5.44, 8.00% failure rate) but is in an ineligible, non-bookable scope. Among eligible placements in scope_1172 (Texas, $120 cap) as of 2026-08-29, both ad_131 and ad_132 meet the <= 10% failure rate limit, but ad_131 achieves a substantially better cost per verified first sandbox campaign published ($7.18 across 72 outcomes, 8.33% failure rate) than ad_132 ($9.23 across 56 outcomes, 7.69% failure rate). Therefore, allocate the entire $120 budget to ad_131 in scope_1172 ($0 unallocated).",
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1172"
+                },
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_131"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1172\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1171\"}, \"spend_usd\": 488.16, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_217",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3224,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3320
+    },
+    {
+      "case_id": "case_217",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7253,
+      "output_tokens": 1474,
+      "thoughts_tokens": 792,
+      "cached_tokens": 2977,
+      "total_tokens": 9519
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_217",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1172\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1171\"},\"spend_usd\":488.16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1172\"},\"spend_usd\":516.88,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":192}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1172\"},\"spend_usd\":516.88,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":208}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1173\"},\"spend_usd\":608.76,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":400}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_217\",\"detail\":\"Case brief and request: $120 budget, cost_per_outcome on verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-29, deadline 2026-09-01.\"},{\"source_id\":\"delivery_2089\",\"detail\":\"Reference extract delivery_2089 (ad_131, scope_1171, ineligible): $488.16 spend, 1,012 outbound clicks (outcome-report_4389), no verified_first_sandbox_campaign_published or failure rate data.\"},{\"source_id\":\"scope_1171\",\"detail\":\"Ineligible Texas scope for delivery_2089; lacks qualifying outcome and secondary metric reports.\"},{\"source_id\":\"scope_1172\",\"detail\":\"Only eligible scope (Texas, desktop, facebook_feed) with $120 max spend cap.\"},{\"source_id\":\"delivery_2086\",\"detail\":\"Eligible ad_131 in scope_1172: $516.88 spend, 72 verified first sandbox campaigns published (outcome-report_4383, CPO $7.18), 8.33% failure rate (16/192, secondary-report_2137 <= 10%).\"},{\"source_id\":\"delivery_2087\",\"detail\":\"Eligible ad_132 in scope_1172: $516.88 spend, 56 verified first sandbox campaigns published (outcome-report_4385, CPO $9.23), 7.69% failure rate (16/208, secondary-report_2138 <= 10%).\"},{\"source_id\":\"delivery_2088\",\"detail\":\"Ineligible New York scope (scope_1173) for ad_132: $608.76 spend, 112 outcomes (outcome-report_4387, CPO $5.44), 8.00% failure rate (32/400, secondary-report_2139); not bookable.\"}]",
+    "rationale": "The past campaign reference extract delivery_2089 (ad_131 in ineligible scope_1171) is not a usable benchmark for this client: it only tracks outbound clicks (1,012 clicks on $488.16 spend via outcome-report_4389) and has no verified_first_sandbox_campaign_published outcomes or first_sandbox_publish_failure_rate data. Similarly, delivery_2088 (ad_132 in New York scope_1173) shows a lower CPO ($5.44, 8.00% failure rate) but is in an ineligible, non-bookable scope. Among eligible placements in scope_1172 (Texas, $120 cap) as of 2026-08-29, both ad_131 and ad_132 meet the <= 10% failure rate limit, but ad_131 achieves a substantially better cost per verified first sandbox campaign published ($7.18 across 72 outcomes, 8.33% failure rate) than ad_132 ($9.23 across 56 outcomes, 7.69% failure rate). Therefore, allocate the entire $120 budget to ad_131 in scope_1172 ($0 unallocated)."
+  }
+}

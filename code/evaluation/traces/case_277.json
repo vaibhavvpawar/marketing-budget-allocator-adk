@@ -1,0 +1,254 @@
+{
+  "case_id": "case_277",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "elapsed_sec": 24.46,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_277"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_277"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "primary": {
+                  "unit": "USD",
+                  "status": "unavailable",
+                  "name": "cost_per_outcome",
+                  "value": null
+                },
+                "scope": {
+                  "scope_id": "scope_1206"
+                },
+                "spend_usd": 408.84,
+                "secondary": {
+                  "limit": 12,
+                  "value": null,
+                  "unit": "percent",
+                  "denominator": null,
+                  "numerator": null,
+                  "name": "workflow_verification_failure_rate",
+                  "meets_limit": null,
+                  "operator": "<=",
+                  "status": "unavailable"
+                },
+                "ad_variant_id": "ad_139",
+                "qualifying_outcomes": null
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "value": 10.53,
+                  "name": "workflow_verification_failure_rate",
+                  "limit": 12,
+                  "status": "confirmed",
+                  "numerator": 24,
+                  "unit": "percent",
+                  "denominator": 228
+                },
+                "primary": {
+                  "value": 4.51,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_1207"
+                },
+                "spend_usd": 432.9,
+                "qualifying_outcomes": 96,
+                "ad_variant_id": "ad_139"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1207"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 6.01,
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 432.9,
+                "ad_variant_id": "ad_140",
+                "qualifying_outcomes": 72,
+                "secondary": {
+                  "value": 9.38,
+                  "numerator": 36,
+                  "denominator": 384,
+                  "name": "workflow_verification_failure_rate",
+                  "status": "confirmed",
+                  "limit": 12,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1208"
+                },
+                "secondary": {
+                  "numerator": 60,
+                  "value": 9.17,
+                  "limit": 12,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "workflow_verification_failure_rate",
+                  "denominator": 654,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 156,
+                "ad_variant_id": "ad_140",
+                "spend_usd": 509.94,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.27
+                }
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "source_id": "case_277",
+                "detail": "Campaign request: USD 130 budget, cost_per_outcome objective for first_verified_assigned_workflow_after_install, secondary limit workflow_verification_failure_rate <= 12%, as_of 2026-11-15, deadline 2026-11-18."
+              },
+              {
+                "source_id": "delivery_2139",
+                "detail": "Reference extract delivery_2139 (ad_139, scope_1206, ineligible): USD 408.84 spend, 1,764 outbound clicks only; no verified workflow outcomes or verification failure rate data."
+              },
+              {
+                "detail": "Reports 1,764 outbound_click events for delivery_2139 on 2026-10-15, which is not a qualifying outcome or usable benchmark for verified workflows.",
+                "source_id": "outcome-report_4492"
+              },
+              {
+                "detail": "Eligible bookable scope (US Northeast, iOS, Facebook feed) with max_spend_usd 130.",
+                "source_id": "scope_1207"
+              },
+              {
+                "source_id": "delivery_2136",
+                "detail": "ad_139 in scope_1207: USD 432.90 spend, 96 verified workflows ($4.51/outcome), 24/228 verification failures (10.53% <= 12%)."
+              },
+              {
+                "detail": "Confirmed 96 first_verified_assigned_workflow_after_install outcomes for ad_139 in scope_1207.",
+                "source_id": "outcome-report_4486"
+              },
+              {
+                "detail": "Confirmed 24/228 (10.53%) workflow_verification_failure_rate for ad_139 in scope_1207, meeting <= 12% limit.",
+                "source_id": "secondary-report_2182"
+              },
+              {
+                "detail": "ad_140 in scope_1207: USD 432.90 spend, 72 verified workflows ($6.01/outcome), 36/384 verification failures (9.38% <= 12%).",
+                "source_id": "delivery_2137"
+              },
+              {
+                "source_id": "outcome-report_4488",
+                "detail": "Confirmed 72 first_verified_assigned_workflow_after_install outcomes for ad_140 in scope_1207."
+              },
+              {
+                "source_id": "secondary-report_2183",
+                "detail": "Confirmed 36/384 (9.38%) workflow_verification_failure_rate for ad_140 in scope_1207, meeting <= 12% limit."
+              },
+              {
+                "detail": "Ineligible past delivery (ad_140, scope_1208, US West Coast, Android): USD 509.94 spend, 156 verified workflows ($3.27/outcome), 60/654 failures (9.17%), not bookable.",
+                "source_id": "delivery_2138"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1207"
+                },
+                "ad_variant_id": "ad_139",
+                "allocation_usd": 130
+              }
+            ],
+            "rationale": "No—the past reference extract (delivery_2139 in ineligible scope_1206) does not provide a usable benchmark for this client because it only reports outbound_click (1,764 clicks on USD 408.84 spend via outcome-report_4492) and lacks both first_verified_assigned_workflow_after_install outcomes and workflow_verification_failure_rate data. Similarly, delivery_2138 (ad_140 in scope_1208, US West Coast / Android, $3.27/outcome, 9.17% failure rate) is ineligible and not bookable. Among eligible, bookable placements in scope_1207 (US Northeast, iOS, max_spend_usd 130) as of 2026-11-15, both ad_139 and ad_140 have confirmed metrics meeting the workflow_verification_failure_rate <= 12% limit: ad_139 achieved $4.51 per verified workflow (96 outcomes on $432.90 spend; 10.53% failure rate, 24/228), outperforming ad_140 at $6.01 per verified workflow (72 outcomes on $432.90 spend; 9.38% failure rate, 36/384). Therefore, allocate the full USD 130 budget to ad_139 in scope_1207 (unallocated_budget_usd = 0).",
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1207\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1206\"}, \"spend_usd\": 408.84, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"workflow_verification_failure_rate\", \"unit\": \"percent"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_277",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3226,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3321
+    },
+    {
+      "case_id": "case_277",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6753,
+      "output_tokens": 1710,
+      "thoughts_tokens": 870,
+      "cached_tokens": 3227,
+      "total_tokens": 9333
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_277",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1207\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1206\"},\"spend_usd\":408.84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1207\"},\"spend_usd\":432.9,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":228}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1207\"},\"spend_usd\":432.9,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":384}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1208\"},\"spend_usd\":509.94,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":60,\"denominator\":654}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_277\",\"detail\":\"Campaign request: USD 130 budget, cost_per_outcome objective for first_verified_assigned_workflow_after_install, secondary limit workflow_verification_failure_rate <= 12%, as_of 2026-11-15, deadline 2026-11-18.\"},{\"source_id\":\"delivery_2139\",\"detail\":\"Reference extract delivery_2139 (ad_139, scope_1206, ineligible): USD 408.84 spend, 1,764 outbound clicks only; no verified workflow outcomes or verification failure rate data.\"},{\"source_id\":\"outcome-report_4492\",\"detail\":\"Reports 1,764 outbound_click events for delivery_2139 on 2026-10-15, which is not a qualifying outcome or usable benchmark for verified workflows.\"},{\"source_id\":\"scope_1207\",\"detail\":\"Eligible bookable scope (US Northeast, iOS, Facebook feed) with max_spend_usd 130.\"},{\"source_id\":\"delivery_2136\",\"detail\":\"ad_139 in scope_1207: USD 432.90 spend, 96 verified workflows ($4.51/outcome), 24/228 verification failures (10.53% <= 12%).\"},{\"source_id\":\"outcome-report_4486\",\"detail\":\"Confirmed 96 first_verified_assigned_workflow_after_install outcomes for ad_139 in scope_1207.\"},{\"source_id\":\"secondary-report_2182\",\"detail\":\"Confirmed 24/228 (10.53%) workflow_verification_failure_rate for ad_139 in scope_1207, meeting <= 12% limit.\"},{\"source_id\":\"delivery_2137\",\"detail\":\"ad_140 in scope_1207: USD 432.90 spend, 72 verified workflows ($6.01/outcome), 36/384 verification failures (9.38% <= 12%).\"},{\"source_id\":\"outcome-report_4488\",\"detail\":\"Confirmed 72 first_verified_assigned_workflow_after_install outcomes for ad_140 in scope_1207.\"},{\"source_id\":\"secondary-report_2183\",\"detail\":\"Confirmed 36/384 (9.38%) workflow_verification_failure_rate for ad_140 in scope_1207, meeting <= 12% limit.\"},{\"source_id\":\"delivery_2138\",\"detail\":\"Ineligible past delivery (ad_140, scope_1208, US West Coast, Android): USD 509.94 spend, 156 verified workflows ($3.27/outcome), 60/654 failures (9.17%), not bookable.\"}]",
+    "rationale": "No—the past reference extract (delivery_2139 in ineligible scope_1206) does not provide a usable benchmark for this client because it only reports outbound_click (1,764 clicks on USD 408.84 spend via outcome-report_4492) and lacks both first_verified_assigned_workflow_after_install outcomes and workflow_verification_failure_rate data. Similarly, delivery_2138 (ad_140 in scope_1208, US West Coast / Android, $3.27/outcome, 9.17% failure rate) is ineligible and not bookable. Among eligible, bookable placements in scope_1207 (US Northeast, iOS, max_spend_usd 130) as of 2026-11-15, both ad_139 and ad_140 have confirmed metrics meeting the workflow_verification_failure_rate <= 12% limit: ad_139 achieved $4.51 per verified workflow (96 outcomes on $432.90 spend; 10.53% failure rate, 24/228), outperforming ad_140 at $6.01 per verified workflow (72 outcomes on $432.90 spend; 9.38% failure rate, 36/384). Therefore, allocate the full USD 130 budget to ad_139 in scope_1207 (unallocated_budget_usd = 0)."
+  }
+}

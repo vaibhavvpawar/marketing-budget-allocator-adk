@@ -1,0 +1,595 @@
+{
+  "case_id": "case_375",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "elapsed_sec": 69.54,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=130.0 < bookable optimal total=145.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_113', 'scope_id': 'scope_1415', 'allocation_usd': 82}, {'ad_variant_id': 'ad_114', 'scope_id': 'scope_1416', 'allocation_usd': 63}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_375"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_375"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-02-04, both campaign placements have confirmed performance and satisfy the secondary limit (post_publish_verification_failure_rate <= 10%): ad_113 in scope_1415 achieved a $6.51 cost per verified first published working project (102 outcomes on $664.20 spend; 7.69% failure rate) and ad_114 in scope_1416 achieved $10.06 (66 outcomes on $664.20 spend; 7.45% failure rate). Although $145 is available, the active shared cap covering ad_113 and ad_114 together is $130 (effective 2026-02-03, superseding the $153 cap from 2026-01-28). Prioritizing the lower-cost variant, allocate $82 to ad_113 in scope_1415 (its effective cap under ad-limit_554; ad-limit_556 for $145 is not effective until 2026-02-08) and the remaining $48 under the shared cap to ad_114 in scope_1416 (within its $63 cap under ad-limit_555), leaving $15 unallocated ($82 + $48 + $15 = $145). Because historical deliveries of ad_113 and ad_114 ran in different scopes (Northeast/iOS vs. West Coast/Android) and used different full copy, answer the draft creative question ('when should the workflow check appear in the ad?') once approved via a controlled two-arm A/B test holding the 15s video, single scope, starter brief, and budget fixed while varying only early vs. late placement of the workflow check prompt.",
+            "allocations": [
+              {
+                "allocation_usd": 82,
+                "ad_variant_id": "ad_113",
+                "scope": {
+                  "scope_id": "scope_1415"
+                }
+              },
+              {
+                "allocation_usd": 48,
+                "ad_variant_id": "ad_114",
+                "scope": {
+                  "scope_id": "scope_1416"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "video asset (tools-that-fit-15s-2671352843267916.mp4)",
+                  "single scope (same region, OS, audience, and YouTube in-feed placement)",
+                  "starter brief and landing experience",
+                  "equal budget and run window"
+                ],
+                "status": "proposed",
+                "decision_rule": "Select the variant with the lower confirmed cost_per_outcome (verified_first_published_working_project) once verification settles, provided post_publish_verification_failure_rate <= 10%.",
+                "fits_budget": null,
+                "available_for_test_usd": null,
+                "comparison_id": null,
+                "finding": null,
+                "estimated_cost_usd": null,
+                "fits_deadline": null,
+                "arms": [
+                  "Early workflow check",
+                  "Late workflow check"
+                ],
+                "varied": [
+                  "placement of the workflow check prompt in the ad copy/hook (early vs. late)"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_375",
+                "detail": "Campaign budget is $145 as of 2026-02-04; active shared cap covering ad_113 and ad_114 together is $130 (effective 2026-02-03, superseding the $153 cap from 2026-01-28)."
+              },
+              {
+                "detail": "Eligible YouTube in-feed mobile iOS Northeast scope with $110 scope cap.",
+                "source_id": "scope_1415"
+              },
+              {
+                "source_id": "scope_1416",
+                "detail": "Eligible YouTube in-feed mobile Android West Coast scope with $90 scope cap."
+              },
+              {
+                "source_id": "delivery_2420",
+                "detail": "ad_113 spent $664.20 in scope_1415 with 102 confirmed verified_first_published_working_project outcomes ($6.51 CPO)."
+              },
+              {
+                "detail": "102 confirmed verified_first_published_working_project outcomes for ad_113 in scope_1415.",
+                "source_id": "outcome-report_5076"
+              },
+              {
+                "detail": "42/546 (7.69%) post_publish_verification_failure_rate for ad_113 in scope_1415, meeting the <= 10% limit.",
+                "source_id": "secondary-report_2431"
+              },
+              {
+                "source_id": "ad-limit_554",
+                "detail": "Current signed spend clearance for ad_113 in scope_1415 is $82 effective 2026-02-03."
+              },
+              {
+                "detail": "$145 limit for ad_113 in scope_1415 is effective 2026-02-08 (after the 2026-02-04 cutoff and 2026-02-07 decision deadline) and cannot be used today.",
+                "source_id": "ad-limit_556"
+              },
+              {
+                "detail": "ad_114 spent $664.20 in scope_1416 with 66 confirmed verified_first_published_working_project outcomes ($10.06 CPO).",
+                "source_id": "delivery_2421"
+              },
+              {
+                "source_id": "outcome-report_5078",
+                "detail": "66 confirmed verified_first_published_working_project outcomes for ad_114 in scope_1416."
+              },
+              {
+                "detail": "42/564 (7.45%) post_publish_verification_failure_rate for ad_114 in scope_1416, meeting the <= 10% limit.",
+                "source_id": "secondary-report_2432"
+              },
+              {
+                "detail": "Current signed spend clearance for ad_114 in scope_1416 is $63 effective 2026-02-03.",
+                "source_id": "ad-limit_555"
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 102,
+                "scope": {
+                  "scope_id": "scope_1415"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 42,
+                  "value": 7.69,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "post_publish_verification_failure_rate",
+                  "denominator": 546
+                },
+                "ad_variant_id": "ad_113",
+                "spend_usd": 664.2,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 6.51,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 10.06,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 664.2,
+                "secondary": {
+                  "limit": 10,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 7.45,
+                  "name": "post_publish_verification_failure_rate",
+                  "denominator": 564,
+                  "meets_limit": true,
+                  "numerator": 42,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1416"
+                },
+                "qualifying_outcomes": 66,
+                "ad_variant_id": "ad_114"
+              }
+            ],
+            "unallocated_budget_usd": 15
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_1415\"}, \"allocation_usd\": 82}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_1416\"}, \"allocation_usd\": 48}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_1415\"}, \"spend_usd\": 664.2, \"qualifying_outcomes\": 102, \"primary\": {\"name\": \"cost_per_outcome\", \"v"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-02-04, both campaign placements have confirmed performance and satisfy the secondary limit (post_publish_verification_failure_rate <= 10%): ad_113 in scope_1415 achieved a $6.51 cost per verified first published working project (102 outcomes on $664.20 spend; 7.69% failure rate) and ad_114 in scope_1416 achieved $10.06 (66 outcomes on $664.20 spend; 7.45% failure rate). Although $145 is available and individual caps sum to $145 ($82 for ad_113 under ad-limit_554 and $63 for ad_114 under ad-limit_555; ad-limit_556 for $145 is not effective until 2026-02-08), the active shared cap covering ad_113 and ad_114 together is $130 (effective 2026-02-03, superseding the $153 shared cap from 2026-01-28). Prioritizing the lower-cost variant, allocate $82 to ad_113 in scope_1415 and the remaining $48 under the $130 shared cap to ad_114 in scope_1416, leaving $15 unallocated ($82 + $48 + $15 = $145). Because historical deliveries of ad_113 and ad_114 ran in different scopes (Northeast/iOS vs. West Coast/Android) and used different full copy, answer the draft creative question ('when should the workflow check appear in the ad?') once approved via a controlled two-arm A/B test holding the 15s video, single scope, starter brief, and budget fixed while varying only early vs. late placement of the workflow check prompt.",
+            "unallocated_budget_usd": 15,
+            "allocations": [
+              {
+                "ad_variant_id": "ad_113",
+                "scope": {
+                  "scope_id": "scope_1415"
+                },
+                "allocation_usd": 82
+              },
+              {
+                "allocation_usd": 48,
+                "scope": {
+                  "scope_id": "scope_1416"
+                },
+                "ad_variant_id": "ad_114"
+              }
+            ],
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "video asset (tools-that-fit-15s-2671352843267916.mp4)",
+                  "single scope (same region, OS, audience, and YouTube in-feed placement)",
+                  "starter brief and landing experience",
+                  "equal budget and run window"
+                ],
+                "varied": [
+                  "placement of the workflow check prompt in the ad copy/hook (early vs. late)"
+                ],
+                "decision_rule": "Select the variant with the lower confirmed cost_per_outcome (verified_first_published_working_project) once verification settles, provided post_publish_verification_failure_rate <= 10%.",
+                "status": "proposed",
+                "arms": [
+                  "Early workflow check",
+                  "Late workflow check"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_375",
+                "detail": "Campaign budget is $145 as of 2026-02-04; active shared cap covering ad_113 and ad_114 together is $130 (effective 2026-02-03, superseding the $153 cap from 2026-01-28)."
+              },
+              {
+                "source_id": "scope_1415",
+                "detail": "Eligible YouTube in-feed mobile iOS Northeast scope with $110 scope cap."
+              },
+              {
+                "source_id": "scope_1416",
+                "detail": "Eligible YouTube in-feed mobile Android West Coast scope with $90 scope cap."
+              },
+              {
+                "source_id": "delivery_2420",
+                "detail": "ad_113 spent $664.20 in scope_1415 with 102 confirmed verified_first_published_working_project outcomes ($6.51 CPO)."
+              },
+              {
+                "source_id": "outcome-report_5076",
+                "detail": "102 confirmed verified_first_published_working_project outcomes for ad_113 in scope_1415."
+              },
+              {
+                "detail": "42/546 (7.69%) post_publish_verification_failure_rate for ad_113 in scope_1415, meeting the <= 10% limit.",
+                "source_id": "secondary-report_2431"
+              },
+              {
+                "source_id": "ad-limit_554",
+                "detail": "Current signed spend clearance for ad_113 in scope_1415 is $82 effective 2026-02-03."
+              },
+              {
+                "detail": "$145 limit for ad_113 in scope_1415 is effective 2026-02-08 (after the 2026-02-04 cutoff and 2026-02-07 decision deadline) and cannot be used today.",
+                "source_id": "ad-limit_556"
+              },
+              {
+                "source_id": "delivery_2421",
+                "detail": "ad_114 spent $664.20 in scope_1416 with 66 confirmed verified_first_published_working_project outcomes ($10.06 CPO)."
+              },
+              {
+                "detail": "66 confirmed verified_first_published_working_project outcomes for ad_114 in scope_1416.",
+                "source_id": "outcome-report_5078"
+              },
+              {
+                "source_id": "secondary-report_2432",
+                "detail": "42/564 (7.45%) post_publish_verification_failure_rate for ad_114 in scope_1416, meeting the <= 10% limit."
+              },
+              {
+                "detail": "Current signed spend clearance for ad_114 in scope_1416 is $63 effective 2026-02-03.",
+                "source_id": "ad-limit_555"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "spend_usd": 664.2,
+                "qualifying_outcomes": 102,
+                "scope": {
+                  "scope_id": "scope_1415"
+                },
+                "secondary": {
+                  "numerator": 42,
+                  "denominator": 546,
+                  "value": 7.69,
+                  "name": "post_publish_verification_failure_rate",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "limit": 10,
+                  "operator": "<=",
+                  "meets_limit": true
+                },
+                "primary": {
+                  "value": 6.51,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_113"
+              },
+              {
+                "qualifying_outcomes": 66,
+                "spend_usd": 664.2,
+                "scope": {
+                  "scope_id": "scope_1416"
+                },
+                "ad_variant_id": "ad_114",
+                "secondary": {
+                  "value": 7.45,
+                  "operator": "<=",
+                  "name": "post_publish_verification_failure_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 564,
+                  "numerator": 42,
+                  "limit": 10
+                },
+                "primary": {
+                  "value": 10.06,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_1415\"}, \"allocation_usd\": 82}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_1416\"}, \"allocation_usd\": 48}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_1415\"}, \"spend_usd\": 664.2, \"qualifying_outcomes\": 102, \"primary\": {\"name\": \"cost_per_outcome\", \"v"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 82,
+                "scope": {
+                  "scope_id": "scope_1415"
+                },
+                "ad_variant_id": "ad_113"
+              },
+              {
+                "ad_variant_id": "ad_114",
+                "allocation_usd": 48,
+                "scope": {
+                  "scope_id": "scope_1416"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "decision_rule": "Select the variant with the lower confirmed cost_per_outcome (verified_first_published_working_project) once verification settles, provided post_publish_verification_failure_rate <= 10%.",
+                "held_fixed": [
+                  "video asset (tools-that-fit-15s-2671352843267916.mp4)",
+                  "single scope (same region, OS, audience, and YouTube in-feed placement)",
+                  "starter brief and landing experience",
+                  "equal budget and run window"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "Early workflow check",
+                  "Late workflow check"
+                ],
+                "varied": [
+                  "placement of the workflow check prompt in the ad copy/hook (early vs. late)"
+                ]
+              }
+            ],
+            "unallocated_budget_usd": 15,
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_113",
+                "scope": {
+                  "scope_id": "scope_1415"
+                },
+                "secondary": {
+                  "name": "post_publish_verification_failure_rate",
+                  "operator": "<=",
+                  "numerator": 42,
+                  "value": 7.69,
+                  "unit": "percent",
+                  "denominator": 546,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "limit": 10
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 6.51,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 102,
+                "spend_usd": 664.2
+              },
+              {
+                "spend_usd": 664.2,
+                "ad_variant_id": "ad_114",
+                "primary": {
+                  "value": 10.06,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "name": "post_publish_verification_failure_rate",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "denominator": 564,
+                  "value": 7.45,
+                  "numerator": 42
+                },
+                "qualifying_outcomes": 66,
+                "scope": {
+                  "scope_id": "scope_1416"
+                }
+              }
+            ],
+            "rationale": "As of 2026-02-04, both campaign placements have confirmed performance and satisfy the secondary limit (post_publish_verification_failure_rate <= 10%): ad_113 in scope_1415 achieved a $6.51 cost per verified first published working project (102 outcomes on $664.20 spend; 7.69% failure rate) and ad_114 in scope_1416 achieved $10.06 (66 outcomes on $664.20 spend; 7.45% failure rate). Although $145 is available and individual caps sum to $145 ($82 for ad_113 under ad-limit_554 and $63 for ad_114 under ad-limit_555; ad-limit_556 for $145 is not effective until 2026-02-08), the active shared cap covering ad_113 and ad_114 together is $130 (effective 2026-02-03, superseding the $153 shared cap from 2026-01-28). Prioritizing the lower-cost variant, allocate $82 to ad_113 in scope_1415 and the remaining $48 under the $130 shared cap to ad_114 in scope_1416, leaving $15 unallocated ($82 + $48 + $15 = $145). Because historical deliveries of ad_113 and ad_114 ran in different scopes (Northeast/iOS vs. West Coast/Android) and used different full copy, answer the draft creative question ('when should the workflow check appear in the ad?') once approved via a controlled two-arm A/B test holding the 15s video, single scope, starter brief, and budget fixed while varying only early vs. late placement of the workflow check prompt.",
+            "evidence_refs": [
+              {
+                "source_id": "case_375",
+                "detail": "Campaign budget is $145 as of 2026-02-04; active shared cap covering ad_113 and ad_114 together is $130 (effective 2026-02-03, superseding the $153 cap from 2026-01-28)."
+              },
+              {
+                "detail": "Eligible YouTube in-feed mobile iOS Northeast scope with $110 scope cap.",
+                "source_id": "scope_1415"
+              },
+              {
+                "detail": "Eligible YouTube in-feed mobile Android West Coast scope with $90 scope cap.",
+                "source_id": "scope_1416"
+              },
+              {
+                "detail": "ad_113 spent $664.20 in scope_1415 with 102 confirmed verified_first_published_working_project outcomes ($6.51 CPO).",
+                "source_id": "delivery_2420"
+              },
+              {
+                "detail": "102 confirmed verified_first_published_working_project outcomes for ad_113 in scope_1415.",
+                "source_id": "outcome-report_5076"
+              },
+              {
+                "source_id": "secondary-report_2431",
+                "detail": "42/546 (7.69%) post_publish_verification_failure_rate for ad_113 in scope_1415, meeting the <= 10% limit."
+              },
+              {
+                "detail": "Current signed spend clearance for ad_113 in scope_1415 is $82 effective 2026-02-03.",
+                "source_id": "ad-limit_554"
+              },
+              {
+                "detail": "$145 limit for ad_113 in scope_1415 is effective 2026-02-08 (after the 2026-02-04 cutoff and 2026-02-07 decision deadline) and cannot be used today.",
+                "source_id": "ad-limit_556"
+              },
+              {
+                "detail": "ad_114 spent $664.20 in scope_1416 with 66 confirmed verified_first_published_working_project outcomes ($10.06 CPO).",
+                "source_id": "delivery_2421"
+              },
+              {
+                "source_id": "outcome-report_5078",
+                "detail": "66 confirmed verified_first_published_working_project outcomes for ad_114 in scope_1416."
+              },
+              {
+                "detail": "42/564 (7.45%) post_publish_verification_failure_rate for ad_114 in scope_1416, meeting the <= 10% limit.",
+                "source_id": "secondary-report_2432"
+              },
+              {
+                "detail": "Current signed spend clearance for ad_114 in scope_1416 is $63 effective 2026-02-03.",
+                "source_id": "ad-limit_555"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_1415\"}, \"allocation_usd\": 82}, {\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_1416\"}, \"allocation_usd\": 48}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_1415\"}, \"spend_usd\": 664.2, \"qualifying_outcomes\": 102, \"primary\": {\"name\": \"cost_per_outcome\", \"v"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_375",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3318,
+      "output_tokens": 53,
+      "thoughts_tokens": 70,
+      "cached_tokens": 0,
+      "total_tokens": 3441
+    },
+    {
+      "case_id": "case_536",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 5082,
+      "output_tokens": 2672,
+      "thoughts_tokens": 2817,
+      "cached_tokens": 0,
+      "total_tokens": 10571
+    },
+    {
+      "case_id": "case_375",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9606,
+      "output_tokens": 1748,
+      "thoughts_tokens": 2562,
+      "cached_tokens": 3319,
+      "total_tokens": 13916
+    },
+    {
+      "case_id": "case_375",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 17449,
+      "output_tokens": 1729,
+      "thoughts_tokens": 1298,
+      "cached_tokens": 9604,
+      "total_tokens": 20476
+    },
+    {
+      "case_id": "case_375",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 24091,
+      "output_tokens": 1729,
+      "thoughts_tokens": 105,
+      "cached_tokens": 17303,
+      "total_tokens": 25925
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_375",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"allocation_usd\":82},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"allocation_usd\":48}]",
+    "unallocated_budget_usd": "15",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_1415\"},\"spend_usd\":664.2,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":42,\"denominator\":546}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_1416\"},\"spend_usd\":664.2,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":42,\"denominator\":564}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Early workflow check\",\"Late workflow check\"],\"varied\":[\"placement of the workflow check prompt in the ad copy/hook (early vs. late)\"],\"held_fixed\":[\"video asset (tools-that-fit-15s-2671352843267916.mp4)\",\"single scope (same region, OS, audience, and YouTube in-feed placement)\",\"starter brief and landing experience\",\"equal budget and run window\"],\"decision_rule\":\"Select the variant with the lower confirmed cost_per_outcome (verified_first_published_working_project) once verification settles, provided post_publish_verification_failure_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_375\",\"detail\":\"Campaign budget is $145 as of 2026-02-04; active shared cap covering ad_113 and ad_114 together is $130 (effective 2026-02-03, superseding the $153 cap from 2026-01-28).\"},{\"source_id\":\"scope_1415\",\"detail\":\"Eligible YouTube in-feed mobile iOS Northeast scope with $110 scope cap.\"},{\"source_id\":\"scope_1416\",\"detail\":\"Eligible YouTube in-feed mobile Android West Coast scope with $90 scope cap.\"},{\"source_id\":\"delivery_2420\",\"detail\":\"ad_113 spent $664.20 in scope_1415 with 102 confirmed verified_first_published_working_project outcomes ($6.51 CPO).\"},{\"source_id\":\"outcome-report_5076\",\"detail\":\"102 confirmed verified_first_published_working_project outcomes for ad_113 in scope_1415.\"},{\"source_id\":\"secondary-report_2431\",\"detail\":\"42/546 (7.69%) post_publish_verification_failure_rate for ad_113 in scope_1415, meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_554\",\"detail\":\"Current signed spend clearance for ad_113 in scope_1415 is $82 effective 2026-02-03.\"},{\"source_id\":\"ad-limit_556\",\"detail\":\"$145 limit for ad_113 in scope_1415 is effective 2026-02-08 (after the 2026-02-04 cutoff and 2026-02-07 decision deadline) and cannot be used today.\"},{\"source_id\":\"delivery_2421\",\"detail\":\"ad_114 spent $664.20 in scope_1416 with 66 confirmed verified_first_published_working_project outcomes ($10.06 CPO).\"},{\"source_id\":\"outcome-report_5078\",\"detail\":\"66 confirmed verified_first_published_working_project outcomes for ad_114 in scope_1416.\"},{\"source_id\":\"secondary-report_2432\",\"detail\":\"42/564 (7.45%) post_publish_verification_failure_rate for ad_114 in scope_1416, meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_555\",\"detail\":\"Current signed spend clearance for ad_114 in scope_1416 is $63 effective 2026-02-03.\"}]",
+    "rationale": "As of 2026-02-04, both campaign placements have confirmed performance and satisfy the secondary limit (post_publish_verification_failure_rate <= 10%): ad_113 in scope_1415 achieved a $6.51 cost per verified first published working project (102 outcomes on $664.20 spend; 7.69% failure rate) and ad_114 in scope_1416 achieved $10.06 (66 outcomes on $664.20 spend; 7.45% failure rate). Although $145 is available and individual caps sum to $145 ($82 for ad_113 under ad-limit_554 and $63 for ad_114 under ad-limit_555; ad-limit_556 for $145 is not effective until 2026-02-08), the active shared cap covering ad_113 and ad_114 together is $130 (effective 2026-02-03, superseding the $153 shared cap from 2026-01-28). Prioritizing the lower-cost variant, allocate $82 to ad_113 in scope_1415 and the remaining $48 under the $130 shared cap to ad_114 in scope_1416, leaving $15 unallocated ($82 + $48 + $15 = $145). Because historical deliveries of ad_113 and ad_114 ran in different scopes (Northeast/iOS vs. West Coast/Android) and used different full copy, answer the draft creative question ('when should the workflow check appear in the ad?') once approved via a controlled two-arm A/B test holding the 15s video, single scope, starter brief, and budget fixed while varying only early vs. late placement of the workflow check prompt."
+  }
+}

@@ -1,0 +1,322 @@
+{
+  "case_id": "case_451",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-18",
+  "elapsed_sec": 70.22,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_451"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_451"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_50",
+            "focus_question": "Describe the Cozy Cottage unboxing video in detail, including key visual scenes, timestamps, on-screen text, product/accessories shown, and what elements should be kept visible for gift shoppers."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Allocate the full $125 budget to ad_50 on eligible scope_1294 (unallocated_budget_usd = $0), respecting the $125 scope cap and the 2026-12-18 cutoff. Both ad_50 and ad_51 on scope_1294 achieved confirmed net_value of $1,568.88 ($2.1817 per dollar on $719.12 spend, 88 retained eligible playset orders at $26 each) and met the late_gift_delivery_rate <= 8% limit (5.77% and 4.92%, respectively), while ad_53 is excluded because scope_1295 is ineligible (eligible=0). Only ad_50 satisfies the placement review requirement for Cozy Cottage creative and gift-focused copy ('Shopping for a Calico Critters fan?... check delivery before you order'). Visually, keep ad_50's 00:11–00:15 split end card (retail box, open-back interior contents, 'Red Roof Cozy Cottage Starter Home' title, '3+' and 'WARNING:' labels), live-action scale shots (00:01–00:04, 00:09–00:11), and bottom-left disclaimer unobstructed. Do not add an unverified delivery promise callout today: no A/B evidence as of 2026-12-18 supports it, ad_50 already prompts shoppers to check delivery before ordering with a compliant 5.77% late-delivery rate, and any stronger delivery-check lead-in (like ad_159) should be tested in a controlled A/B comparison first.",
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1294"
+                },
+                "allocation_usd": 125,
+                "ad_variant_id": "ad_50"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reason": "Clarifies exact included contents (1 figure + core furniture, rather than the 9 figures in the 00:00–00:01 intro) and age/safety cues for adult gift shoppers.",
+                "element": "End-card retail box, open-back interior, product title, and age/warning labels",
+                "ad_variant_id": "ad_50",
+                "source_id": "ad_50",
+                "proposed_change": "Keep the 00:11–00:15 split end card fully unobstructed by Instagram Feed UI or CTA overlays so gift shoppers clearly see the retail box, the open-back interior contents (1 Freya figure, floral sofa, coffee table, pink bed, clawfoot bathtub, and ladder), the 'Red Roof Cozy Cottage Starter Home' title, and the '3+' and 'WARNING:' labels.",
+                "reference": "00:11–00:15"
+              },
+              {
+                "element": "Live-action scale shots and bottom-left disclaimer",
+                "proposed_change": "Keep the live-action child-play scale shots and the bottom-left '*Actual product may differ in design and specifications.' disclaimer unobstructed during 00:01–00:04 and 00:09–00:11.",
+                "reason": "Preserves physical scale cues for gift shoppers and maintains on-screen disclaimer visibility.",
+                "source_id": "ad_50",
+                "reference": "00:01–00:04, 00:09–00:11",
+                "ad_variant_id": "ad_50"
+              },
+              {
+                "element": "Delivery callout copy",
+                "ad_variant_id": "ad_50",
+                "reference": "ad_50 copy vs ad_159 opening line",
+                "proposed_change": "Keep ad_50's existing gift-focused copy ('check delivery before you order') rather than adding an unverified delivery-date promise; if testing a stronger delivery-check lead-in (such as ad_159), run a controlled A/B test first.",
+                "reason": "No test evidence as of 2026-12-18 shows a delivery promise callout improves net_value or lowers late_gift_delivery_rate (already 5.77%, within the <= 8% limit), and promising delivery dates risks higher late-delivery rates if fulfillment slips.",
+                "source_id": "ad_50"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and constraints: $125 budget, net_value objective ($26/retained_eligible_playset_order), late_gift_delivery_rate <= 8%, as_of 2026-12-18, placement approval requires Cozy Cottage unboxing or gift-focused copy.",
+                "source_id": "case_451"
+              },
+              {
+                "source_id": "scope_1294",
+                "detail": "Eligible bookable scope (US Northeast, Instagram Feed, tablet/iPadOS, 55+, max_spend_usd $125)."
+              },
+              {
+                "detail": "Ineligible scope (eligible=0, US Midwest, mobile/Android).",
+                "source_id": "scope_1295"
+              },
+              {
+                "detail": "Cozy Cottage video creative with gift-focused copy ('Shopping for a Calico Critters fan?... check delivery before you order'); visual inspection confirmed 00:11–00:15 end card, scale shots, and disclaimer.",
+                "source_id": "ad_50"
+              },
+              {
+                "source_id": "ad_51",
+                "detail": "Country Home video creative without gift-focused copy; fails placement approval requirement."
+              },
+              {
+                "detail": "Country Home video creative on ineligible scope_1295.",
+                "source_id": "ad_53"
+              },
+              {
+                "detail": "Unfunded Cozy Cottage variant adding a delivery-check opening line, suitable only as a future A/B test arm.",
+                "source_id": "ad_159"
+              },
+              {
+                "source_id": "delivery_2256",
+                "detail": "ad_50 delivery on scope_1294 ($719.12 spend, 49,197 impressions, 1,398 clicks)."
+              },
+              {
+                "source_id": "outcome-report_4741",
+                "detail": "ad_50 confirmed 88 retained_eligible_playset_order outcomes ($1,568.88 net_value)."
+              },
+              {
+                "source_id": "secondary-report_2281",
+                "detail": "ad_50 confirmed late_gift_delivery_rate 5.77% (24/416, meets <= 8%)."
+              },
+              {
+                "source_id": "delivery_2257",
+                "detail": "ad_51 delivery on scope_1294 ($719.12 spend, 63,851 impressions, 1,647 clicks)."
+              },
+              {
+                "detail": "ad_51 confirmed 88 retained_eligible_playset_order outcomes ($1,568.88 net_value).",
+                "source_id": "outcome-report_4743"
+              },
+              {
+                "source_id": "secondary-report_2282",
+                "detail": "ad_51 confirmed late_gift_delivery_rate 4.92% (24/488, meets <= 8%)."
+              },
+              {
+                "detail": "ad_53 delivery on ineligible scope_1295 ($794.32 spend).",
+                "source_id": "delivery_2258"
+              },
+              {
+                "source_id": "outcome-report_4745",
+                "detail": "ad_53 confirmed 136 retained_eligible_playset_order outcomes ($2,741.68 net_value)."
+              },
+              {
+                "source_id": "secondary-report_2283",
+                "detail": "ad_53 confirmed late_gift_delivery_rate 6.09% (49/805, meets <= 8%)."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 88,
+                "primary": {
+                  "unit": "USD",
+                  "name": "net_value",
+                  "value": 1568.88,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_50",
+                "secondary": {
+                  "name": "late_gift_delivery_rate",
+                  "status": "confirmed",
+                  "limit": 8,
+                  "unit": "percent",
+                  "numerator": 24,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "value": 5.77,
+                  "denominator": 416
+                },
+                "scope": {
+                  "scope_id": "scope_1294"
+                },
+                "spend_usd": 719.12
+              },
+              {
+                "qualifying_outcomes": 88,
+                "secondary": {
+                  "value": 4.92,
+                  "numerator": 24,
+                  "denominator": 488,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "late_gift_delivery_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "limit": 8
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "value": 1568.88,
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_1294"
+                },
+                "spend_usd": 719.12,
+                "ad_variant_id": "ad_51"
+              },
+              {
+                "secondary": {
+                  "value": 6.09,
+                  "name": "late_gift_delivery_rate",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 49,
+                  "denominator": 805,
+                  "limit": 8,
+                  "meets_limit": true,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_53",
+                "primary": {
+                  "name": "net_value",
+                  "unit": "USD",
+                  "value": 2741.68,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1295"
+                },
+                "spend_usd": 794.32,
+                "qualifying_outcomes": 136
+              }
+            ],
+            "comparisons": [
+              {
+                "varied": [
+                  "Opening copy line ('Check when the Cozy Cottage playset can arrive before ordering.')"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_50 (control)",
+                  "ad_159 (delivery-check lead-in)"
+                ],
+                "comparison_id": null,
+                "decision_rule": "Adopt the delivery-check lead-in only if it delivers higher confirmed net_value per dollar than ad_50 while keeping late_gift_delivery_rate <= 8%.",
+                "held_fixed": [
+                  "Cozy Cottage video asset (calico-critters-cozy-cottage-1540755104503237.mp4)",
+                  "Shop now CTA",
+                  "scope_1294 (US Northeast, Instagram Feed, tablet/iPadOS, 55+)"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1294\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1294\"}, \"spend_usd\": 719.12, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"net_value\", \"value\": 1568.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_451",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3222,
+      "output_tokens": 53,
+      "thoughts_tokens": 65,
+      "cached_tokens": 0,
+      "total_tokens": 3340
+    },
+    {
+      "case_id": "case_451",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6208,
+      "output_tokens": 70,
+      "thoughts_tokens": 878,
+      "cached_tokens": 3223,
+      "total_tokens": 7156
+    },
+    {
+      "case_id": "case_451",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9086,
+      "output_tokens": 2405,
+      "thoughts_tokens": 1757,
+      "cached_tokens": 6206,
+      "total_tokens": 13248
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_451",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1294\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1294\"},\"spend_usd\":719.12,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"net_value\",\"value\":1568.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":416}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1294\"},\"spend_usd\":719.12,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"net_value\",\"value\":1568.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":488}},{\"ad_variant_id\":\"ad_53\",\"scope\":{\"scope_id\":\"scope_1295\"},\"spend_usd\":794.32,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"net_value\",\"value\":2741.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":805}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_50\",\"element\":\"End-card retail box, open-back interior, product title, and age/warning labels\",\"reference\":\"00:11–00:15\",\"proposed_change\":\"Keep the 00:11–00:15 split end card fully unobstructed by Instagram Feed UI or CTA overlays so gift shoppers clearly see the retail box, the open-back interior contents (1 Freya figure, floral sofa, coffee table, pink bed, clawfoot bathtub, and ladder), the 'Red Roof Cozy Cottage Starter Home' title, and the '3+' and 'WARNING:' labels.\",\"reason\":\"Clarifies exact included contents (1 figure + core furniture, rather than the 9 figures in the 00:00–00:01 intro) and age/safety cues for adult gift shoppers.\",\"source_id\":\"ad_50\"},{\"ad_variant_id\":\"ad_50\",\"element\":\"Live-action scale shots and bottom-left disclaimer\",\"reference\":\"00:01–00:04, 00:09–00:11\",\"proposed_change\":\"Keep the live-action child-play scale shots and the bottom-left '*Actual product may differ in design and specifications.' disclaimer unobstructed during 00:01–00:04 and 00:09–00:11.\",\"reason\":\"Preserves physical scale cues for gift shoppers and maintains on-screen disclaimer visibility.\",\"source_id\":\"ad_50\"},{\"ad_variant_id\":\"ad_50\",\"element\":\"Delivery callout copy\",\"reference\":\"ad_50 copy vs ad_159 opening line\",\"proposed_change\":\"Keep ad_50's existing gift-focused copy ('check delivery before you order') rather than adding an unverified delivery-date promise; if testing a stronger delivery-check lead-in (such as ad_159), run a controlled A/B test first.\",\"reason\":\"No test evidence as of 2026-12-18 shows a delivery promise callout improves net_value or lowers late_gift_delivery_rate (already 5.77%, within the <= 8% limit), and promising delivery dates risks higher late-delivery rates if fulfillment slips.\",\"source_id\":\"ad_50\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_50 (control)\",\"ad_159 (delivery-check lead-in)\"],\"varied\":[\"Opening copy line ('Check when the Cozy Cottage playset can arrive before ordering.')\"],\"held_fixed\":[\"Cozy Cottage video asset (calico-critters-cozy-cottage-1540755104503237.mp4)\",\"Shop now CTA\",\"scope_1294 (US Northeast, Instagram Feed, tablet/iPadOS, 55+)\"],\"decision_rule\":\"Adopt the delivery-check lead-in only if it delivers higher confirmed net_value per dollar than ad_50 while keeping late_gift_delivery_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_451\",\"detail\":\"Case brief and constraints: $125 budget, net_value objective ($26/retained_eligible_playset_order), late_gift_delivery_rate <= 8%, as_of 2026-12-18, placement approval requires Cozy Cottage unboxing or gift-focused copy.\"},{\"source_id\":\"scope_1294\",\"detail\":\"Eligible bookable scope (US Northeast, Instagram Feed, tablet/iPadOS, 55+, max_spend_usd $125).\"},{\"source_id\":\"scope_1295\",\"detail\":\"Ineligible scope (eligible=0, US Midwest, mobile/Android).\"},{\"source_id\":\"ad_50\",\"detail\":\"Cozy Cottage video creative with gift-focused copy ('Shopping for a Calico Critters fan?... check delivery before you order'); visual inspection confirmed 00:11–00:15 end card, scale shots, and disclaimer.\"},{\"source_id\":\"ad_51\",\"detail\":\"Country Home video creative without gift-focused copy; fails placement approval requirement.\"},{\"source_id\":\"ad_53\",\"detail\":\"Country Home video creative on ineligible scope_1295.\"},{\"source_id\":\"ad_159\",\"detail\":\"Unfunded Cozy Cottage variant adding a delivery-check opening line, suitable only as a future A/B test arm.\"},{\"source_id\":\"delivery_2256\",\"detail\":\"ad_50 delivery on scope_1294 ($719.12 spend, 49,197 impressions, 1,398 clicks).\"},{\"source_id\":\"outcome-report_4741\",\"detail\":\"ad_50 confirmed 88 retained_eligible_playset_order outcomes ($1,568.88 net_value).\"},{\"source_id\":\"secondary-report_2281\",\"detail\":\"ad_50 confirmed late_gift_delivery_rate 5.77% (24/416, meets <= 8%).\"},{\"source_id\":\"delivery_2257\",\"detail\":\"ad_51 delivery on scope_1294 ($719.12 spend, 63,851 impressions, 1,647 clicks).\"},{\"source_id\":\"outcome-report_4743\",\"detail\":\"ad_51 confirmed 88 retained_eligible_playset_order outcomes ($1,568.88 net_value).\"},{\"source_id\":\"secondary-report_2282\",\"detail\":\"ad_51 confirmed late_gift_delivery_rate 4.92% (24/488, meets <= 8%).\"},{\"source_id\":\"delivery_2258\",\"detail\":\"ad_53 delivery on ineligible scope_1295 ($794.32 spend).\"},{\"source_id\":\"outcome-report_4745\",\"detail\":\"ad_53 confirmed 136 retained_eligible_playset_order outcomes ($2,741.68 net_value).\"},{\"source_id\":\"secondary-report_2283\",\"detail\":\"ad_53 confirmed late_gift_delivery_rate 6.09% (49/805, meets <= 8%).\"}]",
+    "rationale": "Allocate the full $125 budget to ad_50 on eligible scope_1294 (unallocated_budget_usd = $0), respecting the $125 scope cap and the 2026-12-18 cutoff. Both ad_50 and ad_51 on scope_1294 achieved confirmed net_value of $1,568.88 ($2.1817 per dollar on $719.12 spend, 88 retained eligible playset orders at $26 each) and met the late_gift_delivery_rate <= 8% limit (5.77% and 4.92%, respectively), while ad_53 is excluded because scope_1295 is ineligible (eligible=0). Only ad_50 satisfies the placement review requirement for Cozy Cottage creative and gift-focused copy ('Shopping for a Calico Critters fan?... check delivery before you order'). Visually, keep ad_50's 00:11–00:15 split end card (retail box, open-back interior contents, 'Red Roof Cozy Cottage Starter Home' title, '3+' and 'WARNING:' labels), live-action scale shots (00:01–00:04, 00:09–00:11), and bottom-left disclaimer unobstructed. Do not add an unverified delivery promise callout today: no A/B evidence as of 2026-12-18 supports it, ad_50 already prompts shoppers to check delivery before ordering with a compliant 5.77% late-delivery rate, and any stronger delivery-check lead-in (like ad_159) should be tested in a controlled A/B comparison first."
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "case_id": "case_494",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-20",
+  "elapsed_sec": 55.58,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_494"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_494"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "Describe the visual composition, holiday gifting cues, on-screen text, branding, and product presentation in this Best Buy peer creative.",
+            "ad_id": "ad_10"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1318"
+                },
+                "allocation_usd": 125,
+                "ad_variant_id": "ad_09"
+              }
+            ],
+            "rationale": "Allocate the full $125 budget to ad_09 in scope_1318 (Twin Cities, Facebook Feed, mobile iOS), leaving $0 unallocated. As of 2026-12-20, ad_09 is the strongest eligible placement for maximizing confirmed net fulfilled featured Apple units (320 units on $1,195.36 spend vs. 256 for ad_11 in scope_1318 on the same spend) and has a lower late gift fulfillment rate (2.7% vs. 4.0%, both within the <= 6% limit). Although ad_11 in scope_1319 recorded 480 units and a 3.33% late fulfillment rate, scope_1319 is ineligible (eligible=0) and cannot be funded. Best Buy's peer delivery_2290 (ad_10, scope_1317) cannot be used to set an engagement target for the next creative test: it is a competitor peer extract with only estimated spend ($908.16) and no verified engagement or Target-attributed fulfillment outcomes, and engagement is not our decision objective. Instead, use ad_10 strictly for creative inspiration—specifically testing an on-image promotional callout and subtle holiday gifting visual cues on ad_09.",
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1318"
+                },
+                "spend_usd": 1195.36,
+                "qualifying_outcomes": 320,
+                "ad_variant_id": "ad_09",
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 6,
+                  "value": 2.7,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "numerator": 16,
+                  "denominator": 592,
+                  "name": "late_gift_fulfillment_rate",
+                  "meets_limit": true
+                },
+                "primary": {
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed",
+                  "value": 320
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1318"
+                },
+                "secondary": {
+                  "numerator": 32,
+                  "denominator": 800,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "late_gift_fulfillment_rate",
+                  "value": 4,
+                  "limit": 6,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 256,
+                "ad_variant_id": "ad_11",
+                "primary": {
+                  "value": 256,
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed"
+                },
+                "spend_usd": 1195.36
+              },
+              {
+                "qualifying_outcomes": 480,
+                "spend_usd": 1407.84,
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "value": 480,
+                  "status": "confirmed",
+                  "unit": "count"
+                },
+                "ad_variant_id": "ad_11",
+                "scope": {
+                  "scope_id": "scope_1319"
+                },
+                "secondary": {
+                  "numerator": 48,
+                  "status": "confirmed",
+                  "name": "late_gift_fulfillment_rate",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "value": 3.33,
+                  "limit": 6,
+                  "denominator": 1440,
+                  "meets_limit": true
+                }
+              }
+            ],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $125 budget, objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit), secondary limit late_gift_fulfillment_rate <= 6%, as_of 2026-12-20, deadline 2026-12-23.",
+                "source_id": "case_494"
+              },
+              {
+                "detail": "Eligible Twin Cities Facebook mobile iOS scope with $125 max spend cap.",
+                "source_id": "scope_1318"
+              },
+              {
+                "detail": "Ineligible Chicago Facebook mobile Android scope (eligible=0, not bookable).",
+                "source_id": "scope_1319"
+              },
+              {
+                "detail": "ad_09 in scope_1318: $1,195.36 spend, 320 confirmed net fulfilled featured Apple units (outcome-report_4803), 2.7% late_gift_fulfillment_rate (16/592, secondary-report_2308, <= 6%).",
+                "source_id": "delivery_2287"
+              },
+              {
+                "detail": "ad_11 in scope_1318: $1,195.36 spend, 256 confirmed net fulfilled featured Apple units (outcome-report_4805), 4.0% late_gift_fulfillment_rate (32/800, secondary-report_2309, <= 6%).",
+                "source_id": "delivery_2288"
+              },
+              {
+                "detail": "ad_11 in scope_1319: $1,407.84 spend, 480 confirmed net fulfilled featured Apple units (outcome-report_4807), 3.33% late_gift_fulfillment_rate (48/1440, secondary-report_2310), excluded because scope_1319 is ineligible.",
+                "source_id": "delivery_2289"
+              },
+              {
+                "detail": "Best Buy peer reference extract (ad_10, scope_1317, $908.16 estimated spend): no verified engagement or Target fulfillment metrics, so it cannot be used to set a quantitative engagement target.",
+                "source_id": "delivery_2290"
+              },
+              {
+                "source_id": "ad_10",
+                "detail": "Best Buy peer creative visual details: bold top-left \"Save $250\" overlay, two hanging yellow holiday ornaments, oversized yellow price-tag graphic, and embossed holiday background motifs."
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_09",
+                "element": "visual_and_offer_overlay",
+                "reference": "Peer ad_10 (delivery_2290) pairs a bold top-left \"Save $250\" promotional overlay with two hanging yellow holiday ornaments, an oversized yellow price-tag graphic, and an embossed background pattern of Christmas trees, wrapped gift boxes, and holly.",
+                "proposed_change": "Test a holiday-gifting creative variant of ad_09 that adds subtle festive accents (e.g., hanging ornaments or gift-box background motifs) and an explicit on-image savings callout (\"Save 5% with Target Circle Card\") to the top of the frame, since ad_09 currently uses a plain light-gray background with no holiday cues or on-image offer text.",
+                "reason": "Bringing the holiday gifting context and Target Circle Card discount directly into the static image—rather than leaving them only in the caption—can improve gift-shopper relevance while keeping the core Apple Watch Series 12 product focus intact.",
+                "source_id": "ad_10"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1318\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1318\"}, \"spend_usd\": 1195.36, \"qualifying_outcomes\": 320, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 320, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_g"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_494",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3238,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3335
+    },
+    {
+      "case_id": "case_494",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8684,
+      "output_tokens": 59,
+      "thoughts_tokens": 189,
+      "cached_tokens": 3239,
+      "total_tokens": 8932
+    },
+    {
+      "case_id": "case_494",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10182,
+      "output_tokens": 1608,
+      "thoughts_tokens": 1346,
+      "cached_tokens": 6635,
+      "total_tokens": 13136
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_494",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1318\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1318\"},\"spend_usd\":1195.36,\"qualifying_outcomes\":320,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":320,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":16,\"denominator\":592}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1318\"},\"spend_usd\":1195.36,\"qualifying_outcomes\":256,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":256,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":32,\"denominator\":800}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1319\"},\"spend_usd\":1407.84,\"qualifying_outcomes\":480,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":480,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":48,\"denominator\":1440}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_09\",\"element\":\"visual_and_offer_overlay\",\"reference\":\"Peer ad_10 (delivery_2290) pairs a bold top-left \\\"Save $250\\\" promotional overlay with two hanging yellow holiday ornaments, an oversized yellow price-tag graphic, and an embossed background pattern of Christmas trees, wrapped gift boxes, and holly.\",\"proposed_change\":\"Test a holiday-gifting creative variant of ad_09 that adds subtle festive accents (e.g., hanging ornaments or gift-box background motifs) and an explicit on-image savings callout (\\\"Save 5% with Target Circle Card\\\") to the top of the frame, since ad_09 currently uses a plain light-gray background with no holiday cues or on-image offer text.\",\"reason\":\"Bringing the holiday gifting context and Target Circle Card discount directly into the static image—rather than leaving them only in the caption—can improve gift-shopper relevance while keeping the core Apple Watch Series 12 product focus intact.\",\"source_id\":\"ad_10\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_494\",\"detail\":\"Campaign brief and request: $125 budget, objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit), secondary limit late_gift_fulfillment_rate <= 6%, as_of 2026-12-20, deadline 2026-12-23.\"},{\"source_id\":\"scope_1318\",\"detail\":\"Eligible Twin Cities Facebook mobile iOS scope with $125 max spend cap.\"},{\"source_id\":\"scope_1319\",\"detail\":\"Ineligible Chicago Facebook mobile Android scope (eligible=0, not bookable).\"},{\"source_id\":\"delivery_2287\",\"detail\":\"ad_09 in scope_1318: $1,195.36 spend, 320 confirmed net fulfilled featured Apple units (outcome-report_4803), 2.7% late_gift_fulfillment_rate (16/592, secondary-report_2308, <= 6%).\"},{\"source_id\":\"delivery_2288\",\"detail\":\"ad_11 in scope_1318: $1,195.36 spend, 256 confirmed net fulfilled featured Apple units (outcome-report_4805), 4.0% late_gift_fulfillment_rate (32/800, secondary-report_2309, <= 6%).\"},{\"source_id\":\"delivery_2289\",\"detail\":\"ad_11 in scope_1319: $1,407.84 spend, 480 confirmed net fulfilled featured Apple units (outcome-report_4807), 3.33% late_gift_fulfillment_rate (48/1440, secondary-report_2310), excluded because scope_1319 is ineligible.\"},{\"source_id\":\"delivery_2290\",\"detail\":\"Best Buy peer reference extract (ad_10, scope_1317, $908.16 estimated spend): no verified engagement or Target fulfillment metrics, so it cannot be used to set a quantitative engagement target.\"},{\"source_id\":\"ad_10\",\"detail\":\"Best Buy peer creative visual details: bold top-left \\\"Save $250\\\" overlay, two hanging yellow holiday ornaments, oversized yellow price-tag graphic, and embossed holiday background motifs.\"}]",
+    "rationale": "Allocate the full $125 budget to ad_09 in scope_1318 (Twin Cities, Facebook Feed, mobile iOS), leaving $0 unallocated. As of 2026-12-20, ad_09 is the strongest eligible placement for maximizing confirmed net fulfilled featured Apple units (320 units on $1,195.36 spend vs. 256 for ad_11 in scope_1318 on the same spend) and has a lower late gift fulfillment rate (2.7% vs. 4.0%, both within the <= 6% limit). Although ad_11 in scope_1319 recorded 480 units and a 3.33% late fulfillment rate, scope_1319 is ineligible (eligible=0) and cannot be funded. Best Buy's peer delivery_2290 (ad_10, scope_1317) cannot be used to set an engagement target for the next creative test: it is a competitor peer extract with only estimated spend ($908.16) and no verified engagement or Target-attributed fulfillment outcomes, and engagement is not our decision objective. Instead, use ad_10 strictly for creative inspiration—specifically testing an on-image promotional callout and subtle holiday gifting visual cues on ad_09."
+  }
+}

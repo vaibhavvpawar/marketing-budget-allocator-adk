@@ -1,0 +1,279 @@
+{
+  "case_id": "case_613",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "elapsed_sec": 36.38,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_613"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_613"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "comparison_id": "ab-test_613",
+                "finding": "In scope_225 (US Northeast, YouTube in-feed, iOS, 2025-12-11), arm_02 (ad_180) reduced cost per verified first published working project from $10.17 (77 outcomes on $783.37 spend) in arm_01 (ad_113) to $4.48 (175 outcomes on $783.37 spend), while both arms met the <= 10% post_publish_verification_failure_rate limit (9.38% [84/896] vs. 8.80% [77/875]). However, because arm_02 changed both the ad copy opening line and the CTA label simultaneously, the two edits are confounded: we can claim the improvement only for the combined bundle, not for a single creative edit.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (YouTube in-feed)",
+                  "delivery date (2025-12-11)",
+                  "media asset (tools-that-fit-15s-2671352843267916.mp4)",
+                  "offer",
+                  "original body copy",
+                  "total arm spend ($783.37 per arm)"
+                ],
+                "status": "analyzed",
+                "varied": [
+                  "ad copy opening line (added 'Run the required workflow before publishing your first project.')",
+                  "CTA button label (changed from no label to 'Learn More')"
+                ]
+              },
+              {
+                "status": "proposed",
+                "arms": [
+                  "opening_line_only (ad_179)",
+                  "opening_line_plus_cta (ad_180)"
+                ],
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (YouTube in-feed)",
+                  "media asset",
+                  "opening line and original body copy",
+                  "equal arm spend"
+                ],
+                "decision_rule": "Run a randomized split test in scope_225 holding media, body copy, opening line, audience, placement, and spend fixed to isolate the incremental effect of the 'Learn More' CTA on cost per verified first published working project while maintaining post_publish_verification_failure_rate <= 10%.",
+                "varied": [
+                  "CTA button label (no label vs. 'Learn More')"
+                ],
+                "comparison_id": "null"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 4.48,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "numerator": 84,
+                  "name": "post_publish_verification_failure_rate",
+                  "value": 9.38,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "denominator": 896
+                },
+                "qualifying_outcomes": 175,
+                "ad_variant_id": "ad_180",
+                "scope": {
+                  "scope_id": "scope_225"
+                },
+                "spend_usd": 783.37
+              },
+              {
+                "ad_variant_id": "ad_113",
+                "spend_usd": 783.37,
+                "scope": {
+                  "scope_id": "scope_225"
+                },
+                "qualifying_outcomes": 77,
+                "primary": {
+                  "value": 10.17,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "value": 8.8,
+                  "limit": 10,
+                  "unit": "percent",
+                  "numerator": 77,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "post_publish_verification_failure_rate",
+                  "operator": "<=",
+                  "denominator": 875
+                }
+              },
+              {
+                "spend_usd": 665.84,
+                "scope": {
+                  "scope_id": "scope_226"
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "name": "post_publish_verification_failure_rate",
+                  "denominator": 812,
+                  "unit": "percent",
+                  "limit": 10,
+                  "numerator": 70,
+                  "value": 8.62,
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.17
+                },
+                "ad_variant_id": "ad_114",
+                "qualifying_outcomes": 210
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_613",
+                "detail": "Case brief and request: $145 budget, objective cost_per_outcome for verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, as_of 2026-02-07, deadline 2026-02-10."
+              },
+              {
+                "detail": "Randomized A/B test in Northeast (scope_225) comparing arm_01 (ad_113) vs arm_02 (ad_180); confounded two edits (opening line added + CTA changed to 'Learn More').",
+                "source_id": "ab-test_613"
+              },
+              {
+                "source_id": "scope_225",
+                "detail": "Eligible scope: US Northeast, YouTube in-feed, mobile iOS, age 35-44, max_spend_usd $145."
+              },
+              {
+                "source_id": "scope_226",
+                "detail": "Ineligible scope (eligible=0, not bookable): US West Coast, YouTube in-feed, mobile Android, age 35-44."
+              },
+              {
+                "source_id": "delivery_673",
+                "detail": "Treatment ad (arm_02) in scope_225: $783.37 spend, 175 verified outcomes ($4.48 CPO), 9.38% failure rate (84/896, meets <= 10% limit)."
+              },
+              {
+                "detail": "Control ad (arm_01) in scope_225: $783.37 spend, 77 verified outcomes ($10.17 CPO), 8.80% failure rate (77/875, meets <= 10% limit).",
+                "source_id": "delivery_672"
+              },
+              {
+                "detail": "West Coast ad (ad_114) in scope_226: $665.84 spend, 210 verified outcomes ($3.17 CPO), 8.62% failure rate (70/812), ineligible for today's budget.",
+                "source_id": "delivery_674"
+              },
+              {
+                "source_id": "outcome-report_1402",
+                "detail": "Confirmed outcome report for ad_180 / delivery_673: 175 verified_first_published_working_project."
+              },
+              {
+                "source_id": "secondary-report_768",
+                "detail": "Confirmed secondary report for ad_180 / delivery_673: 84/896 (9.38%) post_publish_verification_failure_rate."
+              },
+              {
+                "detail": "Confirmed outcome report for ad_113 / delivery_672: 77 verified_first_published_working_project.",
+                "source_id": "outcome-report_1400"
+              },
+              {
+                "detail": "Confirmed secondary report for ad_113 / delivery_672: 77/875 (8.80%) post_publish_verification_failure_rate.",
+                "source_id": "secondary-report_767"
+              },
+              {
+                "source_id": "outcome-report_1404",
+                "detail": "Confirmed outcome report for ad_114 / delivery_674: 210 verified_first_published_working_project."
+              },
+              {
+                "detail": "Confirmed secondary report for ad_114 / delivery_674: 70/812 (8.62%) post_publish_verification_failure_rate.",
+                "source_id": "secondary-report_769"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_180",
+                "allocation_usd": 145,
+                "scope": {
+                  "scope_id": "scope_225"
+                }
+              }
+            ],
+            "rationale": "As of 2026-02-07, all outcome and secondary reports are confirmed and settled. We allocate the full $145 budget to ad_180 in scope_225 (US Northeast, YouTube in-feed, iOS, max_spend_usd $145), leaving $0 unallocated. In ab-test_613, ad_180 outperformed ad_113 on cost per verified first published working project ($4.48 vs. $10.17) while meeting the post_publish_verification_failure_rate <= 10% limit (9.38% vs. 8.80%). However, we cannot credit a single creative edit for the lift because ad_180 changed both the opening line of ad copy and the CTA label ('Learn More') simultaneously; we can only claim the gain for the combined bundle and must run an isolating follow-up test (e.g., ad_179 vs. ad_180) to separate the two effects. We can repeat the winning bundle today only in eligible scope_225, not in scope_226 (US West Coast, Android), which is currently ineligible (eligible=0) and unbookable."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_180\", \"scope\": {\"scope_id\": \"scope_225\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_180\", \"scope\": {\"scope_id\": \"scope_225\"}, \"spend_usd\": 783.37, \"qualifying_outcomes\": 175, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.48, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_v"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_613",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3207,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3289
+    },
+    {
+      "case_id": "case_613",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7083,
+      "output_tokens": 2163,
+      "thoughts_tokens": 1490,
+      "cached_tokens": 3208,
+      "total_tokens": 10736
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_613",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_180\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":84,\"denominator\":896}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_225\"},\"spend_usd\":783.37,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":77,\"denominator\":875}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_226\"},\"spend_usd\":665.84,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":812}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_613\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad copy opening line (added 'Run the required workflow before publishing your first project.')\",\"CTA button label (changed from no label to 'Learn More')\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (YouTube in-feed)\",\"delivery date (2025-12-11)\",\"media asset (tools-that-fit-15s-2671352843267916.mp4)\",\"offer\",\"original body copy\",\"total arm spend ($783.37 per arm)\"],\"finding\":\"In scope_225 (US Northeast, YouTube in-feed, iOS, 2025-12-11), arm_02 (ad_180) reduced cost per verified first published working project from $10.17 (77 outcomes on $783.37 spend) in arm_01 (ad_113) to $4.48 (175 outcomes on $783.37 spend), while both arms met the <= 10% post_publish_verification_failure_rate limit (9.38% [84/896] vs. 8.80% [77/875]). However, because arm_02 changed both the ad copy opening line and the CTA label simultaneously, the two edits are confounded: we can claim the improvement only for the combined bundle, not for a single creative edit.\"},{\"status\":\"proposed\",\"comparison_id\":\"null\",\"arms\":[\"opening_line_only (ad_179)\",\"opening_line_plus_cta (ad_180)\"],\"varied\":[\"CTA button label (no label vs. 'Learn More')\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (YouTube in-feed)\",\"media asset\",\"opening line and original body copy\",\"equal arm spend\"],\"decision_rule\":\"Run a randomized split test in scope_225 holding media, body copy, opening line, audience, placement, and spend fixed to isolate the incremental effect of the 'Learn More' CTA on cost per verified first published working project while maintaining post_publish_verification_failure_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_613\",\"detail\":\"Case brief and request: $145 budget, objective cost_per_outcome for verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, as_of 2026-02-07, deadline 2026-02-10.\"},{\"source_id\":\"ab-test_613\",\"detail\":\"Randomized A/B test in Northeast (scope_225) comparing arm_01 (ad_113) vs arm_02 (ad_180); confounded two edits (opening line added + CTA changed to 'Learn More').\"},{\"source_id\":\"scope_225\",\"detail\":\"Eligible scope: US Northeast, YouTube in-feed, mobile iOS, age 35-44, max_spend_usd $145.\"},{\"source_id\":\"scope_226\",\"detail\":\"Ineligible scope (eligible=0, not bookable): US West Coast, YouTube in-feed, mobile Android, age 35-44.\"},{\"source_id\":\"delivery_673\",\"detail\":\"Treatment ad (arm_02) in scope_225: $783.37 spend, 175 verified outcomes ($4.48 CPO), 9.38% failure rate (84/896, meets <= 10% limit).\"},{\"source_id\":\"delivery_672\",\"detail\":\"Control ad (arm_01) in scope_225: $783.37 spend, 77 verified outcomes ($10.17 CPO), 8.80% failure rate (77/875, meets <= 10% limit).\"},{\"source_id\":\"delivery_674\",\"detail\":\"West Coast ad (ad_114) in scope_226: $665.84 spend, 210 verified outcomes ($3.17 CPO), 8.62% failure rate (70/812), ineligible for today's budget.\"},{\"source_id\":\"outcome-report_1402\",\"detail\":\"Confirmed outcome report for ad_180 / delivery_673: 175 verified_first_published_working_project.\"},{\"source_id\":\"secondary-report_768\",\"detail\":\"Confirmed secondary report for ad_180 / delivery_673: 84/896 (9.38%) post_publish_verification_failure_rate.\"},{\"source_id\":\"outcome-report_1400\",\"detail\":\"Confirmed outcome report for ad_113 / delivery_672: 77 verified_first_published_working_project.\"},{\"source_id\":\"secondary-report_767\",\"detail\":\"Confirmed secondary report for ad_113 / delivery_672: 77/875 (8.80%) post_publish_verification_failure_rate.\"},{\"source_id\":\"outcome-report_1404\",\"detail\":\"Confirmed outcome report for ad_114 / delivery_674: 210 verified_first_published_working_project.\"},{\"source_id\":\"secondary-report_769\",\"detail\":\"Confirmed secondary report for ad_114 / delivery_674: 70/812 (8.62%) post_publish_verification_failure_rate.\"}]",
+    "rationale": "As of 2026-02-07, all outcome and secondary reports are confirmed and settled. We allocate the full $145 budget to ad_180 in scope_225 (US Northeast, YouTube in-feed, iOS, max_spend_usd $145), leaving $0 unallocated. In ab-test_613, ad_180 outperformed ad_113 on cost per verified first published working project ($4.48 vs. $10.17) while meeting the post_publish_verification_failure_rate <= 10% limit (9.38% vs. 8.80%). However, we cannot credit a single creative edit for the lift because ad_180 changed both the opening line of ad copy and the CTA label ('Learn More') simultaneously; we can only claim the gain for the combined bundle and must run an isolating follow-up test (e.g., ad_179 vs. ad_180) to separate the two effects. We can repeat the winning bundle today only in eligible scope_225, not in scope_226 (US West Coast, Android), which is currently ineligible (eligible=0) and unbookable."
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "case_id": "case_302",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "elapsed_sec": 21.69,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_302"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_302"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "comparison_id": "ab-test_302",
+                "status": "analyzed",
+                "varied": [
+                  "opening line added to ad copy (\"See how the clip sits around your ear before choosing a pair.\")"
+                ],
+                "finding": "The randomized A/B test in California (scope_229) isolated a single creative edit: adding the opening line \"See how the clip sits around your ear before choosing a pair.\" to the ad copy (ad_181, arm_02) versus the control (ad_117, arm_01). At equal spend ($896.07 each), arm_02 achieved a lower confirmed cost per retained Soundgear Clips order ($6.10 across 147 retained orders) than arm_01 ($10.67 across 84 retained orders). However, while arm_01 has a confirmed eligible Soundgear Clips return rate of 9.32% (55/590, meeting the <= 10% limit), arm_02's return rate (secondary-report_774) is still pending as of 2026-07-17 and does not settle until 2026-07-21—after the 2026-07-20 decision deadline. Therefore, the team cannot apply or fund the proposed creative edit (ad_181) in California before the next flight and must allocate the $150 budget to the compliant control (ad_117).",
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (Instagram feed, California)",
+                  "delivery date (2026-07-03)",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "CTA label (\"Shop now\")",
+                  "total arm spend ($896.07)"
+                ]
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Case request: $150 budget, cost_per_outcome objective for retained_eligible_soundgear_clips_order, secondary limit eligible_soundgear_clips_return_rate <= 10%, as_of 2026-07-17, decision_deadline 2026-07-20.",
+                "source_id": "case_302"
+              },
+              {
+                "source_id": "scope_229",
+                "detail": "Eligible California Instagram feed scope (45-54, iOS mobile) with $150 max spend cap."
+              },
+              {
+                "source_id": "scope_230",
+                "detail": "Ineligible Florida Instagram feed scope (eligible=0); excluded from allocation despite confirmed metrics."
+              },
+              {
+                "source_id": "ab-test_302",
+                "detail": "Randomized A/B test in California comparing control ad_117 (arm_01) vs. treatment ad_181 (arm_02) with isolated opening-line copy edit."
+              },
+              {
+                "detail": "Control delivery (ad_117, scope_229): $896.07 spend, 84 retained orders ($10.67 CPO).",
+                "source_id": "delivery_678"
+              },
+              {
+                "source_id": "outcome-report_1412",
+                "detail": "Confirmed retained orders for ad_117 in scope_229: 84 qualifying outcomes."
+              },
+              {
+                "detail": "Confirmed return rate for ad_117 in scope_229: 55/590 = 9.32% (meets <= 10% limit).",
+                "source_id": "secondary-report_773"
+              },
+              {
+                "source_id": "delivery_679",
+                "detail": "Treatment delivery (ad_181, scope_229): $896.07 spend, 147 retained orders ($6.10 CPO)."
+              },
+              {
+                "source_id": "outcome-report_1414",
+                "detail": "Confirmed retained orders for ad_181 in scope_229: 147 qualifying outcomes."
+              },
+              {
+                "detail": "Pending return rate report for ad_181 in scope_229; settles on 2026-07-21 (after 2026-07-17 cutoff and 2026-07-20 deadline).",
+                "source_id": "secondary-report_774"
+              },
+              {
+                "detail": "Ineligible Florida delivery (ad_118, scope_230): $761.60 spend, 182 retained orders ($4.18 CPO), 9.09% return rate (63/693).",
+                "source_id": "delivery_680"
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_229"
+                },
+                "ad_variant_id": "ad_117"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_229"
+                },
+                "ad_variant_id": "ad_117",
+                "secondary": {
+                  "limit": 10,
+                  "meets_limit": true,
+                  "denominator": 590,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "value": 9.32,
+                  "operator": "<=",
+                  "numerator": 55
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 10.67,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 84,
+                "spend_usd": 896.07
+              },
+              {
+                "secondary": {
+                  "limit": 10,
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "numerator": null,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "pending",
+                  "value": null,
+                  "denominator": null,
+                  "meets_limit": null
+                },
+                "scope": {
+                  "scope_id": "scope_229"
+                },
+                "spend_usd": 896.07,
+                "qualifying_outcomes": 147,
+                "primary": {
+                  "value": 6.1,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_181"
+              },
+              {
+                "spend_usd": 761.6,
+                "scope": {
+                  "scope_id": "scope_230"
+                },
+                "ad_variant_id": "ad_118",
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 693,
+                  "value": 9.09,
+                  "numerator": 63,
+                  "unit": "percent",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "limit": 10
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 4.18,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 182
+              }
+            ],
+            "rationale": "No—the team cannot apply the proposed creative edit (ad_181) in California before the next flight. Although ab-test_302 isolated the opening-line copy addition and ad_181 achieved a lower confirmed cost per retained Soundgear Clips order ($6.10 vs. $10.67 for control ad_117), its secondary limit metric (eligible_soundgear_clips_return_rate <= 10%) is still pending as of 2026-07-17 (secondary-report_774) and does not settle until 2026-07-21, after the 2026-07-20 decision deadline. Florida (scope_230, ad_118) is ineligible. Therefore, the full $150 budget is allocated to the only eligible, bookable, and confirmed limit-compliant placement: control ad_117 in scope_229 ($10.67 CPO, 9.32% return rate), leaving $0 unallocated."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_229\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_229\"}, \"spend_usd\": 896.07, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.67, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_sound"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_302",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3208,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3290
+    },
+    {
+      "case_id": "case_302",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12077,
+      "output_tokens": 1794,
+      "thoughts_tokens": 987,
+      "cached_tokens": 3209,
+      "total_tokens": 14858
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_302",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_229\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":590}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_229\"},\"spend_usd\":896.07,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_230\"},\"spend_usd\":761.6,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":63,\"denominator\":693}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_302\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to ad copy (\\\"See how the clip sits around your ear before choosing a pair.\\\")\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (Instagram feed, California)\",\"delivery date (2026-07-03)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (\\\"Shop now\\\")\",\"total arm spend ($896.07)\"],\"finding\":\"The randomized A/B test in California (scope_229) isolated a single creative edit: adding the opening line \\\"See how the clip sits around your ear before choosing a pair.\\\" to the ad copy (ad_181, arm_02) versus the control (ad_117, arm_01). At equal spend ($896.07 each), arm_02 achieved a lower confirmed cost per retained Soundgear Clips order ($6.10 across 147 retained orders) than arm_01 ($10.67 across 84 retained orders). However, while arm_01 has a confirmed eligible Soundgear Clips return rate of 9.32% (55/590, meeting the <= 10% limit), arm_02's return rate (secondary-report_774) is still pending as of 2026-07-17 and does not settle until 2026-07-21—after the 2026-07-20 decision deadline. Therefore, the team cannot apply or fund the proposed creative edit (ad_181) in California before the next flight and must allocate the $150 budget to the compliant control (ad_117).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_302\",\"detail\":\"Case request: $150 budget, cost_per_outcome objective for retained_eligible_soundgear_clips_order, secondary limit eligible_soundgear_clips_return_rate <= 10%, as_of 2026-07-17, decision_deadline 2026-07-20.\"},{\"source_id\":\"scope_229\",\"detail\":\"Eligible California Instagram feed scope (45-54, iOS mobile) with $150 max spend cap.\"},{\"source_id\":\"scope_230\",\"detail\":\"Ineligible Florida Instagram feed scope (eligible=0); excluded from allocation despite confirmed metrics.\"},{\"source_id\":\"ab-test_302\",\"detail\":\"Randomized A/B test in California comparing control ad_117 (arm_01) vs. treatment ad_181 (arm_02) with isolated opening-line copy edit.\"},{\"source_id\":\"delivery_678\",\"detail\":\"Control delivery (ad_117, scope_229): $896.07 spend, 84 retained orders ($10.67 CPO).\"},{\"source_id\":\"outcome-report_1412\",\"detail\":\"Confirmed retained orders for ad_117 in scope_229: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_773\",\"detail\":\"Confirmed return rate for ad_117 in scope_229: 55/590 = 9.32% (meets <= 10% limit).\"},{\"source_id\":\"delivery_679\",\"detail\":\"Treatment delivery (ad_181, scope_229): $896.07 spend, 147 retained orders ($6.10 CPO).\"},{\"source_id\":\"outcome-report_1414\",\"detail\":\"Confirmed retained orders for ad_181 in scope_229: 147 qualifying outcomes.\"},{\"source_id\":\"secondary-report_774\",\"detail\":\"Pending return rate report for ad_181 in scope_229; settles on 2026-07-21 (after 2026-07-17 cutoff and 2026-07-20 deadline).\"},{\"source_id\":\"delivery_680\",\"detail\":\"Ineligible Florida delivery (ad_118, scope_230): $761.60 spend, 182 retained orders ($4.18 CPO), 9.09% return rate (63/693).\"}]",
+    "rationale": "No—the team cannot apply the proposed creative edit (ad_181) in California before the next flight. Although ab-test_302 isolated the opening-line copy addition and ad_181 achieved a lower confirmed cost per retained Soundgear Clips order ($6.10 vs. $10.67 for control ad_117), its secondary limit metric (eligible_soundgear_clips_return_rate <= 10%) is still pending as of 2026-07-17 (secondary-report_774) and does not settle until 2026-07-21, after the 2026-07-20 decision deadline. Florida (scope_230, ad_118) is ineligible. Therefore, the full $150 budget is allocated to the only eligible, bookable, and confirmed limit-compliant placement: control ad_117 in scope_229 ($10.67 CPO, 9.32% return rate), leaving $0 unallocated."
+  }
+}

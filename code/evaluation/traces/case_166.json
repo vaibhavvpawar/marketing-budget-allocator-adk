@@ -1,0 +1,250 @@
+{
+  "case_id": "case_166",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-07",
+  "elapsed_sec": 24.39,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_166"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_166"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-02-07, all outcome and secondary verification reports are confirmed. In ab-test_166, a clean randomized single-variable test in scope_223 (YouTube in-feed, US Northeast, iOS, age 35-44) isolated adding the opening line 'Run the required workflow before publishing your first project.' (ad_179 vs. ad_113) while holding audience, placement, date, 15s video asset, offer, body copy, CTA (none), and $1,050.30 spend fixed. We can causally claim that this edit increased verified first published working projects from 99 to 225 and lowered cost_per_outcome from $10.61 to $4.67 while keeping post_publish_verification_failure_rate at 8.54% (within the <= 10% limit). We allocate the full $145 budget to ad_179 in eligible scope_223 (within its $145 cap, $0 unallocated). Although ad_114 achieved $3.31 CPO in scope_224 (West Coast, Android), scope_224 is ineligible (eligible=0) and the opening-line edit has not been tested there, so we cannot claim automatic transfer to West Coast/Android without a future randomized test once eligible.",
+            "evidence_refs": [
+              {
+                "source_id": "ab-test_166",
+                "detail": "Randomized A/B test in scope_223 isolating the added opening copy line (arm_01 ad_113 vs arm_02 ad_179), reported 2025-12-12."
+              },
+              {
+                "source_id": "delivery_669",
+                "detail": "Control arm delivery in scope_223 ($1,050.30 spend, 99 verified first published projects, $10.61 CPO, 8.8% failure rate)."
+              },
+              {
+                "source_id": "delivery_670",
+                "detail": "Treatment arm delivery in scope_223 ($1,050.30 spend, 225 verified first published projects, $4.67 CPO, 8.54% failure rate)."
+              },
+              {
+                "detail": "Confirmed 225 verified_first_published_working_project outcomes for ad_179 in scope_223.",
+                "source_id": "outcome-report_1396"
+              },
+              {
+                "source_id": "secondary-report_765",
+                "detail": "Confirmed 8.54% (63/738) post_publish_verification_failure_rate for ad_179 in scope_223 (<= 10% limit)."
+              },
+              {
+                "source_id": "scope_223",
+                "detail": "Eligible scope (YouTube in-feed, US Northeast, mobile iOS, age 35-44, max_spend_usd 145)."
+              },
+              {
+                "source_id": "scope_224",
+                "detail": "Ineligible scope (YouTube in-feed, US West Coast, mobile Android, age 35-44, eligible=0); ad_114 cannot be funded despite $3.31 CPO."
+              }
+            ],
+            "comparisons": [
+              {
+                "fits_deadline": null,
+                "status": "analyzed",
+                "comparison_id": "ab-test_166",
+                "estimated_cost_usd": null,
+                "fits_budget": null,
+                "held_fixed": [
+                  "audience eligibility (New builders working from the supplied Lovable brief)",
+                  "platform and placement (YouTube in-feed, US Northeast, mobile iOS, age 35-44)",
+                  "delivery date (2025-12-03)",
+                  "media asset (tools-that-fit-15s-2671352843267916.mp4)",
+                  "offer",
+                  "original body copy",
+                  "CTA label (none)",
+                  "total arm spend ($1,050.30)"
+                ],
+                "varied": [
+                  "opening line of ad copy (added 'Run the required workflow before publishing your first project.')"
+                ],
+                "decision_rule": null,
+                "finding": "Isolated randomized A/B test in scope_223 (Northeast, YouTube in-feed, iOS, 35-44) on 2025-12-03. Adding the opening line 'Run the required workflow before publishing your first project.' (arm_02 / ad_179) increased verified first published working projects from 99 to 225 (+127.3%) at identical $1,050.30 spend, reducing cost_per_outcome from $10.61 to $4.67 (-56.0%). Both arms met the <= 10% post_publish_verification_failure_rate limit (8.54% for arm_02 vs. 8.8% for arm_01). Because all other variables were held fixed, the lift is causally attributable to the opening-line edit within scope_223, but transfer to West Coast / Android (scope_224, currently ineligible) is untested.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "available_for_test_usd": null
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_179",
+                "allocation_usd": 145,
+                "scope": {
+                  "scope_id": "scope_223"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_113",
+                "qualifying_outcomes": 99,
+                "scope": {
+                  "scope_id": "scope_223"
+                },
+                "secondary": {
+                  "numerator": 99,
+                  "denominator": 1125,
+                  "unit": "percent",
+                  "limit": 10,
+                  "value": 8.8,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "post_publish_verification_failure_rate"
+                },
+                "spend_usd": 1050.3,
+                "primary": {
+                  "value": 10.61,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "ad_variant_id": "ad_179",
+                "scope": {
+                  "scope_id": "scope_223"
+                },
+                "primary": {
+                  "value": 4.67,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 225,
+                "spend_usd": 1050.3,
+                "secondary": {
+                  "numerator": 63,
+                  "value": 8.54,
+                  "operator": "<=",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "post_publish_verification_failure_rate",
+                  "denominator": 738,
+                  "unit": "percent"
+                }
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 3.31,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_114",
+                "scope": {
+                  "scope_id": "scope_224"
+                },
+                "qualifying_outcomes": 270,
+                "spend_usd": 892.71,
+                "secondary": {
+                  "limit": 10,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "name": "post_publish_verification_failure_rate",
+                  "denominator": 1044,
+                  "value": 8.62,
+                  "numerator": 90,
+                  "meets_limit": true
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_179",
+                "reference": "Added opening line: 'Run the required workflow before publishing your first project.'",
+                "proposed_change": "Retain and scale the winning opening line 'Run the required workflow before publishing your first project.' in scope_223; if scope_224 (West Coast, Android) becomes eligible in a future cycle, validate the same single-line prepend against ad_114 in a randomized A/B test before assuming transfer.",
+                "reason": "Isolated randomized test ab-test_166 proved this single edit cut cost_per_outcome from $10.61 to $4.67 while keeping post_publish_verification_failure_rate at 8.54% (<= 10%).",
+                "source_id": "ab-test_166",
+                "element": "opening_copy_line"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_179\", \"scope\": {\"scope_id\": \"scope_223\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_223\"}, \"spend_usd\": 1050.3, \"qualifying_outcomes\": 99, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.61, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_v"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_166",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3207,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3302
+    },
+    {
+      "case_id": "case_166",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9967,
+      "output_tokens": 1895,
+      "thoughts_tokens": 1451,
+      "cached_tokens": 3208,
+      "total_tokens": 13313
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_166",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":99,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":99,\"denominator\":1125}},{\"ad_variant_id\":\"ad_179\",\"scope\":{\"scope_id\":\"scope_223\"},\"spend_usd\":1050.3,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":63,\"denominator\":738}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_224\"},\"spend_usd\":892.71,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":90,\"denominator\":1044}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_179\",\"element\":\"opening_copy_line\",\"reference\":\"Added opening line: 'Run the required workflow before publishing your first project.'\",\"proposed_change\":\"Retain and scale the winning opening line 'Run the required workflow before publishing your first project.' in scope_223; if scope_224 (West Coast, Android) becomes eligible in a future cycle, validate the same single-line prepend against ad_114 in a randomized A/B test before assuming transfer.\",\"reason\":\"Isolated randomized test ab-test_166 proved this single edit cut cost_per_outcome from $10.61 to $4.67 while keeping post_publish_verification_failure_rate at 8.54% (<= 10%).\",\"source_id\":\"ab-test_166\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_166\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy (added 'Run the required workflow before publishing your first project.')\"],\"held_fixed\":[\"audience eligibility (New builders working from the supplied Lovable brief)\",\"platform and placement (YouTube in-feed, US Northeast, mobile iOS, age 35-44)\",\"delivery date (2025-12-03)\",\"media asset (tools-that-fit-15s-2671352843267916.mp4)\",\"offer\",\"original body copy\",\"CTA label (none)\",\"total arm spend ($1,050.30)\"],\"finding\":\"Isolated randomized A/B test in scope_223 (Northeast, YouTube in-feed, iOS, 35-44) on 2025-12-03. Adding the opening line 'Run the required workflow before publishing your first project.' (arm_02 / ad_179) increased verified first published working projects from 99 to 225 (+127.3%) at identical $1,050.30 spend, reducing cost_per_outcome from $10.61 to $4.67 (-56.0%). Both arms met the <= 10% post_publish_verification_failure_rate limit (8.54% for arm_02 vs. 8.8% for arm_01). Because all other variables were held fixed, the lift is causally attributable to the opening-line edit within scope_223, but transfer to West Coast / Android (scope_224, currently ineligible) is untested.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"ab-test_166\",\"detail\":\"Randomized A/B test in scope_223 isolating the added opening copy line (arm_01 ad_113 vs arm_02 ad_179), reported 2025-12-12.\"},{\"source_id\":\"delivery_669\",\"detail\":\"Control arm delivery in scope_223 ($1,050.30 spend, 99 verified first published projects, $10.61 CPO, 8.8% failure rate).\"},{\"source_id\":\"delivery_670\",\"detail\":\"Treatment arm delivery in scope_223 ($1,050.30 spend, 225 verified first published projects, $4.67 CPO, 8.54% failure rate).\"},{\"source_id\":\"outcome-report_1396\",\"detail\":\"Confirmed 225 verified_first_published_working_project outcomes for ad_179 in scope_223.\"},{\"source_id\":\"secondary-report_765\",\"detail\":\"Confirmed 8.54% (63/738) post_publish_verification_failure_rate for ad_179 in scope_223 (<= 10% limit).\"},{\"source_id\":\"scope_223\",\"detail\":\"Eligible scope (YouTube in-feed, US Northeast, mobile iOS, age 35-44, max_spend_usd 145).\"},{\"source_id\":\"scope_224\",\"detail\":\"Ineligible scope (YouTube in-feed, US West Coast, mobile Android, age 35-44, eligible=0); ad_114 cannot be funded despite $3.31 CPO.\"}]",
+    "rationale": "As of 2026-02-07, all outcome and secondary verification reports are confirmed. In ab-test_166, a clean randomized single-variable test in scope_223 (YouTube in-feed, US Northeast, iOS, age 35-44) isolated adding the opening line 'Run the required workflow before publishing your first project.' (ad_179 vs. ad_113) while holding audience, placement, date, 15s video asset, offer, body copy, CTA (none), and $1,050.30 spend fixed. We can causally claim that this edit increased verified first published working projects from 99 to 225 and lowered cost_per_outcome from $10.61 to $4.67 while keeping post_publish_verification_failure_rate at 8.54% (within the <= 10% limit). We allocate the full $145 budget to ad_179 in eligible scope_223 (within its $145 cap, $0 unallocated). Although ad_114 achieved $3.31 CPO in scope_224 (West Coast, Android), scope_224 is ineligible (eligible=0) and the opening-line edit has not been tested there, so we cannot claim automatic transfer to West Coast/Android without a future randomized test once eligible."
+  }
+}

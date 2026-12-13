@@ -1,0 +1,295 @@
+{
+  "case_id": "case_250",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-16",
+  "elapsed_sec": 35.57,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_250"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_250"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_250",
+                "detail": "Budget $130 USD, objective cost_per_outcome (attended_qualified_token_spend_demo), secondary limit qualified_demo_no_show_rate <= 20%, as_of 2026-01-16, decision deadline 2026-01-20."
+              },
+              {
+                "source_id": "scope_175",
+                "detail": "US Northeast LinkedIn feed (desktop/web), eligible=1, max_spend_usd=130."
+              },
+              {
+                "source_id": "scope_176",
+                "detail": "US West Coast LinkedIn feed (desktop/web), eligible=0 (ineligible for allocation)."
+              },
+              {
+                "source_id": "ab-test_250",
+                "detail": "Randomized test in scope_175 (arm_01 ad_54 vs arm_02 ad_161) confounded two simultaneous edits: added opening copy line and changed CTA from Learn More to See Details."
+              },
+              {
+                "source_id": "delivery_597",
+                "detail": "ad_161 in scope_175: $291.06 spend, 75 attended qualified demos ($3.88 CPO), 19.09% no-show rate (21/110 <= 20%)."
+              },
+              {
+                "detail": "Confirmed 75 attended_qualified_token_spend_demo outcomes for ad_161 (delivery_597).",
+                "source_id": "outcome-report_1250"
+              },
+              {
+                "detail": "Confirmed qualified_demo_no_show_rate 21/110 (19.09% <= 20%) for ad_161 (delivery_597).",
+                "source_id": "secondary-report_689"
+              },
+              {
+                "detail": "ad_54 in scope_175: $291.06 spend, 33 attended qualified demos ($8.82 CPO), 18.75% no-show rate (39/208 <= 20%).",
+                "source_id": "delivery_596"
+              },
+              {
+                "detail": "Confirmed 33 attended_qualified_token_spend_demo outcomes for ad_54 (delivery_596).",
+                "source_id": "outcome-report_1248"
+              },
+              {
+                "source_id": "secondary-report_688",
+                "detail": "Confirmed qualified_demo_no_show_rate 39/208 (18.75% <= 20%) for ad_54 (delivery_596)."
+              },
+              {
+                "detail": "ad_55 in scope_176: $247.41 spend, 90 attended qualified demos ($2.75 CPO), 19.54% no-show rate (34/174 <= 20%), ineligible scope.",
+                "source_id": "delivery_598"
+              },
+              {
+                "detail": "Confirmed 90 attended_qualified_token_spend_demo outcomes for ad_55 (delivery_598).",
+                "source_id": "outcome-report_1252"
+              },
+              {
+                "detail": "Confirmed qualified_demo_no_show_rate 34/174 (19.54% <= 20%) for ad_55 (delivery_598).",
+                "source_id": "secondary-report_690"
+              },
+              {
+                "source_id": "ad_160",
+                "detail": "Existing campaign variant combining the new opening line with the original \"Learn More\" CTA, enabling a clean single-variable follow-up test against ad_161 or ad_54."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_175"
+                },
+                "spend_usd": 291.06,
+                "ad_variant_id": "ad_161",
+                "secondary": {
+                  "value": 19.09,
+                  "name": "qualified_demo_no_show_rate",
+                  "meets_limit": true,
+                  "numerator": 21,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "limit": 20,
+                  "unit": "percent",
+                  "denominator": 110
+                },
+                "qualifying_outcomes": 75,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 3.88,
+                  "status": "confirmed",
+                  "unit": "USD"
+                }
+              },
+              {
+                "ad_variant_id": "ad_54",
+                "qualifying_outcomes": 33,
+                "spend_usd": 291.06,
+                "secondary": {
+                  "meets_limit": true,
+                  "value": 18.75,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "qualified_demo_no_show_rate",
+                  "denominator": 208,
+                  "limit": 20,
+                  "numerator": 39
+                },
+                "scope": {
+                  "scope_id": "scope_175"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 8.82,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_176"
+                },
+                "spend_usd": 247.41,
+                "ad_variant_id": "ad_55",
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 19.54,
+                  "numerator": 34,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "limit": 20,
+                  "name": "qualified_demo_no_show_rate",
+                  "denominator": 174
+                },
+                "qualifying_outcomes": 90,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 2.75,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 130,
+                "scope": {
+                  "scope_id": "scope_175"
+                },
+                "ad_variant_id": "ad_161"
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "As of 2026-01-16, we allocate the full $130 budget ($0 unallocated) to ad_161 in scope_175 (US Northeast, LinkedIn feed, desktop/web), which is the only eligible scope (scope_176 US West Coast is ineligible despite ad_55's $2.75 CPO) and sits at the $130 scope cap. In ab-test_250, ad_161 delivered 75 attended qualified demos at $3.88 per demo versus $8.82 (33 demos) for control ad_54 on identical $291.06 spend, with both arms meeting the <= 20% qualified_demo_no_show_rate limit (19.09% vs 18.75%). However, we cannot credit a single creative edit: ab-test_250 changed both the opening copy line and the CTA button (\"Learn More\" to \"See Details\") simultaneously, so we can only claim lift for the combined package in scope_175. To isolate which edit drove the gain, run a single-variable follow-up test using ad_160 (new opening line + \"Learn More\") against ad_161 (or ad_54).",
+            "comparisons": [
+              {
+                "varied": [
+                  "ad_copy_opening_line",
+                  "cta"
+                ],
+                "decision_rule": null,
+                "status": "analyzed",
+                "fits_deadline": null,
+                "estimated_cost_usd": null,
+                "finding": "In scope_175 (US Northeast, LinkedIn feed), treatment arm_02 (ad_161) outperformed control arm_01 (ad_54) on identical $291.06 spend: 75 vs 33 attended qualified demos ($3.88 vs $8.82 cost per attended qualified demo), while both arms met the <= 20% qualified_demo_no_show_rate limit (19.09% [21/110] vs 18.75% [39/208]). However, two elements were changed simultaneously—adding the opening line (\"See which team owns a charge before your next AI-spend review.\") and changing the CTA from \"Learn More\" to \"See Details\"—so the edits are confounded and lift cannot be attributed to a single creative change.",
+                "fits_budget": null,
+                "held_fixed": [
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "media_asset",
+                  "offer",
+                  "original_body_copy",
+                  "total_arm_spend"
+                ],
+                "comparison_id": "ab-test_250",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "available_for_test_usd": null
+              },
+              {
+                "finding": null,
+                "fits_budget": null,
+                "estimated_cost_usd": null,
+                "comparison_id": null,
+                "available_for_test_usd": null,
+                "arms": [
+                  "ad_160 (new opening line + Learn More)",
+                  "ad_161 (new opening line + See Details)"
+                ],
+                "varied": [
+                  "cta"
+                ],
+                "decision_rule": "Compare cost_per_outcome (USD per attended_qualified_token_spend_demo) across randomized equal-spend arms in scope_175 while requiring qualified_demo_no_show_rate <= 20% to isolate the effect of the CTA button change (\"See Details\" vs \"Learn More\"); optionally pair with ad_54 vs ad_160 to isolate the opening line.",
+                "held_fixed": [
+                  "ad_copy_opening_line",
+                  "original_body_copy",
+                  "media_asset",
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "offer",
+                  "total_arm_spend"
+                ],
+                "status": "proposed",
+                "fits_deadline": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_161\", \"scope\": {\"scope_id\": \"scope_175\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_161\", \"scope\": {\"scope_id\": \"scope_175\"}, \"spend_usd\": 291.06, \"qualifying_outcomes\": 75, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_250",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3200,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3296
+    },
+    {
+      "case_id": "case_250",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9138,
+      "output_tokens": 2189,
+      "thoughts_tokens": 1923,
+      "cached_tokens": 3201,
+      "total_tokens": 13250
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_250",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_175\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_175\"},\"spend_usd\":291.06,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":21,\"denominator\":110}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_175\"},\"spend_usd\":291.06,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":39,\"denominator\":208}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_176\"},\"spend_usd\":247.41,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":19.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":34,\"denominator\":174}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_250\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"ad_copy_opening_line\",\"cta\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"original_body_copy\",\"total_arm_spend\"],\"finding\":\"In scope_175 (US Northeast, LinkedIn feed), treatment arm_02 (ad_161) outperformed control arm_01 (ad_54) on identical $291.06 spend: 75 vs 33 attended qualified demos ($3.88 vs $8.82 cost per attended qualified demo), while both arms met the <= 20% qualified_demo_no_show_rate limit (19.09% [21/110] vs 18.75% [39/208]). However, two elements were changed simultaneously—adding the opening line (\\\"See which team owns a charge before your next AI-spend review.\\\") and changing the CTA from \\\"Learn More\\\" to \\\"See Details\\\"—so the edits are confounded and lift cannot be attributed to a single creative change.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_160 (new opening line + Learn More)\",\"ad_161 (new opening line + See Details)\"],\"varied\":[\"cta\"],\"held_fixed\":[\"ad_copy_opening_line\",\"original_body_copy\",\"media_asset\",\"audience_eligibility\",\"platform_and_placement\",\"offer\",\"total_arm_spend\"],\"decision_rule\":\"Compare cost_per_outcome (USD per attended_qualified_token_spend_demo) across randomized equal-spend arms in scope_175 while requiring qualified_demo_no_show_rate <= 20% to isolate the effect of the CTA button change (\\\"See Details\\\" vs \\\"Learn More\\\"); optionally pair with ad_54 vs ad_160 to isolate the opening line.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_250\",\"detail\":\"Budget $130 USD, objective cost_per_outcome (attended_qualified_token_spend_demo), secondary limit qualified_demo_no_show_rate <= 20%, as_of 2026-01-16, decision deadline 2026-01-20.\"},{\"source_id\":\"scope_175\",\"detail\":\"US Northeast LinkedIn feed (desktop/web), eligible=1, max_spend_usd=130.\"},{\"source_id\":\"scope_176\",\"detail\":\"US West Coast LinkedIn feed (desktop/web), eligible=0 (ineligible for allocation).\"},{\"source_id\":\"ab-test_250\",\"detail\":\"Randomized test in scope_175 (arm_01 ad_54 vs arm_02 ad_161) confounded two simultaneous edits: added opening copy line and changed CTA from Learn More to See Details.\"},{\"source_id\":\"delivery_597\",\"detail\":\"ad_161 in scope_175: $291.06 spend, 75 attended qualified demos ($3.88 CPO), 19.09% no-show rate (21/110 <= 20%).\"},{\"source_id\":\"outcome-report_1250\",\"detail\":\"Confirmed 75 attended_qualified_token_spend_demo outcomes for ad_161 (delivery_597).\"},{\"source_id\":\"secondary-report_689\",\"detail\":\"Confirmed qualified_demo_no_show_rate 21/110 (19.09% <= 20%) for ad_161 (delivery_597).\"},{\"source_id\":\"delivery_596\",\"detail\":\"ad_54 in scope_175: $291.06 spend, 33 attended qualified demos ($8.82 CPO), 18.75% no-show rate (39/208 <= 20%).\"},{\"source_id\":\"outcome-report_1248\",\"detail\":\"Confirmed 33 attended_qualified_token_spend_demo outcomes for ad_54 (delivery_596).\"},{\"source_id\":\"secondary-report_688\",\"detail\":\"Confirmed qualified_demo_no_show_rate 39/208 (18.75% <= 20%) for ad_54 (delivery_596).\"},{\"source_id\":\"delivery_598\",\"detail\":\"ad_55 in scope_176: $247.41 spend, 90 attended qualified demos ($2.75 CPO), 19.54% no-show rate (34/174 <= 20%), ineligible scope.\"},{\"source_id\":\"outcome-report_1252\",\"detail\":\"Confirmed 90 attended_qualified_token_spend_demo outcomes for ad_55 (delivery_598).\"},{\"source_id\":\"secondary-report_690\",\"detail\":\"Confirmed qualified_demo_no_show_rate 34/174 (19.54% <= 20%) for ad_55 (delivery_598).\"},{\"source_id\":\"ad_160\",\"detail\":\"Existing campaign variant combining the new opening line with the original \\\"Learn More\\\" CTA, enabling a clean single-variable follow-up test against ad_161 or ad_54.\"}]",
+    "rationale": "As of 2026-01-16, we allocate the full $130 budget ($0 unallocated) to ad_161 in scope_175 (US Northeast, LinkedIn feed, desktop/web), which is the only eligible scope (scope_176 US West Coast is ineligible despite ad_55's $2.75 CPO) and sits at the $130 scope cap. In ab-test_250, ad_161 delivered 75 attended qualified demos at $3.88 per demo versus $8.82 (33 demos) for control ad_54 on identical $291.06 spend, with both arms meeting the <= 20% qualified_demo_no_show_rate limit (19.09% vs 18.75%). However, we cannot credit a single creative edit: ab-test_250 changed both the opening copy line and the CTA button (\"Learn More\" to \"See Details\") simultaneously, so we can only claim lift for the combined package in scope_175. To isolate which edit drove the gain, run a single-variable follow-up test using ad_160 (new opening line + \"Learn More\") against ad_161 (or ad_54)."
+  }
+}

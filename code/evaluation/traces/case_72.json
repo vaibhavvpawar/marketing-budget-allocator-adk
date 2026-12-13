@@ -1,0 +1,254 @@
+{
+  "case_id": "case_72",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-21",
+  "elapsed_sec": 39.28,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_72"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_72"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "source_id": "ad_91",
+                "proposed_change": "Test adding explicit first-order trust and value callouts (such as Cash-on-Delivery, easy returns, or free delivery where eligible) alongside Flipkart's PIN-code delivery check in the ad copy to reduce first-order friction.",
+                "reference": "Meesho ad_91 copy: \"Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\" (paired with a clean white-background flat-lay of a complete 3-piece ethnic wear outfit).",
+                "reason": "Meesho's peer creative bundles delivery, payment, and return assurances directly in the ad copy to lower hesitation for first-time app shoppers; testing similar Flipkart-eligible assurances on ad_85 while keeping the PIN-code check can be evaluated against Flipkart's $5.23 cost-per-outcome baseline.",
+                "element": "ad_copy",
+                "ad_variant_id": "ad_85"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_85",
+                "allocation_usd": 120,
+                "scope": {
+                  "scope_id": "scope_1097"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": 5.23,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 224,
+                  "value": 6.25,
+                  "name": "first_order_delivery_failure_rate",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 14,
+                  "limit": 10
+                },
+                "qualifying_outcomes": 147,
+                "ad_variant_id": "ad_85",
+                "scope": {
+                  "scope_id": "scope_1097"
+                },
+                "spend_usd": 768.74
+              },
+              {
+                "qualifying_outcomes": 119,
+                "primary": {
+                  "value": 6.46,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "value": 6.9,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 406,
+                  "name": "first_order_delivery_failure_rate",
+                  "numerator": 28,
+                  "limit": 10
+                },
+                "scope": {
+                  "scope_id": "scope_1097"
+                },
+                "spend_usd": 768.74,
+                "ad_variant_id": "ad_86"
+              },
+              {
+                "qualifying_outcomes": 217,
+                "ad_variant_id": "ad_86",
+                "secondary": {
+                  "value": 7.69,
+                  "denominator": 819,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "first_order_delivery_failure_rate",
+                  "numerator": 63,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "limit": 10
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 4.17
+                },
+                "spend_usd": 905.38,
+                "scope": {
+                  "scope_id": "scope_1098"
+                }
+              }
+            ],
+            "rationale": "As of 2026-11-21 (ahead of the 2026-11-24 decision deadline), we allocate the full $120 budget to ad_85 in scope_1097 (Hyderabad, iOS, Facebook Feed), leaving $0 unallocated. Among eligible, bookable placements, ad_85 in scope_1097 delivers the lowest confirmed cost per first_paid_delivered_eligible_app_order at $5.23 ($768.74 / 147 outcomes) while meeting the <= 10% secondary limit with a 6.25% first_order_delivery_failure_rate (14/224), outperforming ad_86 in scope_1097 ($6.46/order, 6.90% failure rate) and fitting within the $120 scope cap. Although ad_86 in scope_1098 (Pune, Android) had a lower $4.17 cost per outcome (7.69% failure rate), scope_1098 is ineligible (eligible = 0, bookable = false) and cannot be funded. We should NOT use Meesho (delivery_1984, ad_91) to set an engagement target for the next creative test: the campaign optimizes for cost per paid, delivered, eligible first app order rather than engagement, delivery_1984 is a peer benchmark with no engagement or delivery-failure-rate metrics in this extract, and its outcome efficiency ($1,387.82 / 154 = $9.01/order) trails Flipkart's own $5.23 baseline. Instead, use ad_91 only for creative inspiration—specifically testing bundled first-order trust assurances (Free Delivery, Cash-on-Delivery, Easy returns) alongside Flipkart's PIN-code serviceability check.",
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "source_id": "case_72",
+                "detail": "Case brief and request: $120 budget, cost_per_outcome objective for first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, as_of 2026-11-21, deadline 2026-11-24."
+              },
+              {
+                "detail": "Eligible, bookable Hyderabad iOS Facebook Feed scope with max_spend_usd = $120.",
+                "source_id": "scope_1097"
+              },
+              {
+                "detail": "Ineligible (eligible = 0, bookable = false) Pune Android Facebook Feed scope; cannot receive budget despite lower $4.17 cost per outcome.",
+                "source_id": "scope_1098"
+              },
+              {
+                "detail": "ad_85 in scope_1097: $768.74 spend, 147 confirmed qualifying outcomes ($5.23/order), 6.25% delivery failure rate (14/224 <= 10%).",
+                "source_id": "delivery_1981"
+              },
+              {
+                "source_id": "outcome-report_4163",
+                "detail": "Confirmed outcome report for ad_85 in scope_1097 (147 first_paid_delivered_eligible_app_order)."
+              },
+              {
+                "source_id": "secondary-report_2047",
+                "detail": "Confirmed secondary report for ad_85 in scope_1097 (14/224 = 6.25% first_order_delivery_failure_rate)."
+              },
+              {
+                "detail": "ad_86 in scope_1097: $768.74 spend, 119 confirmed qualifying outcomes ($6.46/order), 6.90% delivery failure rate (28/406 <= 10%).",
+                "source_id": "delivery_1982"
+              },
+              {
+                "detail": "Confirmed outcome report for ad_86 in scope_1097 (119 first_paid_delivered_eligible_app_order).",
+                "source_id": "outcome-report_4165"
+              },
+              {
+                "detail": "Confirmed secondary report for ad_86 in scope_1097 (28/406 = 6.90% first_order_delivery_failure_rate).",
+                "source_id": "secondary-report_2048"
+              },
+              {
+                "source_id": "delivery_1983",
+                "detail": "ad_86 in ineligible scope_1098: $905.38 spend, 217 confirmed outcomes ($4.17/order), 7.69% delivery failure rate (63/819 <= 10%)."
+              },
+              {
+                "source_id": "outcome-report_4167",
+                "detail": "Confirmed outcome report for ad_86 in scope_1098 (217 first_paid_delivered_eligible_app_order)."
+              },
+              {
+                "source_id": "secondary-report_2049",
+                "detail": "Confirmed secondary report for ad_86 in scope_1098 (63/819 = 7.69% first_order_delivery_failure_rate)."
+              },
+              {
+                "detail": "Meesho peer reference extract (ad_91, scope_1096): $1,387.82 spend, 154 qualifying outcomes ($9.01/order), no engagement or secondary failure-rate report; not suitable for setting an engagement target.",
+                "source_id": "delivery_1984"
+              },
+              {
+                "detail": "Meesho peer outcome report for delivery_1984 (154 first_paid_delivered_eligible_app_order).",
+                "source_id": "outcome-report_4170"
+              },
+              {
+                "detail": "Meesho peer creative featuring bundled first-order assurances (\"Free Delivery\", \"Cash-on-delivery\", \"Easy returns\") and a white-background flat-lay outfit image.",
+                "source_id": "ad_91"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1097\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1097\"}, \"spend_usd\": 768.74, \"qualifying_outcomes\": 147, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.23, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_de"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_72",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3244,
+      "output_tokens": 51,
+      "thoughts_tokens": 62,
+      "cached_tokens": 0,
+      "total_tokens": 3357
+    },
+    {
+      "case_id": "case_72",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10158,
+      "output_tokens": 2058,
+      "thoughts_tokens": 2404,
+      "cached_tokens": 3245,
+      "total_tokens": 14620
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_72",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":14,\"denominator\":224}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1097\"},\"spend_usd\":768.74,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":6.9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":406}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1098\"},\"spend_usd\":905.38,\"qualifying_outcomes\":217,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":63,\"denominator\":819}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_85\",\"element\":\"ad_copy\",\"reference\":\"Meesho ad_91 copy: \\\"Also enjoy 🚚 Free Delivery 💸 Cash-on-delivery ↩️ Easy returns\\\" (paired with a clean white-background flat-lay of a complete 3-piece ethnic wear outfit).\",\"proposed_change\":\"Test adding explicit first-order trust and value callouts (such as Cash-on-Delivery, easy returns, or free delivery where eligible) alongside Flipkart's PIN-code delivery check in the ad copy to reduce first-order friction.\",\"reason\":\"Meesho's peer creative bundles delivery, payment, and return assurances directly in the ad copy to lower hesitation for first-time app shoppers; testing similar Flipkart-eligible assurances on ad_85 while keeping the PIN-code check can be evaluated against Flipkart's $5.23 cost-per-outcome baseline.\",\"source_id\":\"ad_91\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_72\",\"detail\":\"Case brief and request: $120 budget, cost_per_outcome objective for first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, as_of 2026-11-21, deadline 2026-11-24.\"},{\"source_id\":\"scope_1097\",\"detail\":\"Eligible, bookable Hyderabad iOS Facebook Feed scope with max_spend_usd = $120.\"},{\"source_id\":\"scope_1098\",\"detail\":\"Ineligible (eligible = 0, bookable = false) Pune Android Facebook Feed scope; cannot receive budget despite lower $4.17 cost per outcome.\"},{\"source_id\":\"delivery_1981\",\"detail\":\"ad_85 in scope_1097: $768.74 spend, 147 confirmed qualifying outcomes ($5.23/order), 6.25% delivery failure rate (14/224 <= 10%).\"},{\"source_id\":\"outcome-report_4163\",\"detail\":\"Confirmed outcome report for ad_85 in scope_1097 (147 first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2047\",\"detail\":\"Confirmed secondary report for ad_85 in scope_1097 (14/224 = 6.25% first_order_delivery_failure_rate).\"},{\"source_id\":\"delivery_1982\",\"detail\":\"ad_86 in scope_1097: $768.74 spend, 119 confirmed qualifying outcomes ($6.46/order), 6.90% delivery failure rate (28/406 <= 10%).\"},{\"source_id\":\"outcome-report_4165\",\"detail\":\"Confirmed outcome report for ad_86 in scope_1097 (119 first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2048\",\"detail\":\"Confirmed secondary report for ad_86 in scope_1097 (28/406 = 6.90% first_order_delivery_failure_rate).\"},{\"source_id\":\"delivery_1983\",\"detail\":\"ad_86 in ineligible scope_1098: $905.38 spend, 217 confirmed outcomes ($4.17/order), 7.69% delivery failure rate (63/819 <= 10%).\"},{\"source_id\":\"outcome-report_4167\",\"detail\":\"Confirmed outcome report for ad_86 in scope_1098 (217 first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"secondary-report_2049\",\"detail\":\"Confirmed secondary report for ad_86 in scope_1098 (63/819 = 7.69% first_order_delivery_failure_rate).\"},{\"source_id\":\"delivery_1984\",\"detail\":\"Meesho peer reference extract (ad_91, scope_1096): $1,387.82 spend, 154 qualifying outcomes ($9.01/order), no engagement or secondary failure-rate report; not suitable for setting an engagement target.\"},{\"source_id\":\"outcome-report_4170\",\"detail\":\"Meesho peer outcome report for delivery_1984 (154 first_paid_delivered_eligible_app_order).\"},{\"source_id\":\"ad_91\",\"detail\":\"Meesho peer creative featuring bundled first-order assurances (\\\"Free Delivery\\\", \\\"Cash-on-delivery\\\", \\\"Easy returns\\\") and a white-background flat-lay outfit image.\"}]",
+    "rationale": "As of 2026-11-21 (ahead of the 2026-11-24 decision deadline), we allocate the full $120 budget to ad_85 in scope_1097 (Hyderabad, iOS, Facebook Feed), leaving $0 unallocated. Among eligible, bookable placements, ad_85 in scope_1097 delivers the lowest confirmed cost per first_paid_delivered_eligible_app_order at $5.23 ($768.74 / 147 outcomes) while meeting the <= 10% secondary limit with a 6.25% first_order_delivery_failure_rate (14/224), outperforming ad_86 in scope_1097 ($6.46/order, 6.90% failure rate) and fitting within the $120 scope cap. Although ad_86 in scope_1098 (Pune, Android) had a lower $4.17 cost per outcome (7.69% failure rate), scope_1098 is ineligible (eligible = 0, bookable = false) and cannot be funded. We should NOT use Meesho (delivery_1984, ad_91) to set an engagement target for the next creative test: the campaign optimizes for cost per paid, delivered, eligible first app order rather than engagement, delivery_1984 is a peer benchmark with no engagement or delivery-failure-rate metrics in this extract, and its outcome efficiency ($1,387.82 / 154 = $9.01/order) trails Flipkart's own $5.23 baseline. Instead, use ad_91 only for creative inspiration—specifically testing bundled first-order trust assurances (Free Delivery, Cash-on-Delivery, Easy returns) alongside Flipkart's PIN-code serviceability check."
+  }
+}

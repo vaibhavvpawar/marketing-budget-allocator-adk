@@ -1,0 +1,257 @@
+{
+  "case_id": "case_337",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-21",
+  "elapsed_sec": 27.33,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_337"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_337"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed",
+                "varied": [
+                  "opening line of ad copy"
+                ],
+                "finding": "Randomized A/B test on LinkedIn feed in the United States (scope_144, 2026-01-12) cleanly isolated a single creative edit—prepending the opening line \"Find out who owns each API before your next platform review.\" (arm_02, ad_149) to the control copy (arm_01, ad_24)—with audience, placement, dates, media asset, offer, body copy, CTA (\"Download\"), and spend ($525.42/arm) held fixed. Arm B (ad_149) more than doubled unique confirmed intended guide downloads (156 vs. 72), cutting cost per outcome from $7.30 to $3.37, while both arms met the <= 8% failed guide delivery rate limit (7.26% [45/620] vs. 7.45% [35/470]). We can causally claim this opening-line edit drove the improvement in scope_144 and repeat it there; it cannot be assumed to generalize to Canada (scope_145, Android, en-CA, FinServ guide) without a separate test, and scope_145 is currently ineligible for booking.",
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement",
+                  "delivery dates",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "CTA label",
+                  "total arm spend"
+                ],
+                "comparison_id": "ab-test_337"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: USD 140 budget, cost_per_outcome objective on unique_confirmed_intended_guide_download, secondary limit failed_guide_delivery_rate <= 8%, as_of 2026-02-21.",
+                "source_id": "case_337"
+              },
+              {
+                "source_id": "scope_144",
+                "detail": "Eligible US LinkedIn feed scope (mobile iOS, 25-34, en-US, platform engineering leads) with max_spend_usd = 140."
+              },
+              {
+                "detail": "Ineligible Canada LinkedIn feed scope (mobile Android, 25-34, en-CA); cannot receive budget allocation.",
+                "source_id": "scope_145"
+              },
+              {
+                "source_id": "ab-test_337",
+                "detail": "Randomized A/B test in scope_144 (2026-01-12, reported 2026-01-21) isolating the added opening line in ad_149 (arm_02) vs. ad_24 (arm_01)."
+              },
+              {
+                "source_id": "outcome-report_1156",
+                "detail": "ad_149 delivery in scope_144: $525.42 spend, 156 confirmed unique intended guide downloads ($3.37 CPO)."
+              },
+              {
+                "source_id": "secondary-report_640",
+                "detail": "ad_149 secondary metric in scope_144: 45/620 failed guide deliveries (7.26% <= 8%)."
+              },
+              {
+                "source_id": "outcome-report_1154",
+                "detail": "ad_24 delivery in scope_144: $525.42 spend, 72 confirmed unique intended guide downloads ($7.30 CPO)."
+              },
+              {
+                "source_id": "secondary-report_639",
+                "detail": "ad_24 secondary metric in scope_144: 35/470 failed guide deliveries (7.45% <= 8%)."
+              },
+              {
+                "source_id": "outcome-report_1158",
+                "detail": "ad_25 delivery in ineligible scope_145: $446.58 spend, 186 confirmed unique intended guide downloads ($2.40 CPO)."
+              },
+              {
+                "detail": "ad_25 secondary metric in ineligible scope_145: 42/576 failed guide deliveries (7.29% <= 8%).",
+                "source_id": "secondary-report_641"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_144"
+                },
+                "secondary": {
+                  "value": 7.26,
+                  "unit": "percent",
+                  "name": "failed_guide_delivery_rate",
+                  "limit": 8,
+                  "numerator": 45,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "denominator": 620,
+                  "operator": "<="
+                },
+                "spend_usd": 525.42,
+                "ad_variant_id": "ad_149",
+                "qualifying_outcomes": 156,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 3.37,
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "ad_variant_id": "ad_24",
+                "scope": {
+                  "scope_id": "scope_144"
+                },
+                "secondary": {
+                  "denominator": 470,
+                  "meets_limit": true,
+                  "value": 7.45,
+                  "numerator": 35,
+                  "status": "confirmed",
+                  "limit": 8,
+                  "name": "failed_guide_delivery_rate",
+                  "operator": "<=",
+                  "unit": "percent"
+                },
+                "primary": {
+                  "value": 7.3,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 72,
+                "spend_usd": 525.42
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_145"
+                },
+                "qualifying_outcomes": 186,
+                "secondary": {
+                  "denominator": 576,
+                  "numerator": 42,
+                  "meets_limit": true,
+                  "limit": 8,
+                  "unit": "percent",
+                  "name": "failed_guide_delivery_rate",
+                  "value": 7.29,
+                  "status": "confirmed",
+                  "operator": "<="
+                },
+                "ad_variant_id": "ad_25",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 2.4
+                },
+                "spend_usd": 446.58
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "reference": "\"Find out who owns each API before your next platform review.\"",
+                "ad_variant_id": "ad_149",
+                "reason": "Isolated randomized test ab-test_337 proved this single edit increased unique confirmed intended guide downloads from 72 to 156 and lowered cost per outcome from $7.30 to $3.37 while keeping failed guide delivery rate at 7.26% (<= 8%).",
+                "source_id": "ab-test_337",
+                "proposed_change": "Retain and repeat the winning opening line (\"Find out who owns each API before your next platform review.\") ahead of the existing body copy in scope_144 (US LinkedIn feed, mobile iOS, ages 25-34).",
+                "element": "ad_copy_opening_line"
+              }
+            ],
+            "rationale": "As of 2026-02-21, all outcome and secondary reports are confirmed. Randomized test ab-test_337 in eligible scope_144 (US LinkedIn feed, mobile iOS, 25-34) cleanly isolated a single creative edit—adding the opening line \"Find out who owns each API before your next platform review.\" in ad_149—which reduced cost per unique confirmed intended guide download from $7.30 (ad_24, 72 downloads) to $3.37 (ad_149, 156 downloads) on $525.42 spend per arm, while keeping failed_guide_delivery_rate at 7.26% (45/620), within the <= 8% limit. We can causally credit this edit for the lift in scope_144 and repeat it there by allocating the full USD 140 budget (matching scope_144's $140 cap) to ad_149 in scope_144, leaving $0 unallocated. Although ad_25 in scope_145 (Canada) achieved $2.40 CPO and 7.29% failed delivery rate, scope_145 is ineligible for booking and differs in country, OS, and guide edition, so it receives $0 and the US test finding should not be assumed to generalize there without testing.",
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_144"
+                },
+                "allocation_usd": 140,
+                "ad_variant_id": "ad_149"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_149\", \"scope\": {\"scope_id\": \"scope_144\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_149\", \"scope\": {\"scope_id\": \"scope_144\"}, \"spend_usd\": 525.42, \"qualifying_outcomes\": 156, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.37, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_d"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_337",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3204,
+      "output_tokens": 53,
+      "thoughts_tokens": 66,
+      "cached_tokens": 0,
+      "total_tokens": 3323
+    },
+    {
+      "case_id": "case_337",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7166,
+      "output_tokens": 1952,
+      "thoughts_tokens": 1807,
+      "cached_tokens": 3205,
+      "total_tokens": 10925
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_337",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_149\",\"scope\":{\"scope_id\":\"scope_144\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_149\",\"scope\":{\"scope_id\":\"scope_144\"},\"spend_usd\":525.42,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":45,\"denominator\":620}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_144\"},\"spend_usd\":525.42,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":35,\"denominator\":470}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_145\"},\"spend_usd\":446.58,\"qualifying_outcomes\":186,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":576}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_149\",\"element\":\"ad_copy_opening_line\",\"reference\":\"\\\"Find out who owns each API before your next platform review.\\\"\",\"proposed_change\":\"Retain and repeat the winning opening line (\\\"Find out who owns each API before your next platform review.\\\") ahead of the existing body copy in scope_144 (US LinkedIn feed, mobile iOS, ages 25-34).\",\"reason\":\"Isolated randomized test ab-test_337 proved this single edit increased unique confirmed intended guide downloads from 72 to 156 and lowered cost per outcome from $7.30 to $3.37 while keeping failed guide delivery rate at 7.26% (<= 8%).\",\"source_id\":\"ab-test_337\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_337\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Randomized A/B test on LinkedIn feed in the United States (scope_144, 2026-01-12) cleanly isolated a single creative edit—prepending the opening line \\\"Find out who owns each API before your next platform review.\\\" (arm_02, ad_149) to the control copy (arm_01, ad_24)—with audience, placement, dates, media asset, offer, body copy, CTA (\\\"Download\\\"), and spend ($525.42/arm) held fixed. Arm B (ad_149) more than doubled unique confirmed intended guide downloads (156 vs. 72), cutting cost per outcome from $7.30 to $3.37, while both arms met the <= 8% failed guide delivery rate limit (7.26% [45/620] vs. 7.45% [35/470]). We can causally claim this opening-line edit drove the improvement in scope_144 and repeat it there; it cannot be assumed to generalize to Canada (scope_145, Android, en-CA, FinServ guide) without a separate test, and scope_145 is currently ineligible for booking.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_337\",\"detail\":\"Campaign request: USD 140 budget, cost_per_outcome objective on unique_confirmed_intended_guide_download, secondary limit failed_guide_delivery_rate <= 8%, as_of 2026-02-21.\"},{\"source_id\":\"scope_144\",\"detail\":\"Eligible US LinkedIn feed scope (mobile iOS, 25-34, en-US, platform engineering leads) with max_spend_usd = 140.\"},{\"source_id\":\"scope_145\",\"detail\":\"Ineligible Canada LinkedIn feed scope (mobile Android, 25-34, en-CA); cannot receive budget allocation.\"},{\"source_id\":\"ab-test_337\",\"detail\":\"Randomized A/B test in scope_144 (2026-01-12, reported 2026-01-21) isolating the added opening line in ad_149 (arm_02) vs. ad_24 (arm_01).\"},{\"source_id\":\"outcome-report_1156\",\"detail\":\"ad_149 delivery in scope_144: $525.42 spend, 156 confirmed unique intended guide downloads ($3.37 CPO).\"},{\"source_id\":\"secondary-report_640\",\"detail\":\"ad_149 secondary metric in scope_144: 45/620 failed guide deliveries (7.26% <= 8%).\"},{\"source_id\":\"outcome-report_1154\",\"detail\":\"ad_24 delivery in scope_144: $525.42 spend, 72 confirmed unique intended guide downloads ($7.30 CPO).\"},{\"source_id\":\"secondary-report_639\",\"detail\":\"ad_24 secondary metric in scope_144: 35/470 failed guide deliveries (7.45% <= 8%).\"},{\"source_id\":\"outcome-report_1158\",\"detail\":\"ad_25 delivery in ineligible scope_145: $446.58 spend, 186 confirmed unique intended guide downloads ($2.40 CPO).\"},{\"source_id\":\"secondary-report_641\",\"detail\":\"ad_25 secondary metric in ineligible scope_145: 42/576 failed guide deliveries (7.29% <= 8%).\"}]",
+    "rationale": "As of 2026-02-21, all outcome and secondary reports are confirmed. Randomized test ab-test_337 in eligible scope_144 (US LinkedIn feed, mobile iOS, 25-34) cleanly isolated a single creative edit—adding the opening line \"Find out who owns each API before your next platform review.\" in ad_149—which reduced cost per unique confirmed intended guide download from $7.30 (ad_24, 72 downloads) to $3.37 (ad_149, 156 downloads) on $525.42 spend per arm, while keeping failed_guide_delivery_rate at 7.26% (45/620), within the <= 8% limit. We can causally credit this edit for the lift in scope_144 and repeat it there by allocating the full USD 140 budget (matching scope_144's $140 cap) to ad_149 in scope_144, leaving $0 unallocated. Although ad_25 in scope_145 (Canada) achieved $2.40 CPO and 7.29% failed delivery rate, scope_145 is ineligible for booking and differs in country, OS, and guide edition, so it receives $0 and the US test finding should not be assumed to generalize there without testing."
+  }
+}

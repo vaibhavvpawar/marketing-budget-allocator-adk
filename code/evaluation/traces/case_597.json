@@ -1,0 +1,196 @@
+{
+  "case_id": "case_597",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "elapsed_sec": 18.86,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_597"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_597"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_11",
+                "allocation_usd": 62,
+                "scope": {
+                  "scope_id": "scope_642"
+                }
+              }
+            ],
+            "rationale": "Commit $62 of the $125 budget to ad_11 in scope_642 and hold $63 unallocated. As of the 2026-12-16 cutoff, ad_11 is the only bookable placement with confirmed primary outcomes: it delivered 12 net_fulfilled_featured_apple_unit on $87.76 spend (meeting the >= 10 confirmed outcomes requirement) with a confirmed late_gift_fulfillment_rate of 3.54% (4/113), within the <= 6% secondary limit. Its allocation is capped at $62 by ad-limit_125. Although ad_09 in scope_642 meets the secondary limit at 2.96% (4/135), its net_fulfilled_featured_apple_unit report (outcome-report_2720) is pending as of 2026-12-16 and does not settle until 2026-12-20 (after the 2026-12-19 decision deadline), so it cannot be funded today. Leaving $63 unallocated reconciles the full $125 budget ($62 + $63 = $125).",
+            "unallocated_budget_usd": 63,
+            "evidence_refs": [
+              {
+                "source_id": "case_597",
+                "detail": "Campaign case_597 request: $125 budget, objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit), minimum 10 confirmed outcomes, secondary limit late_gift_fulfillment_rate <= 6%, as_of 2026-12-16, decision deadline 2026-12-19."
+              },
+              {
+                "detail": "Eligible Instagram feed mobile iOS scope in Twin Cities for Target Circle members with $125 scope cap.",
+                "source_id": "scope_642"
+              },
+              {
+                "source_id": "delivery_1294",
+                "detail": "Delivery for ad_11 in scope_642: $87.76 spend, 7,336 impressions, 304 clicks."
+              },
+              {
+                "source_id": "outcome-report_2719",
+                "detail": "Confirmed primary outcome for ad_11 in scope_642: 12 net_fulfilled_featured_apple_unit (meets >= 10 threshold)."
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_11 in scope_642: late_gift_fulfillment_rate 3.54% (4/113), within <= 6% limit.",
+                "source_id": "secondary-report_1363"
+              },
+              {
+                "detail": "Approved spend cap of $62 for ad_11 in scope_642 effective 2026-12-15.",
+                "source_id": "ad-limit_125"
+              },
+              {
+                "source_id": "delivery_1293",
+                "detail": "Delivery for ad_09 in scope_642: $87.76 spend, 8,019 impressions, 314 clicks."
+              },
+              {
+                "detail": "Primary outcome for ad_09 in scope_642 is pending as of 2026-12-16 and settles on 2026-12-20 (after the 2026-12-19 decision deadline).",
+                "source_id": "outcome-report_2720"
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_09 in scope_642: late_gift_fulfillment_rate 2.96% (4/135), within <= 6% limit.",
+                "source_id": "secondary-report_1362"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 12,
+                "secondary": {
+                  "numerator": 4,
+                  "status": "confirmed",
+                  "name": "late_gift_fulfillment_rate",
+                  "denominator": 113,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "limit": 6,
+                  "value": 3.54,
+                  "unit": "percent"
+                },
+                "spend_usd": 87.76,
+                "scope": {
+                  "scope_id": "scope_642"
+                },
+                "ad_variant_id": "ad_11",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "value": 12,
+                  "unit": "count"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_642"
+                },
+                "qualifying_outcomes": null,
+                "ad_variant_id": "ad_09",
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "status": "pending",
+                  "unit": "count",
+                  "value": null
+                },
+                "spend_usd": 87.76,
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 4,
+                  "limit": 6,
+                  "value": 2.96,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "name": "late_gift_fulfillment_rate",
+                  "denominator": 135,
+                  "operator": "<="
+                }
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_642\"}, \"allocation_usd\": 62}], \"unallocated_budget_usd\": 63, \"decision_metrics\": [{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_642\"}, \"spend_usd\": 87.76, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 12, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fu"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_597",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3221,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3320
+    },
+    {
+      "case_id": "case_597",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8271,
+      "output_tokens": 1183,
+      "thoughts_tokens": 820,
+      "cached_tokens": 3222,
+      "total_tokens": 10274
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_597",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_642\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_642\"},\"spend_usd\":87.76,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":12,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":4,\"denominator\":113}},{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_642\"},\"spend_usd\":87.76,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":null,\"unit\":\"count\",\"status\":\"pending\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":4,\"denominator\":135}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_597\",\"detail\":\"Campaign case_597 request: $125 budget, objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit), minimum 10 confirmed outcomes, secondary limit late_gift_fulfillment_rate <= 6%, as_of 2026-12-16, decision deadline 2026-12-19.\"},{\"source_id\":\"scope_642\",\"detail\":\"Eligible Instagram feed mobile iOS scope in Twin Cities for Target Circle members with $125 scope cap.\"},{\"source_id\":\"delivery_1294\",\"detail\":\"Delivery for ad_11 in scope_642: $87.76 spend, 7,336 impressions, 304 clicks.\"},{\"source_id\":\"outcome-report_2719\",\"detail\":\"Confirmed primary outcome for ad_11 in scope_642: 12 net_fulfilled_featured_apple_unit (meets >= 10 threshold).\"},{\"source_id\":\"secondary-report_1363\",\"detail\":\"Confirmed secondary metric for ad_11 in scope_642: late_gift_fulfillment_rate 3.54% (4/113), within <= 6% limit.\"},{\"source_id\":\"ad-limit_125\",\"detail\":\"Approved spend cap of $62 for ad_11 in scope_642 effective 2026-12-15.\"},{\"source_id\":\"delivery_1293\",\"detail\":\"Delivery for ad_09 in scope_642: $87.76 spend, 8,019 impressions, 314 clicks.\"},{\"source_id\":\"outcome-report_2720\",\"detail\":\"Primary outcome for ad_09 in scope_642 is pending as of 2026-12-16 and settles on 2026-12-20 (after the 2026-12-19 decision deadline).\"},{\"source_id\":\"secondary-report_1362\",\"detail\":\"Confirmed secondary metric for ad_09 in scope_642: late_gift_fulfillment_rate 2.96% (4/135), within <= 6% limit.\"}]",
+    "rationale": "Commit $62 of the $125 budget to ad_11 in scope_642 and hold $63 unallocated. As of the 2026-12-16 cutoff, ad_11 is the only bookable placement with confirmed primary outcomes: it delivered 12 net_fulfilled_featured_apple_unit on $87.76 spend (meeting the >= 10 confirmed outcomes requirement) with a confirmed late_gift_fulfillment_rate of 3.54% (4/113), within the <= 6% secondary limit. Its allocation is capped at $62 by ad-limit_125. Although ad_09 in scope_642 meets the secondary limit at 2.96% (4/135), its net_fulfilled_featured_apple_unit report (outcome-report_2720) is pending as of 2026-12-16 and does not settle until 2026-12-20 (after the 2026-12-19 decision deadline), so it cannot be funded today. Leaving $63 unallocated reconciles the full $125 budget ($62 + $63 = $125)."
+  }
+}

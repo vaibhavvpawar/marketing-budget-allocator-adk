@@ -1,0 +1,196 @@
+{
+  "case_id": "case_253",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "elapsed_sec": 18.24,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_253"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_253"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 145,
+                "scope": {
+                  "scope_id": "scope_453"
+                },
+                "ad_variant_id": "ad_67"
+              }
+            ],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $145 budget, cost_per_outcome objective for fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, minimum 11 confirmed outcomes, as_of 2026-12-16, deadline 2026-12-19.",
+                "source_id": "case_253"
+              },
+              {
+                "source_id": "scope_453",
+                "detail": "Eligible Greater London Facebook Stories scope (35-44, iOS mobile) with max_spend_usd = $145."
+              },
+              {
+                "source_id": "delivery_1003",
+                "detail": "ad_67 delivery in scope_453 with $104.45 spend, 12,991 impressions, 343 clicks."
+              },
+              {
+                "source_id": "outcome-report_2066",
+                "detail": "22 confirmed fulfilled_featured_multipack_order outcomes for ad_67 ($4.75 cost per outcome)."
+              },
+              {
+                "detail": "ad_67 stock_related_cancellation_rate of 6.25% (6/96), meeting the <= 8% limit.",
+                "source_id": "secondary-report_1072"
+              },
+              {
+                "detail": "ad_68 delivery in scope_453 with $104.45 spend, 9,429 impressions, 215 clicks.",
+                "source_id": "delivery_1004"
+              },
+              {
+                "detail": "13 confirmed fulfilled_featured_multipack_order outcomes for ad_68 ($8.03 cost per outcome).",
+                "source_id": "outcome-report_2064"
+              },
+              {
+                "source_id": "secondary-report_1073",
+                "detail": "ad_68 stock_related_cancellation_rate of 5.41% (4/74), meeting the <= 8% limit."
+              },
+              {
+                "source_id": "ad-limit_96",
+                "detail": "Approved spend ceiling of $72 for ad_68 in scope_453 effective 2026-12-15."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_453"
+                },
+                "qualifying_outcomes": 22,
+                "secondary": {
+                  "numerator": 6,
+                  "name": "stock_related_cancellation_rate",
+                  "unit": "percent",
+                  "limit": 8,
+                  "denominator": 96,
+                  "value": 6.25,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.75
+                },
+                "spend_usd": 104.45,
+                "ad_variant_id": "ad_67"
+              },
+              {
+                "primary": {
+                  "value": 8.03,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 5.41,
+                  "limit": 8,
+                  "meets_limit": true,
+                  "numerator": 4,
+                  "denominator": 74,
+                  "operator": "<=",
+                  "name": "stock_related_cancellation_rate",
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_68",
+                "scope": {
+                  "scope_id": "scope_453"
+                },
+                "spend_usd": 104.45,
+                "qualifying_outcomes": 13
+              }
+            ],
+            "rationale": "Yes, we can commit the full $145 today (as_of 2026-12-16, ahead of the 2026-12-19 decision deadline) to ad_67 in scope_453. Both ad_67 and ad_68 are eligible, bookable, exceed the 11-outcome minimum, and satisfy the stock_related_cancellation_rate <= 8% limit based on confirmed data as of the cutoff. However, ad_67 delivers a substantially lower cost per fulfilled featured multipack order ($4.75 across 22 confirmed outcomes; 6.25% cancellation rate) than ad_68 ($8.03 across 13 confirmed outcomes; 5.41% cancellation rate, also capped at $72 by ad-limit_96). Because ad_67 has an effective spend cap of $145 in scope_453, allocating the entire $145 to ad_67 maximizes expected fulfilled multipack orders with $0 unallocated.",
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_453\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_453\"}, \"spend_usd\": 104.45, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.75, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_can"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_253",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3214,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3296
+    },
+    {
+      "case_id": "case_253",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7988,
+      "output_tokens": 1074,
+      "thoughts_tokens": 712,
+      "cached_tokens": 3215,
+      "total_tokens": 9774
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_253",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_453\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_453\"},\"spend_usd\":104.45,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":96}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_453\"},\"spend_usd\":104.45,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":4,\"denominator\":74}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_253\",\"detail\":\"Case brief and request: $145 budget, cost_per_outcome objective for fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, minimum 11 confirmed outcomes, as_of 2026-12-16, deadline 2026-12-19.\"},{\"source_id\":\"scope_453\",\"detail\":\"Eligible Greater London Facebook Stories scope (35-44, iOS mobile) with max_spend_usd = $145.\"},{\"source_id\":\"delivery_1003\",\"detail\":\"ad_67 delivery in scope_453 with $104.45 spend, 12,991 impressions, 343 clicks.\"},{\"source_id\":\"outcome-report_2066\",\"detail\":\"22 confirmed fulfilled_featured_multipack_order outcomes for ad_67 ($4.75 cost per outcome).\"},{\"source_id\":\"secondary-report_1072\",\"detail\":\"ad_67 stock_related_cancellation_rate of 6.25% (6/96), meeting the <= 8% limit.\"},{\"source_id\":\"delivery_1004\",\"detail\":\"ad_68 delivery in scope_453 with $104.45 spend, 9,429 impressions, 215 clicks.\"},{\"source_id\":\"outcome-report_2064\",\"detail\":\"13 confirmed fulfilled_featured_multipack_order outcomes for ad_68 ($8.03 cost per outcome).\"},{\"source_id\":\"secondary-report_1073\",\"detail\":\"ad_68 stock_related_cancellation_rate of 5.41% (4/74), meeting the <= 8% limit.\"},{\"source_id\":\"ad-limit_96\",\"detail\":\"Approved spend ceiling of $72 for ad_68 in scope_453 effective 2026-12-15.\"}]",
+    "rationale": "Yes, we can commit the full $145 today (as_of 2026-12-16, ahead of the 2026-12-19 decision deadline) to ad_67 in scope_453. Both ad_67 and ad_68 are eligible, bookable, exceed the 11-outcome minimum, and satisfy the stock_related_cancellation_rate <= 8% limit based on confirmed data as of the cutoff. However, ad_67 delivers a substantially lower cost per fulfilled featured multipack order ($4.75 across 22 confirmed outcomes; 6.25% cancellation rate) than ad_68 ($8.03 across 13 confirmed outcomes; 5.41% cancellation rate, also capped at $72 by ad-limit_96). Because ad_67 has an effective spend cap of $145 in scope_453, allocating the entire $145 to ad_67 maximizes expected fulfilled multipack orders with $0 unallocated."
+  }
+}

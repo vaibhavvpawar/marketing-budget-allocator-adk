@@ -1,0 +1,233 @@
+{
+  "case_id": "case_141",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "elapsed_sec": 27.23,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_141"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_141"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "rationale": "As of the 2026-07-26 reporting cutoff (ahead of the 2026-07-28 decision deadline), ad_101 in scope_387 (Los Angeles, Facebook Feed, tablet/iPadOS) is the only eligible placement that satisfies the paid pickup cancellation rate cap of <= 8%. It achieved a confirmed cost per fulfilled paid featured-drink order of $5.62 (160 qualifying orders on $898.70 spend) with a 6% cancellation rate (45/750). Although ad_102 in scope_387 had a lower cost per outcome ($4.28 on 210 orders), its 9% cancellation rate (45/500) breaches the 8% cap. ad_102 in scope_388 (Orange County) met the 8% cap at 7% (56/800) with a $4.16 CPO, but scope_388 is ineligible (eligible=0). Therefore, the full $135 budget is allocated to ad_101 in scope_387 (matching its $135 scope cap), leaving $0 unallocated.",
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_387"
+                },
+                "ad_variant_id": "ad_101",
+                "allocation_usd": 135
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_101",
+                "primary": {
+                  "value": 5.62,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_387"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "denominator": 750,
+                  "status": "confirmed",
+                  "value": 6,
+                  "limit": 8,
+                  "unit": "percent",
+                  "name": "paid_pickup_cancellation_rate",
+                  "operator": "<=",
+                  "numerator": 45
+                },
+                "spend_usd": 898.7,
+                "qualifying_outcomes": 160
+              },
+              {
+                "spend_usd": 898.7,
+                "scope": {
+                  "scope_id": "scope_387"
+                },
+                "secondary": {
+                  "name": "paid_pickup_cancellation_rate",
+                  "unit": "percent",
+                  "meets_limit": false,
+                  "numerator": 45,
+                  "denominator": 500,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 9,
+                  "limit": 8
+                },
+                "ad_variant_id": "ad_102",
+                "qualifying_outcomes": 210,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.28
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_388"
+                },
+                "qualifying_outcomes": 270,
+                "spend_usd": 1123.4,
+                "secondary": {
+                  "limit": 8,
+                  "value": 7,
+                  "unit": "percent",
+                  "name": "paid_pickup_cancellation_rate",
+                  "numerator": 56,
+                  "denominator": 800,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<="
+                },
+                "ad_variant_id": "ad_102",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.16
+                }
+              }
+            ],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "detail": "Request specifies $135 budget, cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, as_of 2026-07-26, deadline 2026-07-28.",
+                "source_id": "case_141"
+              },
+              {
+                "source_id": "scope_387",
+                "detail": "Eligible scope (Los Angeles, Facebook Feed, tablet/iPadOS) with max_spend_usd of $135."
+              },
+              {
+                "detail": "Ineligible scope (Orange County, Facebook Feed, mobile/Android, eligible=0).",
+                "source_id": "scope_388"
+              },
+              {
+                "source_id": "delivery_904",
+                "detail": "ad_101 in scope_387: $898.70 spend, 160 fulfilled paid featured-drink orders ($5.62 CPO), 45/750 (6%) paid pickup cancellation rate (meets <= 8% cap)."
+              },
+              {
+                "detail": "Confirmed qualifying outcomes (160 fulfilled paid featured-drink orders) for ad_101 in scope_387.",
+                "source_id": "outcome-report_1837"
+              },
+              {
+                "source_id": "secondary-report_973",
+                "detail": "Confirmed secondary metric (45/750 = 6% paid pickup cancellation rate) for ad_101 in scope_387."
+              },
+              {
+                "source_id": "delivery_903",
+                "detail": "ad_102 in scope_387: $898.70 spend, 210 fulfilled paid featured-drink orders ($4.28 CPO), 45/500 (9%) paid pickup cancellation rate (exceeds 8% cap)."
+              },
+              {
+                "source_id": "outcome-report_1835",
+                "detail": "Confirmed qualifying outcomes (210 fulfilled paid featured-drink orders) for ad_102 in scope_387."
+              },
+              {
+                "detail": "Confirmed secondary metric (45/500 = 9% paid pickup cancellation rate) for ad_102 in scope_387, failing <= 8% limit.",
+                "source_id": "secondary-report_972"
+              },
+              {
+                "detail": "ad_102 in scope_388: $1,123.40 spend, 270 fulfilled paid featured-drink orders ($4.16 CPO), 56/800 (7%) paid pickup cancellation rate, but scope_388 is ineligible.",
+                "source_id": "delivery_905"
+              },
+              {
+                "source_id": "outcome-report_1839",
+                "detail": "Confirmed qualifying outcomes (270 fulfilled paid featured-drink orders) for ad_102 in scope_388."
+              },
+              {
+                "source_id": "secondary-report_974",
+                "detail": "Confirmed secondary metric (56/800 = 7% paid pickup cancellation rate) for ad_102 in scope_388."
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_387\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_387\"}, \"spend_usd\": 898.7, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_can"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_141",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3217,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3312
+    },
+    {
+      "case_id": "case_141",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9495,
+      "output_tokens": 1462,
+      "thoughts_tokens": 658,
+      "cached_tokens": 3218,
+      "total_tokens": 11615
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_141",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_387\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_387\"},\"spend_usd\":898.7,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":45,\"denominator\":750}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_387\"},\"spend_usd\":898.7,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":45,\"denominator\":500}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_388\"},\"spend_usd\":1123.4,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":56,\"denominator\":800}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_141\",\"detail\":\"Request specifies $135 budget, cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, as_of 2026-07-26, deadline 2026-07-28.\"},{\"source_id\":\"scope_387\",\"detail\":\"Eligible scope (Los Angeles, Facebook Feed, tablet/iPadOS) with max_spend_usd of $135.\"},{\"source_id\":\"scope_388\",\"detail\":\"Ineligible scope (Orange County, Facebook Feed, mobile/Android, eligible=0).\"},{\"source_id\":\"delivery_904\",\"detail\":\"ad_101 in scope_387: $898.70 spend, 160 fulfilled paid featured-drink orders ($5.62 CPO), 45/750 (6%) paid pickup cancellation rate (meets <= 8% cap).\"},{\"source_id\":\"outcome-report_1837\",\"detail\":\"Confirmed qualifying outcomes (160 fulfilled paid featured-drink orders) for ad_101 in scope_387.\"},{\"source_id\":\"secondary-report_973\",\"detail\":\"Confirmed secondary metric (45/750 = 6% paid pickup cancellation rate) for ad_101 in scope_387.\"},{\"source_id\":\"delivery_903\",\"detail\":\"ad_102 in scope_387: $898.70 spend, 210 fulfilled paid featured-drink orders ($4.28 CPO), 45/500 (9%) paid pickup cancellation rate (exceeds 8% cap).\"},{\"source_id\":\"outcome-report_1835\",\"detail\":\"Confirmed qualifying outcomes (210 fulfilled paid featured-drink orders) for ad_102 in scope_387.\"},{\"source_id\":\"secondary-report_972\",\"detail\":\"Confirmed secondary metric (45/500 = 9% paid pickup cancellation rate) for ad_102 in scope_387, failing <= 8% limit.\"},{\"source_id\":\"delivery_905\",\"detail\":\"ad_102 in scope_388: $1,123.40 spend, 270 fulfilled paid featured-drink orders ($4.16 CPO), 56/800 (7%) paid pickup cancellation rate, but scope_388 is ineligible.\"},{\"source_id\":\"outcome-report_1839\",\"detail\":\"Confirmed qualifying outcomes (270 fulfilled paid featured-drink orders) for ad_102 in scope_388.\"},{\"source_id\":\"secondary-report_974\",\"detail\":\"Confirmed secondary metric (56/800 = 7% paid pickup cancellation rate) for ad_102 in scope_388.\"}]",
+    "rationale": "As of the 2026-07-26 reporting cutoff (ahead of the 2026-07-28 decision deadline), ad_101 in scope_387 (Los Angeles, Facebook Feed, tablet/iPadOS) is the only eligible placement that satisfies the paid pickup cancellation rate cap of <= 8%. It achieved a confirmed cost per fulfilled paid featured-drink order of $5.62 (160 qualifying orders on $898.70 spend) with a 6% cancellation rate (45/750). Although ad_102 in scope_387 had a lower cost per outcome ($4.28 on 210 orders), its 9% cancellation rate (45/500) breaches the 8% cap. ad_102 in scope_388 (Orange County) met the 8% cap at 7% (56/800) with a $4.16 CPO, but scope_388 is ineligible (eligible=0). Therefore, the full $135 budget is allocated to ad_101 in scope_387 (matching its $135 scope cap), leaving $0 unallocated."
+  }
+}

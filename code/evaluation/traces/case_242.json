@@ -1,0 +1,273 @@
+{
+  "case_id": "case_242",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-16",
+  "elapsed_sec": 29.8,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_242"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_242"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Budget $130, cutoff 2026-10-16, objective cost_per_outcome, secondary limit seven_day_uninstall_rate <= 10%, placement review requires early-access drop wording and visual.",
+                "source_id": "case_242"
+              },
+              {
+                "detail": "Eligible Colorado iOS Instagram feed scope (18-24) with max_spend_usd = $130.",
+                "source_id": "scope_1188"
+              },
+              {
+                "source_id": "scope_1189",
+                "detail": "Ineligible Texas Android Instagram feed scope (eligible = 0)."
+              },
+              {
+                "source_id": "ad_97",
+                "detail": "Uses early-access drop copy and early-access visual (app-early-access-1829335934289583.jpg)."
+              },
+              {
+                "detail": "Uses generic phone-shopping copy and exclusive-drops studio visual (app-exclusive-drops-1080446293931056.jpg), failing placement review.",
+                "source_id": "ad_98"
+              },
+              {
+                "detail": "Uses exclusive-drops copy/visual and ran only in ineligible scope_1189.",
+                "source_id": "ad_99"
+              },
+              {
+                "source_id": "ad_174",
+                "detail": "Untested variant with early-access visual and first-order cue moved to the opening line; no delivery data as of 2026-10-16."
+              },
+              {
+                "source_id": "delivery_2110",
+                "detail": "ad_97 in scope_1188: $567.63 spend on 2026-10-01."
+              },
+              {
+                "detail": "ad_97 in scope_1188: 133 confirmed fulfilled first app orders ($4.27 cost_per_outcome).",
+                "source_id": "outcome-report_4433"
+              },
+              {
+                "detail": "ad_97 in scope_1188: 28/378 = 7.41% seven_day_uninstall_rate (<= 10%).",
+                "source_id": "secondary-report_2158"
+              },
+              {
+                "source_id": "delivery_2111",
+                "detail": "ad_98 in scope_1188: $567.63 spend, 133 confirmed outcomes ($4.27), 24/342 = 7.02% uninstall rate."
+              },
+              {
+                "detail": "ad_99 in scope_1189: $691.32 spend, 175 confirmed outcomes ($3.95), 45/621 = 7.25% uninstall rate.",
+                "source_id": "delivery_2112"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "element": "ad_copy",
+                "source_id": "ad_97",
+                "ad_variant_id": "ad_97",
+                "reference": "Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.",
+                "proposed_change": "Keep the early-access drop wording (\"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\") and \"Install Now\" CTA visible as written for placement approval.",
+                "reason": "Placement approval requires early-access drop wording; ad_97 is the only tested eligible ad with this copy."
+              },
+              {
+                "source_id": "ad_97",
+                "ad_variant_id": "ad_97",
+                "reason": "Placement approval requires the early-access drop visual (app-early-access-1829335934289583.jpg), which distinguishes ad_97 from ad_98's studio phone image.",
+                "reference": "media/puma/app-early-access-1829335934289583.jpg",
+                "proposed_change": "Keep the early-access visual intact: white PUMA cat logo in the top-left corner, both PUMA-clad models (standing female in red plaid skirt and seated male on the red speaker box), and the retro boombox/utility cart setting.",
+                "element": "visual_composition"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_97",
+                "allocation_usd": 130,
+                "scope": {
+                  "scope_id": "scope_1188"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_97",
+                "scope": {
+                  "scope_id": "scope_1188"
+                },
+                "spend_usd": 567.63,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.27
+                },
+                "qualifying_outcomes": 133,
+                "secondary": {
+                  "value": 7.41,
+                  "limit": 10,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "denominator": 378,
+                  "name": "seven_day_uninstall_rate",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 28
+                }
+              },
+              {
+                "spend_usd": 567.63,
+                "primary": {
+                  "value": 4.27,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "denominator": 342,
+                  "name": "seven_day_uninstall_rate",
+                  "value": 7.02,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "numerator": 24,
+                  "operator": "<="
+                },
+                "scope": {
+                  "scope_id": "scope_1188"
+                },
+                "ad_variant_id": "ad_98",
+                "qualifying_outcomes": 133
+              },
+              {
+                "secondary": {
+                  "value": 7.25,
+                  "limit": 10,
+                  "numerator": 45,
+                  "unit": "percent",
+                  "name": "seven_day_uninstall_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 621
+                },
+                "ad_variant_id": "ad_99",
+                "qualifying_outcomes": 175,
+                "spend_usd": 691.32,
+                "scope": {
+                  "scope_id": "scope_1189"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 3.95,
+                  "unit": "USD"
+                }
+              }
+            ],
+            "rationale": "Allocate the full $130 budget to ad_97 in eligible scope_1188 (Colorado, iOS, Instagram feed; cap $130), leaving $0 unallocated. As of the 2026-10-16 cutoff, ad_97 has confirmed performance of $4.27 per fulfilled first app order (133 outcomes on $567.63 spend) and a 7.41% 7-day uninstall rate (28/378), meeting the <= 10% limit. Although ad_98 tied ad_97 on cost per outcome ($4.27) with a 7.02% uninstall rate in scope_1188, ad_98 lacks both early-access drop wording and the early-access visual required for placement approval; ad_99 ran only in ineligible scope_1189 (Texas/Android) and also lacks early-access drop creative. Keep ad_97's early-access drop copy, \"Install Now\" CTA, and early-access visual (white PUMA cat logo, two models in PUMA apparel, retro boombox/utility cart) visible. Whether moving the first-order cue earlier reduces low-intent installs cannot be concluded as of 2026-10-16 because ad_174 has no delivery data; test ad_174 against ad_97 in a controlled A/B test holding the visual, CTA, and scope_1188 fixed.",
+            "comparisons": [
+              {
+                "comparison_id": null,
+                "fits_budget": null,
+                "estimated_cost_usd": null,
+                "finding": null,
+                "arms": [
+                  "ad_97",
+                  "ad_174"
+                ],
+                "fits_deadline": null,
+                "status": "proposed",
+                "decision_rule": "Adopt ad_174 over ad_97 only if ad_174 achieves a lower 7-day uninstall rate (staying <= 10%) without worsening cost per fulfilled first app order relative to ad_97 ($4.27).",
+                "available_for_test_usd": null,
+                "held_fixed": [
+                  "early-access visual (media/puma/app-early-access-1829335934289583.jpg)",
+                  "CTA (Install Now)",
+                  "scope_1188 (Colorado, US, iOS, Instagram feed, 18-24)"
+                ],
+                "varied": [
+                  "position of first-order cue in ad copy (end of copy in ad_97 vs. opening line in ad_174)"
+                ]
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1188\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1188\"}, \"spend_usd\": 567.63, \"qualifying_outcomes\": 133, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_unin"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_242",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3233,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3332
+    },
+    {
+      "case_id": "case_242",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7066,
+      "output_tokens": 2030,
+      "thoughts_tokens": 2174,
+      "cached_tokens": 3234,
+      "total_tokens": 11270
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_242",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1188\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1188\"},\"spend_usd\":567.63,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":378}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1188\"},\"spend_usd\":567.63,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":342}},{\"ad_variant_id\":\"ad_99\",\"scope\":{\"scope_id\":\"scope_1189\"},\"spend_usd\":691.32,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":45,\"denominator\":621}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_97\",\"element\":\"ad_copy\",\"reference\":\"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\",\"proposed_change\":\"Keep the early-access drop wording (\\\"Looking for early-access drops? Check what’s available in the PUMA app before placing your first order.\\\") and \\\"Install Now\\\" CTA visible as written for placement approval.\",\"reason\":\"Placement approval requires early-access drop wording; ad_97 is the only tested eligible ad with this copy.\",\"source_id\":\"ad_97\"},{\"ad_variant_id\":\"ad_97\",\"element\":\"visual_composition\",\"reference\":\"media/puma/app-early-access-1829335934289583.jpg\",\"proposed_change\":\"Keep the early-access visual intact: white PUMA cat logo in the top-left corner, both PUMA-clad models (standing female in red plaid skirt and seated male on the red speaker box), and the retro boombox/utility cart setting.\",\"reason\":\"Placement approval requires the early-access drop visual (app-early-access-1829335934289583.jpg), which distinguishes ad_97 from ad_98's studio phone image.\",\"source_id\":\"ad_97\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_97\",\"ad_174\"],\"varied\":[\"position of first-order cue in ad copy (end of copy in ad_97 vs. opening line in ad_174)\"],\"held_fixed\":[\"early-access visual (media/puma/app-early-access-1829335934289583.jpg)\",\"CTA (Install Now)\",\"scope_1188 (Colorado, US, iOS, Instagram feed, 18-24)\"],\"decision_rule\":\"Adopt ad_174 over ad_97 only if ad_174 achieves a lower 7-day uninstall rate (staying <= 10%) without worsening cost per fulfilled first app order relative to ad_97 ($4.27).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_242\",\"detail\":\"Budget $130, cutoff 2026-10-16, objective cost_per_outcome, secondary limit seven_day_uninstall_rate <= 10%, placement review requires early-access drop wording and visual.\"},{\"source_id\":\"scope_1188\",\"detail\":\"Eligible Colorado iOS Instagram feed scope (18-24) with max_spend_usd = $130.\"},{\"source_id\":\"scope_1189\",\"detail\":\"Ineligible Texas Android Instagram feed scope (eligible = 0).\"},{\"source_id\":\"ad_97\",\"detail\":\"Uses early-access drop copy and early-access visual (app-early-access-1829335934289583.jpg).\"},{\"source_id\":\"ad_98\",\"detail\":\"Uses generic phone-shopping copy and exclusive-drops studio visual (app-exclusive-drops-1080446293931056.jpg), failing placement review.\"},{\"source_id\":\"ad_99\",\"detail\":\"Uses exclusive-drops copy/visual and ran only in ineligible scope_1189.\"},{\"source_id\":\"ad_174\",\"detail\":\"Untested variant with early-access visual and first-order cue moved to the opening line; no delivery data as of 2026-10-16.\"},{\"source_id\":\"delivery_2110\",\"detail\":\"ad_97 in scope_1188: $567.63 spend on 2026-10-01.\"},{\"source_id\":\"outcome-report_4433\",\"detail\":\"ad_97 in scope_1188: 133 confirmed fulfilled first app orders ($4.27 cost_per_outcome).\"},{\"source_id\":\"secondary-report_2158\",\"detail\":\"ad_97 in scope_1188: 28/378 = 7.41% seven_day_uninstall_rate (<= 10%).\"},{\"source_id\":\"delivery_2111\",\"detail\":\"ad_98 in scope_1188: $567.63 spend, 133 confirmed outcomes ($4.27), 24/342 = 7.02% uninstall rate.\"},{\"source_id\":\"delivery_2112\",\"detail\":\"ad_99 in scope_1189: $691.32 spend, 175 confirmed outcomes ($3.95), 45/621 = 7.25% uninstall rate.\"}]",
+    "rationale": "Allocate the full $130 budget to ad_97 in eligible scope_1188 (Colorado, iOS, Instagram feed; cap $130), leaving $0 unallocated. As of the 2026-10-16 cutoff, ad_97 has confirmed performance of $4.27 per fulfilled first app order (133 outcomes on $567.63 spend) and a 7.41% 7-day uninstall rate (28/378), meeting the <= 10% limit. Although ad_98 tied ad_97 on cost per outcome ($4.27) with a 7.02% uninstall rate in scope_1188, ad_98 lacks both early-access drop wording and the early-access visual required for placement approval; ad_99 ran only in ineligible scope_1189 (Texas/Android) and also lacks early-access drop creative. Keep ad_97's early-access drop copy, \"Install Now\" CTA, and early-access visual (white PUMA cat logo, two models in PUMA apparel, retro boombox/utility cart) visible. Whether moving the first-order cue earlier reduces low-intent installs cannot be concluded as of 2026-10-16 because ad_174 has no delivery data; test ad_174 against ad_97 in a controlled A/B test holding the visual, CTA, and scope_1188 fixed."
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "case_id": "case_245",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "elapsed_sec": 18.45,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_245"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_245"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Allocate the full $150 Mumbai reservation budget to ad_33 in scope_449 (leaving $0 unallocated). Both Mumbai alternatives meet the <=10% eligible_case_return_rate limit as of 2026-05-15 (ad_33 at 7.63%, ad_34 at 7.25%), while scope_450 (Dubai) is ineligible and lacks signed reservation terms. Projecting whole qualifying orders at $150: ad_33 yields floor(150 * 90 / 661.25) = 20 orders, which at $10.50 - $0.75 = $9.75 net contribution per order produces $195.00 - $150.00 = $45.00 projected net value (historical net value $216.25). ad_34 yields floor(150 * 110 / 661.25) = 24 orders, which at $7.40 - $0.75 = $6.65 net contribution per order produces $159.60 - $150.00 = $9.60 projected net value (historical net value $70.25). Because the reservations are mutually exclusive full-budget alternatives, ad_33 in scope_449 is selected as the higher-contributing option.",
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Request parameters: $150 budget, net_value objective, $0.75 per-order incentive, <=10% eligible_case_return_rate limit, full-budget reservation alternatives as of 2026-05-15.",
+                "source_id": "case_245"
+              },
+              {
+                "detail": "Eligible Mumbai mobile iOS Facebook Feed scope ($150 cap).",
+                "source_id": "scope_449"
+              },
+              {
+                "source_id": "scope_450",
+                "detail": "Ineligible Dubai (AE) scope; excluded from Mumbai booking."
+              },
+              {
+                "source_id": "ad-limit_743",
+                "detail": "Signed finance terms for ad_33 in scope_449: $150 full booking, $10.50 contribution per qualifying order before $0.75 incentive."
+              },
+              {
+                "detail": "Signed finance terms for ad_34 in scope_449: $150 full booking, $7.40 contribution per qualifying order before $0.75 incentive.",
+                "source_id": "ad-limit_745"
+              },
+              {
+                "detail": "ad_33 in scope_449 historical delivery: $661.25 spend.",
+                "source_id": "delivery_997"
+              },
+              {
+                "source_id": "outcome-report_2052",
+                "detail": "ad_33 in scope_449 confirmed retained_eligible_stack_case_order count: 90."
+              },
+              {
+                "detail": "ad_33 in scope_449 settled eligible_case_return_rate: 36/472 (7.63%, <=10%).",
+                "source_id": "secondary-report_1066"
+              },
+              {
+                "source_id": "delivery_998",
+                "detail": "ad_34 in scope_449 historical delivery: $661.25 spend."
+              },
+              {
+                "detail": "ad_34 in scope_449 confirmed retained_eligible_stack_case_order count: 110.",
+                "source_id": "outcome-report_2051"
+              },
+              {
+                "detail": "ad_34 in scope_449 settled eligible_case_return_rate: 25/345 (7.25%, <=10%).",
+                "source_id": "secondary-report_1067"
+              },
+              {
+                "source_id": "delivery_999",
+                "detail": "ad_33 in scope_450 historical delivery ($661.25 spend); ineligible Dubai scope."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 150,
+                "ad_variant_id": "ad_33",
+                "scope": {
+                  "scope_id": "scope_449"
+                }
+              }
+            ],
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "denominator": 472,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "numerator": 36,
+                  "status": "confirmed",
+                  "value": 7.63,
+                  "unit": "percent",
+                  "name": "eligible_case_return_rate",
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 90,
+                "scope": {
+                  "scope_id": "scope_449"
+                },
+                "primary": {
+                  "value": 216.25,
+                  "unit": "USD",
+                  "name": "net_value",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_33",
+                "spend_usd": 661.25
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "value": 70.25,
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_449"
+                },
+                "ad_variant_id": "ad_34",
+                "spend_usd": 661.25,
+                "qualifying_outcomes": 110,
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 345,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "value": 7.25,
+                  "numerator": 25,
+                  "limit": 10,
+                  "name": "eligible_case_return_rate"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_450"
+                },
+                "spend_usd": 661.25,
+                "ad_variant_id": "ad_33",
+                "primary": {
+                  "status": "unavailable",
+                  "value": null,
+                  "unit": "USD",
+                  "name": "net_value"
+                },
+                "secondary": {
+                  "value": 7.09,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "limit": 10,
+                  "numerator": 36,
+                  "meets_limit": true,
+                  "denominator": 508,
+                  "name": "eligible_case_return_rate"
+                },
+                "qualifying_outcomes": 165
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_449\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_449\"}, \"spend_usd\": 661.25, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"net_value\", \"value\": 216.25, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_return_r"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_245",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3310,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3405
+    },
+    {
+      "case_id": "case_245",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8234,
+      "output_tokens": 1391,
+      "thoughts_tokens": 915,
+      "cached_tokens": 3311,
+      "total_tokens": 10540
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_245",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_449\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_449\"},\"spend_usd\":661.25,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"net_value\",\"value\":216.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":472}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_449\"},\"spend_usd\":661.25,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"net_value\",\"value\":70.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":25,\"denominator\":345}},{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_450\"},\"spend_usd\":661.25,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":508}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_245\",\"detail\":\"Request parameters: $150 budget, net_value objective, $0.75 per-order incentive, <=10% eligible_case_return_rate limit, full-budget reservation alternatives as of 2026-05-15.\"},{\"source_id\":\"scope_449\",\"detail\":\"Eligible Mumbai mobile iOS Facebook Feed scope ($150 cap).\"},{\"source_id\":\"scope_450\",\"detail\":\"Ineligible Dubai (AE) scope; excluded from Mumbai booking.\"},{\"source_id\":\"ad-limit_743\",\"detail\":\"Signed finance terms for ad_33 in scope_449: $150 full booking, $10.50 contribution per qualifying order before $0.75 incentive.\"},{\"source_id\":\"ad-limit_745\",\"detail\":\"Signed finance terms for ad_34 in scope_449: $150 full booking, $7.40 contribution per qualifying order before $0.75 incentive.\"},{\"source_id\":\"delivery_997\",\"detail\":\"ad_33 in scope_449 historical delivery: $661.25 spend.\"},{\"source_id\":\"outcome-report_2052\",\"detail\":\"ad_33 in scope_449 confirmed retained_eligible_stack_case_order count: 90.\"},{\"source_id\":\"secondary-report_1066\",\"detail\":\"ad_33 in scope_449 settled eligible_case_return_rate: 36/472 (7.63%, <=10%).\"},{\"source_id\":\"delivery_998\",\"detail\":\"ad_34 in scope_449 historical delivery: $661.25 spend.\"},{\"source_id\":\"outcome-report_2051\",\"detail\":\"ad_34 in scope_449 confirmed retained_eligible_stack_case_order count: 110.\"},{\"source_id\":\"secondary-report_1067\",\"detail\":\"ad_34 in scope_449 settled eligible_case_return_rate: 25/345 (7.25%, <=10%).\"},{\"source_id\":\"delivery_999\",\"detail\":\"ad_33 in scope_450 historical delivery ($661.25 spend); ineligible Dubai scope.\"}]",
+    "rationale": "Allocate the full $150 Mumbai reservation budget to ad_33 in scope_449 (leaving $0 unallocated). Both Mumbai alternatives meet the <=10% eligible_case_return_rate limit as of 2026-05-15 (ad_33 at 7.63%, ad_34 at 7.25%), while scope_450 (Dubai) is ineligible and lacks signed reservation terms. Projecting whole qualifying orders at $150: ad_33 yields floor(150 * 90 / 661.25) = 20 orders, which at $10.50 - $0.75 = $9.75 net contribution per order produces $195.00 - $150.00 = $45.00 projected net value (historical net value $216.25). ad_34 yields floor(150 * 110 / 661.25) = 24 orders, which at $7.40 - $0.75 = $6.65 net contribution per order produces $159.60 - $150.00 = $9.60 projected net value (historical net value $70.25). Because the reservations are mutually exclusive full-budget alternatives, ad_33 in scope_449 is selected as the higher-contributing option."
+  }
+}

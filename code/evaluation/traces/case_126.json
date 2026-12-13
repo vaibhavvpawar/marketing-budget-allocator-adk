@@ -1,0 +1,306 @@
+{
+  "case_id": "case_126",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "elapsed_sec": 105.74,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_126"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_126"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "Provide a second-by-second breakdown of the 15s video, especially comparing 00:00–00:05.2 (segments 0.00–1.66s, 1.66–3.69s, 3.69–5.20s) and 00:06.3–00:11.5 (segments 6.30–7.96s, 7.96–9.99s, 9.99–11.50s). Where is the original group-chat problem visible, where is the build workflow/prompt introduced, and where is the populated weekly shift schedule visible? Cite exact timestamps and on-screen text/visuals.",
+            "ad_id": "ad_199"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 53,
+                "scope": {
+                  "scope_id": "scope_1120"
+                },
+                "primary": {
+                  "value": 15.13,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_199",
+                "spend_usd": 801.9,
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "value": 6.45,
+                  "unit": "percent",
+                  "numerator": 36,
+                  "name": "post_publish_verification_failure_rate",
+                  "status": "confirmed",
+                  "denominator": 558,
+                  "limit": 10
+                }
+              },
+              {
+                "qualifying_outcomes": 39,
+                "primary": {
+                  "value": 20.56,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "spend_usd": 801.9,
+                "secondary": {
+                  "denominator": 612,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "post_publish_verification_failure_rate",
+                  "limit": 10,
+                  "numerator": 45,
+                  "meets_limit": true,
+                  "value": 7.35
+                },
+                "ad_variant_id": "ad_198",
+                "scope": {
+                  "scope_id": "scope_1120"
+                }
+              },
+              {
+                "secondary": {
+                  "numerator": 85,
+                  "name": "post_publish_verification_failure_rate",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 7.25,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "denominator": 1173,
+                  "limit": 10
+                },
+                "spend_usd": 906.93,
+                "ad_variant_id": "ad_116",
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 5.93
+                },
+                "scope": {
+                  "scope_id": "scope_1121"
+                },
+                "qualifying_outcomes": 153
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "source_id": "video-segment_546",
+                "ad_variant_id": "ad_199",
+                "proposed_change": "Reserve and launch ad_199 (00:00.0–00:05.2) as-is today to satisfy the signed 2026-02-05 trafficking handoff, then test appending the 00:06.0–00:11.5 populated schedule payoff in a controlled follow-up A/B test while keeping the approved 00:00.0–00:01.0 group-chat opening cue, caption, audience, placement, offer, destination, and CTA fixed.",
+                "reference": "00:00.0–00:01.0 ('Still sorting shifts in the group chat?' + 'Damson & Rye crew · 10' chat card) and 00:01.0–00:05.2 (prompt entry) in ad_199 vs. 00:06.3–00:11.5 (populated 'Damson & Rye Shifts' schedule) in ad_198",
+                "element": "video_playback_window",
+                "reason": "ad_199 is the only variant whose delivered footage shows the required group-chat problem before the build workflow, and it delivered lower CPO ($15.13 vs. $20.56) and lower failure rate (6.45% vs. 7.35%); however, the 00:07.96–00:11.50 schedule segments in delivery_2016 drove higher CTA clicks per 100 playbacks (0.82–0.84 vs. 0.64), making a combined problem-to-schedule cut a high-leverage single-variable follow-up test."
+              }
+            ],
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "finding": "Cleanly isolated playback-window test on the same 15s master video and identical caption in scope_1120. arm_02 (ad_199, delivery_2015, 00:00.0–00:05.2 showing the group-chat problem then prompt) outperformed arm_01 (ad_198, delivery_2016, 00:06.3–00:11.5 showing only the populated schedule UI): $15.13 vs. $20.56 cost per verified first published working project (53 vs. 39 outcomes on $801.90 spend each) and lower post-publish verification failure rate (6.45% [36/558] vs. 7.35% [45/612]), with both arms meeting the <= 10% limit. Under the signed 2026-02-05 handoff (ad-limit_807/ad-limit_808), only arm_02 (ad_199) is eligible because it opens with the required group-chat problem at 00:00.0–00:01.0.",
+                "varied": [
+                  "Video playback window from the 15s master: arm_01 (ad_198) ran 00:06.3–00:11.5 (populated weekly shift schedule demo) vs. arm_02 (ad_199) ran 00:00.0–00:05.2 (group-chat problem at 00:00.0–00:01.0 followed by prompt entry at 00:01.0–00:05.2)"
+                ],
+                "held_fixed": [
+                  "Eligible randomized audience (US Northeast, 35–44, iOS, mobile, Facebook feed)",
+                  "Master video asset (tools-that-fit-15s-2671352843267916.mp4)",
+                  "Ad copy ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.')",
+                  "Placement, delivery date (2025-10-07), offer, destination, and CTA"
+                ],
+                "comparison_id": "ab-test_126",
+                "status": "analyzed"
+              },
+              {
+                "arms": [
+                  "ad_199_control_0_to_5.2s",
+                  "ad_199_extended_0_to_11.5s_with_schedule_payoff"
+                ],
+                "status": "proposed",
+                "decision_rule": "Promote the extended 00:00–00:11.5 cut only if it achieves a lower confirmed cost per verified_first_published_working_project than ad_199 control (00:00–00:05.2) while maintaining post_publish_verification_failure_rate <= 10%; otherwise keep ad_199 control.",
+                "held_fixed": [
+                  "Approved opening cue (00:00.0–00:01.0 'Still sorting shifts in the group chat?' and 'Damson & Rye crew · 10' chat card) and prompt sequence (00:01.0–00:05.2)",
+                  "Audience (US Northeast, 35–44, iOS, mobile)",
+                  "Placement (Facebook feed, scope_1120)",
+                  "Ad copy ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.')",
+                  "Offer, destination, and CTA"
+                ],
+                "comparison_id": "",
+                "varied": [
+                  "Appending the populated 'Damson & Rye Shifts' schedule payoff (00:06.0–00:11.5) after the approved 00:00.0–00:05.2 group-chat problem and prompt window"
+                ]
+              }
+            ],
+            "rationale": "As of 2026-02-06, allocate the full $145 budget to ad_199 in scope_1120 (Northeast US, 35–44, iOS, Facebook feed), leaving $0 unallocated. Under the signed 2026-02-05 trafficking handoff (ad-limit_807/ad-limit_808, which superseded the 2026-02-03 preliminary spec), the awareness slot requires the original group-chat problem to appear before any build workflow in the footage that actually played. Only ad_199 (delivery_2015, 00:00.0–00:05.2) meets this requirement—opening at 00:00.0–00:01.0 with 'Still sorting shifts in the group chat?' and the 'Damson & Rye crew · 10' chat card before introducing the prompt at 00:01.0–00:05.2—whereas ad_198 (delivery_2016, 00:06.3–00:11.5) showed only the populated 'Damson & Rye Shifts' schedule UI. In ab-test_126, ad_199 (arm_02) also outperformed ad_198 (arm_01) on both confirmed cost per verified first published working project ($15.13 vs. $20.56; 53 vs. 39 outcomes on $801.90 spend) and post-publish verification failure rate (6.45% [36/558] vs. 7.35% [45/612], both <= 10%). ad_116 in scope_1121 is ineligible (West Coast Android). For the follow-up A/B test on ad_199, keep the approved 00:00.0–00:01.0 group-chat opening cue, prompt, caption, audience, placement, offer, destination, and CTA fixed, and test appending the 00:06.0–00:11.5 populated schedule payoff.",
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1120"
+                },
+                "ad_variant_id": "ad_199",
+                "allocation_usd": 145
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "scope_1120",
+                "detail": "Northeast US, 35–44, iOS, Facebook feed scope; eligible=1, max_spend_usd=145."
+              },
+              {
+                "source_id": "scope_1121",
+                "detail": "West Coast, 35–44, Android, Facebook feed scope; eligible=0 (not bookable)."
+              },
+              {
+                "source_id": "ad-limit_807",
+                "detail": "Signed 2026-02-05 trafficking handoff superseding ad-limit_803/805: requires the original group-chat problem to be visible before introducing any build workflow in the footage that actually played; cap $145."
+              },
+              {
+                "detail": "Signed 2026-02-05 trafficking handoff for ad_198; ad_198 played 00:06.3–00:11.5 without the group-chat problem, so it fails this handoff.",
+                "source_id": "ad-limit_808"
+              },
+              {
+                "detail": "Randomized A/B test comparing arm_01 (ad_198, delivery_2016) vs. arm_02 (ad_199, delivery_2015) in scope_1120, reported 2026-02-05.",
+                "source_id": "ab-test_126"
+              },
+              {
+                "detail": "Confirmed outcomes for ad_199 (delivery_2015): 53 verified_first_published_working_project on $801.90 spend ($15.13 CPO).",
+                "source_id": "outcome-report_5230"
+              },
+              {
+                "source_id": "secondary-report_2077",
+                "detail": "Confirmed secondary metric for ad_199: 36/558 = 6.45% post_publish_verification_failure_rate (<= 10%)."
+              },
+              {
+                "detail": "Confirmed outcomes for ad_198 (delivery_2016): 39 verified_first_published_working_project on $801.90 spend ($20.56 CPO).",
+                "source_id": "outcome-report_5231"
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_198: 45/612 = 7.35% post_publish_verification_failure_rate (<= 10%).",
+                "source_id": "secondary-report_2078"
+              },
+              {
+                "source_id": "video-segment_546",
+                "detail": "ad_199 (delivery_2015) played 0.00–1.66s (showing the 00:00.0–00:01.0 group-chat problem 'Still sorting shifts in the group chat?' / 'Damson & Rye crew · 10') through 5.20s (prompt entry in video-segment_547 and video-segment_548)."
+              },
+              {
+                "source_id": "video-segment_543",
+                "detail": "ad_198 (delivery_2016) played 6.30–7.96s through 11.50s (video-segment_544 and video-segment_545), showing only the populated 'Damson & Rye Shifts' schedule UI and 'One schedule the whole team can see' without the group-chat opening."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_199\", \"scope\": {\"scope_id\": \"scope_1120\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_199\", \"scope\": {\"scope_id\": \"scope_1120\"}, \"spend_usd\": 801.9, \"qualifying_outcomes\": 53, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 15.13, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_126",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3302,
+      "output_tokens": 53,
+      "thoughts_tokens": 32,
+      "cached_tokens": 927,
+      "total_tokens": 3387
+    },
+    {
+      "case_id": "case_126",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9225,
+      "output_tokens": 201,
+      "thoughts_tokens": 436,
+      "cached_tokens": 3303,
+      "total_tokens": 9862
+    },
+    {
+      "case_id": "case_126",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12835,
+      "output_tokens": 3139,
+      "thoughts_tokens": 1843,
+      "cached_tokens": 9223,
+      "total_tokens": 17817
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_126",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1120\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1120\"},\"spend_usd\":801.9,\"qualifying_outcomes\":53,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":558}},{\"ad_variant_id\":\"ad_198\",\"scope\":{\"scope_id\":\"scope_1120\"},\"spend_usd\":801.9,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":45,\"denominator\":612}},{\"ad_variant_id\":\"ad_116\",\"scope\":{\"scope_id\":\"scope_1121\"},\"spend_usd\":906.93,\"qualifying_outcomes\":153,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":85,\"denominator\":1173}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_199\",\"element\":\"video_playback_window\",\"reference\":\"00:00.0–00:01.0 ('Still sorting shifts in the group chat?' + 'Damson & Rye crew · 10' chat card) and 00:01.0–00:05.2 (prompt entry) in ad_199 vs. 00:06.3–00:11.5 (populated 'Damson & Rye Shifts' schedule) in ad_198\",\"proposed_change\":\"Reserve and launch ad_199 (00:00.0–00:05.2) as-is today to satisfy the signed 2026-02-05 trafficking handoff, then test appending the 00:06.0–00:11.5 populated schedule payoff in a controlled follow-up A/B test while keeping the approved 00:00.0–00:01.0 group-chat opening cue, caption, audience, placement, offer, destination, and CTA fixed.\",\"reason\":\"ad_199 is the only variant whose delivered footage shows the required group-chat problem before the build workflow, and it delivered lower CPO ($15.13 vs. $20.56) and lower failure rate (6.45% vs. 7.35%); however, the 00:07.96–00:11.50 schedule segments in delivery_2016 drove higher CTA clicks per 100 playbacks (0.82–0.84 vs. 0.64), making a combined problem-to-schedule cut a high-leverage single-variable follow-up test.\",\"source_id\":\"video-segment_546\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_126\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Video playback window from the 15s master: arm_01 (ad_198) ran 00:06.3–00:11.5 (populated weekly shift schedule demo) vs. arm_02 (ad_199) ran 00:00.0–00:05.2 (group-chat problem at 00:00.0–00:01.0 followed by prompt entry at 00:01.0–00:05.2)\"],\"held_fixed\":[\"Eligible randomized audience (US Northeast, 35–44, iOS, mobile, Facebook feed)\",\"Master video asset (tools-that-fit-15s-2671352843267916.mp4)\",\"Ad copy ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.')\",\"Placement, delivery date (2025-10-07), offer, destination, and CTA\"],\"finding\":\"Cleanly isolated playback-window test on the same 15s master video and identical caption in scope_1120. arm_02 (ad_199, delivery_2015, 00:00.0–00:05.2 showing the group-chat problem then prompt) outperformed arm_01 (ad_198, delivery_2016, 00:06.3–00:11.5 showing only the populated schedule UI): $15.13 vs. $20.56 cost per verified first published working project (53 vs. 39 outcomes on $801.90 spend each) and lower post-publish verification failure rate (6.45% [36/558] vs. 7.35% [45/612]), with both arms meeting the <= 10% limit. Under the signed 2026-02-05 handoff (ad-limit_807/ad-limit_808), only arm_02 (ad_199) is eligible because it opens with the required group-chat problem at 00:00.0–00:01.0.\"},{\"status\":\"proposed\",\"comparison_id\":\"\",\"arms\":[\"ad_199_control_0_to_5.2s\",\"ad_199_extended_0_to_11.5s_with_schedule_payoff\"],\"varied\":[\"Appending the populated 'Damson & Rye Shifts' schedule payoff (00:06.0–00:11.5) after the approved 00:00.0–00:05.2 group-chat problem and prompt window\"],\"held_fixed\":[\"Approved opening cue (00:00.0–00:01.0 'Still sorting shifts in the group chat?' and 'Damson & Rye crew · 10' chat card) and prompt sequence (00:01.0–00:05.2)\",\"Audience (US Northeast, 35–44, iOS, mobile)\",\"Placement (Facebook feed, scope_1120)\",\"Ad copy ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.')\",\"Offer, destination, and CTA\"],\"decision_rule\":\"Promote the extended 00:00–00:11.5 cut only if it achieves a lower confirmed cost per verified_first_published_working_project than ad_199 control (00:00–00:05.2) while maintaining post_publish_verification_failure_rate <= 10%; otherwise keep ad_199 control.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1120\",\"detail\":\"Northeast US, 35–44, iOS, Facebook feed scope; eligible=1, max_spend_usd=145.\"},{\"source_id\":\"scope_1121\",\"detail\":\"West Coast, 35–44, Android, Facebook feed scope; eligible=0 (not bookable).\"},{\"source_id\":\"ad-limit_807\",\"detail\":\"Signed 2026-02-05 trafficking handoff superseding ad-limit_803/805: requires the original group-chat problem to be visible before introducing any build workflow in the footage that actually played; cap $145.\"},{\"source_id\":\"ad-limit_808\",\"detail\":\"Signed 2026-02-05 trafficking handoff for ad_198; ad_198 played 00:06.3–00:11.5 without the group-chat problem, so it fails this handoff.\"},{\"source_id\":\"ab-test_126\",\"detail\":\"Randomized A/B test comparing arm_01 (ad_198, delivery_2016) vs. arm_02 (ad_199, delivery_2015) in scope_1120, reported 2026-02-05.\"},{\"source_id\":\"outcome-report_5230\",\"detail\":\"Confirmed outcomes for ad_199 (delivery_2015): 53 verified_first_published_working_project on $801.90 spend ($15.13 CPO).\"},{\"source_id\":\"secondary-report_2077\",\"detail\":\"Confirmed secondary metric for ad_199: 36/558 = 6.45% post_publish_verification_failure_rate (<= 10%).\"},{\"source_id\":\"outcome-report_5231\",\"detail\":\"Confirmed outcomes for ad_198 (delivery_2016): 39 verified_first_published_working_project on $801.90 spend ($20.56 CPO).\"},{\"source_id\":\"secondary-report_2078\",\"detail\":\"Confirmed secondary metric for ad_198: 45/612 = 7.35% post_publish_verification_failure_rate (<= 10%).\"},{\"source_id\":\"video-segment_546\",\"detail\":\"ad_199 (delivery_2015) played 0.00–1.66s (showing the 00:00.0–00:01.0 group-chat problem 'Still sorting shifts in the group chat?' / 'Damson & Rye crew · 10') through 5.20s (prompt entry in video-segment_547 and video-segment_548).\"},{\"source_id\":\"video-segment_543\",\"detail\":\"ad_198 (delivery_2016) played 6.30–7.96s through 11.50s (video-segment_544 and video-segment_545), showing only the populated 'Damson & Rye Shifts' schedule UI and 'One schedule the whole team can see' without the group-chat opening.\"}]",
+    "rationale": "As of 2026-02-06, allocate the full $145 budget to ad_199 in scope_1120 (Northeast US, 35–44, iOS, Facebook feed), leaving $0 unallocated. Under the signed 2026-02-05 trafficking handoff (ad-limit_807/ad-limit_808, which superseded the 2026-02-03 preliminary spec), the awareness slot requires the original group-chat problem to appear before any build workflow in the footage that actually played. Only ad_199 (delivery_2015, 00:00.0–00:05.2) meets this requirement—opening at 00:00.0–00:01.0 with 'Still sorting shifts in the group chat?' and the 'Damson & Rye crew · 10' chat card before introducing the prompt at 00:01.0–00:05.2—whereas ad_198 (delivery_2016, 00:06.3–00:11.5) showed only the populated 'Damson & Rye Shifts' schedule UI. In ab-test_126, ad_199 (arm_02) also outperformed ad_198 (arm_01) on both confirmed cost per verified first published working project ($15.13 vs. $20.56; 53 vs. 39 outcomes on $801.90 spend) and post-publish verification failure rate (6.45% [36/558] vs. 7.35% [45/612], both <= 10%). ad_116 in scope_1121 is ineligible (West Coast Android). For the follow-up A/B test on ad_199, keep the approved 00:00.0–00:01.0 group-chat opening cue, prompt, caption, audience, placement, offer, destination, and CTA fixed, and test appending the 00:06.0–00:11.5 populated schedule payoff."
+  }
+}

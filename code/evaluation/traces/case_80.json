@@ -1,0 +1,257 @@
+{
+  "case_id": "case_80",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-24",
+  "elapsed_sec": 29.89,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_80"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_80"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "We cannot credit a single creative edit for the improvement in ab-test_80 because Arm B (ad_178) changed two elements simultaneously relative to Arm A (ad_107): it added the opening line 'Open the assigned Payment Link in test mode before starting checkout.' and changed the CTA from 'Sign Up' to 'Learn More'. We can claim that the combined bundle doubled confirmed first_completed_assigned_test_mode_checkout outcomes (84 vs 42) and halved cost per outcome ($4.40 vs $8.81) on $369.90 spend in US Eastern LinkedIn feed (scope_221), while keeping live_mode_misrouting_rate within the <= 2% limit (0.95% vs 0.99%). As of 2026-10-24, scope_221 is the only eligible, bookable scope (max_spend_usd = $140), while US Pacific (scope_222) is ineligible despite ad_108's $3.18 CPO. Therefore, we allocate the full $140 budget ($0 unallocated) to repeat the proven ad_178 bundle in scope_221. To isolate which edit drove the lift in a future test, run a single-variable A/B test comparing existing variant ad_177 (opening line + 'Sign Up') against ad_178 (opening line + 'Learn More') in scope_221.",
+            "comparisons": [
+              {
+                "status": "analyzed",
+                "finding": "Confounded two-variable test on LinkedIn feed in US Eastern (scope_221). Arm B (ad_178) doubled qualifying outcomes (84 vs 42) and halved cost per outcome ($4.40 vs $8.81) on identical $369.90 spend, with both arms meeting the <= 2% live_mode_misrouting_rate limit (0.95% [3/315] vs 0.99% [3/303]). Because Arm B simultaneously added an opening copy line and changed the CTA from 'Sign Up' to 'Learn More', the lift can only be attributed to the combined bundle, not to either single edit alone.",
+                "comparison_id": "ab-test_80",
+                "held_fixed": [
+                  "audience eligibility (Small merchants working through their assigned Payment Link exercise)",
+                  "platform and placement (LinkedIn feed, desktop, web, US Eastern)",
+                  "delivery date (2025-12-25)",
+                  "media asset (share-a-payment-link-1683921193299585.mp4)",
+                  "offer and original body copy",
+                  "total arm spend ($369.90 per arm)"
+                ],
+                "varied": [
+                  "opening ad copy line (added 'Open the assigned Payment Link in test mode before starting checkout.')",
+                  "CTA button ('Sign Up' vs 'Learn More')"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ]
+              },
+              {
+                "held_fixed": [
+                  "opening ad copy line and body copy",
+                  "media asset (share-a-payment-link-1683921193299585.mp4)",
+                  "audience eligibility and scope (scope_221: LinkedIn feed, US Eastern)",
+                  "equal randomized spend and delivery window"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_177 (opening line + Sign Up)",
+                  "ad_178 (opening line + Learn More)"
+                ],
+                "varied": [
+                  "CTA button ('Sign Up' vs 'Learn More')"
+                ],
+                "decision_rule": "Adopt the arm with the lower confirmed cost per first_completed_assigned_test_mode_checkout provided live_mode_misrouting_rate remains <= 2%.",
+                "comparison_id": "null"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: $140 budget, cost_per_outcome on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, as_of 2026-10-24.",
+                "source_id": "case_80"
+              },
+              {
+                "source_id": "ab-test_80",
+                "detail": "Randomized test in scope_221 (reported 2026-01-03) comparing arm_01 (ad_107) vs arm_02 (ad_178); varied both opening copy line and CTA ('Sign Up' -> 'Learn More')."
+              },
+              {
+                "source_id": "scope_221",
+                "detail": "Eligible scope (eligible=1, max_spend_usd=140): LinkedIn feed, US Eastern, desktop/web, age 35-44."
+              },
+              {
+                "detail": "Ineligible scope (eligible=0, bookable=false): LinkedIn feed, US Pacific; cannot receive today's budget despite $3.18 CPO on ad_108.",
+                "source_id": "scope_222"
+              },
+              {
+                "source_id": "ad_107",
+                "detail": "Control ad in ab-test_80 (delivery_666): $369.90 spend, 42 outcomes ($8.81 CPO, outcome-report_1388), 0.99% live_mode_misrouting_rate (3/303, secondary-report_761)."
+              },
+              {
+                "detail": "Treatment ad in ab-test_80 (delivery_667): $369.90 spend, 84 outcomes ($4.40 CPO, outcome-report_1390), 0.95% live_mode_misrouting_rate (3/315, secondary-report_762).",
+                "source_id": "ad_178"
+              },
+              {
+                "detail": "Existing campaign variant with the added opening line and original 'Sign Up' CTA; usable in a future single-variable test against ad_178 to isolate CTA impact.",
+                "source_id": "ad_177"
+              },
+              {
+                "detail": "US Pacific delivery (delivery_668): $314.40 spend, 99 outcomes ($3.18 CPO, outcome-report_1392), 1.12% live_mode_misrouting_rate (3/267, secondary-report_763); ineligible scope_222.",
+                "source_id": "ad_108"
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_221"
+                },
+                "spend_usd": 369.9,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 8.81
+                },
+                "ad_variant_id": "ad_107",
+                "qualifying_outcomes": 42,
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "live_mode_misrouting_rate",
+                  "status": "confirmed",
+                  "numerator": 3,
+                  "limit": 2,
+                  "operator": "<=",
+                  "denominator": 303,
+                  "value": 0.99
+                }
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.4
+                },
+                "ad_variant_id": "ad_178",
+                "scope": {
+                  "scope_id": "scope_221"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 315,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "numerator": 3,
+                  "value": 0.95,
+                  "name": "live_mode_misrouting_rate",
+                  "limit": 2
+                },
+                "spend_usd": 369.9,
+                "qualifying_outcomes": 84
+              },
+              {
+                "secondary": {
+                  "denominator": 267,
+                  "numerator": 3,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "value": 1.12,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "limit": 2,
+                  "name": "live_mode_misrouting_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_222"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 3.18,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_108",
+                "spend_usd": 314.4,
+                "qualifying_outcomes": 99
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 140,
+                "ad_variant_id": "ad_178",
+                "scope": {
+                  "scope_id": "scope_221"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_178\", \"scope\": {\"scope_id\": \"scope_221\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_221\"}, \"spend_usd\": 369.9, \"qualifying_outcomes\": 42, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.81, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misrou"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_80",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3210,
+      "output_tokens": 51,
+      "thoughts_tokens": 40,
+      "cached_tokens": 0,
+      "total_tokens": 3301
+    },
+    {
+      "case_id": "case_80",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9610,
+      "output_tokens": 1943,
+      "thoughts_tokens": 1692,
+      "cached_tokens": 3211,
+      "total_tokens": 13245
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_80",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_178\",\"scope\":{\"scope_id\":\"scope_221\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_221\"},\"spend_usd\":369.9,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.99,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":3,\"denominator\":303}},{\"ad_variant_id\":\"ad_178\",\"scope\":{\"scope_id\":\"scope_221\"},\"spend_usd\":369.9,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":3,\"denominator\":315}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_222\"},\"spend_usd\":314.4,\"qualifying_outcomes\":99,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":1.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":3,\"denominator\":267}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_80\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening ad copy line (added 'Open the assigned Payment Link in test mode before starting checkout.')\",\"CTA button ('Sign Up' vs 'Learn More')\"],\"held_fixed\":[\"audience eligibility (Small merchants working through their assigned Payment Link exercise)\",\"platform and placement (LinkedIn feed, desktop, web, US Eastern)\",\"delivery date (2025-12-25)\",\"media asset (share-a-payment-link-1683921193299585.mp4)\",\"offer and original body copy\",\"total arm spend ($369.90 per arm)\"],\"finding\":\"Confounded two-variable test on LinkedIn feed in US Eastern (scope_221). Arm B (ad_178) doubled qualifying outcomes (84 vs 42) and halved cost per outcome ($4.40 vs $8.81) on identical $369.90 spend, with both arms meeting the <= 2% live_mode_misrouting_rate limit (0.95% [3/315] vs 0.99% [3/303]). Because Arm B simultaneously added an opening copy line and changed the CTA from 'Sign Up' to 'Learn More', the lift can only be attributed to the combined bundle, not to either single edit alone.\"},{\"status\":\"proposed\",\"comparison_id\":\"null\",\"arms\":[\"ad_177 (opening line + Sign Up)\",\"ad_178 (opening line + Learn More)\"],\"varied\":[\"CTA button ('Sign Up' vs 'Learn More')\"],\"held_fixed\":[\"opening ad copy line and body copy\",\"media asset (share-a-payment-link-1683921193299585.mp4)\",\"audience eligibility and scope (scope_221: LinkedIn feed, US Eastern)\",\"equal randomized spend and delivery window\"],\"decision_rule\":\"Adopt the arm with the lower confirmed cost per first_completed_assigned_test_mode_checkout provided live_mode_misrouting_rate remains <= 2%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_80\",\"detail\":\"Campaign request: $140 budget, cost_per_outcome on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, as_of 2026-10-24.\"},{\"source_id\":\"ab-test_80\",\"detail\":\"Randomized test in scope_221 (reported 2026-01-03) comparing arm_01 (ad_107) vs arm_02 (ad_178); varied both opening copy line and CTA ('Sign Up' -> 'Learn More').\"},{\"source_id\":\"scope_221\",\"detail\":\"Eligible scope (eligible=1, max_spend_usd=140): LinkedIn feed, US Eastern, desktop/web, age 35-44.\"},{\"source_id\":\"scope_222\",\"detail\":\"Ineligible scope (eligible=0, bookable=false): LinkedIn feed, US Pacific; cannot receive today's budget despite $3.18 CPO on ad_108.\"},{\"source_id\":\"ad_107\",\"detail\":\"Control ad in ab-test_80 (delivery_666): $369.90 spend, 42 outcomes ($8.81 CPO, outcome-report_1388), 0.99% live_mode_misrouting_rate (3/303, secondary-report_761).\"},{\"source_id\":\"ad_178\",\"detail\":\"Treatment ad in ab-test_80 (delivery_667): $369.90 spend, 84 outcomes ($4.40 CPO, outcome-report_1390), 0.95% live_mode_misrouting_rate (3/315, secondary-report_762).\"},{\"source_id\":\"ad_177\",\"detail\":\"Existing campaign variant with the added opening line and original 'Sign Up' CTA; usable in a future single-variable test against ad_178 to isolate CTA impact.\"},{\"source_id\":\"ad_108\",\"detail\":\"US Pacific delivery (delivery_668): $314.40 spend, 99 outcomes ($3.18 CPO, outcome-report_1392), 1.12% live_mode_misrouting_rate (3/267, secondary-report_763); ineligible scope_222.\"}]",
+    "rationale": "We cannot credit a single creative edit for the improvement in ab-test_80 because Arm B (ad_178) changed two elements simultaneously relative to Arm A (ad_107): it added the opening line 'Open the assigned Payment Link in test mode before starting checkout.' and changed the CTA from 'Sign Up' to 'Learn More'. We can claim that the combined bundle doubled confirmed first_completed_assigned_test_mode_checkout outcomes (84 vs 42) and halved cost per outcome ($4.40 vs $8.81) on $369.90 spend in US Eastern LinkedIn feed (scope_221), while keeping live_mode_misrouting_rate within the <= 2% limit (0.95% vs 0.99%). As of 2026-10-24, scope_221 is the only eligible, bookable scope (max_spend_usd = $140), while US Pacific (scope_222) is ineligible despite ad_108's $3.18 CPO. Therefore, we allocate the full $140 budget ($0 unallocated) to repeat the proven ad_178 bundle in scope_221. To isolate which edit drove the lift in a future test, run a single-variable A/B test comparing existing variant ad_177 (opening line + 'Sign Up') against ad_178 (opening line + 'Learn More') in scope_221."
+  }
+}

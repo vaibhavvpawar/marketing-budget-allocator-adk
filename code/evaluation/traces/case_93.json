@@ -1,0 +1,260 @@
+{
+  "case_id": "case_93",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-06",
+  "elapsed_sec": 74.4,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_93"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_93"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "value": 4.76,
+                  "name": "invalid_estimate_rate",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "numerator": 24,
+                  "operator": "<=",
+                  "denominator": 504,
+                  "status": "confirmed",
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_1108"
+                },
+                "qualifying_outcomes": 74,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 9.51,
+                  "unit": "USD"
+                },
+                "spend_usd": 703.52,
+                "ad_variant_id": "ad_214"
+              },
+              {
+                "spend_usd": 703.52,
+                "scope": {
+                  "scope_id": "scope_1108"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "denominator": 536,
+                  "value": 5.97,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "numerator": 32,
+                  "meets_limit": true,
+                  "limit": 8,
+                  "name": "invalid_estimate_rate"
+                },
+                "qualifying_outcomes": 100,
+                "ad_variant_id": "ad_215",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 7.04
+                }
+              },
+              {
+                "qualifying_outcomes": 152,
+                "ad_variant_id": "ad_40",
+                "primary": {
+                  "unit": "USD",
+                  "value": 5.5,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "denominator": 784,
+                  "name": "invalid_estimate_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 6.12,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "numerator": 48
+                },
+                "scope": {
+                  "scope_id": "scope_1109"
+                },
+                "spend_usd": 835.44
+              }
+            ],
+            "rationale": "In case_93, we evaluate allocations for scope_1108 (California Facebook Feed) under a total budget of $155 as of 2026-11-06.\n\n1. Creative & Inventory Handoff Evaluation:\nInspection of visual assets shows ad_214 features a matte dark gray/black (Space Black / Dark Titanium) device render, whereas ad_215 features a white/silver device render. Signed trafficking handoff ad-limit_903 (effective 2026-11-05) explicitly specifies that the dark device hero (ad_214) is cleared for this placement reservation, and that the silver-device front-and-back render (ad_215) is not approved for scope_1108. Therefore, only ad_214 is eligible to go live.\n\n2. Past Test Summary (ab-test_93):\n- Arm 01 (ad_214): 74 outcomes ($9.51 cost/outcome), invalid estimate rate 4.76% (24/504), meeting the <= 8% limit.\n- Arm 02 (ad_215): 100 outcomes ($7.04 cost/outcome), invalid estimate rate 5.97% (32/536), meeting the <= 8% limit.\nAlthough Arm 02 had lower cost per outcome, ad_215 is disqualified by ad-limit_903 reservation constraints.\n\n3. Allocation Decision:\nThe full $155 budget is allocated to ad_214 in scope_1108.\n\n4. Proposed Next Test:\nWe propose an A/B test holding the cleared dark device hero render (ad_214), audience, placement, offer, and destination fixed while testing copy/CTA variations to optimize performance.",
+            "evidence_refs": [
+              {
+                "source_id": "case_93",
+                "detail": "Brief criteria: cost_per_outcome primary metric, first_completed_eligible_trade_in_estimate success event, $155 budget."
+              },
+              {
+                "source_id": "scope_1108",
+                "detail": "California Facebook Feed target audience & scope spec (eligible=1, max_spend_usd=$155)."
+              },
+              {
+                "detail": "Ad variant ad_214 details and ad copy line 'Check your current phone model and condition for an eligible trade-in estimate.'",
+                "source_id": "ad_214"
+              },
+              {
+                "detail": "Ad variant ad_215 details using silver render asset media/apple/iphone-trade-in-1446205074020714.jpg.",
+                "source_id": "ad_215"
+              },
+              {
+                "source_id": "ad-limit_903",
+                "detail": "Signed handoff ad-limit_903 effective 2026-11-05 requiring dark device hero (ad_214) and forbidding silver device front-and-back render (ad_215) for scope_1108."
+              },
+              {
+                "detail": "Completed A/B test ab-test_93 analyzing arm_01 (ad_214) vs arm_02 (ad_215).",
+                "source_id": "ab-test_93"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 155,
+                "scope": {
+                  "scope_id": "scope_1108"
+                },
+                "ad_variant_id": "ad_214"
+              }
+            ],
+            "comparisons": [
+              {
+                "available_for_test_usd": null,
+                "fits_deadline": null,
+                "estimated_cost_usd": null,
+                "fits_budget": null,
+                "finding": "Arm 01 (ad_214, Space Black / Dark Titanium finish) achieved a cost per completed estimate of $9.51 with an invalid estimate rate of 4.76%. Arm 02 (ad_215, Silver finish render) achieved a cost per completed estimate of $7.04 with an invalid estimate rate of 5.97%. Both variants met the secondary limit of <= 8%, and Arm 02 achieved a lower cost per outcome. However, signed handoff ad-limit_903 explicitly mandates the dark device hero (ad_214) for this placement reservation and forbids the silver device render (ad_215). Thus, ad_214 is the only compliant creative approved for live budget rollout today.",
+                "comparison_id": "ab-test_93",
+                "decision_rule": "Select variant with lowest cost_per_outcome meeting invalid_estimate_rate <= 8%.",
+                "held_fixed": [
+                  "Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed."
+                ],
+                "status": "analyzed",
+                "varied": [
+                  "Visual creative asset finish: Space Black / Dark Titanium render (ad_214 / media/apple/android-trade-in-1059952120380116.jpg) vs. Silver render (ad_215 / media/apple/iphone-trade-in-1446205074020714.jpg)."
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ]
+              },
+              {
+                "held_fixed": [
+                  "Dark device hero render (ad_214 asset), audience, placement (scope_1108), offer, destination"
+                ],
+                "estimated_cost_usd": null,
+                "finding": null,
+                "decision_rule": "Select the variant that achieves the lower cost per completed trade-in estimate while maintaining invalid_estimate_rate <= 8%.",
+                "comparison_id": null,
+                "varied": [
+                  "Ad copy / CTA headline text"
+                ],
+                "status": "proposed",
+                "fits_budget": null,
+                "fits_deadline": null,
+                "arms": [
+                  "Dark device hero with existing copy/CTA (ad_214)",
+                  "Dark device hero with alternative approved copy/CTA"
+                ],
+                "available_for_test_usd": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_214\", \"scope\": {\"scope_id\": \"scope_1108\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_214\", \"scope\": {\"scope_id\": \"scope_1108\"}, \"spend_usd\": 703.52, \"qualifying_outcomes\": 74, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.51, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estim"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_93",
+      "source": "adk_llm_agent",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 3256,
+      "output_tokens": 46,
+      "thoughts_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 3302
+    },
+    {
+      "case_id": "case_93",
+      "source": "adk_llm_agent",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 8637,
+      "output_tokens": 1774,
+      "thoughts_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 10411
+    },
+    {
+      "case_id": "case_242",
+      "source": "inspect_creative_media",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 1294,
+      "output_tokens": 404,
+      "thoughts_tokens": 682,
+      "cached_tokens": 0,
+      "total_tokens": 2380
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_93",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_214\",\"scope\":{\"scope_id\":\"scope_1108\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_214\",\"scope\":{\"scope_id\":\"scope_1108\"},\"spend_usd\":703.52,\"qualifying_outcomes\":74,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.51,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":504}},{\"ad_variant_id\":\"ad_215\",\"scope\":{\"scope_id\":\"scope_1108\"},\"spend_usd\":703.52,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":32,\"denominator\":536}},{\"ad_variant_id\":\"ad_40\",\"scope\":{\"scope_id\":\"scope_1109\"},\"spend_usd\":835.44,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":784}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_93\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Visual creative asset finish: Space Black / Dark Titanium render (ad_214 / media/apple/android-trade-in-1059952120380116.jpg) vs. Silver render (ad_215 / media/apple/iphone-trade-in-1446205074020714.jpg).\"],\"held_fixed\":[\"Same eligible randomized audience, placement, delivery dates and qualifying cohort. Offer and destination held fixed.\"],\"finding\":\"Arm 01 (ad_214, Space Black / Dark Titanium finish) achieved a cost per completed estimate of $9.51 with an invalid estimate rate of 4.76%. Arm 02 (ad_215, Silver finish render) achieved a cost per completed estimate of $7.04 with an invalid estimate rate of 5.97%. Both variants met the secondary limit of <= 8%, and Arm 02 achieved a lower cost per outcome. However, signed handoff ad-limit_903 explicitly mandates the dark device hero (ad_214) for this placement reservation and forbids the silver device render (ad_215). Thus, ad_214 is the only compliant creative approved for live budget rollout today.\",\"decision_rule\":\"Select variant with lowest cost_per_outcome meeting invalid_estimate_rate <= 8%.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Dark device hero with existing copy/CTA (ad_214)\",\"Dark device hero with alternative approved copy/CTA\"],\"varied\":[\"Ad copy / CTA headline text\"],\"held_fixed\":[\"Dark device hero render (ad_214 asset), audience, placement (scope_1108), offer, destination\"],\"decision_rule\":\"Select the variant that achieves the lower cost per completed trade-in estimate while maintaining invalid_estimate_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_93\",\"detail\":\"Brief criteria: cost_per_outcome primary metric, first_completed_eligible_trade_in_estimate success event, $155 budget.\"},{\"source_id\":\"scope_1108\",\"detail\":\"California Facebook Feed target audience & scope spec (eligible=1, max_spend_usd=$155).\"},{\"source_id\":\"ad_214\",\"detail\":\"Ad variant ad_214 details and ad copy line 'Check your current phone model and condition for an eligible trade-in estimate.'\"},{\"source_id\":\"ad_215\",\"detail\":\"Ad variant ad_215 details using silver render asset media/apple/iphone-trade-in-1446205074020714.jpg.\"},{\"source_id\":\"ad-limit_903\",\"detail\":\"Signed handoff ad-limit_903 effective 2026-11-05 requiring dark device hero (ad_214) and forbidding silver device front-and-back render (ad_215) for scope_1108.\"},{\"source_id\":\"ab-test_93\",\"detail\":\"Completed A/B test ab-test_93 analyzing arm_01 (ad_214) vs arm_02 (ad_215).\"}]",
+    "rationale": "In case_93, we evaluate allocations for scope_1108 (California Facebook Feed) under a total budget of $155 as of 2026-11-06. 1. Creative & Inventory Handoff Evaluation: Inspection of visual assets shows ad_214 features a matte dark gray/black (Space Black / Dark Titanium) device render, whereas ad_215 features a white/silver device render. Signed trafficking handoff ad-limit_903 (effective 2026-11-05) explicitly specifies that the dark device hero (ad_214) is cleared for this placement reservation, and that the silver-device front-and-back render (ad_215) is not approved for scope_1108. Therefore, only ad_214 is eligible to go live. 2. Past Test Summary (ab-test_93): - Arm 01 (ad_214): 74 outcomes ($9.51 cost/outcome), invalid estimate rate 4.76% (24/504), meeting the <= 8% limit. - Arm 02 (ad_215): 100 outcomes ($7.04 cost/outcome), invalid estimate rate 5.97% (32/536), meeting the <= 8% limit. Although Arm 02 had lower cost per outcome, ad_215 is disqualified by ad-limit_903 reservation constraints. 3. Allocation Decision: The full $155 budget is allocated to ad_214 in scope_1108. 4. Proposed Next Test: We propose an A/B test holding the cleared dark device hero render (ad_214), audience, placement, offer, and destination fixed while testing copy/CTA variations to optimize performance."
+  }
+}

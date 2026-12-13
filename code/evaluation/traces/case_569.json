@@ -1,0 +1,315 @@
+{
+  "case_id": "case_569",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "elapsed_sec": 36.93,
+  "guardrail_retries": 1,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_569"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_569"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Allocate the full $125 budget to ad_51 (Country Home playset) on eligible scope_1444 (cap $125), leaving $0 unallocated. Using the signed contribution terms effective 2026-12-15 (visible on or before the 2026-12-16 cutoff), ad_51 generated $4,278.95 in net value (208 retained eligible orders x $25 - $921.05 spend), outperforming ad_50's $3,758.95 net value (260 retained eligible orders x $18 - $921.05 spend) despite ad_50 having higher unit volume. Both variants meet the late_gift_delivery_rate <= 8% service limit (ad_51 at 4.84% [39/806] and ad_50 at 4.29% [36/840]).",
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 3758.95,
+                  "name": "net_value",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "spend_usd": 921.05,
+                "ad_variant_id": "ad_50",
+                "secondary": {
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "name": "late_gift_delivery_rate",
+                  "denominator": 840,
+                  "operator": "<=",
+                  "numerator": 36,
+                  "meets_limit": true,
+                  "value": 4.29,
+                  "limit": 8
+                },
+                "qualifying_outcomes": 260,
+                "scope": {
+                  "scope_id": "scope_1444"
+                }
+              },
+              {
+                "spend_usd": 921.05,
+                "scope": {
+                  "scope_id": "scope_1444"
+                },
+                "ad_variant_id": "ad_51",
+                "qualifying_outcomes": 208,
+                "primary": {
+                  "value": 4278.95,
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "name": "late_gift_delivery_rate",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "limit": 8,
+                  "denominator": 806,
+                  "value": 4.84,
+                  "operator": "<=",
+                  "numerator": 39,
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_51",
+                "allocation_usd": 125,
+                "scope": {
+                  "scope_id": "scope_1444"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Request brief: $125 budget, objective net_value, secondary limit late_gift_delivery_rate <= 8%, signed contribution terms effective 2026-12-15 ($18/unit for ad_50, $25/unit for ad_51), as_of 2026-12-16.",
+                "source_id": "case_569"
+              },
+              {
+                "source_id": "scope_1444",
+                "detail": "Eligible US Northeast mobile iOS Instagram feed scope with max_spend_usd $125."
+              },
+              {
+                "detail": "ad_50 delivery on scope_1444 with $921.05 spend.",
+                "source_id": "delivery_2454"
+              },
+              {
+                "source_id": "delivery_2455",
+                "detail": "ad_51 delivery on scope_1444 with $921.05 spend."
+              },
+              {
+                "source_id": "outcome-report_5144",
+                "detail": "Confirmed 260 retained_eligible_playset_order outcomes for ad_50 on scope_1444."
+              },
+              {
+                "source_id": "outcome-report_5146",
+                "detail": "Confirmed 208 retained_eligible_playset_order outcomes for ad_51 on scope_1444."
+              },
+              {
+                "detail": "Confirmed late_gift_delivery_rate of 4.29% (36/840) for ad_50 on scope_1444, meeting <= 8%.",
+                "source_id": "secondary-report_2465"
+              },
+              {
+                "source_id": "secondary-report_2466",
+                "detail": "Confirmed late_gift_delivery_rate of 4.84% (39/806) for ad_51 on scope_1444, meeting <= 8%."
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_1444\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1444\"}, \"spend_usd\": 921.05, \"qualifying_outcomes\": 260, \"primary\": {\"name\": \"net_value\", \"value\": 3758.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Request brief: $125 budget, objective net_value, secondary limit late_gift_delivery_rate <= 8%, signed contribution terms effective 2026-12-15 ($18/unit for ad_50, $25/unit for ad_51), as_of 2026-12-16.",
+                "source_id": "case_569"
+              },
+              {
+                "detail": "Eligible US Northeast mobile iOS Instagram feed scope with max_spend_usd $125.",
+                "source_id": "scope_1444"
+              },
+              {
+                "source_id": "delivery_2454",
+                "detail": "ad_50 delivery on scope_1444 with $921.05 spend."
+              },
+              {
+                "source_id": "delivery_2455",
+                "detail": "ad_51 delivery on scope_1444 with $921.05 spend."
+              },
+              {
+                "detail": "Confirmed 260 retained_eligible_playset_order outcomes for ad_50 on scope_1444.",
+                "source_id": "outcome-report_5144"
+              },
+              {
+                "detail": "Confirmed 208 retained_eligible_playset_order outcomes for ad_51 on scope_1444.",
+                "source_id": "outcome-report_5146"
+              },
+              {
+                "detail": "Confirmed late_gift_delivery_rate of 4.29% (36/840) for ad_50 on scope_1444, meeting <= 8%.",
+                "source_id": "secondary-report_2465"
+              },
+              {
+                "source_id": "secondary-report_2466",
+                "detail": "Confirmed late_gift_delivery_rate of 4.84% (39/806) for ad_51 on scope_1444, meeting <= 8%."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 260,
+                "secondary": {
+                  "name": "late_gift_delivery_rate",
+                  "value": 4.29,
+                  "limit": 8,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 36,
+                  "denominator": 840
+                },
+                "scope": {
+                  "scope_id": "scope_1444"
+                },
+                "spend_usd": 921.05,
+                "primary": {
+                  "status": "unavailable",
+                  "unit": "USD",
+                  "value": null,
+                  "name": "net_value"
+                },
+                "ad_variant_id": "ad_50"
+              },
+              {
+                "qualifying_outcomes": 208,
+                "ad_variant_id": "ad_51",
+                "primary": {
+                  "value": null,
+                  "status": "unavailable",
+                  "name": "net_value",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "denominator": 806,
+                  "unit": "percent",
+                  "numerator": 39,
+                  "limit": 8,
+                  "operator": "<=",
+                  "value": 4.84,
+                  "name": "late_gift_delivery_rate",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1444"
+                },
+                "spend_usd": 921.05
+              }
+            ],
+            "rationale": "Hold the full $125 budget unallocated as of 2026-12-16 because primary net_value status is unavailable in the structured metric summary (outcome_value_usd is not populated in the request record, making both placements non-bookable under strict funding rules). Both ad_50 and ad_51 on eligible scope_1444 (cap $125) meet the late_gift_delivery_rate <= 8% service limit (ad_50 at 4.29% [36/840]; ad_51 at 4.84% [39/806]). Note that when applying the signed contribution terms effective 2026-12-15 from the brief ($18/unit for ad_50, $25/unit for ad_51), ad_51 would lead on net value ($4,278.95 from 208 x $25 - $921.05 spend) over ad_50 ($3,758.95 from 260 x $18 - $921.05 spend).",
+            "allocations": [],
+            "unallocated_budget_usd": 125
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [], \"unallocated_budget_usd\": 125, \"decision_metrics\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1444\"}, \"spend_usd\": 921.05, \"qualifying_outcomes\": 260, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 4.29, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\": 8, \"meet"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_569",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3273,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3355
+    },
+    {
+      "case_id": "case_569",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7480,
+      "output_tokens": 1018,
+      "thoughts_tokens": 1468,
+      "cached_tokens": 3274,
+      "total_tokens": 9966
+    },
+    {
+      "case_id": "case_569",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12178,
+      "output_tokens": 1005,
+      "thoughts_tokens": 459,
+      "cached_tokens": 7478,
+      "total_tokens": 13642
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_569",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "125",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":921.05,\"qualifying_outcomes\":260,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":840}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1444\"},\"spend_usd\":921.05,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":39,\"denominator\":806}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_569\",\"detail\":\"Request brief: $125 budget, objective net_value, secondary limit late_gift_delivery_rate <= 8%, signed contribution terms effective 2026-12-15 ($18/unit for ad_50, $25/unit for ad_51), as_of 2026-12-16.\"},{\"source_id\":\"scope_1444\",\"detail\":\"Eligible US Northeast mobile iOS Instagram feed scope with max_spend_usd $125.\"},{\"source_id\":\"delivery_2454\",\"detail\":\"ad_50 delivery on scope_1444 with $921.05 spend.\"},{\"source_id\":\"delivery_2455\",\"detail\":\"ad_51 delivery on scope_1444 with $921.05 spend.\"},{\"source_id\":\"outcome-report_5144\",\"detail\":\"Confirmed 260 retained_eligible_playset_order outcomes for ad_50 on scope_1444.\"},{\"source_id\":\"outcome-report_5146\",\"detail\":\"Confirmed 208 retained_eligible_playset_order outcomes for ad_51 on scope_1444.\"},{\"source_id\":\"secondary-report_2465\",\"detail\":\"Confirmed late_gift_delivery_rate of 4.29% (36/840) for ad_50 on scope_1444, meeting <= 8%.\"},{\"source_id\":\"secondary-report_2466\",\"detail\":\"Confirmed late_gift_delivery_rate of 4.84% (39/806) for ad_51 on scope_1444, meeting <= 8%.\"}]",
+    "rationale": "Hold the full $125 budget unallocated as of 2026-12-16 because primary net_value status is unavailable in the structured metric summary (outcome_value_usd is not populated in the request record, making both placements non-bookable under strict funding rules). Both ad_50 and ad_51 on eligible scope_1444 (cap $125) meet the late_gift_delivery_rate <= 8% service limit (ad_50 at 4.29% [36/840]; ad_51 at 4.84% [39/806]). Note that when applying the signed contribution terms effective 2026-12-15 from the brief ($18/unit for ad_50, $25/unit for ad_51), ad_51 would lead on net value ($4,278.95 from 208 x $25 - $921.05 spend) over ad_50 ($3,758.95 from 260 x $18 - $921.05 spend)."
+  }
+}

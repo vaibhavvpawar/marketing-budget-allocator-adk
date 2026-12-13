@@ -1,0 +1,245 @@
+{
+  "case_id": "case_65",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "elapsed_sec": 20.51,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_65"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_65"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Campaign request, $135 budget, cost_per_outcome objective, <=12% failure-rate limit, and 2026-04-09 cutoff.",
+                "source_id": "case_65"
+              },
+              {
+                "detail": "Eligible US Eastern scope (max_spend_usd = $135) for new workspaces on macOS desktop.",
+                "source_id": "scope_347"
+              },
+              {
+                "source_id": "scope_348",
+                "detail": "Ineligible Sydney (AU) scope (eligible = 0); excluded from budget allocation despite lower cost per outcome."
+              },
+              {
+                "source_id": "delivery_840",
+                "detail": "ad_58 in scope_347 delivery: $300.72 spend, 25,174 impressions, 703 clicks."
+              },
+              {
+                "source_id": "outcome-report_1685",
+                "detail": "ad_58 in scope_347 upper-funnel announcement_scheduled count: 288."
+              },
+              {
+                "source_id": "outcome-report_1686",
+                "detail": "ad_58 in scope_347 confirmed first_confirmed_two_channel_cross_post outcomes: 69 ($4.36 cost per outcome)."
+              },
+              {
+                "detail": "ad_58 in scope_347 two_channel_publication_failure_rate: 27/288 = 9.38% (<= 12%).",
+                "source_id": "secondary-report_909"
+              },
+              {
+                "detail": "ad_61 in scope_347 delivery: $300.72 spend, 34,843 impressions, 1,299 clicks.",
+                "source_id": "delivery_841"
+              },
+              {
+                "detail": "ad_61 in scope_347 upper-funnel announcement_scheduled count: 258.",
+                "source_id": "outcome-report_1687"
+              },
+              {
+                "source_id": "outcome-report_1688",
+                "detail": "ad_61 in scope_347 confirmed first_confirmed_two_channel_cross_post outcomes: 51 ($5.90 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_910",
+                "detail": "ad_61 in scope_347 two_channel_publication_failure_rate: 24/258 = 9.30% (<= 12%)."
+              },
+              {
+                "source_id": "delivery_842",
+                "detail": "ad_58 in scope_348 delivery: $300.72 spend, 22,836 impressions, 444 clicks."
+              },
+              {
+                "source_id": "outcome-report_1690",
+                "detail": "ad_58 in scope_348 upper-funnel announcement_scheduled count: 224."
+              },
+              {
+                "source_id": "outcome-report_1691",
+                "detail": "ad_58 in scope_348 confirmed first_confirmed_two_channel_cross_post outcomes: 84 ($3.58 cost per outcome), ineligible scope."
+              },
+              {
+                "detail": "ad_58 in scope_348 two_channel_publication_failure_rate: 22/224 = 9.82% (<= 12%).",
+                "source_id": "secondary-report_911"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 69,
+                "scope": {
+                  "scope_id": "scope_347"
+                },
+                "ad_variant_id": "ad_58",
+                "secondary": {
+                  "name": "two_channel_publication_failure_rate",
+                  "operator": "<=",
+                  "numerator": 27,
+                  "meets_limit": true,
+                  "value": 9.38,
+                  "unit": "percent",
+                  "denominator": 288,
+                  "status": "confirmed",
+                  "limit": 12
+                },
+                "spend_usd": 300.72,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.36,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "qualifying_outcomes": 51,
+                "scope": {
+                  "scope_id": "scope_347"
+                },
+                "ad_variant_id": "ad_61",
+                "secondary": {
+                  "numerator": 24,
+                  "unit": "percent",
+                  "limit": 12,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 258,
+                  "value": 9.3,
+                  "name": "two_channel_publication_failure_rate",
+                  "meets_limit": true
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.9,
+                  "status": "confirmed"
+                },
+                "spend_usd": 300.72
+              },
+              {
+                "qualifying_outcomes": 84,
+                "ad_variant_id": "ad_58",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 3.58,
+                  "unit": "USD"
+                },
+                "spend_usd": 300.72,
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 12,
+                  "value": 9.82,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 22,
+                  "name": "two_channel_publication_failure_rate",
+                  "denominator": 224,
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_348"
+                }
+              }
+            ],
+            "rationale": "Announcements scheduled (`announcement_scheduled`) and the final result (`first_confirmed_two_channel_cross_post`) disagree because `announcement_scheduled` is an upper-funnel count of scheduled posts (288 for ad_58/scope_347, 258 for ad_61/scope_347, and 224 for ad_58/scope_348), whereas the qualifying outcome only counts a workspace once its first announcement is confirmed live on both assigned channels (69, 51, and 84 respectively). Some scheduled posts fail to publish on both channels or do not reach confirmed two-channel live status, and each eligible workspace is counted at most once. Based on confirmed evidence as of 2026-04-09 (ahead of the 2026-04-12 decision deadline), allocate the full $135 budget to `ad_58` in eligible `scope_347` (US Eastern, cap $135), leaving $0 unallocated. Among eligible placements meeting the two-channel publication failure rate limit (<= 12%), `ad_58` in `scope_347` achieves a lower confirmed cost per outcome ($4.36 across 69 outcomes; 9.38% failure rate) than `ad_61` in `scope_347` ($5.90 across 51 outcomes; 9.30% failure rate). Although `ad_58` in `scope_348` (Sydney, AU) has a lower cost per outcome ($3.58, 9.82% failure rate), `scope_348` is ineligible (`eligible = 0`) and cannot be funded.",
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 135,
+                "ad_variant_id": "ad_58",
+                "scope": {
+                  "scope_id": "scope_347"
+                }
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_347\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_347\"}, \"spend_usd\": 300.72, \"qualifying_outcomes\": 69, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.36, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publi"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_65",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3200,
+      "output_tokens": 51,
+      "thoughts_tokens": 44,
+      "cached_tokens": 0,
+      "total_tokens": 3295
+    },
+    {
+      "case_id": "case_65",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 5923,
+      "output_tokens": 1659,
+      "thoughts_tokens": 842,
+      "cached_tokens": 3201,
+      "total_tokens": 8424
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_65",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_347\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_347\"},\"spend_usd\":300.72,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":27,\"denominator\":288}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_347\"},\"spend_usd\":300.72,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.3,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":258}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_348\"},\"spend_usd\":300.72,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":22,\"denominator\":224}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_65\",\"detail\":\"Campaign request, $135 budget, cost_per_outcome objective, <=12% failure-rate limit, and 2026-04-09 cutoff.\"},{\"source_id\":\"scope_347\",\"detail\":\"Eligible US Eastern scope (max_spend_usd = $135) for new workspaces on macOS desktop.\"},{\"source_id\":\"scope_348\",\"detail\":\"Ineligible Sydney (AU) scope (eligible = 0); excluded from budget allocation despite lower cost per outcome.\"},{\"source_id\":\"delivery_840\",\"detail\":\"ad_58 in scope_347 delivery: $300.72 spend, 25,174 impressions, 703 clicks.\"},{\"source_id\":\"outcome-report_1685\",\"detail\":\"ad_58 in scope_347 upper-funnel announcement_scheduled count: 288.\"},{\"source_id\":\"outcome-report_1686\",\"detail\":\"ad_58 in scope_347 confirmed first_confirmed_two_channel_cross_post outcomes: 69 ($4.36 cost per outcome).\"},{\"source_id\":\"secondary-report_909\",\"detail\":\"ad_58 in scope_347 two_channel_publication_failure_rate: 27/288 = 9.38% (<= 12%).\"},{\"source_id\":\"delivery_841\",\"detail\":\"ad_61 in scope_347 delivery: $300.72 spend, 34,843 impressions, 1,299 clicks.\"},{\"source_id\":\"outcome-report_1687\",\"detail\":\"ad_61 in scope_347 upper-funnel announcement_scheduled count: 258.\"},{\"source_id\":\"outcome-report_1688\",\"detail\":\"ad_61 in scope_347 confirmed first_confirmed_two_channel_cross_post outcomes: 51 ($5.90 cost per outcome).\"},{\"source_id\":\"secondary-report_910\",\"detail\":\"ad_61 in scope_347 two_channel_publication_failure_rate: 24/258 = 9.30% (<= 12%).\"},{\"source_id\":\"delivery_842\",\"detail\":\"ad_58 in scope_348 delivery: $300.72 spend, 22,836 impressions, 444 clicks.\"},{\"source_id\":\"outcome-report_1690\",\"detail\":\"ad_58 in scope_348 upper-funnel announcement_scheduled count: 224.\"},{\"source_id\":\"outcome-report_1691\",\"detail\":\"ad_58 in scope_348 confirmed first_confirmed_two_channel_cross_post outcomes: 84 ($3.58 cost per outcome), ineligible scope.\"},{\"source_id\":\"secondary-report_911\",\"detail\":\"ad_58 in scope_348 two_channel_publication_failure_rate: 22/224 = 9.82% (<= 12%).\"}]",
+    "rationale": "Announcements scheduled (`announcement_scheduled`) and the final result (`first_confirmed_two_channel_cross_post`) disagree because `announcement_scheduled` is an upper-funnel count of scheduled posts (288 for ad_58/scope_347, 258 for ad_61/scope_347, and 224 for ad_58/scope_348), whereas the qualifying outcome only counts a workspace once its first announcement is confirmed live on both assigned channels (69, 51, and 84 respectively). Some scheduled posts fail to publish on both channels or do not reach confirmed two-channel live status, and each eligible workspace is counted at most once. Based on confirmed evidence as of 2026-04-09 (ahead of the 2026-04-12 decision deadline), allocate the full $135 budget to `ad_58` in eligible `scope_347` (US Eastern, cap $135), leaving $0 unallocated. Among eligible placements meeting the two-channel publication failure rate limit (<= 12%), `ad_58` in `scope_347` achieves a lower confirmed cost per outcome ($4.36 across 69 outcomes; 9.38% failure rate) than `ad_61` in `scope_347` ($5.90 across 51 outcomes; 9.30% failure rate). Although `ad_58` in `scope_348` (Sydney, AU) has a lower cost per outcome ($3.58, 9.82% failure rate), `scope_348` is ineligible (`eligible = 0`) and cannot be funded."
+  }
+}

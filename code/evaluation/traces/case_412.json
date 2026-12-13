@@ -1,0 +1,260 @@
+{
+  "case_id": "case_412",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "elapsed_sec": 26.24,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_412"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_412"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-06-05 (ahead of the 2026-06-07 decision deadline), we allocate the full $130 budget ($0 unallocated) to ad_146 in Seattle (scope_135) to minimize cost per first fulfilled attributed app order while staying within the <=10% seven-day uninstall rate limit. In ab-test_412, ad_146 (arm_02 across delivery_536 and delivery_537) achieved a confirmed $4.58 CPO (192 outcomes on $880.16 spend) and an 8.89% uninstall rate (64/720), outperforming incumbent ad_13 (arm_01, delivery_535) at $8.46 CPO (104 outcomes on $880.16 spend) and 8.73% uninstall rate (88/1008). Because independent post-flight roster reconciliation confirmed one eligible assignment per subject across both arms, preassignment of the second treatment batch on the same roster with disjoint subjects, and distinct eligible keys in the event export, the lift is cleanly attributable to the new opening sentence and no re-test is required. Boston (ad_12 in scope_136, $3.42 CPO, 9.17% uninstall rate) is excluded because scope_136 is ineligible for this Seattle booking.",
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "finding": "The new opening sentence in arm_02 (ad_146 across delivery_536 and delivery_537) lowered cost per first fulfilled attributed app order from $8.46 (104 outcomes on $880.16 spend) in arm_01 (ad_13, delivery_535) to $4.58 (192 outcomes on $880.16 spend), while both arms met the <=10% seven-day uninstall rate limit (8.89% [64/720] for arm_02 vs. 8.73% [88/1008] for arm_01). Independent post-flight roster reconciliation confirmed one eligible assignment per subject across both arms, preassignment of the second treatment batch on the same roster with disjoint subjects, and distinct eligible keys in the event export; therefore the caption lift is cleanly isolated, unconfounded, and creditable without a re-test.",
+                "varied": [
+                  "opening caption sentence (adding \"Choose a pickup time in the Starbucks app before you leave.\" before the original first sentence)"
+                ],
+                "status": "analyzed",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "comparison_id": "ab-test_412",
+                "held_fixed": [
+                  "offer and CTA",
+                  "media and original body copy",
+                  "market, channel, and delivery dates",
+                  "mutually exclusive assignment roster and matched audit window"
+                ]
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 8.46,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "name": "seven_day_uninstall_rate",
+                  "meets_limit": true,
+                  "value": 8.73,
+                  "operator": "<=",
+                  "denominator": 1008,
+                  "numerator": 88,
+                  "limit": 10,
+                  "status": "confirmed"
+                },
+                "spend_usd": 880.16,
+                "qualifying_outcomes": 104,
+                "ad_variant_id": "ad_13",
+                "scope": {
+                  "scope_id": "scope_135"
+                }
+              },
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "denominator": 720,
+                  "meets_limit": true,
+                  "name": "seven_day_uninstall_rate",
+                  "numerator": 64,
+                  "value": 8.89,
+                  "operator": "<=",
+                  "limit": 10,
+                  "status": "confirmed"
+                },
+                "spend_usd": 880.16,
+                "qualifying_outcomes": 192,
+                "ad_variant_id": "ad_146",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.58
+                },
+                "scope": {
+                  "scope_id": "scope_135"
+                }
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "numerator": 88,
+                  "limit": 10,
+                  "operator": "<=",
+                  "value": 9.17,
+                  "denominator": 960,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "seven_day_uninstall_rate"
+                },
+                "spend_usd": 792.56,
+                "ad_variant_id": "ad_12",
+                "primary": {
+                  "value": 3.42,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_136"
+                },
+                "qualifying_outcomes": 232
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Seattle booking request ($130 budget, cost_per_outcome objective, seven_day_uninstall_rate <= 10%, as_of 2026-06-05, deadline 2026-06-07).",
+                "source_id": "case_412"
+              },
+              {
+                "source_id": "scope_135",
+                "detail": "Eligible Seattle Facebook feed iOS scope with $130 max_spend_usd."
+              },
+              {
+                "source_id": "scope_136",
+                "detail": "Ineligible Boston Facebook feed iOS scope (eligible=0, bookable=false)."
+              },
+              {
+                "source_id": "ab-test_412",
+                "detail": "A/B test comparing ad_13 (arm_01) vs. ad_146 (arm_02); roster reconciliation confirmed disjoint preassigned subjects across both treatment blocks and distinct eligible keys."
+              },
+              {
+                "detail": "Control delivery (ad_13, scope_135): $880.16 spend, 104 outcomes ($8.46 CPO), 8.73% uninstall rate (88/1008).",
+                "source_id": "delivery_535"
+              },
+              {
+                "source_id": "delivery_536",
+                "detail": "First treatment delivery block (ad_146, scope_135): $528.08 spend; combined with delivery_537 for $880.16 spend, 192 outcomes ($4.58 CPO), 8.89% uninstall rate (64/720)."
+              },
+              {
+                "source_id": "delivery_537",
+                "detail": "Second treatment delivery block (ad_146, scope_135): $352.08 spend, preassigned on the same mutually exclusive roster with disjoint subjects."
+              },
+              {
+                "detail": "Confirmed outcome and secondary reports for ad_13 (scope_135).",
+                "source_id": "outcome-report_1126"
+              },
+              {
+                "detail": "Confirmed seven-day uninstall report for ad_13 (scope_135): 88/1008 (8.73%).",
+                "source_id": "secondary-report_625"
+              },
+              {
+                "source_id": "outcome-report_1128",
+                "detail": "Confirmed outcome report for delivery_536 (ad_146, scope_135)."
+              },
+              {
+                "source_id": "outcome-report_1130",
+                "detail": "Confirmed outcome report for delivery_537 (ad_146, scope_135)."
+              },
+              {
+                "source_id": "secondary-report_626",
+                "detail": "Confirmed seven-day uninstall report for delivery_536 (ad_146, scope_135)."
+              },
+              {
+                "source_id": "secondary-report_627",
+                "detail": "Confirmed seven-day uninstall report for delivery_537 (ad_146, scope_135)."
+              },
+              {
+                "detail": "Boston delivery (ad_12, scope_136): $792.56 spend, 232 outcomes ($3.42 CPO), 9.17% uninstall rate (88/960); excluded as ineligible.",
+                "source_id": "delivery_538"
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_146",
+                "allocation_usd": 130,
+                "scope": {
+                  "scope_id": "scope_135"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_146\", \"scope\": {\"scope_id\": \"scope_135\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_135\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.46, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_unins"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_412",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3224,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3338
+    },
+    {
+      "case_id": "case_412",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10489,
+      "output_tokens": 1900,
+      "thoughts_tokens": 1384,
+      "cached_tokens": 3225,
+      "total_tokens": 13773
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_412",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":88,\"denominator\":1008}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_135\"},\"spend_usd\":880.16,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":720}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_136\"},\"spend_usd\":792.56,\"qualifying_outcomes\":232,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":88,\"denominator\":960}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_412\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening caption sentence (adding \\\"Choose a pickup time in the Starbucks app before you leave.\\\" before the original first sentence)\"],\"held_fixed\":[\"offer and CTA\",\"media and original body copy\",\"market, channel, and delivery dates\",\"mutually exclusive assignment roster and matched audit window\"],\"finding\":\"The new opening sentence in arm_02 (ad_146 across delivery_536 and delivery_537) lowered cost per first fulfilled attributed app order from $8.46 (104 outcomes on $880.16 spend) in arm_01 (ad_13, delivery_535) to $4.58 (192 outcomes on $880.16 spend), while both arms met the <=10% seven-day uninstall rate limit (8.89% [64/720] for arm_02 vs. 8.73% [88/1008] for arm_01). Independent post-flight roster reconciliation confirmed one eligible assignment per subject across both arms, preassignment of the second treatment batch on the same roster with disjoint subjects, and distinct eligible keys in the event export; therefore the caption lift is cleanly isolated, unconfounded, and creditable without a re-test.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_412\",\"detail\":\"Seattle booking request ($130 budget, cost_per_outcome objective, seven_day_uninstall_rate <= 10%, as_of 2026-06-05, deadline 2026-06-07).\"},{\"source_id\":\"scope_135\",\"detail\":\"Eligible Seattle Facebook feed iOS scope with $130 max_spend_usd.\"},{\"source_id\":\"scope_136\",\"detail\":\"Ineligible Boston Facebook feed iOS scope (eligible=0, bookable=false).\"},{\"source_id\":\"ab-test_412\",\"detail\":\"A/B test comparing ad_13 (arm_01) vs. ad_146 (arm_02); roster reconciliation confirmed disjoint preassigned subjects across both treatment blocks and distinct eligible keys.\"},{\"source_id\":\"delivery_535\",\"detail\":\"Control delivery (ad_13, scope_135): $880.16 spend, 104 outcomes ($8.46 CPO), 8.73% uninstall rate (88/1008).\"},{\"source_id\":\"delivery_536\",\"detail\":\"First treatment delivery block (ad_146, scope_135): $528.08 spend; combined with delivery_537 for $880.16 spend, 192 outcomes ($4.58 CPO), 8.89% uninstall rate (64/720).\"},{\"source_id\":\"delivery_537\",\"detail\":\"Second treatment delivery block (ad_146, scope_135): $352.08 spend, preassigned on the same mutually exclusive roster with disjoint subjects.\"},{\"source_id\":\"outcome-report_1126\",\"detail\":\"Confirmed outcome and secondary reports for ad_13 (scope_135).\"},{\"source_id\":\"secondary-report_625\",\"detail\":\"Confirmed seven-day uninstall report for ad_13 (scope_135): 88/1008 (8.73%).\"},{\"source_id\":\"outcome-report_1128\",\"detail\":\"Confirmed outcome report for delivery_536 (ad_146, scope_135).\"},{\"source_id\":\"outcome-report_1130\",\"detail\":\"Confirmed outcome report for delivery_537 (ad_146, scope_135).\"},{\"source_id\":\"secondary-report_626\",\"detail\":\"Confirmed seven-day uninstall report for delivery_536 (ad_146, scope_135).\"},{\"source_id\":\"secondary-report_627\",\"detail\":\"Confirmed seven-day uninstall report for delivery_537 (ad_146, scope_135).\"},{\"source_id\":\"delivery_538\",\"detail\":\"Boston delivery (ad_12, scope_136): $792.56 spend, 232 outcomes ($3.42 CPO), 9.17% uninstall rate (88/960); excluded as ineligible.\"}]",
+    "rationale": "As of 2026-06-05 (ahead of the 2026-06-07 decision deadline), we allocate the full $130 budget ($0 unallocated) to ad_146 in Seattle (scope_135) to minimize cost per first fulfilled attributed app order while staying within the <=10% seven-day uninstall rate limit. In ab-test_412, ad_146 (arm_02 across delivery_536 and delivery_537) achieved a confirmed $4.58 CPO (192 outcomes on $880.16 spend) and an 8.89% uninstall rate (64/720), outperforming incumbent ad_13 (arm_01, delivery_535) at $8.46 CPO (104 outcomes on $880.16 spend) and 8.73% uninstall rate (88/1008). Because independent post-flight roster reconciliation confirmed one eligible assignment per subject across both arms, preassignment of the second treatment batch on the same roster with disjoint subjects, and distinct eligible keys in the event export, the lift is cleanly attributable to the new opening sentence and no re-test is required. Boston (ad_12 in scope_136, $3.42 CPO, 9.17% uninstall rate) is excluded because scope_136 is ineligible for this Seattle booking."
+  }
+}

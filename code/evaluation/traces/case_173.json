@@ -1,0 +1,300 @@
+{
+  "case_id": "case_173",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-19",
+  "elapsed_sec": 21.18,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_173"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_173"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Request: $145 budget, objective cost_per_outcome on fulfilled_featured_multipack_order, secondary limit stock_related_cancellation_rate <= 8%, as_of 2026-12-19, deadline 2026-12-22.",
+                "source_id": "case_173"
+              },
+              {
+                "source_id": "scope_736",
+                "detail": "Only eligible and bookable scope: Greater London, Facebook feed, desktop/web, max_spend_usd $145."
+              },
+              {
+                "detail": "Ineligible scope (eligible=0): Greater London, Facebook feed, mobile/iOS.",
+                "source_id": "scope_735"
+              },
+              {
+                "detail": "Ineligible scope (eligible=0): West Midlands, Facebook feed, mobile/Android.",
+                "source_id": "scope_737"
+              },
+              {
+                "source_id": "delivery_1437",
+                "detail": "ad_68 in scope_736: $929.60 spend, 210 fulfilled orders ($4.43 CPO), 5.38% cancellation rate (40/744 <= 8%)."
+              },
+              {
+                "source_id": "outcome-report_3025",
+                "detail": "Confirmed fulfilled_featured_multipack_order count (210) for ad_68 in scope_736."
+              },
+              {
+                "source_id": "secondary-report_1506",
+                "detail": "Confirmed stock_related_cancellation_rate (40/744 = 5.38%) for ad_68 in scope_736."
+              },
+              {
+                "detail": "ad_67 in scope_736: $929.60 spend, 80 fulfilled orders ($11.62 CPO), 5.56% cancellation rate (34/612 <= 8%).",
+                "source_id": "delivery_1436"
+              },
+              {
+                "detail": "Confirmed fulfilled_featured_multipack_order count (80) for ad_67 in scope_736.",
+                "source_id": "outcome-report_3023"
+              },
+              {
+                "source_id": "secondary-report_1505",
+                "detail": "Confirmed stock_related_cancellation_rate (34/612 = 5.56%) for ad_67 in scope_736."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "rationale": "Allocate the full $145 budget to ad_68 in scope_736 (Greater London, Facebook feed, desktop/web), leaving $0 unallocated. As of the 2026-12-19 cutoff (ahead of the 2026-12-22 deadline), scope_736 is the only eligible and bookable scope (cap $145); scope_735 (Greater London, mobile/iOS) and scope_737 (West Midlands, mobile/Android) are ineligible. Within scope_736, both ads meet the stock_related_cancellation_rate <= 8% limit, but ad_68 delivers a much lower confirmed cost per fulfilled featured multipack order at $4.43 (210 fulfilled orders on $929.60 spend; 5.38% cancellation rate, 40/744) versus ad_67 at $11.62 (80 fulfilled orders on $929.60 spend; 5.56% cancellation rate, 34/612). The device/OS breakdown (desktop/web vs. mobile/iOS within Greater London) is the critical breakdown: on ineligible mobile/iOS (scope_735), ad_67 outperforms ad_68 ($5.47 vs. $10.33), whereas on eligible desktop/web (scope_736), performance reverses decisively in favor of ad_68 ($4.43 vs. $11.62). Evaluating strictly on confirmed fulfilled_featured_multipack_order rather than upper-funnel retailer_order_started confirms ad_68 in scope_736 as the most efficient qualified placement.",
+            "allocations": [
+              {
+                "ad_variant_id": "ad_68",
+                "allocation_usd": 145,
+                "scope": {
+                  "scope_id": "scope_736"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 170,
+                "ad_variant_id": "ad_67",
+                "secondary": {
+                  "meets_limit": true,
+                  "limit": 8,
+                  "denominator": 1309,
+                  "status": "confirmed",
+                  "numerator": 70,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "stock_related_cancellation_rate",
+                  "value": 5.35
+                },
+                "scope": {
+                  "scope_id": "scope_735"
+                },
+                "spend_usd": 929.6,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 5.47
+                }
+              },
+              {
+                "ad_variant_id": "ad_68",
+                "scope": {
+                  "scope_id": "scope_735"
+                },
+                "spend_usd": 929.6,
+                "qualifying_outcomes": 90,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 10.33
+                },
+                "secondary": {
+                  "limit": 8,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "name": "stock_related_cancellation_rate",
+                  "value": 5.33,
+                  "denominator": 750,
+                  "numerator": 40,
+                  "meets_limit": true,
+                  "unit": "percent"
+                }
+              },
+              {
+                "spend_usd": 929.6,
+                "qualifying_outcomes": 80,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 11.62
+                },
+                "scope": {
+                  "scope_id": "scope_736"
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 8,
+                  "status": "confirmed",
+                  "denominator": 612,
+                  "value": 5.56,
+                  "unit": "percent",
+                  "numerator": 34,
+                  "meets_limit": true,
+                  "name": "stock_related_cancellation_rate"
+                },
+                "ad_variant_id": "ad_67"
+              },
+              {
+                "ad_variant_id": "ad_68",
+                "scope": {
+                  "scope_id": "scope_736"
+                },
+                "spend_usd": 929.6,
+                "primary": {
+                  "unit": "USD",
+                  "value": 4.43,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "value": 5.38,
+                  "numerator": 40,
+                  "operator": "<=",
+                  "name": "stock_related_cancellation_rate",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "limit": 8,
+                  "denominator": 744
+                },
+                "qualifying_outcomes": 210
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 12.39,
+                  "unit": "USD"
+                },
+                "spend_usd": 2479,
+                "ad_variant_id": "ad_67",
+                "secondary": {
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 50,
+                  "name": "stock_related_cancellation_rate",
+                  "value": 5.49,
+                  "meets_limit": true,
+                  "denominator": 910,
+                  "status": "confirmed",
+                  "limit": 8
+                },
+                "scope": {
+                  "scope_id": "scope_737"
+                },
+                "qualifying_outcomes": 200
+              },
+              {
+                "secondary": {
+                  "value": 5.8,
+                  "name": "stock_related_cancellation_rate",
+                  "meets_limit": true,
+                  "denominator": 1380,
+                  "unit": "percent",
+                  "numerator": 80,
+                  "limit": 8,
+                  "operator": "<=",
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 6.06,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 1756,
+                "scope": {
+                  "scope_id": "scope_737"
+                },
+                "qualifying_outcomes": 290,
+                "ad_variant_id": "ad_68"
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_736\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_735\"}, \"spend_usd\": 929.6, \"qualifying_outcomes\": 170, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_can"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_173",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3197,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3292
+    },
+    {
+      "case_id": "case_173",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9606,
+      "output_tokens": 1826,
+      "thoughts_tokens": 1086,
+      "cached_tokens": 3198,
+      "total_tokens": 12518
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_173",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_736\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_735\"},\"spend_usd\":929.6,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":70,\"denominator\":1309}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_735\"},\"spend_usd\":929.6,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":750}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_736\"},\"spend_usd\":929.6,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":34,\"denominator\":612}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_736\"},\"spend_usd\":929.6,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":744}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_737\"},\"spend_usd\":2479,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.49,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":50,\"denominator\":910}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_737\"},\"spend_usd\":1756,\"qualifying_outcomes\":290,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":80,\"denominator\":1380}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_173\",\"detail\":\"Request: $145 budget, objective cost_per_outcome on fulfilled_featured_multipack_order, secondary limit stock_related_cancellation_rate <= 8%, as_of 2026-12-19, deadline 2026-12-22.\"},{\"source_id\":\"scope_736\",\"detail\":\"Only eligible and bookable scope: Greater London, Facebook feed, desktop/web, max_spend_usd $145.\"},{\"source_id\":\"scope_735\",\"detail\":\"Ineligible scope (eligible=0): Greater London, Facebook feed, mobile/iOS.\"},{\"source_id\":\"scope_737\",\"detail\":\"Ineligible scope (eligible=0): West Midlands, Facebook feed, mobile/Android.\"},{\"source_id\":\"delivery_1437\",\"detail\":\"ad_68 in scope_736: $929.60 spend, 210 fulfilled orders ($4.43 CPO), 5.38% cancellation rate (40/744 <= 8%).\"},{\"source_id\":\"outcome-report_3025\",\"detail\":\"Confirmed fulfilled_featured_multipack_order count (210) for ad_68 in scope_736.\"},{\"source_id\":\"secondary-report_1506\",\"detail\":\"Confirmed stock_related_cancellation_rate (40/744 = 5.38%) for ad_68 in scope_736.\"},{\"source_id\":\"delivery_1436\",\"detail\":\"ad_67 in scope_736: $929.60 spend, 80 fulfilled orders ($11.62 CPO), 5.56% cancellation rate (34/612 <= 8%).\"},{\"source_id\":\"outcome-report_3023\",\"detail\":\"Confirmed fulfilled_featured_multipack_order count (80) for ad_67 in scope_736.\"},{\"source_id\":\"secondary-report_1505\",\"detail\":\"Confirmed stock_related_cancellation_rate (34/612 = 5.56%) for ad_67 in scope_736.\"}]",
+    "rationale": "Allocate the full $145 budget to ad_68 in scope_736 (Greater London, Facebook feed, desktop/web), leaving $0 unallocated. As of the 2026-12-19 cutoff (ahead of the 2026-12-22 deadline), scope_736 is the only eligible and bookable scope (cap $145); scope_735 (Greater London, mobile/iOS) and scope_737 (West Midlands, mobile/Android) are ineligible. Within scope_736, both ads meet the stock_related_cancellation_rate <= 8% limit, but ad_68 delivers a much lower confirmed cost per fulfilled featured multipack order at $4.43 (210 fulfilled orders on $929.60 spend; 5.38% cancellation rate, 40/744) versus ad_67 at $11.62 (80 fulfilled orders on $929.60 spend; 5.56% cancellation rate, 34/612). The device/OS breakdown (desktop/web vs. mobile/iOS within Greater London) is the critical breakdown: on ineligible mobile/iOS (scope_735), ad_67 outperforms ad_68 ($5.47 vs. $10.33), whereas on eligible desktop/web (scope_736), performance reverses decisively in favor of ad_68 ($4.43 vs. $11.62). Evaluating strictly on confirmed fulfilled_featured_multipack_order rather than upper-funnel retailer_order_started confirms ad_68 in scope_736 as the most efficient qualified placement."
+  }
+}

@@ -1,0 +1,269 @@
+{
+  "case_id": "case_107",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "elapsed_sec": 26.9,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_107"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_107"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Allocate the full $160 budget ($0 unallocated) to challenger ad_156 in eligible California scope_160 (within its $160 cap) ahead of the 2026-03-30 decision deadline, based on confirmed reports as of 2026-03-27. In ab-test_107, ad_156 (arm_02) achieved a $3.47 cost per retained eligible Fold8 switcher order (168 outcomes on $582.48) and an 8.55% eligible Fold8 return rate (80/936, meeting the <= 10% limit), outperforming incumbent ad_41 (arm_01) at $7.28 cost per outcome (80 outcomes on $582.48) and 8.7% return rate (48/552). Because the post-flight roster audit confirmed one eligible assignment per subject, disjoint preassigned subjects across the two treatment batches (delivery_574 and delivery_575), and distinct eligible household keys while holding video media, offer, CTA, market, channel, and dates fixed, the gain is cleanly isolated to the added opening caption sentence ('See what happens to your group chats when you switch to the Fold8.') and can be carried forward with no rerun needed. ad_42 in scope_161 (Texas) is excluded because scope_161 is ineligible (eligible=0).",
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Case brief, $160 budget, cost_per_outcome objective, eligible_fold8_return_rate <= 10% limit, as_of 2026-03-27, decision deadline 2026-03-30.",
+                "source_id": "case_107"
+              },
+              {
+                "detail": "Eligible California Facebook feed iOS scope with $160 max spend cap.",
+                "source_id": "scope_160"
+              },
+              {
+                "detail": "Ineligible Texas Facebook feed Android scope (eligible=0, bookable=false).",
+                "source_id": "scope_161"
+              },
+              {
+                "source_id": "ab-test_107",
+                "detail": "Cleanly isolated A/B test comparing arm_01 (ad_41) vs arm_02 (ad_156) with verified mutually exclusive roster reconciliation and distinct eligible household keys."
+              },
+              {
+                "source_id": "delivery_574",
+                "detail": "Challenger ad_156 deliveries in scope_160 totaling $582.48 spend across disjoint preassigned treatment batches."
+              },
+              {
+                "detail": "Second disjoint preassigned treatment batch for ad_156 in scope_160.",
+                "source_id": "delivery_575"
+              },
+              {
+                "detail": "Confirmed retained eligible Fold8 switcher orders for ad_156 (168 total across outcome-report_1204 and outcome-report_1206).",
+                "source_id": "outcome-report_1204"
+              },
+              {
+                "source_id": "outcome-report_1206",
+                "detail": "Confirmed retained eligible Fold8 switcher orders for ad_156 second batch."
+              },
+              {
+                "detail": "Confirmed eligible Fold8 return rate reports for ad_156 (80/936 = 8.55% <= 10%).",
+                "source_id": "secondary-report_665"
+              },
+              {
+                "detail": "Confirmed eligible Fold8 return rate report for ad_156 second batch.",
+                "source_id": "secondary-report_666"
+              },
+              {
+                "detail": "Incumbent ad_41 control delivery in scope_160 ($582.48 spend, 80 outcomes, $7.28 CPO, 8.7% return rate).",
+                "source_id": "delivery_573"
+              },
+              {
+                "source_id": "outcome-report_1202",
+                "detail": "Confirmed retained eligible Fold8 switcher orders for ad_41 (80)."
+              },
+              {
+                "source_id": "secondary-report_664",
+                "detail": "Confirmed eligible Fold8 return rate for ad_41 (48/552 = 8.7% <= 10%)."
+              },
+              {
+                "source_id": "delivery_576",
+                "detail": "Texas delivery for ad_42 in ineligible scope_161 ($312.72 spend, 156 outcomes, $2.00 CPO, 8.6% return rate)."
+              }
+            ],
+            "comparisons": [
+              {
+                "finding": "Cleanly isolated, valid A/B test with no confounding and no rerun required. arm_02 (ad_156) achieved $3.47 cost per retained eligible Fold8 switcher order (168 outcomes on $582.48 across delivery_574 and delivery_575) with an 8.55% eligible Fold8 return rate (80/936, <= 10% limit), outperforming arm_01 (ad_41) at $7.28 cost per outcome (80 outcomes on $582.48 in delivery_573) and 8.7% return rate (48/552, <= 10% limit). Post-flight roster reconciliation confirmed one eligible assignment per subject, disjoint preassigned subjects across the two treatment batches, and distinct eligible household keys, so the full gain is attributable to the added opening caption sentence.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "held_fixed": [
+                  "offer and CTA (Learn More)",
+                  "same video media and original body copy",
+                  "same market (California), channel (facebook_feed), and delivery dates (2026-03-13)",
+                  "mutually exclusive assignment roster and matched audit window"
+                ],
+                "comparison_id": "ab-test_107",
+                "varied": [
+                  "Opening caption sentence: adding 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence"
+                ],
+                "status": "analyzed"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_160"
+                },
+                "ad_variant_id": "ad_156",
+                "allocation_usd": 160
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "proposed_change": "Carry forward the added opening sentence 'See what happens to your group chats when you switch to the Fold8.' before the original caption line in the next California Fold8 switcher booking.",
+                "ad_variant_id": "ad_156",
+                "source_id": "ab-test_107",
+                "element": "opening_caption_sentence",
+                "reason": "Isolated in ab-test_107, this single copy addition cut cost per retained eligible Fold8 switcher order from $7.28 to $3.47 while maintaining an 8.55% return rate (within the <= 10% limit).",
+                "reference": "See what happens to your group chats when you switch to the Fold8."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "value": 8.55,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 10,
+                  "denominator": 936,
+                  "unit": "percent",
+                  "name": "eligible_fold8_return_rate",
+                  "numerator": 80
+                },
+                "spend_usd": 582.48,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.47,
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_156",
+                "scope": {
+                  "scope_id": "scope_160"
+                },
+                "qualifying_outcomes": 168
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_160"
+                },
+                "qualifying_outcomes": 80,
+                "ad_variant_id": "ad_41",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 7.28
+                },
+                "secondary": {
+                  "denominator": 552,
+                  "operator": "<=",
+                  "value": 8.7,
+                  "numerator": 48,
+                  "status": "confirmed",
+                  "limit": 10,
+                  "name": "eligible_fold8_return_rate",
+                  "meets_limit": true,
+                  "unit": "percent"
+                },
+                "spend_usd": 582.48
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "limit": 10,
+                  "unit": "percent",
+                  "name": "eligible_fold8_return_rate",
+                  "status": "confirmed",
+                  "value": 8.6,
+                  "operator": "<=",
+                  "numerator": 40,
+                  "denominator": 465
+                },
+                "spend_usd": 312.72,
+                "qualifying_outcomes": 156,
+                "ad_variant_id": "ad_42",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 2,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_161"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_156\", \"scope\": {\"scope_id\": \"scope_160\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_156\", \"scope\": {\"scope_id\": \"scope_160\"}, \"spend_usd\": 582.48, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_107",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3223,
+      "output_tokens": 53,
+      "thoughts_tokens": 66,
+      "cached_tokens": 0,
+      "total_tokens": 3342
+    },
+    {
+      "case_id": "case_107",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9714,
+      "output_tokens": 2002,
+      "thoughts_tokens": 1435,
+      "cached_tokens": 3224,
+      "total_tokens": 13151
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_107",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":80,\"denominator\":936}},{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_160\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":552}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_161\"},\"spend_usd\":312.72,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":465}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_156\",\"element\":\"opening_caption_sentence\",\"reference\":\"See what happens to your group chats when you switch to the Fold8.\",\"proposed_change\":\"Carry forward the added opening sentence 'See what happens to your group chats when you switch to the Fold8.' before the original caption line in the next California Fold8 switcher booking.\",\"reason\":\"Isolated in ab-test_107, this single copy addition cut cost per retained eligible Fold8 switcher order from $7.28 to $3.47 while maintaining an 8.55% return rate (within the <= 10% limit).\",\"source_id\":\"ab-test_107\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_107\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening caption sentence: adding 'See what happens to your group chats when you switch to the Fold8.' before the original first sentence\"],\"held_fixed\":[\"offer and CTA (Learn More)\",\"same video media and original body copy\",\"same market (California), channel (facebook_feed), and delivery dates (2026-03-13)\",\"mutually exclusive assignment roster and matched audit window\"],\"finding\":\"Cleanly isolated, valid A/B test with no confounding and no rerun required. arm_02 (ad_156) achieved $3.47 cost per retained eligible Fold8 switcher order (168 outcomes on $582.48 across delivery_574 and delivery_575) with an 8.55% eligible Fold8 return rate (80/936, <= 10% limit), outperforming arm_01 (ad_41) at $7.28 cost per outcome (80 outcomes on $582.48 in delivery_573) and 8.7% return rate (48/552, <= 10% limit). Post-flight roster reconciliation confirmed one eligible assignment per subject, disjoint preassigned subjects across the two treatment batches, and distinct eligible household keys, so the full gain is attributable to the added opening caption sentence.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_107\",\"detail\":\"Case brief, $160 budget, cost_per_outcome objective, eligible_fold8_return_rate <= 10% limit, as_of 2026-03-27, decision deadline 2026-03-30.\"},{\"source_id\":\"scope_160\",\"detail\":\"Eligible California Facebook feed iOS scope with $160 max spend cap.\"},{\"source_id\":\"scope_161\",\"detail\":\"Ineligible Texas Facebook feed Android scope (eligible=0, bookable=false).\"},{\"source_id\":\"ab-test_107\",\"detail\":\"Cleanly isolated A/B test comparing arm_01 (ad_41) vs arm_02 (ad_156) with verified mutually exclusive roster reconciliation and distinct eligible household keys.\"},{\"source_id\":\"delivery_574\",\"detail\":\"Challenger ad_156 deliveries in scope_160 totaling $582.48 spend across disjoint preassigned treatment batches.\"},{\"source_id\":\"delivery_575\",\"detail\":\"Second disjoint preassigned treatment batch for ad_156 in scope_160.\"},{\"source_id\":\"outcome-report_1204\",\"detail\":\"Confirmed retained eligible Fold8 switcher orders for ad_156 (168 total across outcome-report_1204 and outcome-report_1206).\"},{\"source_id\":\"outcome-report_1206\",\"detail\":\"Confirmed retained eligible Fold8 switcher orders for ad_156 second batch.\"},{\"source_id\":\"secondary-report_665\",\"detail\":\"Confirmed eligible Fold8 return rate reports for ad_156 (80/936 = 8.55% <= 10%).\"},{\"source_id\":\"secondary-report_666\",\"detail\":\"Confirmed eligible Fold8 return rate report for ad_156 second batch.\"},{\"source_id\":\"delivery_573\",\"detail\":\"Incumbent ad_41 control delivery in scope_160 ($582.48 spend, 80 outcomes, $7.28 CPO, 8.7% return rate).\"},{\"source_id\":\"outcome-report_1202\",\"detail\":\"Confirmed retained eligible Fold8 switcher orders for ad_41 (80).\"},{\"source_id\":\"secondary-report_664\",\"detail\":\"Confirmed eligible Fold8 return rate for ad_41 (48/552 = 8.7% <= 10%).\"},{\"source_id\":\"delivery_576\",\"detail\":\"Texas delivery for ad_42 in ineligible scope_161 ($312.72 spend, 156 outcomes, $2.00 CPO, 8.6% return rate).\"}]",
+    "rationale": "Allocate the full $160 budget ($0 unallocated) to challenger ad_156 in eligible California scope_160 (within its $160 cap) ahead of the 2026-03-30 decision deadline, based on confirmed reports as of 2026-03-27. In ab-test_107, ad_156 (arm_02) achieved a $3.47 cost per retained eligible Fold8 switcher order (168 outcomes on $582.48) and an 8.55% eligible Fold8 return rate (80/936, meeting the <= 10% limit), outperforming incumbent ad_41 (arm_01) at $7.28 cost per outcome (80 outcomes on $582.48) and 8.7% return rate (48/552). Because the post-flight roster audit confirmed one eligible assignment per subject, disjoint preassigned subjects across the two treatment batches (delivery_574 and delivery_575), and distinct eligible household keys while holding video media, offer, CTA, market, channel, and dates fixed, the gain is cleanly isolated to the added opening caption sentence ('See what happens to your group chats when you switch to the Fold8.') and can be carried forward with no rerun needed. ad_42 in scope_161 (Texas) is excluded because scope_161 is ineligible (eligible=0)."
+  }
+}

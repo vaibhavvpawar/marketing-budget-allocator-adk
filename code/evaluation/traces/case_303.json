@@ -1,0 +1,310 @@
+{
+  "case_id": "case_303",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-15",
+  "elapsed_sec": 43.66,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_303"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_303"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "Describe each card (01 through 08) in the gallery. Which card shows several case colors, which card shows the dark-red in-hand frame, and which cards show fit details?",
+            "ad_id": "ad_33"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_34",
+            "focus_question": "Describe this image (card 03). Is it a dark-red in-hand frame or several case colors?"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Allocate the full $150 budget ($0 unallocated) to the existing full Stack Leatherette gallery (ad_33) in the eligible Mumbai Instagram Feed slot (scope_1225), where it has confirmed performance of $4.42 cost per retained eligible order (112 outcomes on $495.46 spend) and an 8.00% eligible case return rate (28/350), meeting the <= 10% limit as of 2026-05-15. Although the stand-alone in-hand tile (ad_34) has the same $4.42 CPO and a 7.55% return rate, the 2026-05-14 placement note (ad-limit_668, ad-limit_671) explicitly reserves the Mumbai swipe inventory for the full gallery and prohibits stand-alone tiles from using this booking. Delhi NCR (ad_153 in scope_1226) is ineligible and unbookable. For the gallery refresh, lead with the card showing several case colors before fit details, and retain Card 3 (stack-leatherette-fit-and-finish-2566306807184176-03.jpg, the dark-red in-hand frame) as a later card in the swipe sequence.",
+            "unallocated_budget_usd": 0,
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_303",
+                "detail": "Campaign request: $150 budget, cost_per_outcome objective, eligible_case_return_rate <= 10%, as_of 2026-05-15, deadline 2026-05-17."
+              },
+              {
+                "detail": "Mumbai Instagram Feed scope (eligible=1, max_spend_usd=150).",
+                "source_id": "scope_1225"
+              },
+              {
+                "detail": "Delhi NCR Instagram Feed scope (eligible=0, unbookable).",
+                "source_id": "scope_1226"
+              },
+              {
+                "detail": "2026-05-14 placement note for ad_33: swipe inventory is signed for the full Stack Leatherette gallery; start on the multi-color card, keep a later dark-red in-hand frame, and no stand-alone tile can use this booking (max_spend_usd=150).",
+                "source_id": "ad-limit_668"
+              },
+              {
+                "detail": "2026-05-14 placement note for ad_34 confirming the same full-gallery swipe sign-off and barring stand-alone tiles.",
+                "source_id": "ad-limit_671"
+              },
+              {
+                "detail": "Full 8-card Stack Leatherette gallery (cards 01–08) for Mumbai delivery.",
+                "source_id": "ad_33"
+              },
+              {
+                "source_id": "ad_34",
+                "detail": "Single-card in-hand unit (card 03, dark-red case in hand), ineligible for the full-gallery swipe booking."
+              },
+              {
+                "source_id": "delivery_2160",
+                "detail": "ad_33 delivery in scope_1225: $495.46 spend, 112 retained eligible orders ($4.42 CPO), 28/350 returns (8.00% <= 10%)."
+              },
+              {
+                "source_id": "outcome-report_4538",
+                "detail": "ad_33 confirmed retained_eligible_stack_case_order count (112)."
+              },
+              {
+                "detail": "ad_33 confirmed eligible_case_return_rate (28/350 = 8.00%).",
+                "source_id": "secondary-report_2200"
+              },
+              {
+                "source_id": "delivery_2161",
+                "detail": "ad_34 delivery in scope_1225: $495.46 spend, 112 retained eligible orders ($4.42 CPO), 28/371 returns (7.55% <= 10%)."
+              },
+              {
+                "source_id": "delivery_2162",
+                "detail": "ad_153 delivery in ineligible scope_1226: $603.47 spend, 154 retained eligible orders ($3.92 CPO), 70/973 returns (7.19% <= 10%)."
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "element": "gallery_opening_card",
+                "reference": "Full gallery (stack-leatherette-fit-and-finish-2566306807184176-01.jpg through -08.jpg)",
+                "proposed_change": "Lead the refreshed Stack Leatherette swipe gallery with the card showing several case colors before showing fit details.",
+                "ad_variant_id": "ad_33",
+                "source_id": "ad-limit_668",
+                "reason": "Meets Product's goal to show color choices first and satisfies the 2026-05-14 Mumbai swipe placement sign-off."
+              },
+              {
+                "ad_variant_id": "ad_33",
+                "source_id": "ad_34",
+                "proposed_change": "Retain Card 3 (the dark-red in-hand frame) as a later card in the refreshed gallery rather than running it as a stand-alone tile.",
+                "element": "gallery_retained_card",
+                "reason": "Card 3 is confirmed as the dark-red in-hand frame required to survive the refresh as a later frame in the swipe gallery, while stand-alone tiles are barred from this booking.",
+                "reference": "Card 3 (stack-leatherette-fit-and-finish-2566306807184176-03.jpg)"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 150,
+                "ad_variant_id": "ad_33",
+                "scope": {
+                  "scope_id": "scope_1225"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1225"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 4.42
+                },
+                "secondary": {
+                  "denominator": 350,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "numerator": 28,
+                  "name": "eligible_case_return_rate",
+                  "meets_limit": true,
+                  "value": 8,
+                  "unit": "percent",
+                  "limit": 10
+                },
+                "ad_variant_id": "ad_33",
+                "qualifying_outcomes": 112,
+                "spend_usd": 495.46
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1225"
+                },
+                "primary": {
+                  "value": 4.42,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 495.46,
+                "qualifying_outcomes": 112,
+                "secondary": {
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 28,
+                  "value": 7.55,
+                  "status": "confirmed",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "name": "eligible_case_return_rate",
+                  "denominator": 371
+                },
+                "ad_variant_id": "ad_34"
+              },
+              {
+                "ad_variant_id": "ad_153",
+                "scope": {
+                  "scope_id": "scope_1226"
+                },
+                "qualifying_outcomes": 154,
+                "spend_usd": 603.47,
+                "secondary": {
+                  "numerator": 70,
+                  "name": "eligible_case_return_rate",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 973,
+                  "unit": "percent",
+                  "value": 7.19
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 3.92,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1225\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_1225\"}, \"spend_usd\": 495.46, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.42, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_303",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3224,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3306
+    },
+    {
+      "case_id": "case_303",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7629,
+      "output_tokens": 74,
+      "thoughts_tokens": 458,
+      "cached_tokens": 3225,
+      "total_tokens": 8161
+    },
+    {
+      "case_id": "case_303",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8495,
+      "output_tokens": 56,
+      "thoughts_tokens": 108,
+      "cached_tokens": 5580,
+      "total_tokens": 8659
+    },
+    {
+      "case_id": "case_303",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9312,
+      "output_tokens": 1788,
+      "thoughts_tokens": 879,
+      "cached_tokens": 6446,
+      "total_tokens": 11979
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_303",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1225\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_1225\"},\"spend_usd\":495.46,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":350}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_1225\"},\"spend_usd\":495.46,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":371}},{\"ad_variant_id\":\"ad_153\",\"scope\":{\"scope_id\":\"scope_1226\"},\"spend_usd\":603.47,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":973}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_33\",\"element\":\"gallery_opening_card\",\"reference\":\"Full gallery (stack-leatherette-fit-and-finish-2566306807184176-01.jpg through -08.jpg)\",\"proposed_change\":\"Lead the refreshed Stack Leatherette swipe gallery with the card showing several case colors before showing fit details.\",\"reason\":\"Meets Product's goal to show color choices first and satisfies the 2026-05-14 Mumbai swipe placement sign-off.\",\"source_id\":\"ad-limit_668\"},{\"ad_variant_id\":\"ad_33\",\"element\":\"gallery_retained_card\",\"reference\":\"Card 3 (stack-leatherette-fit-and-finish-2566306807184176-03.jpg)\",\"proposed_change\":\"Retain Card 3 (the dark-red in-hand frame) as a later card in the refreshed gallery rather than running it as a stand-alone tile.\",\"reason\":\"Card 3 is confirmed as the dark-red in-hand frame required to survive the refresh as a later frame in the swipe gallery, while stand-alone tiles are barred from this booking.\",\"source_id\":\"ad_34\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_303\",\"detail\":\"Campaign request: $150 budget, cost_per_outcome objective, eligible_case_return_rate <= 10%, as_of 2026-05-15, deadline 2026-05-17.\"},{\"source_id\":\"scope_1225\",\"detail\":\"Mumbai Instagram Feed scope (eligible=1, max_spend_usd=150).\"},{\"source_id\":\"scope_1226\",\"detail\":\"Delhi NCR Instagram Feed scope (eligible=0, unbookable).\"},{\"source_id\":\"ad-limit_668\",\"detail\":\"2026-05-14 placement note for ad_33: swipe inventory is signed for the full Stack Leatherette gallery; start on the multi-color card, keep a later dark-red in-hand frame, and no stand-alone tile can use this booking (max_spend_usd=150).\"},{\"source_id\":\"ad-limit_671\",\"detail\":\"2026-05-14 placement note for ad_34 confirming the same full-gallery swipe sign-off and barring stand-alone tiles.\"},{\"source_id\":\"ad_33\",\"detail\":\"Full 8-card Stack Leatherette gallery (cards 01–08) for Mumbai delivery.\"},{\"source_id\":\"ad_34\",\"detail\":\"Single-card in-hand unit (card 03, dark-red case in hand), ineligible for the full-gallery swipe booking.\"},{\"source_id\":\"delivery_2160\",\"detail\":\"ad_33 delivery in scope_1225: $495.46 spend, 112 retained eligible orders ($4.42 CPO), 28/350 returns (8.00% <= 10%).\"},{\"source_id\":\"outcome-report_4538\",\"detail\":\"ad_33 confirmed retained_eligible_stack_case_order count (112).\"},{\"source_id\":\"secondary-report_2200\",\"detail\":\"ad_33 confirmed eligible_case_return_rate (28/350 = 8.00%).\"},{\"source_id\":\"delivery_2161\",\"detail\":\"ad_34 delivery in scope_1225: $495.46 spend, 112 retained eligible orders ($4.42 CPO), 28/371 returns (7.55% <= 10%).\"},{\"source_id\":\"delivery_2162\",\"detail\":\"ad_153 delivery in ineligible scope_1226: $603.47 spend, 154 retained eligible orders ($3.92 CPO), 70/973 returns (7.19% <= 10%).\"}]",
+    "rationale": "Allocate the full $150 budget ($0 unallocated) to the existing full Stack Leatherette gallery (ad_33) in the eligible Mumbai Instagram Feed slot (scope_1225), where it has confirmed performance of $4.42 cost per retained eligible order (112 outcomes on $495.46 spend) and an 8.00% eligible case return rate (28/350), meeting the <= 10% limit as of 2026-05-15. Although the stand-alone in-hand tile (ad_34) has the same $4.42 CPO and a 7.55% return rate, the 2026-05-14 placement note (ad-limit_668, ad-limit_671) explicitly reserves the Mumbai swipe inventory for the full gallery and prohibits stand-alone tiles from using this booking. Delhi NCR (ad_153 in scope_1226) is ineligible and unbookable. For the gallery refresh, lead with the card showing several case colors before fit details, and retain Card 3 (stack-leatherette-fit-and-finish-2566306807184176-03.jpg, the dark-red in-hand frame) as a later card in the swipe sequence."
+  }
+}

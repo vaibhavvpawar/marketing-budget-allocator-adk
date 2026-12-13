@@ -1,0 +1,196 @@
+{
+  "case_id": "case_348",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "elapsed_sec": 17.58,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_348"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_348"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "rationale": "Yes—the full $150 remaining budget can be committed today (as_of 2026-05-13, ahead of the 2026-05-15 booking deadline) to ad_33 in scope_506, leaving $0 unallocated. Both ad_33 and ad_34 are eligible, bookable, meet the secondary limit (eligible_case_return_rate <= 10%), and exceed the client's minimum threshold of 11 confirmed retained eligible Stack Leatherette case orders. However, ad_33 delivers a substantially better cost per retained eligible case order ($6.16 across 22 confirmed outcomes, with a 7.41% return rate) than ad_34 ($10.43 across 13 confirmed outcomes, with an 8.0% return rate and a $75 spend cap under ad-limit_105). Because ad_33 has no ad-level cap below $150, allocating the entire $150 to ad_33 in scope_506 maximizes expected retained eligible case orders while complying with all constraints.",
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_33",
+                "spend_usd": 135.61,
+                "scope": {
+                  "scope_id": "scope_506"
+                },
+                "secondary": {
+                  "denominator": 108,
+                  "operator": "<=",
+                  "numerator": 8,
+                  "meets_limit": true,
+                  "name": "eligible_case_return_rate",
+                  "unit": "percent",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "value": 7.41
+                },
+                "qualifying_outcomes": 22,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 6.16
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_506"
+                },
+                "secondary": {
+                  "denominator": 100,
+                  "unit": "percent",
+                  "name": "eligible_case_return_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "value": 8,
+                  "numerator": 8,
+                  "limit": 10
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 10.43,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 13,
+                "ad_variant_id": "ad_34",
+                "spend_usd": 135.61
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_348",
+                "detail": "Case brief and $150 budget, cost_per_outcome objective, eligible_case_return_rate <= 10% limit, 11 confirmed outcomes minimum, as_of 2026-05-13, deadline 2026-05-15."
+              },
+              {
+                "detail": "Eligible Mumbai Instagram feed iOS mobile scope (25-44).",
+                "source_id": "scope_506"
+              },
+              {
+                "source_id": "delivery_1084",
+                "detail": "Delivery for ad_33 in scope_506: $135.61 spend, 25,413 impressions, 727 clicks."
+              },
+              {
+                "detail": "Confirmed 22 retained_eligible_stack_case_order outcomes for ad_33 in scope_506 ($6.16 CPO).",
+                "source_id": "outcome-report_2254"
+              },
+              {
+                "source_id": "secondary-report_1153",
+                "detail": "Confirmed eligible_case_return_rate of 7.41% (8/108) for ad_33 in scope_506, meeting <= 10% limit."
+              },
+              {
+                "detail": "Delivery for ad_34 in scope_506: $135.61 spend, 20,854 impressions, 460 clicks.",
+                "source_id": "delivery_1085"
+              },
+              {
+                "detail": "Confirmed 13 retained_eligible_stack_case_order outcomes for ad_34 in scope_506 ($10.43 CPO).",
+                "source_id": "outcome-report_2252"
+              },
+              {
+                "source_id": "secondary-report_1154",
+                "detail": "Confirmed eligible_case_return_rate of 8% (8/100) for ad_34 in scope_506, meeting <= 10% limit."
+              },
+              {
+                "detail": "Approved spend ceiling of $75 for ad_34 in scope_506 effective 2026-05-12.",
+                "source_id": "ad-limit_105"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_506"
+                },
+                "ad_variant_id": "ad_33"
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_506\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_506\"}, \"spend_usd\": 135.61, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.16, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_ret"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_348",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3221,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 927,
+      "total_tokens": 3303
+    },
+    {
+      "case_id": "case_348",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7082,
+      "output_tokens": 1106,
+      "thoughts_tokens": 789,
+      "cached_tokens": 3222,
+      "total_tokens": 8977
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_348",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_506\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_506\"},\"spend_usd\":135.61,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":108}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_506\"},\"spend_usd\":135.61,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":100}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_348\",\"detail\":\"Case brief and $150 budget, cost_per_outcome objective, eligible_case_return_rate <= 10% limit, 11 confirmed outcomes minimum, as_of 2026-05-13, deadline 2026-05-15.\"},{\"source_id\":\"scope_506\",\"detail\":\"Eligible Mumbai Instagram feed iOS mobile scope (25-44).\"},{\"source_id\":\"delivery_1084\",\"detail\":\"Delivery for ad_33 in scope_506: $135.61 spend, 25,413 impressions, 727 clicks.\"},{\"source_id\":\"outcome-report_2254\",\"detail\":\"Confirmed 22 retained_eligible_stack_case_order outcomes for ad_33 in scope_506 ($6.16 CPO).\"},{\"source_id\":\"secondary-report_1153\",\"detail\":\"Confirmed eligible_case_return_rate of 7.41% (8/108) for ad_33 in scope_506, meeting <= 10% limit.\"},{\"source_id\":\"delivery_1085\",\"detail\":\"Delivery for ad_34 in scope_506: $135.61 spend, 20,854 impressions, 460 clicks.\"},{\"source_id\":\"outcome-report_2252\",\"detail\":\"Confirmed 13 retained_eligible_stack_case_order outcomes for ad_34 in scope_506 ($10.43 CPO).\"},{\"source_id\":\"secondary-report_1154\",\"detail\":\"Confirmed eligible_case_return_rate of 8% (8/100) for ad_34 in scope_506, meeting <= 10% limit.\"},{\"source_id\":\"ad-limit_105\",\"detail\":\"Approved spend ceiling of $75 for ad_34 in scope_506 effective 2026-05-12.\"}]",
+    "rationale": "Yes—the full $150 remaining budget can be committed today (as_of 2026-05-13, ahead of the 2026-05-15 booking deadline) to ad_33 in scope_506, leaving $0 unallocated. Both ad_33 and ad_34 are eligible, bookable, meet the secondary limit (eligible_case_return_rate <= 10%), and exceed the client's minimum threshold of 11 confirmed retained eligible Stack Leatherette case orders. However, ad_33 delivers a substantially better cost per retained eligible case order ($6.16 across 22 confirmed outcomes, with a 7.41% return rate) than ad_34 ($10.43 across 13 confirmed outcomes, with an 8.0% return rate and a $75 spend cap under ad-limit_105). Because ad_33 has no ad-level cap below $150, allocating the entire $150 to ad_33 in scope_506 maximizes expected retained eligible case orders while complying with all constraints."
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "case_id": "case_498",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "elapsed_sec": 18.04,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_498"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_498"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "unallocated_budget_usd": 73,
+            "rationale": "As of 2026-12-16, we can commit $72 of the $145 budget today to ad_68 in scope_583 (Greater London, Facebook Stories) and must leave the remaining $73 unallocated. ad_68 is the only proven, bookable placement: it has 13 confirmed fulfilled featured multipack orders (exceeding the 11-outcome minimum) at $8.60 cost per outcome (outcome-report_2513) and a confirmed 5.41% stock-related cancellation rate (4/74, within the <= 8% limit, secondary-report_1271), but its spend is capped at $72 by ad-limit_115. ad_67 cannot be funded because its fulfilled-order report (outcome-report_2514) is pending as of 2026-12-16 and will not settle until 2026-12-20, after the 2026-12-19 booking deadline (even though its 6.25% cancellation rate meets the <= 8% limit).",
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $145 remaining budget, as_of 2026-12-16, decision deadline 2026-12-19, cost_per_outcome on fulfilled_featured_multipack_order, secondary limit stock_related_cancellation_rate <= 8%, minimum 11 confirmed outcomes required.",
+                "source_id": "case_498"
+              },
+              {
+                "source_id": "scope_583",
+                "detail": "Eligible Greater London Facebook Stories scope with scope_max_spend_usd = $145."
+              },
+              {
+                "detail": "Delivery for ad_68 in scope_583: $111.76 spend, 9,518 impressions, 259 clicks.",
+                "source_id": "delivery_1202"
+              },
+              {
+                "source_id": "outcome-report_2513",
+                "detail": "Confirmed primary outcomes for ad_68 in scope_583: 13 fulfilled featured multipack orders ($8.60 cost_per_outcome), meeting the >= 11 confirmed outcomes threshold."
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_68 in scope_583: 4/74 = 5.41% stock_related_cancellation_rate (<= 8% limit).",
+                "source_id": "secondary-report_1271"
+              },
+              {
+                "source_id": "ad-limit_115",
+                "detail": "Approved spend ceiling for ad_68 in scope_583 capped at $72 effective 2026-12-15."
+              },
+              {
+                "source_id": "delivery_1201",
+                "detail": "Delivery for ad_67 in scope_583: $111.76 spend, 9,745 impressions, 309 clicks."
+              },
+              {
+                "source_id": "outcome-report_2514",
+                "detail": "Primary outcome report for ad_67 in scope_583 is pending as of 2026-12-16 and settles on 2026-12-20 (after the 2026-12-19 decision deadline)."
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_67 in scope_583: 5/80 = 6.25% stock_related_cancellation_rate (<= 8% limit).",
+                "source_id": "secondary-report_1270"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_583"
+                },
+                "allocation_usd": 72,
+                "ad_variant_id": "ad_68"
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_67",
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": null,
+                  "status": "pending"
+                },
+                "spend_usd": 111.76,
+                "scope": {
+                  "scope_id": "scope_583"
+                },
+                "qualifying_outcomes": null,
+                "secondary": {
+                  "numerator": 5,
+                  "unit": "percent",
+                  "name": "stock_related_cancellation_rate",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "value": 6.25,
+                  "operator": "<=",
+                  "denominator": 80,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_583"
+                },
+                "spend_usd": 111.76,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 8.6
+                },
+                "ad_variant_id": "ad_68",
+                "qualifying_outcomes": 13,
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 5.41,
+                  "operator": "<=",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "name": "stock_related_cancellation_rate",
+                  "numerator": 4,
+                  "denominator": 74
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_583\"}, \"allocation_usd\": 72}], \"unallocated_budget_usd\": 73, \"decision_metrics\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_583\"}, \"spend_usd\": 111.76, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"stock_related_cancellation_rate\", \"value\": 6.25, \"unit\": \"per"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_498",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3214,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3296
+    },
+    {
+      "case_id": "case_498",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7990,
+      "output_tokens": 1163,
+      "thoughts_tokens": 956,
+      "cached_tokens": 3215,
+      "total_tokens": 10109
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_498",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_583\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_583\"},\"spend_usd\":111.76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":5,\"denominator\":80}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_583\"},\"spend_usd\":111.76,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":4,\"denominator\":74}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_498\",\"detail\":\"Case brief and request: $145 remaining budget, as_of 2026-12-16, decision deadline 2026-12-19, cost_per_outcome on fulfilled_featured_multipack_order, secondary limit stock_related_cancellation_rate <= 8%, minimum 11 confirmed outcomes required.\"},{\"source_id\":\"scope_583\",\"detail\":\"Eligible Greater London Facebook Stories scope with scope_max_spend_usd = $145.\"},{\"source_id\":\"delivery_1202\",\"detail\":\"Delivery for ad_68 in scope_583: $111.76 spend, 9,518 impressions, 259 clicks.\"},{\"source_id\":\"outcome-report_2513\",\"detail\":\"Confirmed primary outcomes for ad_68 in scope_583: 13 fulfilled featured multipack orders ($8.60 cost_per_outcome), meeting the >= 11 confirmed outcomes threshold.\"},{\"source_id\":\"secondary-report_1271\",\"detail\":\"Confirmed secondary metric for ad_68 in scope_583: 4/74 = 5.41% stock_related_cancellation_rate (<= 8% limit).\"},{\"source_id\":\"ad-limit_115\",\"detail\":\"Approved spend ceiling for ad_68 in scope_583 capped at $72 effective 2026-12-15.\"},{\"source_id\":\"delivery_1201\",\"detail\":\"Delivery for ad_67 in scope_583: $111.76 spend, 9,745 impressions, 309 clicks.\"},{\"source_id\":\"outcome-report_2514\",\"detail\":\"Primary outcome report for ad_67 in scope_583 is pending as of 2026-12-16 and settles on 2026-12-20 (after the 2026-12-19 decision deadline).\"},{\"source_id\":\"secondary-report_1270\",\"detail\":\"Confirmed secondary metric for ad_67 in scope_583: 5/80 = 6.25% stock_related_cancellation_rate (<= 8% limit).\"}]",
+    "rationale": "As of 2026-12-16, we can commit $72 of the $145 budget today to ad_68 in scope_583 (Greater London, Facebook Stories) and must leave the remaining $73 unallocated. ad_68 is the only proven, bookable placement: it has 13 confirmed fulfilled featured multipack orders (exceeding the 11-outcome minimum) at $8.60 cost per outcome (outcome-report_2513) and a confirmed 5.41% stock-related cancellation rate (4/74, within the <= 8% limit, secondary-report_1271), but its spend is capped at $72 by ad-limit_115. ad_67 cannot be funded because its fulfilled-order report (outcome-report_2514) is pending as of 2026-12-16 and will not settle until 2026-12-20, after the 2026-12-19 booking deadline (even though its 6.25% cancellation rate meets the <= 8% limit)."
+  }
+}

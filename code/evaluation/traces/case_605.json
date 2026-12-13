@@ -1,0 +1,248 @@
+{
+  "case_id": "case_605",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "elapsed_sec": 24.41,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_605"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_605"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "unallocated_budget_usd": 38,
+            "rationale": "As of 2026-12-17, delivery-level confirmed results for fulfilled_featured_multipack_order show that ad_68—not ad_67—is the stronger creative. Although the performance deck credited ad_67 with 224 outcomes (outcome-report_4035), confirmed delivery-level reporting in Greater London (scope_1053) shows ad_68 generated 224 fulfilled orders at $4.73 per order with a 5.45% stock-related cancellation rate (meeting the <= 8% limit), outperforming ad_67's 140 fulfilled orders at $7.57 per order (4.65% cancellation rate). In West Midlands (scope_1054), ad_68 also has confirmed delivery-level support with 98 fulfilled orders at $11.50 per order and a 5.88% cancellation rate (<= 8%). Following the account note to use available room in each approved market where delivery-level results support it, we allocate the full $72 cap to ad_68 in scope_1053 and the full $35 cap to ad_68 in scope_1054 ($107 total). The remaining $38 of the $145 budget is left unallocated because both approved markets are at their maximum spend caps.",
+            "allocations": [
+              {
+                "allocation_usd": 72,
+                "ad_variant_id": "ad_68",
+                "scope": {
+                  "scope_id": "scope_1053"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1054"
+                },
+                "allocation_usd": 35,
+                "ad_variant_id": "ad_68"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_605",
+                "detail": "Campaign brief, $145 budget, cost_per_outcome objective, <=8% stock_related_cancellation_rate limit, as_of 2026-12-17."
+              },
+              {
+                "source_id": "scope_1053",
+                "detail": "Greater London (iOS, Facebook Stories) eligible scope with $72 max spend cap."
+              },
+              {
+                "detail": "West Midlands (Android, Facebook Stories) eligible scope with $35 max spend cap.",
+                "source_id": "scope_1054"
+              },
+              {
+                "source_id": "delivery_1917",
+                "detail": "Delivery for ad_67 in scope_1053: $1,060.36 spend."
+              },
+              {
+                "detail": "Confirmed fulfilled_featured_multipack_order for ad_67 in scope_1053: 140 ($7.57/order).",
+                "source_id": "outcome-report_4030"
+              },
+              {
+                "source_id": "outcome-report_4035",
+                "detail": "Performance deck misattributed 224 planning_deck_credited_outcomes to ad_67 in scope_1053."
+              },
+              {
+                "detail": "Confirmed stock_related_cancellation_rate for ad_67 in scope_1053: 28/602 = 4.65% (<= 8%).",
+                "source_id": "secondary-report_1986"
+              },
+              {
+                "source_id": "delivery_1918",
+                "detail": "Delivery for ad_68 in scope_1053: $1,060.36 spend."
+              },
+              {
+                "source_id": "outcome-report_4032",
+                "detail": "Confirmed fulfilled_featured_multipack_order for ad_68 in scope_1053: 224 ($4.73/order)."
+              },
+              {
+                "source_id": "secondary-report_1987",
+                "detail": "Confirmed stock_related_cancellation_rate for ad_68 in scope_1053: 42/770 = 5.45% (<= 8%)."
+              },
+              {
+                "source_id": "ad-limit_467",
+                "detail": "Placement approval cap of $72 for ad_68 in scope_1053."
+              },
+              {
+                "source_id": "delivery_1919",
+                "detail": "Delivery for ad_68 in scope_1054: $1,126.58 spend."
+              },
+              {
+                "detail": "Confirmed fulfilled_featured_multipack_order for ad_68 in scope_1054: 98 ($11.50/order).",
+                "source_id": "outcome-report_4034"
+              },
+              {
+                "source_id": "secondary-report_1988",
+                "detail": "Confirmed stock_related_cancellation_rate for ad_68 in scope_1054: 56/952 = 5.88% (<= 8%)."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1053"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 7.57
+                },
+                "secondary": {
+                  "denominator": 602,
+                  "unit": "percent",
+                  "numerator": 28,
+                  "operator": "<=",
+                  "value": 4.65,
+                  "meets_limit": true,
+                  "name": "stock_related_cancellation_rate",
+                  "status": "confirmed",
+                  "limit": 8
+                },
+                "qualifying_outcomes": 140,
+                "spend_usd": 1060.36,
+                "ad_variant_id": "ad_67"
+              },
+              {
+                "secondary": {
+                  "denominator": 770,
+                  "limit": 8,
+                  "name": "stock_related_cancellation_rate",
+                  "value": 5.45,
+                  "operator": "<=",
+                  "numerator": 42,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 224,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 4.73,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "spend_usd": 1060.36,
+                "scope": {
+                  "scope_id": "scope_1053"
+                },
+                "ad_variant_id": "ad_68"
+              },
+              {
+                "spend_usd": 1126.58,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 11.5,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "value": 5.88,
+                  "unit": "percent",
+                  "denominator": 952,
+                  "limit": 8,
+                  "numerator": 56,
+                  "status": "confirmed",
+                  "name": "stock_related_cancellation_rate",
+                  "operator": "<=",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 98,
+                "scope": {
+                  "scope_id": "scope_1054"
+                },
+                "ad_variant_id": "ad_68"
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1053\"}, \"allocation_usd\": 72}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1054\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 38, \"decision_metrics\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1053\"}, \"spend_usd\": 1060.36, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"va"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_605",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3218,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3313
+    },
+    {
+      "case_id": "case_605",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8832,
+      "output_tokens": 1537,
+      "thoughts_tokens": 1561,
+      "cached_tokens": 3219,
+      "total_tokens": 11930
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_605",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1053\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1054\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "38",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1053\"},\"spend_usd\":1060.36,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":602}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1053\"},\"spend_usd\":1060.36,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":770}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1054\"},\"spend_usd\":1126.58,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":56,\"denominator\":952}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_605\",\"detail\":\"Campaign brief, $145 budget, cost_per_outcome objective, <=8% stock_related_cancellation_rate limit, as_of 2026-12-17.\"},{\"source_id\":\"scope_1053\",\"detail\":\"Greater London (iOS, Facebook Stories) eligible scope with $72 max spend cap.\"},{\"source_id\":\"scope_1054\",\"detail\":\"West Midlands (Android, Facebook Stories) eligible scope with $35 max spend cap.\"},{\"source_id\":\"delivery_1917\",\"detail\":\"Delivery for ad_67 in scope_1053: $1,060.36 spend.\"},{\"source_id\":\"outcome-report_4030\",\"detail\":\"Confirmed fulfilled_featured_multipack_order for ad_67 in scope_1053: 140 ($7.57/order).\"},{\"source_id\":\"outcome-report_4035\",\"detail\":\"Performance deck misattributed 224 planning_deck_credited_outcomes to ad_67 in scope_1053.\"},{\"source_id\":\"secondary-report_1986\",\"detail\":\"Confirmed stock_related_cancellation_rate for ad_67 in scope_1053: 28/602 = 4.65% (<= 8%).\"},{\"source_id\":\"delivery_1918\",\"detail\":\"Delivery for ad_68 in scope_1053: $1,060.36 spend.\"},{\"source_id\":\"outcome-report_4032\",\"detail\":\"Confirmed fulfilled_featured_multipack_order for ad_68 in scope_1053: 224 ($4.73/order).\"},{\"source_id\":\"secondary-report_1987\",\"detail\":\"Confirmed stock_related_cancellation_rate for ad_68 in scope_1053: 42/770 = 5.45% (<= 8%).\"},{\"source_id\":\"ad-limit_467\",\"detail\":\"Placement approval cap of $72 for ad_68 in scope_1053.\"},{\"source_id\":\"delivery_1919\",\"detail\":\"Delivery for ad_68 in scope_1054: $1,126.58 spend.\"},{\"source_id\":\"outcome-report_4034\",\"detail\":\"Confirmed fulfilled_featured_multipack_order for ad_68 in scope_1054: 98 ($11.50/order).\"},{\"source_id\":\"secondary-report_1988\",\"detail\":\"Confirmed stock_related_cancellation_rate for ad_68 in scope_1054: 56/952 = 5.88% (<= 8%).\"}]",
+    "rationale": "As of 2026-12-17, delivery-level confirmed results for fulfilled_featured_multipack_order show that ad_68—not ad_67—is the stronger creative. Although the performance deck credited ad_67 with 224 outcomes (outcome-report_4035), confirmed delivery-level reporting in Greater London (scope_1053) shows ad_68 generated 224 fulfilled orders at $4.73 per order with a 5.45% stock-related cancellation rate (meeting the <= 8% limit), outperforming ad_67's 140 fulfilled orders at $7.57 per order (4.65% cancellation rate). In West Midlands (scope_1054), ad_68 also has confirmed delivery-level support with 98 fulfilled orders at $11.50 per order and a 5.88% cancellation rate (<= 8%). Following the account note to use available room in each approved market where delivery-level results support it, we allocate the full $72 cap to ad_68 in scope_1053 and the full $35 cap to ad_68 in scope_1054 ($107 total). The remaining $38 of the $145 budget is left unallocated because both approved markets are at their maximum spend caps."
+  }
+}

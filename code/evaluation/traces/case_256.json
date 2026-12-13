@@ -1,0 +1,248 @@
+{
+  "case_id": "case_256",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-18",
+  "elapsed_sec": 21.52,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_256"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_256"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "allocation_usd": 60,
+                "ad_variant_id": "ad_86",
+                "scope": {
+                  "scope_id": "scope_800"
+                }
+              },
+              {
+                "ad_variant_id": "ad_86",
+                "allocation_usd": 35,
+                "scope": {
+                  "scope_id": "scope_801"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_256",
+                "detail": "Campaign request: $120 budget, cost_per_outcome objective on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, as_of 2026-11-18, deadline 2026-11-21."
+              },
+              {
+                "detail": "Hyderabad Instagram Feed iOS scope (eligible=1, max_spend_usd=60).",
+                "source_id": "scope_800"
+              },
+              {
+                "detail": "Pune Instagram Feed Android scope (eligible=1, max_spend_usd=35).",
+                "source_id": "scope_801"
+              },
+              {
+                "detail": "Delivery for ad_86 in scope_800: $1,027.56 spend, 252 qualifying orders ($4.08 CPO), 7.14% delivery failure rate (120/1,680).",
+                "source_id": "delivery_1545"
+              },
+              {
+                "source_id": "outcome-report_3248",
+                "detail": "Confirmed qualifying outcomes (252) for ad_86 in scope_800."
+              },
+              {
+                "detail": "Confirmed first_order_delivery_failure_rate (120/1,680 = 7.14% <= 10%) for ad_86 in scope_800.",
+                "source_id": "secondary-report_1614"
+              },
+              {
+                "detail": "Placement approval cap of $60 for ad_86 in scope_800.",
+                "source_id": "ad-limit_230"
+              },
+              {
+                "detail": "Delivery for ad_85 in scope_800: $1,027.56 spend, 180 qualifying orders ($5.71 CPO), 7.65% delivery failure rate (156/2,040).",
+                "source_id": "delivery_1546"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes (180) for ad_85 in scope_800.",
+                "source_id": "outcome-report_3250"
+              },
+              {
+                "source_id": "outcome-report_3253",
+                "detail": "Planning deck credited 252 outcomes to ad_85 in scope_800, conflicting with delivery-level outcome-report_3250 (180) and outcome-report_3248 (252 for ad_86)."
+              },
+              {
+                "source_id": "secondary-report_1615",
+                "detail": "Confirmed first_order_delivery_failure_rate (156/2,040 = 7.65% <= 10%) for ad_85 in scope_800."
+              },
+              {
+                "detail": "Delivery for ad_86 in scope_801: $1,091.88 spend, 144 qualifying orders ($7.58 CPO), 7.41% delivery failure rate (72/972).",
+                "source_id": "delivery_1547"
+              },
+              {
+                "source_id": "outcome-report_3252",
+                "detail": "Confirmed qualifying outcomes (144) for ad_86 in scope_801."
+              },
+              {
+                "detail": "Confirmed first_order_delivery_failure_rate (72/972 = 7.41% <= 10%) for ad_86 in scope_801.",
+                "source_id": "secondary-report_1616"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_800"
+                },
+                "secondary": {
+                  "limit": 10,
+                  "numerator": 156,
+                  "meets_limit": true,
+                  "value": 7.65,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 2040,
+                  "name": "first_order_delivery_failure_rate",
+                  "unit": "percent"
+                },
+                "primary": {
+                  "value": 5.71,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 180,
+                "ad_variant_id": "ad_85",
+                "spend_usd": 1027.56
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 4.08
+                },
+                "scope": {
+                  "scope_id": "scope_800"
+                },
+                "ad_variant_id": "ad_86",
+                "spend_usd": 1027.56,
+                "secondary": {
+                  "denominator": 1680,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "name": "first_order_delivery_failure_rate",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "value": 7.14,
+                  "numerator": 120,
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 252
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 7.41,
+                  "operator": "<=",
+                  "limit": 10,
+                  "unit": "percent",
+                  "denominator": 972,
+                  "name": "first_order_delivery_failure_rate",
+                  "numerator": 72,
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_86",
+                "scope": {
+                  "scope_id": "scope_801"
+                },
+                "qualifying_outcomes": 144,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 7.58,
+                  "unit": "USD"
+                },
+                "spend_usd": 1091.88
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 25,
+            "comparisons": [],
+            "rationale": "Fund ad_86 across both approved markets up to their respective scope caps as of the 2026-11-18 cutoff: $60 in scope_800 (Hyderabad, Instagram Feed, iOS) and $35 in scope_801 (Pune, Instagram Feed, Android), leaving $25 unallocated from the $120 budget because both approved scopes are capped ($60 + $35 = $95). Although the planning deck (outcome-report_3253) credited 252 outcomes to ad_85 in scope_800, delivery-level reporting confirms that ad_86 actually generated the 252 first paid, delivered, eligible app orders at $4.08 cost per outcome and a 7.14% delivery failure rate (<= 10% limit), outperforming ad_85 ($5.71 CPO on 180 qualifying orders; 7.65% delivery failure rate). In scope_801, ad_86 also has confirmed delivery-level support ($7.58 CPO on 144 qualifying orders; 7.41% delivery failure rate <= 10% limit) and receives its full $35 scope cap."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_800\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_801\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 25, \"decision_metrics\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_800\"}, \"spend_usd\": 1027.56, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"cost_per_outcome\", \"value"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_256",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3232,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3327
+    },
+    {
+      "case_id": "case_256",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10556,
+      "output_tokens": 1628,
+      "thoughts_tokens": 1120,
+      "cached_tokens": 3233,
+      "total_tokens": 13304
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_256",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_800\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_801\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "25",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_800\"},\"spend_usd\":1027.56,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":156,\"denominator\":2040}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_800\"},\"spend_usd\":1027.56,\"qualifying_outcomes\":252,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":120,\"denominator\":1680}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_801\"},\"spend_usd\":1091.88,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":972}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_256\",\"detail\":\"Campaign request: $120 budget, cost_per_outcome objective on first_paid_delivered_eligible_app_order, first_order_delivery_failure_rate <= 10%, as_of 2026-11-18, deadline 2026-11-21.\"},{\"source_id\":\"scope_800\",\"detail\":\"Hyderabad Instagram Feed iOS scope (eligible=1, max_spend_usd=60).\"},{\"source_id\":\"scope_801\",\"detail\":\"Pune Instagram Feed Android scope (eligible=1, max_spend_usd=35).\"},{\"source_id\":\"delivery_1545\",\"detail\":\"Delivery for ad_86 in scope_800: $1,027.56 spend, 252 qualifying orders ($4.08 CPO), 7.14% delivery failure rate (120/1,680).\"},{\"source_id\":\"outcome-report_3248\",\"detail\":\"Confirmed qualifying outcomes (252) for ad_86 in scope_800.\"},{\"source_id\":\"secondary-report_1614\",\"detail\":\"Confirmed first_order_delivery_failure_rate (120/1,680 = 7.14% <= 10%) for ad_86 in scope_800.\"},{\"source_id\":\"ad-limit_230\",\"detail\":\"Placement approval cap of $60 for ad_86 in scope_800.\"},{\"source_id\":\"delivery_1546\",\"detail\":\"Delivery for ad_85 in scope_800: $1,027.56 spend, 180 qualifying orders ($5.71 CPO), 7.65% delivery failure rate (156/2,040).\"},{\"source_id\":\"outcome-report_3250\",\"detail\":\"Confirmed qualifying outcomes (180) for ad_85 in scope_800.\"},{\"source_id\":\"outcome-report_3253\",\"detail\":\"Planning deck credited 252 outcomes to ad_85 in scope_800, conflicting with delivery-level outcome-report_3250 (180) and outcome-report_3248 (252 for ad_86).\"},{\"source_id\":\"secondary-report_1615\",\"detail\":\"Confirmed first_order_delivery_failure_rate (156/2,040 = 7.65% <= 10%) for ad_85 in scope_800.\"},{\"source_id\":\"delivery_1547\",\"detail\":\"Delivery for ad_86 in scope_801: $1,091.88 spend, 144 qualifying orders ($7.58 CPO), 7.41% delivery failure rate (72/972).\"},{\"source_id\":\"outcome-report_3252\",\"detail\":\"Confirmed qualifying outcomes (144) for ad_86 in scope_801.\"},{\"source_id\":\"secondary-report_1616\",\"detail\":\"Confirmed first_order_delivery_failure_rate (72/972 = 7.41% <= 10%) for ad_86 in scope_801.\"}]",
+    "rationale": "Fund ad_86 across both approved markets up to their respective scope caps as of the 2026-11-18 cutoff: $60 in scope_800 (Hyderabad, Instagram Feed, iOS) and $35 in scope_801 (Pune, Instagram Feed, Android), leaving $25 unallocated from the $120 budget because both approved scopes are capped ($60 + $35 = $95). Although the planning deck (outcome-report_3253) credited 252 outcomes to ad_85 in scope_800, delivery-level reporting confirms that ad_86 actually generated the 252 first paid, delivered, eligible app orders at $4.08 cost per outcome and a 7.14% delivery failure rate (<= 10% limit), outperforming ad_85 ($5.71 CPO on 180 qualifying orders; 7.65% delivery failure rate). In scope_801, ad_86 also has confirmed delivery-level support ($7.58 CPO on 144 qualifying orders; 7.41% delivery failure rate <= 10% limit) and receives its full $35 scope cap."
+  }
+}

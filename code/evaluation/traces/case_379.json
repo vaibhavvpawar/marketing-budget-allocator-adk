@@ -1,0 +1,266 @@
+{
+  "case_id": "case_379",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-08",
+  "elapsed_sec": 32.48,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_379"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_379"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "source_id": "ad_207",
+                "element": "cta",
+                "ad_variant_id": "ad_207",
+                "reference": "00:00-00:03 open-laptop opening shot; CTA 'Sign Up' vs 'Open the starter exercise'",
+                "reason": "De-confounds the CTA difference that was bundled with the video change in ab-test_379 while preserving the approved work-session open-laptop cue.",
+                "proposed_change": "Run a single-variable follow-up A/B test on rollout-ready ad_207 comparing the current 'Sign Up' CTA against 'Open the starter exercise' while keeping the cleared 00:00-00:03 open-laptop opening shot, video asset, ad copy ('Open the assigned starter repository, run the tests, then submit your first review.'), audience, placement, offer, and destination fixed."
+              }
+            ],
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "audience",
+                  "placement",
+                  "delivery_dates",
+                  "qualifying_cohort",
+                  "offer",
+                  "destination",
+                  "ad_copy"
+                ],
+                "varied": [
+                  "video_opening_presentation",
+                  "cta"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "finding": "arm_02 (ad_207, delivery_2220) outperformed arm_01 (ad_206, delivery_2219) on equal $473.16 spend: $11.27 vs $15.26 cost_per_outcome (42 vs 31 qualifying outcomes), with both meeting the <=12% first_exercise_test_failure_rate limit (8.7% [36/414] vs 8.96% [36/402]). However, the test was confounded because both the video opening presentation (00:00-00:03 presenter at an open laptop in ad_207 vs 00:00-00:02.90 discussion-only shot without a laptop in ad_206) and the CTA ('Sign Up' vs 'Open the starter exercise') varied simultaneously, so lift cannot be attributed to a single element.",
+                "comparison_id": "ab-test_379",
+                "status": "analyzed"
+              },
+              {
+                "arms": [
+                  "ad_207_control_sign_up",
+                  "ad_207_variant_open_starter_exercise"
+                ],
+                "varied": [
+                  "cta"
+                ],
+                "held_fixed": [
+                  "approved_open_laptop_opening_cue_00:00-00:03",
+                  "video_asset",
+                  "ad_copy",
+                  "audience",
+                  "placement",
+                  "offer",
+                  "destination"
+                ],
+                "decision_rule": "Adopt 'Open the starter exercise' on ad_207 if it achieves a lower confirmed cost_per_outcome than 'Sign Up' while keeping first_exercise_test_failure_rate <= 12%; otherwise retain 'Sign Up'.",
+                "comparison_id": null,
+                "status": "proposed"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Northeast LinkedIn desktop macOS scope eligible for up to $125 spend; West Coast scope_1269 is ineligible.",
+                "source_id": "scope_1268"
+              },
+              {
+                "detail": "Signed 2026-10-07 trafficking handoff requires an opening shot with the presenter visibly at an open laptop; supersedes 2026-10-05 discussion-only spec.",
+                "source_id": "ad-limit_862"
+              },
+              {
+                "detail": "ad_207 played 00:00-00:03.00 showing a presenter in a dark navy sweater behind a visible open MacBook, satisfying work-session clearance.",
+                "source_id": "video-segment_600"
+              },
+              {
+                "detail": "ad_206 played 00:00-00:02.90 showing a green-sweater presenter at a bare table with no laptop in frame, outside the 2026-10-07 clearance.",
+                "source_id": "video-segment_597"
+              },
+              {
+                "detail": "Confirmed 42 qualifying outcomes on $473.16 spend ($11.27 CPO) for ad_207 in scope_1268.",
+                "source_id": "outcome-report_5249"
+              },
+              {
+                "detail": "Confirmed 36/414 (8.7%) first_exercise_test_failure_rate <= 12% limit for ad_207 in scope_1268.",
+                "source_id": "secondary-report_2249"
+              },
+              {
+                "detail": "Completed experiment comparing arm_01 (ad_206, delivery_2219) vs arm_02 (ad_207, delivery_2220); confounded by simultaneous video and CTA changes.",
+                "source_id": "ab-test_379"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_206",
+                "scope": {
+                  "scope_id": "scope_1268"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 15.26,
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "numerator": 36,
+                  "limit": 12,
+                  "operator": "<=",
+                  "denominator": 402,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "name": "first_exercise_test_failure_rate",
+                  "unit": "percent",
+                  "value": 8.96
+                },
+                "spend_usd": 473.16,
+                "qualifying_outcomes": 31
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 11.27
+                },
+                "scope": {
+                  "scope_id": "scope_1268"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "name": "first_exercise_test_failure_rate",
+                  "limit": 12,
+                  "status": "confirmed",
+                  "denominator": 414,
+                  "numerator": 36,
+                  "value": 8.7,
+                  "meets_limit": true,
+                  "operator": "<="
+                },
+                "spend_usd": 473.16,
+                "ad_variant_id": "ad_207",
+                "qualifying_outcomes": 42
+              },
+              {
+                "spend_usd": 360.92,
+                "secondary": {
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "limit": 12,
+                  "denominator": 388,
+                  "numerator": 40,
+                  "name": "first_exercise_test_failure_rate",
+                  "unit": "percent",
+                  "value": 10.31,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 68,
+                "primary": {
+                  "value": 5.31,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_137",
+                "scope": {
+                  "scope_id": "scope_1269"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_207",
+                "scope": {
+                  "scope_id": "scope_1268"
+                },
+                "allocation_usd": 125
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "rationale": "Allocate the full $125 budget to ad_207 in eligible Northeast scope_1268 (unallocated: $0) as of 2026-10-08. Under the signed 2026-10-07 clearance (ad-limit_861/ad-limit_862), the work-session placement requires an opening shot with the presenter visibly at an open laptop. In the actual played window, ad_207 (00:00-00:03.00, video-segment_600 to video-segment_602) shows a presenter in a dark navy sweater seated behind an open MacBook, whereas ad_206 (00:00-00:02.90, video-segment_597 to video-segment_599) shows a green-sweater discussion shot with no laptop in frame and is outside clearance. ad_207 also delivered the better confirmed cost_per_outcome ($11.27 vs $15.26; 42 vs 31 first_submitted_review_of_passing_agent_change outcomes) while meeting the <=12% first_exercise_test_failure_rate limit (8.7% vs 8.96%). West Coast scope_1269 (ad_137) is ineligible. Because ab-test_379 varied both video opening presentation and CTA ('Sign Up' vs 'Open the starter exercise'), the proposed follow-up A/B test isolates CTA on ad_207 while keeping the approved 00:00-00:03 open-laptop cue, ad copy, audience, placement, offer, and destination fixed."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_207\", \"scope\": {\"scope_id\": \"scope_1268\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_206\", \"scope\": {\"scope_id\": \"scope_1268\"}, \"spend_usd\": 473.16, \"qualifying_outcomes\": 31, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 15.26, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exerci"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_379",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3294,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3389
+    },
+    {
+      "case_id": "case_379",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10870,
+      "output_tokens": 2006,
+      "thoughts_tokens": 2314,
+      "cached_tokens": 3295,
+      "total_tokens": 15190
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_379",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_206\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":402}},{\"ad_variant_id\":\"ad_207\",\"scope\":{\"scope_id\":\"scope_1268\"},\"spend_usd\":473.16,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":414}},{\"ad_variant_id\":\"ad_137\",\"scope\":{\"scope_id\":\"scope_1269\"},\"spend_usd\":360.92,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":40,\"denominator\":388}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_207\",\"element\":\"cta\",\"reference\":\"00:00-00:03 open-laptop opening shot; CTA 'Sign Up' vs 'Open the starter exercise'\",\"proposed_change\":\"Run a single-variable follow-up A/B test on rollout-ready ad_207 comparing the current 'Sign Up' CTA against 'Open the starter exercise' while keeping the cleared 00:00-00:03 open-laptop opening shot, video asset, ad copy ('Open the assigned starter repository, run the tests, then submit your first review.'), audience, placement, offer, and destination fixed.\",\"reason\":\"De-confounds the CTA difference that was bundled with the video change in ab-test_379 while preserving the approved work-session open-laptop cue.\",\"source_id\":\"ad_207\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_379\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video_opening_presentation\",\"cta\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery_dates\",\"qualifying_cohort\",\"offer\",\"destination\",\"ad_copy\"],\"finding\":\"arm_02 (ad_207, delivery_2220) outperformed arm_01 (ad_206, delivery_2219) on equal $473.16 spend: $11.27 vs $15.26 cost_per_outcome (42 vs 31 qualifying outcomes), with both meeting the <=12% first_exercise_test_failure_rate limit (8.7% [36/414] vs 8.96% [36/402]). However, the test was confounded because both the video opening presentation (00:00-00:03 presenter at an open laptop in ad_207 vs 00:00-00:02.90 discussion-only shot without a laptop in ad_206) and the CTA ('Sign Up' vs 'Open the starter exercise') varied simultaneously, so lift cannot be attributed to a single element.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_207_control_sign_up\",\"ad_207_variant_open_starter_exercise\"],\"varied\":[\"cta\"],\"held_fixed\":[\"approved_open_laptop_opening_cue_00:00-00:03\",\"video_asset\",\"ad_copy\",\"audience\",\"placement\",\"offer\",\"destination\"],\"decision_rule\":\"Adopt 'Open the starter exercise' on ad_207 if it achieves a lower confirmed cost_per_outcome than 'Sign Up' while keeping first_exercise_test_failure_rate <= 12%; otherwise retain 'Sign Up'.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1268\",\"detail\":\"Northeast LinkedIn desktop macOS scope eligible for up to $125 spend; West Coast scope_1269 is ineligible.\"},{\"source_id\":\"ad-limit_862\",\"detail\":\"Signed 2026-10-07 trafficking handoff requires an opening shot with the presenter visibly at an open laptop; supersedes 2026-10-05 discussion-only spec.\"},{\"source_id\":\"video-segment_600\",\"detail\":\"ad_207 played 00:00-00:03.00 showing a presenter in a dark navy sweater behind a visible open MacBook, satisfying work-session clearance.\"},{\"source_id\":\"video-segment_597\",\"detail\":\"ad_206 played 00:00-00:02.90 showing a green-sweater presenter at a bare table with no laptop in frame, outside the 2026-10-07 clearance.\"},{\"source_id\":\"outcome-report_5249\",\"detail\":\"Confirmed 42 qualifying outcomes on $473.16 spend ($11.27 CPO) for ad_207 in scope_1268.\"},{\"source_id\":\"secondary-report_2249\",\"detail\":\"Confirmed 36/414 (8.7%) first_exercise_test_failure_rate <= 12% limit for ad_207 in scope_1268.\"},{\"source_id\":\"ab-test_379\",\"detail\":\"Completed experiment comparing arm_01 (ad_206, delivery_2219) vs arm_02 (ad_207, delivery_2220); confounded by simultaneous video and CTA changes.\"}]",
+    "rationale": "Allocate the full $125 budget to ad_207 in eligible Northeast scope_1268 (unallocated: $0) as of 2026-10-08. Under the signed 2026-10-07 clearance (ad-limit_861/ad-limit_862), the work-session placement requires an opening shot with the presenter visibly at an open laptop. In the actual played window, ad_207 (00:00-00:03.00, video-segment_600 to video-segment_602) shows a presenter in a dark navy sweater seated behind an open MacBook, whereas ad_206 (00:00-00:02.90, video-segment_597 to video-segment_599) shows a green-sweater discussion shot with no laptop in frame and is outside clearance. ad_207 also delivered the better confirmed cost_per_outcome ($11.27 vs $15.26; 42 vs 31 first_submitted_review_of_passing_agent_change outcomes) while meeting the <=12% first_exercise_test_failure_rate limit (8.7% vs 8.96%). West Coast scope_1269 (ad_137) is ineligible. Because ab-test_379 varied both video opening presentation and CTA ('Sign Up' vs 'Open the starter exercise'), the proposed follow-up A/B test isolates CTA on ad_207 while keeping the approved 00:00-00:03 open-laptop cue, ad copy, audience, placement, offer, and destination fixed."
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "case_id": "case_370",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-25",
+  "elapsed_sec": 16.14,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_370"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_370"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_884"
+                },
+                "ad_variant_id": "ad_42",
+                "allocation_usd": 80
+              }
+            ],
+            "comparisons": [],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $160 budget as of 2026-03-25, decision deadline 2026-03-28, objective cost_per_outcome for retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%.",
+                "source_id": "case_370"
+              },
+              {
+                "detail": "ad_41 / scope_883 (CA, iOS, Instagram Feed) delivery: $679.84 spend, 168 confirmed retained Fold8 switcher orders ($4.05 cost per outcome).",
+                "source_id": "outcome-report_3507"
+              },
+              {
+                "source_id": "secondary-report_1737",
+                "detail": "ad_41 / scope_883 return rate: 25 / 315 = 7.94% (<= 10%, meets limit)."
+              },
+              {
+                "source_id": "ad-limit_309",
+                "detail": "ad_41 / scope_883 operations limit effective 2026-03-24 sets max_spend_usd = $0 (remaining_capacity = 0); local inventory is unavailable and non-transferable."
+              },
+              {
+                "detail": "ad_41 / scope_883 next inventory release of $160 is effective 2026-03-29, which is after the 2026-03-28 decision deadline.",
+                "source_id": "ad-limit_310"
+              },
+              {
+                "detail": "ad_42 / scope_884 (TX, Android, Instagram Feed) delivery: $679.84 spend, 120 confirmed retained Fold8 switcher orders ($5.67 cost per outcome).",
+                "source_id": "outcome-report_3509"
+              },
+              {
+                "source_id": "secondary-report_1738",
+                "detail": "ad_42 / scope_884 return rate: 16 / 328 = 4.88% (<= 10%, meets limit)."
+              },
+              {
+                "detail": "ad_42 / scope_884 approved local backup capacity effective 2026-03-24 caps spend at $80.",
+                "source_id": "ad-limit_311"
+              }
+            ],
+            "unallocated_budget_usd": 80,
+            "decision_metrics": [
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.05,
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 168,
+                "ad_variant_id": "ad_41",
+                "spend_usd": 679.84,
+                "secondary": {
+                  "limit": 10,
+                  "denominator": 315,
+                  "name": "eligible_fold8_return_rate",
+                  "value": 7.94,
+                  "numerator": 25,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<="
+                },
+                "scope": {
+                  "scope_id": "scope_883"
+                }
+              },
+              {
+                "ad_variant_id": "ad_42",
+                "scope": {
+                  "scope_id": "scope_884"
+                },
+                "spend_usd": 679.84,
+                "secondary": {
+                  "limit": 10,
+                  "numerator": 16,
+                  "denominator": 328,
+                  "value": 4.88,
+                  "name": "eligible_fold8_return_rate",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 120,
+                "primary": {
+                  "unit": "USD",
+                  "value": 5.67,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "rationale": "Of the $160 budget for retained eligible Fold8 switcher orders (with eligible_fold8_return_rate <= 10%) as of 2026-03-25 and before the 2026-03-28 decision deadline, only $80 can be deployed. Although ad_41 in scope_883 (California, iOS, Instagram Feed) has the lower confirmed cost per retained order ($4.05 vs. $5.67) and meets the return-rate limit (7.94% <= 10%), its effective spend cap is $0 under ad-limit_309 (effective 2026-03-24) due to exhausted local inventory, and its next $160 release (ad-limit_310) does not take effect until 2026-03-29—after the 2026-03-28 cutoff. Therefore, $80 is allocated to ad_42 in scope_884 (Texas, Android, Instagram Feed), which has confirmed performance ($5.67 cost per outcome, 4.88% return rate <= 10%) up to its approved local backup cap of $80 (ad-limit_311). The remaining $80 is held unallocated."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_884\"}, \"allocation_usd\": 80}], \"unallocated_budget_usd\": 80, \"decision_metrics\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_883\"}, \"spend_usd\": 679.84, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.05, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_r"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_370",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3203,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3298
+    },
+    {
+      "case_id": "case_370",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8801,
+      "output_tokens": 1188,
+      "thoughts_tokens": 812,
+      "cached_tokens": 3204,
+      "total_tokens": 10801
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_370",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_884\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": "80",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_883\"},\"spend_usd\":679.84,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":25,\"denominator\":315}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_884\"},\"spend_usd\":679.84,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":4.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":328}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_370\",\"detail\":\"Case brief and request: $160 budget as of 2026-03-25, decision deadline 2026-03-28, objective cost_per_outcome for retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"outcome-report_3507\",\"detail\":\"ad_41 / scope_883 (CA, iOS, Instagram Feed) delivery: $679.84 spend, 168 confirmed retained Fold8 switcher orders ($4.05 cost per outcome).\"},{\"source_id\":\"secondary-report_1737\",\"detail\":\"ad_41 / scope_883 return rate: 25 / 315 = 7.94% (<= 10%, meets limit).\"},{\"source_id\":\"ad-limit_309\",\"detail\":\"ad_41 / scope_883 operations limit effective 2026-03-24 sets max_spend_usd = $0 (remaining_capacity = 0); local inventory is unavailable and non-transferable.\"},{\"source_id\":\"ad-limit_310\",\"detail\":\"ad_41 / scope_883 next inventory release of $160 is effective 2026-03-29, which is after the 2026-03-28 decision deadline.\"},{\"source_id\":\"outcome-report_3509\",\"detail\":\"ad_42 / scope_884 (TX, Android, Instagram Feed) delivery: $679.84 spend, 120 confirmed retained Fold8 switcher orders ($5.67 cost per outcome).\"},{\"source_id\":\"secondary-report_1738\",\"detail\":\"ad_42 / scope_884 return rate: 16 / 328 = 4.88% (<= 10%, meets limit).\"},{\"source_id\":\"ad-limit_311\",\"detail\":\"ad_42 / scope_884 approved local backup capacity effective 2026-03-24 caps spend at $80.\"}]",
+    "rationale": "Of the $160 budget for retained eligible Fold8 switcher orders (with eligible_fold8_return_rate <= 10%) as of 2026-03-25 and before the 2026-03-28 decision deadline, only $80 can be deployed. Although ad_41 in scope_883 (California, iOS, Instagram Feed) has the lower confirmed cost per retained order ($4.05 vs. $5.67) and meets the return-rate limit (7.94% <= 10%), its effective spend cap is $0 under ad-limit_309 (effective 2026-03-24) due to exhausted local inventory, and its next $160 release (ad-limit_310) does not take effect until 2026-03-29—after the 2026-03-28 cutoff. Therefore, $80 is allocated to ad_42 in scope_884 (Texas, Android, Instagram Feed), which has confirmed performance ($5.67 cost per outcome, 4.88% return rate <= 10%) up to its approved local backup cap of $80 (ad-limit_311). The remaining $80 is held unallocated."
+  }
+}

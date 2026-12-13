@@ -1,0 +1,200 @@
+{
+  "case_id": "case_327",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "elapsed_sec": 15.78,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_327"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_327"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "rationale": "As of 2026-11-17, we can commit $60 of the $120 budget to ad_86 in scope_492 and must leave $60 unallocated. ad_86 is eligible, meets the secondary limit (8.22% first-order delivery failure rate <= 10%), and has 13 confirmed first paid delivered eligible app orders ($6.33 cost per outcome), exceeding the 11-outcome threshold; however, ad-limit_104 caps its spend at $60. ad_85 meets the secondary limit (7.08% <= 10%) but cannot be funded because its primary outcome report (outcome-report_2206) is pending and settles on 2026-11-21, after both the 2026-11-17 cutoff and the 2026-11-20 booking deadline.",
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "limit": 10,
+                  "name": "first_order_delivery_failure_rate",
+                  "value": 7.08,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 113,
+                  "operator": "<=",
+                  "numerator": 8
+                },
+                "scope": {
+                  "scope_id": "scope_492"
+                },
+                "spend_usd": 82.23,
+                "ad_variant_id": "ad_85",
+                "primary": {
+                  "status": "pending",
+                  "value": null,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": null
+              },
+              {
+                "qualifying_outcomes": 13,
+                "spend_usd": 82.23,
+                "secondary": {
+                  "operator": "<=",
+                  "denominator": 73,
+                  "numerator": 6,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 8.22,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "name": "first_order_delivery_failure_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_492"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 6.33
+                },
+                "ad_variant_id": "ad_86"
+              }
+            ],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_327",
+                "detail": "Case request: $120 budget, cost_per_outcome objective, first_order_delivery_failure_rate <= 10%, >= 11 confirmed outcomes required, as_of 2026-11-17, decision_deadline 2026-11-20."
+              },
+              {
+                "source_id": "scope_492",
+                "detail": "Eligible Hyderabad Facebook feed iOS scope (18-24) with $120 scope max spend."
+              },
+              {
+                "detail": "ad_85 delivery in scope_492: $82.23 spend, 14,999 impressions, 406 clicks.",
+                "source_id": "delivery_1064"
+              },
+              {
+                "detail": "ad_85 primary outcome report is pending and settles on 2026-11-21 (after as_of 2026-11-17 and decision_deadline 2026-11-20).",
+                "source_id": "outcome-report_2206"
+              },
+              {
+                "source_id": "outcome-report_2203",
+                "detail": "ad_85 funnel report shows 113 first_app_order_started (not confirmed qualifying outcomes)."
+              },
+              {
+                "source_id": "secondary-report_1133",
+                "detail": "ad_85 confirmed first_order_delivery_failure_rate is 8/113 = 7.08% (<= 10% limit)."
+              },
+              {
+                "source_id": "delivery_1065",
+                "detail": "ad_86 delivery in scope_492: $82.23 spend, 12,154 impressions, 363 clicks."
+              },
+              {
+                "detail": "ad_86 confirmed 13 first_paid_delivered_eligible_app_order outcomes ($6.33 cost per outcome), meeting the >= 11 outcomes requirement.",
+                "source_id": "outcome-report_2205"
+              },
+              {
+                "source_id": "secondary-report_1134",
+                "detail": "ad_86 confirmed first_order_delivery_failure_rate is 6/73 = 8.22% (<= 10% limit)."
+              },
+              {
+                "detail": "Approved spend ceiling of $60 for ad_86 in scope_492, effective 2026-11-16.",
+                "source_id": "ad-limit_104"
+              }
+            ],
+            "unallocated_budget_usd": 60,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_492"
+                },
+                "ad_variant_id": "ad_86",
+                "allocation_usd": 60
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_492\"}, \"allocation_usd\": 60}], \"unallocated_budget_usd\": 60, \"decision_metrics\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_492\"}, \"spend_usd\": 82.23, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"first_order_delivery_failure_rate\", \"value\": 7.08, \"unit\": \"pe"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_327",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3228,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3325
+    },
+    {
+      "case_id": "case_327",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9731,
+      "output_tokens": 1135,
+      "thoughts_tokens": 860,
+      "cached_tokens": 3229,
+      "total_tokens": 11726
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_327",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_492\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_492\"},\"spend_usd\":82.23,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":113}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_492\"},\"spend_usd\":82.23,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":6,\"denominator\":73}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_327\",\"detail\":\"Case request: $120 budget, cost_per_outcome objective, first_order_delivery_failure_rate <= 10%, >= 11 confirmed outcomes required, as_of 2026-11-17, decision_deadline 2026-11-20.\"},{\"source_id\":\"scope_492\",\"detail\":\"Eligible Hyderabad Facebook feed iOS scope (18-24) with $120 scope max spend.\"},{\"source_id\":\"delivery_1064\",\"detail\":\"ad_85 delivery in scope_492: $82.23 spend, 14,999 impressions, 406 clicks.\"},{\"source_id\":\"outcome-report_2206\",\"detail\":\"ad_85 primary outcome report is pending and settles on 2026-11-21 (after as_of 2026-11-17 and decision_deadline 2026-11-20).\"},{\"source_id\":\"outcome-report_2203\",\"detail\":\"ad_85 funnel report shows 113 first_app_order_started (not confirmed qualifying outcomes).\"},{\"source_id\":\"secondary-report_1133\",\"detail\":\"ad_85 confirmed first_order_delivery_failure_rate is 8/113 = 7.08% (<= 10% limit).\"},{\"source_id\":\"delivery_1065\",\"detail\":\"ad_86 delivery in scope_492: $82.23 spend, 12,154 impressions, 363 clicks.\"},{\"source_id\":\"outcome-report_2205\",\"detail\":\"ad_86 confirmed 13 first_paid_delivered_eligible_app_order outcomes ($6.33 cost per outcome), meeting the >= 11 outcomes requirement.\"},{\"source_id\":\"secondary-report_1134\",\"detail\":\"ad_86 confirmed first_order_delivery_failure_rate is 6/73 = 8.22% (<= 10% limit).\"},{\"source_id\":\"ad-limit_104\",\"detail\":\"Approved spend ceiling of $60 for ad_86 in scope_492, effective 2026-11-16.\"}]",
+    "rationale": "As of 2026-11-17, we can commit $60 of the $120 budget to ad_86 in scope_492 and must leave $60 unallocated. ad_86 is eligible, meets the secondary limit (8.22% first-order delivery failure rate <= 10%), and has 13 confirmed first paid delivered eligible app orders ($6.33 cost per outcome), exceeding the 11-outcome threshold; however, ad-limit_104 caps its spend at $60. ad_85 meets the secondary limit (7.08% <= 10%) but cannot be funded because its primary outcome report (outcome-report_2206) is pending and settles on 2026-11-21, after both the 2026-11-17 cutoff and the 2026-11-20 booking deadline."
+  }
+}

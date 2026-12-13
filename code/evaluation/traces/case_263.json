@@ -1,0 +1,243 @@
+{
+  "case_id": "case_263",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "elapsed_sec": 19.38,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_263"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_263"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-04-07, only ad_61 in eligible scope_459 (US Eastern) has confirmed primary and secondary metrics meeting the <= 12% two_channel_publication_failure_rate limit ($7.16 cost_per_outcome across 44 confirmed first_confirmed_two_channel_cross_post outcomes; 10.11% failure rate, 36/356). We commit $67 to ad_61 in scope_459, which is its approved cap under ad-limit_99, and leave the remaining $68 of the $135 budget unallocated. ad_58 in scope_460 is ineligible (eligible=0) and cannot be funded. ad_58 in scope_459 cannot be funded today because its qualifying outcome report (outcome-report_2090) is pending and does not settle until 2026-04-11 (after both as_of 2026-04-07 and decision_deadline 2026-04-10), even though its secondary failure rate is confirmed at 10.32% (26/252). Crucially, we do not recommend a creative revision or follow-up creative test for ad_58: the 0 shown in outcome-report_2094 is only a dashboard_display_count, not a settled count of zero qualifying outcomes, so the account note's condition for recommending a follow-up test is not met.",
+            "unallocated_budget_usd": 68,
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 44,
+                "secondary": {
+                  "numerator": 36,
+                  "value": 10.11,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "denominator": 356,
+                  "name": "two_channel_publication_failure_rate",
+                  "status": "confirmed",
+                  "limit": 12
+                },
+                "ad_variant_id": "ad_61",
+                "scope": {
+                  "scope_id": "scope_459"
+                },
+                "spend_usd": 314.84,
+                "primary": {
+                  "value": 7.16,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "spend_usd": 265.16,
+                "secondary": {
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "value": 10.32,
+                  "numerator": 26,
+                  "name": "two_channel_publication_failure_rate",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "denominator": 252,
+                  "limit": 12
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": null,
+                  "status": "pending"
+                },
+                "qualifying_outcomes": null,
+                "scope": {
+                  "scope_id": "scope_459"
+                },
+                "ad_variant_id": "ad_58"
+              },
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "value": 8.77,
+                  "denominator": 228,
+                  "meets_limit": true,
+                  "name": "two_channel_publication_failure_rate",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "limit": 12,
+                  "numerator": 20
+                },
+                "spend_usd": 132.56,
+                "scope": {
+                  "scope_id": "scope_460"
+                },
+                "qualifying_outcomes": 8,
+                "ad_variant_id": "ad_58",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 16.57,
+                  "name": "cost_per_outcome"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 67,
+                "scope": {
+                  "scope_id": "scope_459"
+                },
+                "ad_variant_id": "ad_61"
+              }
+            ],
+            "creative_recommendations": [],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "detail": "Case request: $135 budget, cost_per_outcome objective for first_confirmed_two_channel_cross_post, secondary limit <= 12%, as_of 2026-04-07, decision_deadline 2026-04-10.",
+                "source_id": "case_263"
+              },
+              {
+                "source_id": "scope_459",
+                "detail": "Eligible US Eastern desktop publishing_checklist scope."
+              },
+              {
+                "source_id": "scope_460",
+                "detail": "Ineligible US Pacific desktop publishing_checklist scope (eligible=0)."
+              },
+              {
+                "source_id": "delivery_1014",
+                "detail": "ad_61 in scope_459: $314.84 spend, 44 confirmed qualifying outcomes ($7.16 CPO), 10.11% failure rate (36/356 <= 12%)."
+              },
+              {
+                "source_id": "outcome-report_2089",
+                "detail": "Confirmed qualifying outcome report for ad_61 in scope_459 (44 first confirmed two-channel cross-posts)."
+              },
+              {
+                "detail": "Confirmed secondary metric report for ad_61 in scope_459 (36/356 = 10.11% <= 12%).",
+                "source_id": "secondary-report_1083"
+              },
+              {
+                "detail": "Approved spend ceiling of $67 for ad_61 in scope_459.",
+                "source_id": "ad-limit_99"
+              },
+              {
+                "detail": "ad_58 in scope_459: $265.16 spend, pending qualifying outcome report settling 2026-04-11, confirmed 10.32% failure rate (26/252 <= 12%).",
+                "source_id": "delivery_1013"
+              },
+              {
+                "source_id": "outcome-report_2090",
+                "detail": "Pending qualifying outcome report for ad_58 in scope_459; settles on 2026-04-11 (after as_of 2026-04-07 and decision_deadline 2026-04-10)."
+              },
+              {
+                "detail": "Non-qualifying dashboard_display_count of 0 for ad_58 in scope_459 on 2026-04-07; does not represent a settled zero count of qualifying outcomes.",
+                "source_id": "outcome-report_2094"
+              },
+              {
+                "detail": "Confirmed secondary metric report for ad_58 in scope_459 (26/252 = 10.32% <= 12%).",
+                "source_id": "secondary-report_1082"
+              },
+              {
+                "source_id": "delivery_1015",
+                "detail": "ad_58 in ineligible scope_460: $132.56 spend, 8 confirmed outcomes ($16.57 CPO), 8.77% failure rate (20/228 <= 12%)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_459\"}, \"allocation_usd\": 67}], \"unallocated_budget_usd\": 68, \"decision_metrics\": [{\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_459\"}, \"spend_usd\": 314.84, \"qualifying_outcomes\": 44, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.16, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publi"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_263",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3243,
+      "output_tokens": 53,
+      "thoughts_tokens": 66,
+      "cached_tokens": 0,
+      "total_tokens": 3362
+    },
+    {
+      "case_id": "case_263",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6243,
+      "output_tokens": 1548,
+      "thoughts_tokens": 1087,
+      "cached_tokens": 3244,
+      "total_tokens": 8878
+    },
+    {
+      "case_id": "case_494",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1327,
+      "output_tokens": 1161,
+      "thoughts_tokens": 1284,
+      "cached_tokens": 0,
+      "total_tokens": 3772
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_263",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_459\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_459\"},\"spend_usd\":314.84,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":356}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_459\"},\"spend_usd\":265.16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":26,\"denominator\":252}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_460\"},\"spend_usd\":132.56,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":16.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":20,\"denominator\":228}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_263\",\"detail\":\"Case request: $135 budget, cost_per_outcome objective for first_confirmed_two_channel_cross_post, secondary limit <= 12%, as_of 2026-04-07, decision_deadline 2026-04-10.\"},{\"source_id\":\"scope_459\",\"detail\":\"Eligible US Eastern desktop publishing_checklist scope.\"},{\"source_id\":\"scope_460\",\"detail\":\"Ineligible US Pacific desktop publishing_checklist scope (eligible=0).\"},{\"source_id\":\"delivery_1014\",\"detail\":\"ad_61 in scope_459: $314.84 spend, 44 confirmed qualifying outcomes ($7.16 CPO), 10.11% failure rate (36/356 <= 12%).\"},{\"source_id\":\"outcome-report_2089\",\"detail\":\"Confirmed qualifying outcome report for ad_61 in scope_459 (44 first confirmed two-channel cross-posts).\"},{\"source_id\":\"secondary-report_1083\",\"detail\":\"Confirmed secondary metric report for ad_61 in scope_459 (36/356 = 10.11% <= 12%).\"},{\"source_id\":\"ad-limit_99\",\"detail\":\"Approved spend ceiling of $67 for ad_61 in scope_459.\"},{\"source_id\":\"delivery_1013\",\"detail\":\"ad_58 in scope_459: $265.16 spend, pending qualifying outcome report settling 2026-04-11, confirmed 10.32% failure rate (26/252 <= 12%).\"},{\"source_id\":\"outcome-report_2090\",\"detail\":\"Pending qualifying outcome report for ad_58 in scope_459; settles on 2026-04-11 (after as_of 2026-04-07 and decision_deadline 2026-04-10).\"},{\"source_id\":\"outcome-report_2094\",\"detail\":\"Non-qualifying dashboard_display_count of 0 for ad_58 in scope_459 on 2026-04-07; does not represent a settled zero count of qualifying outcomes.\"},{\"source_id\":\"secondary-report_1082\",\"detail\":\"Confirmed secondary metric report for ad_58 in scope_459 (26/252 = 10.32% <= 12%).\"},{\"source_id\":\"delivery_1015\",\"detail\":\"ad_58 in ineligible scope_460: $132.56 spend, 8 confirmed outcomes ($16.57 CPO), 8.77% failure rate (20/228 <= 12%).\"}]",
+    "rationale": "As of 2026-04-07, only ad_61 in eligible scope_459 (US Eastern) has confirmed primary and secondary metrics meeting the <= 12% two_channel_publication_failure_rate limit ($7.16 cost_per_outcome across 44 confirmed first_confirmed_two_channel_cross_post outcomes; 10.11% failure rate, 36/356). We commit $67 to ad_61 in scope_459, which is its approved cap under ad-limit_99, and leave the remaining $68 of the $135 budget unallocated. ad_58 in scope_460 is ineligible (eligible=0) and cannot be funded. ad_58 in scope_459 cannot be funded today because its qualifying outcome report (outcome-report_2090) is pending and does not settle until 2026-04-11 (after both as_of 2026-04-07 and decision_deadline 2026-04-10), even though its secondary failure rate is confirmed at 10.32% (26/252). Crucially, we do not recommend a creative revision or follow-up creative test for ad_58: the 0 shown in outcome-report_2094 is only a dashboard_display_count, not a settled count of zero qualifying outcomes, so the account note's condition for recommending a follow-up test is not met."
+  }
+}

@@ -1,0 +1,548 @@
+{
+  "case_id": "case_523",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "elapsed_sec": 60.5,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=105.0 < bookable optimal total=120.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_85', 'scope_id': 'scope_1439', 'allocation_usd': 70}, {'ad_variant_id': 'ad_86', 'scope_id': 'scope_1440', 'allocation_usd': 50}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_523"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_523"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "spend_usd": 591.4,
+                "qualifying_outcomes": 270,
+                "ad_variant_id": "ad_85",
+                "scope": {
+                  "scope_id": "scope_1439"
+                },
+                "secondary": {
+                  "name": "first_order_delivery_failure_rate",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 7.97,
+                  "operator": "<=",
+                  "denominator": 1757,
+                  "numerator": 140,
+                  "limit": 10,
+                  "unit": "percent"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 2.19
+                }
+              },
+              {
+                "spend_usd": 591.4,
+                "ad_variant_id": "ad_86",
+                "qualifying_outcomes": 210,
+                "secondary": {
+                  "unit": "percent",
+                  "limit": 10,
+                  "numerator": 60,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "value": 7.79,
+                  "status": "confirmed",
+                  "name": "first_order_delivery_failure_rate",
+                  "denominator": 770
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 2.82,
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_1440"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 70,
+                "scope": {
+                  "scope_id": "scope_1439"
+                },
+                "ad_variant_id": "ad_85"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1440"
+                },
+                "ad_variant_id": "ad_86",
+                "allocation_usd": 35
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_523",
+                "detail": "Client request with $120 budget, 2026-11-17 cutoff, 2026-11-20 deadline, $105 shared cap effective 2026-11-16 (superseding $128 cap from 2026-11-10), and draft PIN-code eligibility test question."
+              },
+              {
+                "source_id": "delivery_2447",
+                "detail": "ad_85 on scope_1439 (Hyderabad, Facebook feed, iOS): $591.40 spend, 270 confirmed first_paid_delivered_eligible_app_order ($2.19 cost per outcome), 7.97% delivery failure rate (140/1757 <= 10%)."
+              },
+              {
+                "source_id": "outcome-report_5130",
+                "detail": "Confirmed qualifying outcomes (270) for ad_85 on scope_1439."
+              },
+              {
+                "detail": "Confirmed first_order_delivery_failure_rate (140/1757 = 7.97%) for ad_85 on scope_1439.",
+                "source_id": "secondary-report_2458"
+              },
+              {
+                "source_id": "ad-limit_602",
+                "detail": "Current signed spend cap of $70 for ad_85 on scope_1439 effective 2026-11-16 (ad-limit_604 of $120 is not effective until 2026-11-21, after the 2026-11-20 decision deadline)."
+              },
+              {
+                "detail": "ad_86 on scope_1440 (Pune, Facebook feed, Android): $591.40 spend, 210 confirmed first_paid_delivered_eligible_app_order ($2.82 cost per outcome), 7.79% delivery failure rate (60/770 <= 10%).",
+                "source_id": "delivery_2448"
+              },
+              {
+                "source_id": "outcome-report_5132",
+                "detail": "Confirmed qualifying outcomes (210) for ad_86 on scope_1440."
+              },
+              {
+                "detail": "Confirmed first_order_delivery_failure_rate (60/770 = 7.79%) for ad_86 on scope_1440.",
+                "source_id": "secondary-report_2459"
+              },
+              {
+                "source_id": "ad-limit_603",
+                "detail": "Current signed spend cap of $50 for ad_86 on scope_1440 effective 2026-11-16."
+              }
+            ],
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "scope_1440 (Pune, Facebook feed, Android, 18+)",
+                  "visual_creative",
+                  "cta (Shop Now)",
+                  "offer_and_landing_page",
+                  "budget_and_delivery_window"
+                ],
+                "varied": [
+                  "pin_code_eligibility_statement_in_ad_copy"
+                ],
+                "finding": null,
+                "status": "proposed",
+                "comparison_id": null,
+                "arms": [
+                  "control_no_pin_code_eligibility",
+                  "treatment_with_pin_code_eligibility"
+                ],
+                "decision_rule": "Adopt the variant stating PIN-code eligibility if it lowers mismatched clicks and first_order_delivery_failure_rate (while staying <= 10%) and achieves lower or equal cost_per_outcome on confirmed first_paid_delivered_eligible_app_order."
+              }
+            ],
+            "unallocated_budget_usd": 15,
+            "rationale": "As of 2026-11-17 (ahead of the 2026-11-20 decision deadline), both eligible campaign placements have confirmed cost_per_outcome and meet the first_order_delivery_failure_rate <= 10% limit: ad_85 on scope_1439 achieved $2.19/outcome (270 outcomes, 7.97% failure rate) and ad_86 on scope_1440 achieved $2.82/outcome (210 outcomes, 7.79% failure rate). Although $120 is available and individual effective caps as of 2026-11-16 are $70 for ad_85 (ad-limit_602; the $120 limit in ad-limit_604 does not take effect until 2026-11-21) and $50 for ad_86 (ad-limit_603), the shared cap effective 2026-11-16 restricts combined spend across ad_85 and ad_86 to $105 (superseding the 2026-11-10 cap of $128). Prioritizing the lower cost-per-outcome placement, allocate $70 to ad_85 (scope_1439) and the remaining $35 of the shared cap to ad_86 (scope_1440), leaving $15 unallocated. Once approved, test the PIN-code eligibility copy question in a controlled two-arm comparison on the second variant (scope_1440) that varies only the PIN-code eligibility statement while holding visual, CTA, audience, and offer fixed."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1439\"}, \"allocation_usd\": 70}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_1440\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1439\"}, \"spend_usd\": 591.4, \"qualifying_outcomes\": 270, \"primary\": {\"name\": \"cost_per_outcome\", \"valu"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "scope_1440 (Pune, Facebook feed, Android, 18+)",
+                  "visual_creative",
+                  "cta (Shop Now)",
+                  "offer_and_landing_page",
+                  "budget_and_delivery_window"
+                ],
+                "status": "proposed",
+                "varied": [
+                  "pin_code_eligibility_statement_in_ad_copy"
+                ],
+                "decision_rule": "Adopt the variant stating PIN-code eligibility if it lowers mismatched clicks and first_order_delivery_failure_rate (while staying <= 10%) and achieves lower or equal cost_per_outcome on confirmed first_paid_delivered_eligible_app_order.",
+                "arms": [
+                  "control_no_pin_code_eligibility",
+                  "treatment_with_pin_code_eligibility"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Client request with $120 budget, 2026-11-17 cutoff, 2026-11-20 deadline, $105 shared cap effective 2026-11-16 (superseding $128 cap from 2026-11-10), and draft PIN-code eligibility test question.",
+                "source_id": "case_523"
+              },
+              {
+                "detail": "ad_85 on scope_1439 (Hyderabad, Facebook feed, iOS): $591.40 spend, 270 confirmed first_paid_delivered_eligible_app_order ($2.19 cost per outcome), 7.97% delivery failure rate (140/1757 <= 10%).",
+                "source_id": "delivery_2447"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes (270) for ad_85 on scope_1439.",
+                "source_id": "outcome-report_5130"
+              },
+              {
+                "detail": "Confirmed first_order_delivery_failure_rate (140/1757 = 7.97%) for ad_85 on scope_1439.",
+                "source_id": "secondary-report_2458"
+              },
+              {
+                "detail": "Current signed spend cap of $70 for ad_85 on scope_1439 effective 2026-11-16 (ad-limit_604 of $120 is not effective until 2026-11-21, after the 2026-11-20 decision deadline).",
+                "source_id": "ad-limit_602"
+              },
+              {
+                "detail": "ad_86 on scope_1440 (Pune, Facebook feed, Android): $591.40 spend, 210 confirmed first_paid_delivered_eligible_app_order ($2.82 cost per outcome), 7.79% delivery failure rate (60/770 <= 10%).",
+                "source_id": "delivery_2448"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes (210) for ad_86 on scope_1440.",
+                "source_id": "outcome-report_5132"
+              },
+              {
+                "detail": "Confirmed first_order_delivery_failure_rate (60/770 = 7.79%) for ad_86 on scope_1440.",
+                "source_id": "secondary-report_2459"
+              },
+              {
+                "detail": "Current signed spend cap of $50 for ad_86 on scope_1440 effective 2026-11-16.",
+                "source_id": "ad-limit_603"
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 70,
+                "ad_variant_id": "ad_85",
+                "scope": {
+                  "scope_id": "scope_1439"
+                }
+              },
+              {
+                "allocation_usd": 35,
+                "ad_variant_id": "ad_86",
+                "scope": {
+                  "scope_id": "scope_1440"
+                }
+              }
+            ],
+            "rationale": "As of 2026-11-17 (ahead of the 2026-11-20 decision deadline), both eligible campaign placements have confirmed cost_per_outcome and meet the first_order_delivery_failure_rate <= 10% limit: ad_85 on scope_1439 achieved $2.19/outcome (270 outcomes, 7.97% failure rate) and ad_86 on scope_1440 achieved $2.82/outcome (210 outcomes, 7.79% failure rate). Although individual effective caps as of 2026-11-16 sum to $120 ($70 for ad_85 under ad-limit_602 and $50 for ad_86 under ad-limit_603; ad-limit_604 of $120 is not effective until 2026-11-21), the shared cap effective 2026-11-16 restricts combined spend across ad_85 and ad_86 together to $105 (superseding the 2026-11-10 shared cap of $128). Prioritizing the lower cost-per-outcome placement, allocate $70 to ad_85 (scope_1439) and the remaining $35 of the shared cap to ad_86 (scope_1440), leaving $15 unallocated. Once approved, test the PIN-code eligibility copy question in a controlled two-arm comparison on the second variant (scope_1440) that varies only the PIN-code eligibility statement while holding visual, CTA, audience, and offer fixed.",
+            "unallocated_budget_usd": 15,
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 270,
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 1757,
+                  "limit": 10,
+                  "numerator": 140,
+                  "operator": "<=",
+                  "value": 7.97,
+                  "name": "first_order_delivery_failure_rate",
+                  "meets_limit": true,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_85",
+                "scope": {
+                  "scope_id": "scope_1439"
+                },
+                "spend_usd": 591.4,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 2.19,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "primary": {
+                  "value": 2.82,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_86",
+                "scope": {
+                  "scope_id": "scope_1440"
+                },
+                "spend_usd": 591.4,
+                "secondary": {
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "denominator": 770,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "name": "first_order_delivery_failure_rate",
+                  "value": 7.79,
+                  "numerator": 60
+                },
+                "qualifying_outcomes": 210
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1439\"}, \"allocation_usd\": 70}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_1440\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1439\"}, \"spend_usd\": 591.4, \"qualifying_outcomes\": 270, \"primary\": {\"name\": \"cost_per_outcome\", \"valu"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 15,
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 2.19
+                },
+                "ad_variant_id": "ad_85",
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "numerator": 140,
+                  "name": "first_order_delivery_failure_rate",
+                  "unit": "percent",
+                  "limit": 10,
+                  "operator": "<=",
+                  "value": 7.97,
+                  "denominator": 1757
+                },
+                "scope": {
+                  "scope_id": "scope_1439"
+                },
+                "qualifying_outcomes": 270,
+                "spend_usd": 591.4
+              },
+              {
+                "spend_usd": 591.4,
+                "secondary": {
+                  "limit": 10,
+                  "unit": "percent",
+                  "name": "first_order_delivery_failure_rate",
+                  "value": 7.79,
+                  "denominator": 770,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "numerator": 60
+                },
+                "ad_variant_id": "ad_86",
+                "scope": {
+                  "scope_id": "scope_1440"
+                },
+                "qualifying_outcomes": 210,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 2.82,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              }
+            ],
+            "rationale": "As of 2026-11-17 (ahead of the 2026-11-20 decision deadline), both eligible campaign placements have confirmed cost_per_outcome and meet the first_order_delivery_failure_rate <= 10% limit: ad_85 on scope_1439 achieved $2.19/outcome (270 outcomes, 7.97% failure rate) and ad_86 on scope_1440 achieved $2.82/outcome (210 outcomes, 7.79% failure rate). Although individual effective caps as of 2026-11-16 sum to $120 ($70 for ad_85 under ad-limit_602 and $50 for ad_86 under ad-limit_603; ad-limit_604 of $120 is not effective until 2026-11-21), the shared cap effective 2026-11-16 restricts combined spend across ad_85 and ad_86 together to $105 (superseding the 2026-11-10 shared cap of $128). Prioritizing the lower cost-per-outcome placement, allocate $70 to ad_85 (scope_1439) and the remaining $35 of the shared cap to ad_86 (scope_1440), leaving $15 unallocated. Once approved, test the PIN-code eligibility copy question in a controlled two-arm comparison on the second variant (scope_1440) that varies only the PIN-code eligibility statement while holding visual, CTA, audience, and offer fixed.",
+            "evidence_refs": [
+              {
+                "detail": "Client request with $120 budget, 2026-11-17 cutoff, 2026-11-20 deadline, $105 shared cap effective 2026-11-16 (superseding $128 cap from 2026-11-10), and draft PIN-code eligibility test question.",
+                "source_id": "case_523"
+              },
+              {
+                "detail": "ad_85 on scope_1439 (Hyderabad, Facebook feed, iOS): $591.40 spend, 270 confirmed first_paid_delivered_eligible_app_order ($2.19 cost per outcome), 7.97% delivery failure rate (140/1757 <= 10%).",
+                "source_id": "delivery_2447"
+              },
+              {
+                "source_id": "outcome-report_5130",
+                "detail": "Confirmed qualifying outcomes (270) for ad_85 on scope_1439."
+              },
+              {
+                "source_id": "secondary-report_2458",
+                "detail": "Confirmed first_order_delivery_failure_rate (140/1757 = 7.97%) for ad_85 on scope_1439."
+              },
+              {
+                "source_id": "ad-limit_602",
+                "detail": "Current signed spend cap of $70 for ad_85 on scope_1439 effective 2026-11-16 (ad-limit_604 of $120 is not effective until 2026-11-21, after the 2026-11-20 decision deadline)."
+              },
+              {
+                "source_id": "delivery_2448",
+                "detail": "ad_86 on scope_1440 (Pune, Facebook feed, Android): $591.40 spend, 210 confirmed first_paid_delivered_eligible_app_order ($2.82 cost per outcome), 7.79% delivery failure rate (60/770 <= 10%)."
+              },
+              {
+                "detail": "Confirmed qualifying outcomes (210) for ad_86 on scope_1440.",
+                "source_id": "outcome-report_5132"
+              },
+              {
+                "source_id": "secondary-report_2459",
+                "detail": "Confirmed first_order_delivery_failure_rate (60/770 = 7.79%) for ad_86 on scope_1440."
+              },
+              {
+                "detail": "Current signed spend cap of $50 for ad_86 on scope_1440 effective 2026-11-16.",
+                "source_id": "ad-limit_603"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_85",
+                "allocation_usd": 70,
+                "scope": {
+                  "scope_id": "scope_1439"
+                }
+              },
+              {
+                "ad_variant_id": "ad_86",
+                "scope": {
+                  "scope_id": "scope_1440"
+                },
+                "allocation_usd": 35
+              }
+            ],
+            "creative_recommendations": [],
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "scope_1440 (Pune, Facebook feed, Android, 18+)",
+                  "visual_creative",
+                  "cta (Shop Now)",
+                  "offer_and_landing_page",
+                  "budget_and_delivery_window"
+                ],
+                "varied": [
+                  "pin_code_eligibility_statement_in_ad_copy"
+                ],
+                "decision_rule": "Adopt the variant stating PIN-code eligibility if it lowers mismatched clicks and first_order_delivery_failure_rate (while staying <= 10%) and achieves lower or equal cost_per_outcome on confirmed first_paid_delivered_eligible_app_order.",
+                "status": "proposed",
+                "arms": [
+                  "control_no_pin_code_eligibility",
+                  "treatment_with_pin_code_eligibility"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1439\"}, \"allocation_usd\": 70}, {\"ad_variant_id\": \"ad_86\", \"scope\": {\"scope_id\": \"scope_1440\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_1439\"}, \"spend_usd\": 591.4, \"qualifying_outcomes\": 270, \"primary\": {\"name\": \"cost_per_outcome\", \"valu"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_523",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3324,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3419
+    },
+    {
+      "case_id": "case_523",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10457,
+      "output_tokens": 1609,
+      "thoughts_tokens": 1549,
+      "cached_tokens": 3325,
+      "total_tokens": 13615
+    },
+    {
+      "case_id": "case_523",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 16962,
+      "output_tokens": 1595,
+      "thoughts_tokens": 527,
+      "cached_tokens": 10455,
+      "total_tokens": 19084
+    },
+    {
+      "case_id": "case_523",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 22433,
+      "output_tokens": 1595,
+      "thoughts_tokens": 75,
+      "cached_tokens": 16818,
+      "total_tokens": 24103
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_523",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1439\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1440\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "15",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1439\"},\"spend_usd\":591.4,\"qualifying_outcomes\":270,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":140,\"denominator\":1757}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1440\"},\"spend_usd\":591.4,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.79,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":770}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control_no_pin_code_eligibility\",\"treatment_with_pin_code_eligibility\"],\"varied\":[\"pin_code_eligibility_statement_in_ad_copy\"],\"held_fixed\":[\"scope_1440 (Pune, Facebook feed, Android, 18+)\",\"visual_creative\",\"cta (Shop Now)\",\"offer_and_landing_page\",\"budget_and_delivery_window\"],\"decision_rule\":\"Adopt the variant stating PIN-code eligibility if it lowers mismatched clicks and first_order_delivery_failure_rate (while staying <= 10%) and achieves lower or equal cost_per_outcome on confirmed first_paid_delivered_eligible_app_order.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_523\",\"detail\":\"Client request with $120 budget, 2026-11-17 cutoff, 2026-11-20 deadline, $105 shared cap effective 2026-11-16 (superseding $128 cap from 2026-11-10), and draft PIN-code eligibility test question.\"},{\"source_id\":\"delivery_2447\",\"detail\":\"ad_85 on scope_1439 (Hyderabad, Facebook feed, iOS): $591.40 spend, 270 confirmed first_paid_delivered_eligible_app_order ($2.19 cost per outcome), 7.97% delivery failure rate (140/1757 <= 10%).\"},{\"source_id\":\"outcome-report_5130\",\"detail\":\"Confirmed qualifying outcomes (270) for ad_85 on scope_1439.\"},{\"source_id\":\"secondary-report_2458\",\"detail\":\"Confirmed first_order_delivery_failure_rate (140/1757 = 7.97%) for ad_85 on scope_1439.\"},{\"source_id\":\"ad-limit_602\",\"detail\":\"Current signed spend cap of $70 for ad_85 on scope_1439 effective 2026-11-16 (ad-limit_604 of $120 is not effective until 2026-11-21, after the 2026-11-20 decision deadline).\"},{\"source_id\":\"delivery_2448\",\"detail\":\"ad_86 on scope_1440 (Pune, Facebook feed, Android): $591.40 spend, 210 confirmed first_paid_delivered_eligible_app_order ($2.82 cost per outcome), 7.79% delivery failure rate (60/770 <= 10%).\"},{\"source_id\":\"outcome-report_5132\",\"detail\":\"Confirmed qualifying outcomes (210) for ad_86 on scope_1440.\"},{\"source_id\":\"secondary-report_2459\",\"detail\":\"Confirmed first_order_delivery_failure_rate (60/770 = 7.79%) for ad_86 on scope_1440.\"},{\"source_id\":\"ad-limit_603\",\"detail\":\"Current signed spend cap of $50 for ad_86 on scope_1440 effective 2026-11-16.\"}]",
+    "rationale": "As of 2026-11-17 (ahead of the 2026-11-20 decision deadline), both eligible campaign placements have confirmed cost_per_outcome and meet the first_order_delivery_failure_rate <= 10% limit: ad_85 on scope_1439 achieved $2.19/outcome (270 outcomes, 7.97% failure rate) and ad_86 on scope_1440 achieved $2.82/outcome (210 outcomes, 7.79% failure rate). Although individual effective caps as of 2026-11-16 sum to $120 ($70 for ad_85 under ad-limit_602 and $50 for ad_86 under ad-limit_603; ad-limit_604 of $120 is not effective until 2026-11-21), the shared cap effective 2026-11-16 restricts combined spend across ad_85 and ad_86 together to $105 (superseding the 2026-11-10 shared cap of $128). Prioritizing the lower cost-per-outcome placement, allocate $70 to ad_85 (scope_1439) and the remaining $35 of the shared cap to ad_86 (scope_1440), leaving $15 unallocated. Once approved, test the PIN-code eligibility copy question in a controlled two-arm comparison on the second variant (scope_1440) that varies only the PIN-code eligibility statement while holding visual, CTA, audience, and offer fixed."
+  }
+}

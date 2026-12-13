@@ -1,0 +1,206 @@
+{
+  "case_id": "case_422",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "elapsed_sec": 15.8,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_422"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_422"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_01",
+                "scope": {
+                  "scope_id": "scope_547"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_547"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.18
+                },
+                "secondary": {
+                  "value": 9.52,
+                  "status": "confirmed",
+                  "name": "kit_eligibility_rejection_rate",
+                  "numerator": 10,
+                  "limit": 12,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "denominator": 105
+                },
+                "ad_variant_id": "ad_01",
+                "qualifying_outcomes": 20,
+                "spend_usd": 83.53
+              },
+              {
+                "secondary": {
+                  "value": 9.88,
+                  "name": "kit_eligibility_rejection_rate",
+                  "operator": "<=",
+                  "limit": 12,
+                  "meets_limit": true,
+                  "numerator": 8,
+                  "denominator": 81,
+                  "unit": "percent",
+                  "status": "confirmed"
+                },
+                "spend_usd": 83.53,
+                "ad_variant_id": "ad_05",
+                "primary": {
+                  "value": 7.59,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 11,
+                "scope": {
+                  "scope_id": "scope_547"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Request for $120 budget, cost_per_outcome objective, kit_eligibility_rejection_rate <= 12%, minimum 9 confirmed outcomes, as_of 2026-01-27, deadline 2026-01-30.",
+                "source_id": "case_422"
+              },
+              {
+                "source_id": "scope_547",
+                "detail": "Eligible Facebook Feed scope in New York City (mobile iOS, ages 45-54, dresser owners who opened the model checker)."
+              },
+              {
+                "detail": "ad_01 delivery in scope_547: $83.53 spend, 6,680 impressions, 253 clicks.",
+                "source_id": "delivery_1146"
+              },
+              {
+                "detail": "ad_01 confirmed 20 eligible kit requests ($4.18 cost per outcome).",
+                "source_id": "outcome-report_2393"
+              },
+              {
+                "detail": "ad_01 kit_eligibility_rejection_rate of 9.52% (10/105), meeting the <= 12% limit.",
+                "source_id": "secondary-report_1215"
+              },
+              {
+                "source_id": "delivery_1147",
+                "detail": "ad_05 delivery in scope_547: $83.53 spend, 8,179 impressions, 325 clicks."
+              },
+              {
+                "source_id": "outcome-report_2391",
+                "detail": "ad_05 confirmed 11 eligible kit requests ($7.59 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_1216",
+                "detail": "ad_05 kit_eligibility_rejection_rate of 9.88% (8/81), meeting the <= 12% limit."
+              },
+              {
+                "source_id": "ad-limit_111",
+                "detail": "Spend cap of $60 on ad_05 in scope_547 effective 2026-01-26."
+              }
+            ],
+            "rationale": "As of the 2026-01-27 evidence cutoff (ahead of the 2026-01-30 booking deadline), both ad_01 and ad_05 in eligible scope_547 have confirmed fulfillment outcomes exceeding the 9-outcome minimum and meet the kit_eligibility_rejection_rate <= 12% secondary limit. ad_01 delivers a substantially lower confirmed cost per eligible kit request ($4.18 across 20 confirmed outcomes, 9.52% rejection rate) than ad_05 ($7.59 across 11 confirmed outcomes, 9.88% rejection rate, also capped at $60 under ad-limit_111). Because ad_01 has no spend cap restricting the $120 budget, we commit the full $120 to ad_01 in scope_547 with $0 unallocated.",
+            "creative_recommendations": [],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_547\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_547\"}, \"spend_usd\": 83.53, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_re"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_422",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3214,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3313
+    },
+    {
+      "case_id": "case_422",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6113,
+      "output_tokens": 1021,
+      "thoughts_tokens": 673,
+      "cached_tokens": 3215,
+      "total_tokens": 7807
+    },
+    {
+      "case_id": "case_455",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1377,
+      "output_tokens": 415,
+      "thoughts_tokens": 706,
+      "cached_tokens": 0,
+      "total_tokens": 2498
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_422",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_547\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_547\"},\"spend_usd\":83.53,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":10,\"denominator\":105}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_547\"},\"spend_usd\":83.53,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":8,\"denominator\":81}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_422\",\"detail\":\"Request for $120 budget, cost_per_outcome objective, kit_eligibility_rejection_rate <= 12%, minimum 9 confirmed outcomes, as_of 2026-01-27, deadline 2026-01-30.\"},{\"source_id\":\"scope_547\",\"detail\":\"Eligible Facebook Feed scope in New York City (mobile iOS, ages 45-54, dresser owners who opened the model checker).\"},{\"source_id\":\"delivery_1146\",\"detail\":\"ad_01 delivery in scope_547: $83.53 spend, 6,680 impressions, 253 clicks.\"},{\"source_id\":\"outcome-report_2393\",\"detail\":\"ad_01 confirmed 20 eligible kit requests ($4.18 cost per outcome).\"},{\"source_id\":\"secondary-report_1215\",\"detail\":\"ad_01 kit_eligibility_rejection_rate of 9.52% (10/105), meeting the <= 12% limit.\"},{\"source_id\":\"delivery_1147\",\"detail\":\"ad_05 delivery in scope_547: $83.53 spend, 8,179 impressions, 325 clicks.\"},{\"source_id\":\"outcome-report_2391\",\"detail\":\"ad_05 confirmed 11 eligible kit requests ($7.59 cost per outcome).\"},{\"source_id\":\"secondary-report_1216\",\"detail\":\"ad_05 kit_eligibility_rejection_rate of 9.88% (8/81), meeting the <= 12% limit.\"},{\"source_id\":\"ad-limit_111\",\"detail\":\"Spend cap of $60 on ad_05 in scope_547 effective 2026-01-26.\"}]",
+    "rationale": "As of the 2026-01-27 evidence cutoff (ahead of the 2026-01-30 booking deadline), both ad_01 and ad_05 in eligible scope_547 have confirmed fulfillment outcomes exceeding the 9-outcome minimum and meet the kit_eligibility_rejection_rate <= 12% secondary limit. ad_01 delivers a substantially lower confirmed cost per eligible kit request ($4.18 across 20 confirmed outcomes, 9.52% rejection rate) than ad_05 ($7.59 across 11 confirmed outcomes, 9.88% rejection rate, also capped at $60 under ad-limit_111). Because ad_01 has no spend cap restricting the $120 budget, we commit the full $120 to ad_01 in scope_547 with $0 unallocated."
+  }
+}

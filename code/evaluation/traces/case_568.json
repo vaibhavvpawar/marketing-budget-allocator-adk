@@ -1,0 +1,206 @@
+{
+  "case_id": "case_568",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-16",
+  "elapsed_sec": 20.08,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_568"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_568"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Commit the full $125 budget today (as_of 2026-12-16, ahead of the 2026-12-19 decision deadline) to ad_09 in scope_627, leaving $0 unallocated. Both ad_09 and ad_11 in eligible scope_627 have confirmed evidence meeting the >=10 confirmed outcomes threshold and the <=6% late_gift_fulfillment_rate limit, but on identical $95.06 prior spend ad_09 delivered substantially more net fulfilled featured Apple units (21 vs. 12) with a lower late fulfillment rate (2.96% vs. 3.54%). Because ad_09 has an effective cap of $125 (whereas ad_11 is capped at $62 under ad-limit_122), concentrating the full $125 on ad_09 maximizes expected confirmed outcomes.",
+            "evidence_refs": [
+              {
+                "detail": "Campaign request with $125 budget, max_confirmed_outcomes objective, >=10 confirmed outcomes threshold, <=6% late_gift_fulfillment_rate limit, as_of 2026-12-16, decision deadline 2026-12-19.",
+                "source_id": "case_568"
+              },
+              {
+                "source_id": "scope_627",
+                "detail": "Eligible Twin Cities Instagram Feed iOS scope (35-54 Target Circle members) with $125 max spend cap."
+              },
+              {
+                "detail": "ad_09 delivery on scope_627 with $95.06 spend, 8,789 impressions, and 344 clicks.",
+                "source_id": "delivery_1270"
+              },
+              {
+                "detail": "21 confirmed net fulfilled featured Apple units for ad_09 on scope_627.",
+                "source_id": "outcome-report_2669"
+              },
+              {
+                "source_id": "secondary-report_1339",
+                "detail": "4 late fulfillments out of 135 ordered units (2.96% <= 6% limit) for ad_09 on scope_627."
+              },
+              {
+                "source_id": "delivery_1271",
+                "detail": "ad_11 delivery on scope_627 with $95.06 spend, 6,704 impressions, and 206 clicks."
+              },
+              {
+                "source_id": "outcome-report_2667",
+                "detail": "12 confirmed net fulfilled featured Apple units for ad_11 on scope_627."
+              },
+              {
+                "detail": "4 late fulfillments out of 113 ordered units (3.54% <= 6% limit) for ad_11 on scope_627.",
+                "source_id": "secondary-report_1340"
+              },
+              {
+                "source_id": "ad-limit_122",
+                "detail": "$62 approved spend ceiling for ad_11 on scope_627 effective 2026-12-15."
+              }
+            ],
+            "comparisons": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_09",
+                "scope": {
+                  "scope_id": "scope_627"
+                },
+                "allocation_usd": 125
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "spend_usd": 95.06,
+                "qualifying_outcomes": 21,
+                "scope": {
+                  "scope_id": "scope_627"
+                },
+                "ad_variant_id": "ad_09",
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed",
+                  "unit": "count",
+                  "value": 21
+                },
+                "secondary": {
+                  "denominator": 135,
+                  "numerator": 4,
+                  "value": 2.96,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "limit": 6,
+                  "meets_limit": true,
+                  "name": "late_gift_fulfillment_rate"
+                }
+              },
+              {
+                "spend_usd": 95.06,
+                "ad_variant_id": "ad_11",
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed",
+                  "value": 12,
+                  "unit": "count"
+                },
+                "secondary": {
+                  "denominator": 113,
+                  "value": 3.54,
+                  "unit": "percent",
+                  "name": "late_gift_fulfillment_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 4,
+                  "meets_limit": true,
+                  "limit": 6
+                },
+                "qualifying_outcomes": 12,
+                "scope": {
+                  "scope_id": "scope_627"
+                }
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_627\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_627\"}, \"spend_usd\": 95.06, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 21, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_fu"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_568",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3221,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3318
+    },
+    {
+      "case_id": "case_568",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7152,
+      "output_tokens": 1034,
+      "thoughts_tokens": 830,
+      "cached_tokens": 3222,
+      "total_tokens": 9016
+    },
+    {
+      "case_id": "case_451",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1818,
+      "output_tokens": 1834,
+      "thoughts_tokens": 1902,
+      "cached_tokens": 0,
+      "total_tokens": 5554
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_568",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_627\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_627\"},\"spend_usd\":95.06,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":21,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":4,\"denominator\":135}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_627\"},\"spend_usd\":95.06,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":12,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":4,\"denominator\":113}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_568\",\"detail\":\"Campaign request with $125 budget, max_confirmed_outcomes objective, >=10 confirmed outcomes threshold, <=6% late_gift_fulfillment_rate limit, as_of 2026-12-16, decision deadline 2026-12-19.\"},{\"source_id\":\"scope_627\",\"detail\":\"Eligible Twin Cities Instagram Feed iOS scope (35-54 Target Circle members) with $125 max spend cap.\"},{\"source_id\":\"delivery_1270\",\"detail\":\"ad_09 delivery on scope_627 with $95.06 spend, 8,789 impressions, and 344 clicks.\"},{\"source_id\":\"outcome-report_2669\",\"detail\":\"21 confirmed net fulfilled featured Apple units for ad_09 on scope_627.\"},{\"source_id\":\"secondary-report_1339\",\"detail\":\"4 late fulfillments out of 135 ordered units (2.96% <= 6% limit) for ad_09 on scope_627.\"},{\"source_id\":\"delivery_1271\",\"detail\":\"ad_11 delivery on scope_627 with $95.06 spend, 6,704 impressions, and 206 clicks.\"},{\"source_id\":\"outcome-report_2667\",\"detail\":\"12 confirmed net fulfilled featured Apple units for ad_11 on scope_627.\"},{\"source_id\":\"secondary-report_1340\",\"detail\":\"4 late fulfillments out of 113 ordered units (3.54% <= 6% limit) for ad_11 on scope_627.\"},{\"source_id\":\"ad-limit_122\",\"detail\":\"$62 approved spend ceiling for ad_11 on scope_627 effective 2026-12-15.\"}]",
+    "rationale": "Commit the full $125 budget today (as_of 2026-12-16, ahead of the 2026-12-19 decision deadline) to ad_09 in scope_627, leaving $0 unallocated. Both ad_09 and ad_11 in eligible scope_627 have confirmed evidence meeting the >=10 confirmed outcomes threshold and the <=6% late_gift_fulfillment_rate limit, but on identical $95.06 prior spend ad_09 delivered substantially more net fulfilled featured Apple units (21 vs. 12) with a lower late fulfillment rate (2.96% vs. 3.54%). Because ad_09 has an effective cap of $125 (whereas ad_11 is capped at $62 under ad-limit_122), concentrating the full $125 on ad_09 maximizes expected confirmed outcomes."
+  }
+}

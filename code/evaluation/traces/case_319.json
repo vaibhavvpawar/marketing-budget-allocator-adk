@@ -1,0 +1,264 @@
+{
+  "case_id": "case_319",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "elapsed_sec": 30.61,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_319"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_319"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "spend_usd": 1084.09,
+                "scope": {
+                  "scope_id": "scope_1405"
+                },
+                "ad_variant_id": "ad_37",
+                "qualifying_outcomes": 133,
+                "secondary": {
+                  "value": 6.25,
+                  "meets_limit": true,
+                  "limit": 8,
+                  "numerator": 28,
+                  "name": "invalid_estimate_rate",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "denominator": 448,
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "value": 8.15,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 12.91
+                },
+                "spend_usd": 1084.09,
+                "ad_variant_id": "ad_38",
+                "secondary": {
+                  "limit": 8,
+                  "meets_limit": true,
+                  "value": 5.59,
+                  "numerator": 63,
+                  "denominator": 1127,
+                  "name": "invalid_estimate_rate",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 84,
+                "scope": {
+                  "scope_id": "scope_1406"
+                }
+              },
+              {
+                "qualifying_outcomes": 189,
+                "scope": {
+                  "scope_id": "scope_1405"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "operator": "<=",
+                  "value": 13.4,
+                  "status": "confirmed",
+                  "denominator": 679,
+                  "numerator": 91,
+                  "name": "invalid_estimate_rate",
+                  "meets_limit": false,
+                  "unit": "percent"
+                },
+                "spend_usd": 1084.09,
+                "primary": {
+                  "value": 5.74,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_154"
+              }
+            ],
+            "rationale": "As of 2026-11-04, the $155 budget is fully allocated across the two compliant, bookable placements to minimize cost per first completed eligible trade-in estimate while maintaining invalid_estimate_rate <= 8%. First, allocate $92 to ad_37 in scope_1405 (California), which is the most efficient compliant placement ($8.15 CPO, 6.25% invalid_estimate_rate) up to its active signed spend cap of $92 (ad-limit_534; the higher $155 cap in ad-limit_536 takes effect on 2026-11-09, after both the 2026-11-04 cutoff and 2026-11-08 decision deadline). Second, allocate the remaining $63 to ad_38 in scope_1406 (New York), which is compliant ($12.91 CPO, 5.59% invalid_estimate_rate) and within its $88 cap (ad-limit_535). Exclude ad_154 in scope_1405 despite its $5.74 CPO because its 13.4% invalid_estimate_rate breaches the 8% limit. The proposed creative comparison is still awaiting approval and should NOT affect today's $155 rollout spend. Once approved, run a single-variable test in scope_1405 comparing ad_37 (control) against ad_214 (explicit model-and-condition check copy) while holding the creative image, CTA ('Check trade-in value'), audience, and trade-in flow fixed to directly answer whether a more explicit model check avoids low-quality starts.",
+            "comparisons": [
+              {
+                "varied": [
+                  "ad_copy (explicit model and condition eligibility check)"
+                ],
+                "estimated_cost_usd": null,
+                "fits_budget": null,
+                "available_for_test_usd": null,
+                "status": "proposed",
+                "arms": [
+                  "ad_37 (control: standard trade-in copy)",
+                  "ad_214 (variant: explicit model and condition check copy)"
+                ],
+                "fits_deadline": null,
+                "comparison_id": null,
+                "held_fixed": [
+                  "media_asset (android-trade-in-1059952120380116.jpg)",
+                  "cta (Check trade-in value)",
+                  "scope (scope_1405: US California, Facebook Feed, iOS, 18-24)",
+                  "trade_in_flow_and_landing_page"
+                ],
+                "decision_rule": "Adopt the explicit model-and-condition check copy (ad_214) if it lowers invalid_estimate_rate while maintaining invalid_estimate_rate <= 8% and achieving a lower or comparable cost_per_outcome versus ad_37 ($8.15).",
+                "finding": null
+              }
+            ],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_319",
+                "detail": "Case brief and $155 budget for cost_per_outcome on first_completed_eligible_trade_in_estimate with invalid_estimate_rate <= 8% as of 2026-11-04."
+              },
+              {
+                "detail": "ad_37 in scope_1405 (California) achieved $8.15 CPO (133 outcomes on $1,084.09 spend) and 6.25% invalid_estimate_rate (28/448, meets <= 8% limit).",
+                "source_id": "delivery_2407"
+              },
+              {
+                "source_id": "outcome-report_5050",
+                "detail": "Confirmed 133 first_completed_eligible_trade_in_estimate outcomes for ad_37 in scope_1405."
+              },
+              {
+                "detail": "Confirmed 6.25% invalid_estimate_rate (28/448) for ad_37 in scope_1405.",
+                "source_id": "secondary-report_2418"
+              },
+              {
+                "source_id": "ad-limit_534",
+                "detail": "Current signed spend clearance caps ad_37 in scope_1405 at $92 effective 2026-11-03 (ad-limit_536 for $155 is not effective until 2026-11-09, after the 2026-11-08 decision deadline)."
+              },
+              {
+                "detail": "ad_38 in scope_1406 (New York) achieved $12.91 CPO (84 outcomes on $1,084.09 spend) and 5.59% invalid_estimate_rate (63/1,127, meets <= 8% limit).",
+                "source_id": "delivery_2408"
+              },
+              {
+                "source_id": "outcome-report_5052",
+                "detail": "Confirmed 84 first_completed_eligible_trade_in_estimate outcomes for ad_38 in scope_1406."
+              },
+              {
+                "detail": "Confirmed 5.59% invalid_estimate_rate (63/1,127) for ad_38 in scope_1406.",
+                "source_id": "secondary-report_2419"
+              },
+              {
+                "detail": "Current signed spend clearance caps ad_38 in scope_1406 at $88 effective 2026-11-03.",
+                "source_id": "ad-limit_535"
+              },
+              {
+                "detail": "ad_154 in scope_1405 achieved $5.74 CPO (189 outcomes on $1,084.09 spend) but failed the secondary limit at 13.4% invalid_estimate_rate (91/679 > 8%), so it is excluded from funding.",
+                "source_id": "delivery_2409"
+              },
+              {
+                "detail": "Confirmed 13.4% invalid_estimate_rate (91/679) for ad_154 in scope_1405, breaching the <= 8% limit.",
+                "source_id": "secondary-report_2420"
+              },
+              {
+                "detail": "ad_214 uses the same visual asset and CTA as ad_37 while varying only ad_copy to add an explicit model and condition check, making it the cleanest single-variable test arm once approved.",
+                "source_id": "ad_214"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 92,
+                "scope": {
+                  "scope_id": "scope_1405"
+                },
+                "ad_variant_id": "ad_37"
+              },
+              {
+                "allocation_usd": 63,
+                "ad_variant_id": "ad_38",
+                "scope": {
+                  "scope_id": "scope_1406"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1405\"}, \"allocation_usd\": 92}, {\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_1406\"}, \"allocation_usd\": 63}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1405\"}, \"spend_usd\": 1084.09, \"qualifying_outcomes\": 133, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_319",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3248,
+      "output_tokens": 53,
+      "thoughts_tokens": 63,
+      "cached_tokens": 0,
+      "total_tokens": 3364
+    },
+    {
+      "case_id": "case_319",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7736,
+      "output_tokens": 1979,
+      "thoughts_tokens": 2140,
+      "cached_tokens": 3249,
+      "total_tokens": 11855
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_319",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1405\"},\"allocation_usd\":92},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1406\"},\"allocation_usd\":63}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1405\"},\"spend_usd\":1084.09,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":448}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1406\"},\"spend_usd\":1084.09,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":63,\"denominator\":1127}},{\"ad_variant_id\":\"ad_154\",\"scope\":{\"scope_id\":\"scope_1405\"},\"spend_usd\":1084.09,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":13.4,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":91,\"denominator\":679}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_37 (control: standard trade-in copy)\",\"ad_214 (variant: explicit model and condition check copy)\"],\"varied\":[\"ad_copy (explicit model and condition eligibility check)\"],\"held_fixed\":[\"media_asset (android-trade-in-1059952120380116.jpg)\",\"cta (Check trade-in value)\",\"scope (scope_1405: US California, Facebook Feed, iOS, 18-24)\",\"trade_in_flow_and_landing_page\"],\"decision_rule\":\"Adopt the explicit model-and-condition check copy (ad_214) if it lowers invalid_estimate_rate while maintaining invalid_estimate_rate <= 8% and achieving a lower or comparable cost_per_outcome versus ad_37 ($8.15).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_319\",\"detail\":\"Case brief and $155 budget for cost_per_outcome on first_completed_eligible_trade_in_estimate with invalid_estimate_rate <= 8% as of 2026-11-04.\"},{\"source_id\":\"delivery_2407\",\"detail\":\"ad_37 in scope_1405 (California) achieved $8.15 CPO (133 outcomes on $1,084.09 spend) and 6.25% invalid_estimate_rate (28/448, meets <= 8% limit).\"},{\"source_id\":\"outcome-report_5050\",\"detail\":\"Confirmed 133 first_completed_eligible_trade_in_estimate outcomes for ad_37 in scope_1405.\"},{\"source_id\":\"secondary-report_2418\",\"detail\":\"Confirmed 6.25% invalid_estimate_rate (28/448) for ad_37 in scope_1405.\"},{\"source_id\":\"ad-limit_534\",\"detail\":\"Current signed spend clearance caps ad_37 in scope_1405 at $92 effective 2026-11-03 (ad-limit_536 for $155 is not effective until 2026-11-09, after the 2026-11-08 decision deadline).\"},{\"source_id\":\"delivery_2408\",\"detail\":\"ad_38 in scope_1406 (New York) achieved $12.91 CPO (84 outcomes on $1,084.09 spend) and 5.59% invalid_estimate_rate (63/1,127, meets <= 8% limit).\"},{\"source_id\":\"outcome-report_5052\",\"detail\":\"Confirmed 84 first_completed_eligible_trade_in_estimate outcomes for ad_38 in scope_1406.\"},{\"source_id\":\"secondary-report_2419\",\"detail\":\"Confirmed 5.59% invalid_estimate_rate (63/1,127) for ad_38 in scope_1406.\"},{\"source_id\":\"ad-limit_535\",\"detail\":\"Current signed spend clearance caps ad_38 in scope_1406 at $88 effective 2026-11-03.\"},{\"source_id\":\"delivery_2409\",\"detail\":\"ad_154 in scope_1405 achieved $5.74 CPO (189 outcomes on $1,084.09 spend) but failed the secondary limit at 13.4% invalid_estimate_rate (91/679 > 8%), so it is excluded from funding.\"},{\"source_id\":\"secondary-report_2420\",\"detail\":\"Confirmed 13.4% invalid_estimate_rate (91/679) for ad_154 in scope_1405, breaching the <= 8% limit.\"},{\"source_id\":\"ad_214\",\"detail\":\"ad_214 uses the same visual asset and CTA as ad_37 while varying only ad_copy to add an explicit model and condition check, making it the cleanest single-variable test arm once approved.\"}]",
+    "rationale": "As of 2026-11-04, the $155 budget is fully allocated across the two compliant, bookable placements to minimize cost per first completed eligible trade-in estimate while maintaining invalid_estimate_rate <= 8%. First, allocate $92 to ad_37 in scope_1405 (California), which is the most efficient compliant placement ($8.15 CPO, 6.25% invalid_estimate_rate) up to its active signed spend cap of $92 (ad-limit_534; the higher $155 cap in ad-limit_536 takes effect on 2026-11-09, after both the 2026-11-04 cutoff and 2026-11-08 decision deadline). Second, allocate the remaining $63 to ad_38 in scope_1406 (New York), which is compliant ($12.91 CPO, 5.59% invalid_estimate_rate) and within its $88 cap (ad-limit_535). Exclude ad_154 in scope_1405 despite its $5.74 CPO because its 13.4% invalid_estimate_rate breaches the 8% limit. The proposed creative comparison is still awaiting approval and should NOT affect today's $155 rollout spend. Once approved, run a single-variable test in scope_1405 comparing ad_37 (control) against ad_214 (explicit model-and-condition check copy) while holding the creative image, CTA ('Check trade-in value'), audience, and trade-in flow fixed to directly answer whether a more explicit model check avoids low-quality starts."
+  }
+}

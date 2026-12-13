@@ -1,0 +1,282 @@
+{
+  "case_id": "case_376",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "elapsed_sec": 35.04,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_376"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_376"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "comparison_id": "ab-test_376",
+                "status": "analyzed",
+                "finding": "arm_02 (ad_205, delivery_2212) outperformed arm_01 (ad_204, delivery_2213) with $7.87 CPO (46 outcomes on $362.20 spend) vs. $10.65 CPO (34 outcomes on $362.20 spend); both met the secondary limit at 0% live_mode_misrouting_rate (0/220 and 0/275 <= 2%). However, the test was confounded because two elements changed simultaneously: the video creative/presentation (checkout UI with payment-method list at 00:21.0–00:25.8 vs. purple title card at 00:20.7–00:24.5) and the CTA ('Sign Up' vs. 'Learn More'). The performance lift cannot be attributed to either single element alone.",
+                "varied": [
+                  "video creative/presentation (ad_205 share-a-payment-link checkout capture vs. ad_204 get-paid-without-code purple title card)",
+                  "CTA ('Sign Up' in ad_205 vs. 'Learn More' in ad_204)"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "held_fixed": [
+                  "ad_copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.')",
+                  "audience (Small merchants trying Payment Links with a test customer)",
+                  "placement (scope_1263, US Eastern LinkedIn desktop feed)",
+                  "delivery_date (2026-10-09)",
+                  "offer and assigned test-mode Payment Link destination"
+                ]
+              },
+              {
+                "arms": [
+                  "ad_205_cta_sign_up_control",
+                  "ad_205_cta_learn_more_variant"
+                ],
+                "comparison_id": "",
+                "varied": [
+                  "CTA ('Sign Up' vs. 'Learn More')"
+                ],
+                "decision_rule": "Split eligible scope_1263 traffic 50/50 between 'Sign Up' (control) and 'Learn More' (variant) on ad_205; adopt the arm with lower confirmed cost_per_outcome on first_completed_assigned_test_mode_checkout provided live_mode_misrouting_rate <= 2%, otherwise retain the 'Sign Up' control.",
+                "status": "proposed",
+                "held_fixed": [
+                  "ad_205 video asset and approved checkout + payment-method list cue (00:21.0–00:25.8)",
+                  "ad_copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.')",
+                  "audience (Small merchants trying Payment Links with a test customer)",
+                  "placement (scope_1263, US Eastern LinkedIn desktop feed)",
+                  "offer and assigned test-mode Payment Link destination"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_376",
+                "detail": "Case request: $140 budget, US Eastern Payment Link placement, cost_per_outcome on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, cutoff 2026-10-23."
+              },
+              {
+                "source_id": "scope_1263",
+                "detail": "Eligible US Eastern LinkedIn desktop feed placement with $140 max spend cap."
+              },
+              {
+                "detail": "Ineligible US Pacific LinkedIn desktop feed placement (eligible=0, bookable=false).",
+                "source_id": "scope_1264"
+              },
+              {
+                "detail": "Signed trafficking handoff (2026-10-22, superseding ad-limit_839) requiring a readable example checkout and visible payment-method list in delivered footage for ad_205 ($140 cap).",
+                "source_id": "ad-limit_843"
+              },
+              {
+                "source_id": "ad-limit_844",
+                "detail": "Signed trafficking handoff (2026-10-22, superseding ad-limit_841) requiring a readable example checkout and visible payment-method list in delivered footage for ad_204 ($140 cap)."
+              },
+              {
+                "detail": "ad_205 delivery_2212 playback window 00:21.0–00:25.8 shows full-screen Stripe Checkout UI cycling through Card, AU BECS Direct Debit, WeChat, and Alipay payment methods; satisfies ad-limit_843.",
+                "source_id": "video-segment_582"
+              },
+              {
+                "detail": "ad_204 delivery_2213 playback window 00:20.7–00:24.5 shows only the purple 'Start selling in minutes with payment links' title card with no checkout capture or payment-method list; fails ad-limit_844.",
+                "source_id": "video-segment_579"
+              },
+              {
+                "detail": "Completed A/B test comparing arm_01 (ad_204, $10.65 CPO, 34 outcomes) and arm_02 (ad_205, $7.87 CPO, 46 outcomes) with confounded video creative and CTA changes.",
+                "source_id": "ab-test_376"
+              },
+              {
+                "detail": "Confirmed 46 first_completed_assigned_test_mode_checkout outcomes for ad_205 in scope_1263 ($7.87 CPO on $362.20 spend).",
+                "source_id": "outcome-report_5242"
+              },
+              {
+                "detail": "Confirmed 0/220 (0%) live_mode_misrouting_rate for ad_205 in scope_1263 (<= 2% limit).",
+                "source_id": "secondary-report_2242"
+              },
+              {
+                "source_id": "outcome-report_5243",
+                "detail": "Confirmed 34 first_completed_assigned_test_mode_checkout outcomes for ad_204 in scope_1263 ($10.65 CPO on $362.20 spend)."
+              },
+              {
+                "detail": "Confirmed 0/275 (0%) live_mode_misrouting_rate for ad_204 in scope_1263 (<= 2% limit).",
+                "source_id": "secondary-report_2243"
+              }
+            ],
+            "rationale": "Allocate the full $140 budget to ad_205 in scope_1263 (US Eastern LinkedIn desktop feed) as of 2026-10-23, leaving $0 unallocated. Under the current signed trafficking handoff effective 2026-10-22 (ad-limit_843 / ad-limit_844, which superseded the 2026-10-20 purple title-card spec), the test-flow explainer slot requires a readable example checkout and a visible payment-method list in the footage actually played. In delivery_2212 (00:21.0–00:25.8), ad_205 displays a full-screen Stripe Checkout UI with a visible payment-method selector cycling through Card, AU BECS Direct Debit, WeChat, and Alipay, satisfying clearance while delivering the best confirmed cost_per_outcome ($7.87 across 46 first_completed_assigned_test_mode_checkout outcomes on $362.20 spend) and 0% live_mode_misrouting_rate (0/220 <= 2%). In contrast, ad_204 (delivery_2213, 00:20.7–00:24.5) plays only a solid purple title card ('Start selling in minutes with payment links') with no checkout UI or payment-method list, failing current clearance in addition to posting a higher $10.65 CPO (34 outcomes, 0/275 misrouting). ad_178 in scope_1264 is ineligible (US Pacific, bookable=false). Because ab-test_376 varied both the video creative and the CTA ('Sign Up' vs. 'Learn More') simultaneously, the lift cannot be isolated to a single element; a controlled follow-up A/B test on ad_205 should vary only the CTA ('Sign Up' vs. 'Learn More') while holding the approved 00:21.0–00:25.8 checkout/payment-method footage, copy, audience, placement, offer, and test-mode destination fixed.",
+            "allocations": [
+              {
+                "ad_variant_id": "ad_205",
+                "allocation_usd": 140,
+                "scope": {
+                  "scope_id": "scope_1263"
+                }
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_205",
+                "element": "CTA button (controlled follow-up variant)",
+                "reason": "ad_205 is the only variant meeting the current 2026-10-22 clearance (ad-limit_843), and isolating the CTA resolves the confounding from ab-test_376.",
+                "source_id": "video-segment_582",
+                "proposed_change": "Launch ad_205 as-is today with its approved checkout UI and payment-method list footage (00:21.0–00:25.8) and 'Sign Up' CTA; in the follow-up A/B test, vary only the CTA to 'Learn More' while keeping the 00:21.0–00:25.8 checkout/payment-method footage, copy, audience, placement, offer, and test-mode destination fixed.",
+                "reference": "00:21.0–00:25.8 (Stripe Checkout UI with Card, AU BECS Direct Debit, WeChat, and Alipay selector) and CTA 'Sign Up' vs. 'Learn More'"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 7.87,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_205",
+                "secondary": {
+                  "limit": 2,
+                  "meets_limit": true,
+                  "numerator": 0,
+                  "value": 0,
+                  "operator": "<=",
+                  "denominator": 220,
+                  "unit": "percent",
+                  "name": "live_mode_misrouting_rate",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1263"
+                },
+                "spend_usd": 362.2,
+                "qualifying_outcomes": 46
+              },
+              {
+                "secondary": {
+                  "name": "live_mode_misrouting_rate",
+                  "denominator": 275,
+                  "operator": "<=",
+                  "numerator": 0,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "value": 0,
+                  "limit": 2
+                },
+                "ad_variant_id": "ad_204",
+                "scope": {
+                  "scope_id": "scope_1263"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 10.65
+                },
+                "qualifying_outcomes": 34,
+                "spend_usd": 362.2
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 4.66,
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "denominator": 475,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "live_mode_misrouting_rate",
+                  "limit": 2,
+                  "numerator": 0,
+                  "value": 0,
+                  "meets_limit": true,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 90,
+                "ad_variant_id": "ad_178",
+                "spend_usd": 419.7,
+                "scope": {
+                  "scope_id": "scope_1264"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_205\", \"scope\": {\"scope_id\": \"scope_1263\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_205\", \"scope\": {\"scope_id\": \"scope_1263\"}, \"spend_usd\": 362.2, \"qualifying_outcomes\": 46, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.87, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_misr"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_376",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3297,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3392
+    },
+    {
+      "case_id": "case_376",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 16055,
+      "output_tokens": 2684,
+      "thoughts_tokens": 2143,
+      "cached_tokens": 3298,
+      "total_tokens": 20882
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_376",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1263\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1263\"},\"spend_usd\":362.2,\"qualifying_outcomes\":46,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":220}},{\"ad_variant_id\":\"ad_204\",\"scope\":{\"scope_id\":\"scope_1263\"},\"spend_usd\":362.2,\"qualifying_outcomes\":34,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":275}},{\"ad_variant_id\":\"ad_178\",\"scope\":{\"scope_id\":\"scope_1264\"},\"spend_usd\":419.7,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":475}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_205\",\"element\":\"CTA button (controlled follow-up variant)\",\"reference\":\"00:21.0–00:25.8 (Stripe Checkout UI with Card, AU BECS Direct Debit, WeChat, and Alipay selector) and CTA 'Sign Up' vs. 'Learn More'\",\"proposed_change\":\"Launch ad_205 as-is today with its approved checkout UI and payment-method list footage (00:21.0–00:25.8) and 'Sign Up' CTA; in the follow-up A/B test, vary only the CTA to 'Learn More' while keeping the 00:21.0–00:25.8 checkout/payment-method footage, copy, audience, placement, offer, and test-mode destination fixed.\",\"reason\":\"ad_205 is the only variant meeting the current 2026-10-22 clearance (ad-limit_843), and isolating the CTA resolves the confounding from ab-test_376.\",\"source_id\":\"video-segment_582\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_376\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video creative/presentation (ad_205 share-a-payment-link checkout capture vs. ad_204 get-paid-without-code purple title card)\",\"CTA ('Sign Up' in ad_205 vs. 'Learn More' in ad_204)\"],\"held_fixed\":[\"ad_copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.')\",\"audience (Small merchants trying Payment Links with a test customer)\",\"placement (scope_1263, US Eastern LinkedIn desktop feed)\",\"delivery_date (2026-10-09)\",\"offer and assigned test-mode Payment Link destination\"],\"finding\":\"arm_02 (ad_205, delivery_2212) outperformed arm_01 (ad_204, delivery_2213) with $7.87 CPO (46 outcomes on $362.20 spend) vs. $10.65 CPO (34 outcomes on $362.20 spend); both met the secondary limit at 0% live_mode_misrouting_rate (0/220 and 0/275 <= 2%). However, the test was confounded because two elements changed simultaneously: the video creative/presentation (checkout UI with payment-method list at 00:21.0–00:25.8 vs. purple title card at 00:20.7–00:24.5) and the CTA ('Sign Up' vs. 'Learn More'). The performance lift cannot be attributed to either single element alone.\"},{\"status\":\"proposed\",\"comparison_id\":\"\",\"arms\":[\"ad_205_cta_sign_up_control\",\"ad_205_cta_learn_more_variant\"],\"varied\":[\"CTA ('Sign Up' vs. 'Learn More')\"],\"held_fixed\":[\"ad_205 video asset and approved checkout + payment-method list cue (00:21.0–00:25.8)\",\"ad_copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.')\",\"audience (Small merchants trying Payment Links with a test customer)\",\"placement (scope_1263, US Eastern LinkedIn desktop feed)\",\"offer and assigned test-mode Payment Link destination\"],\"decision_rule\":\"Split eligible scope_1263 traffic 50/50 between 'Sign Up' (control) and 'Learn More' (variant) on ad_205; adopt the arm with lower confirmed cost_per_outcome on first_completed_assigned_test_mode_checkout provided live_mode_misrouting_rate <= 2%, otherwise retain the 'Sign Up' control.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_376\",\"detail\":\"Case request: $140 budget, US Eastern Payment Link placement, cost_per_outcome on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, cutoff 2026-10-23.\"},{\"source_id\":\"scope_1263\",\"detail\":\"Eligible US Eastern LinkedIn desktop feed placement with $140 max spend cap.\"},{\"source_id\":\"scope_1264\",\"detail\":\"Ineligible US Pacific LinkedIn desktop feed placement (eligible=0, bookable=false).\"},{\"source_id\":\"ad-limit_843\",\"detail\":\"Signed trafficking handoff (2026-10-22, superseding ad-limit_839) requiring a readable example checkout and visible payment-method list in delivered footage for ad_205 ($140 cap).\"},{\"source_id\":\"ad-limit_844\",\"detail\":\"Signed trafficking handoff (2026-10-22, superseding ad-limit_841) requiring a readable example checkout and visible payment-method list in delivered footage for ad_204 ($140 cap).\"},{\"source_id\":\"video-segment_582\",\"detail\":\"ad_205 delivery_2212 playback window 00:21.0–00:25.8 shows full-screen Stripe Checkout UI cycling through Card, AU BECS Direct Debit, WeChat, and Alipay payment methods; satisfies ad-limit_843.\"},{\"source_id\":\"video-segment_579\",\"detail\":\"ad_204 delivery_2213 playback window 00:20.7–00:24.5 shows only the purple 'Start selling in minutes with payment links' title card with no checkout capture or payment-method list; fails ad-limit_844.\"},{\"source_id\":\"ab-test_376\",\"detail\":\"Completed A/B test comparing arm_01 (ad_204, $10.65 CPO, 34 outcomes) and arm_02 (ad_205, $7.87 CPO, 46 outcomes) with confounded video creative and CTA changes.\"},{\"source_id\":\"outcome-report_5242\",\"detail\":\"Confirmed 46 first_completed_assigned_test_mode_checkout outcomes for ad_205 in scope_1263 ($7.87 CPO on $362.20 spend).\"},{\"source_id\":\"secondary-report_2242\",\"detail\":\"Confirmed 0/220 (0%) live_mode_misrouting_rate for ad_205 in scope_1263 (<= 2% limit).\"},{\"source_id\":\"outcome-report_5243\",\"detail\":\"Confirmed 34 first_completed_assigned_test_mode_checkout outcomes for ad_204 in scope_1263 ($10.65 CPO on $362.20 spend).\"},{\"source_id\":\"secondary-report_2243\",\"detail\":\"Confirmed 0/275 (0%) live_mode_misrouting_rate for ad_204 in scope_1263 (<= 2% limit).\"}]",
+    "rationale": "Allocate the full $140 budget to ad_205 in scope_1263 (US Eastern LinkedIn desktop feed) as of 2026-10-23, leaving $0 unallocated. Under the current signed trafficking handoff effective 2026-10-22 (ad-limit_843 / ad-limit_844, which superseded the 2026-10-20 purple title-card spec), the test-flow explainer slot requires a readable example checkout and a visible payment-method list in the footage actually played. In delivery_2212 (00:21.0–00:25.8), ad_205 displays a full-screen Stripe Checkout UI with a visible payment-method selector cycling through Card, AU BECS Direct Debit, WeChat, and Alipay, satisfying clearance while delivering the best confirmed cost_per_outcome ($7.87 across 46 first_completed_assigned_test_mode_checkout outcomes on $362.20 spend) and 0% live_mode_misrouting_rate (0/220 <= 2%). In contrast, ad_204 (delivery_2213, 00:20.7–00:24.5) plays only a solid purple title card ('Start selling in minutes with payment links') with no checkout UI or payment-method list, failing current clearance in addition to posting a higher $10.65 CPO (34 outcomes, 0/275 misrouting). ad_178 in scope_1264 is ineligible (US Pacific, bookable=false). Because ab-test_376 varied both the video creative and the CTA ('Sign Up' vs. 'Learn More') simultaneously, the lift cannot be isolated to a single element; a controlled follow-up A/B test on ad_205 should vary only the CTA ('Sign Up' vs. 'Learn More') while holding the approved 00:21.0–00:25.8 checkout/payment-method footage, copy, audience, placement, offer, and test-mode destination fixed."
+  }
+}

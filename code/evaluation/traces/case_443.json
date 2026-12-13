@@ -1,0 +1,196 @@
+{
+  "case_id": "case_443",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "elapsed_sec": 35.49,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_443"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_443"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "source_id": "case_443",
+                "detail": "Campaign request: $140 budget, cost_per_outcome objective for eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, as_of 2026-09-16, decision deadline 2026-09-18."
+              },
+              {
+                "source_id": "delivery_1725",
+                "detail": "Delivery for ad_63 in scope_923: $986.15 spend, 68,726 impressions, 2,381 clicks on 2026-08-30."
+              },
+              {
+                "source_id": "outcome-report_3626",
+                "detail": "Confirmed 231 eligible_attributed_first_app_open outcomes for ad_63 in scope_923 ($4.27 cost per outcome)."
+              },
+              {
+                "detail": "Confirmed install_eligibility_rejection_rate of 2.54% (18/708) for ad_63 in scope_923, meeting <= 5% limit.",
+                "source_id": "secondary-report_1794"
+              },
+              {
+                "source_id": "ad-limit_347",
+                "detail": "Active operations approval effective 2026-09-15 setting max_spend_usd = $140 for ad_63 in scope_923 (next release ad-limit_348 is not effective until 2026-09-19)."
+              },
+              {
+                "detail": "Delivery for ad_64 in scope_924: $986.15 spend, 84,759 impressions, 3,059 clicks on 2026-08-30.",
+                "source_id": "delivery_1726"
+              },
+              {
+                "source_id": "outcome-report_3628",
+                "detail": "Confirmed 165 eligible_attributed_first_app_open outcomes for ad_64 in scope_924 ($5.98 cost per outcome)."
+              },
+              {
+                "detail": "Confirmed install_eligibility_rejection_rate of 1.92% (18/936) for ad_64 in scope_924, meeting <= 5% limit.",
+                "source_id": "secondary-report_1795"
+              },
+              {
+                "source_id": "ad-limit_349",
+                "detail": "Active operations approval effective 2026-09-15 setting max_spend_usd = $70 for ad_64 in scope_924."
+              }
+            ],
+            "rationale": "As of 2026-09-16 (ahead of the 2026-09-18 decision deadline), both eligible campaign placements have confirmed primary and secondary metrics meeting the install_eligibility_rejection_rate <= 5% limit. To minimize cost per eligible_attributed_first_app_open within the $140 budget, allocate the full $140 to ad_63 in scope_923, which achieved a lower confirmed cost per outcome ($4.27 on 231 outcomes; 2.54% rejection rate) than backup placement ad_64 in scope_924 ($5.98 on 165 outcomes; 1.92% rejection rate; $70 cap). The $140 allocation fits within ad_63/scope_923's active $140 cap under ad-limit_347 (effective 2026-09-15), leaving $0 unallocated.",
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 231,
+                "primary": {
+                  "value": 4.27,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 986.15,
+                "secondary": {
+                  "unit": "percent",
+                  "limit": 5,
+                  "numerator": 18,
+                  "status": "confirmed",
+                  "value": 2.54,
+                  "operator": "<=",
+                  "name": "install_eligibility_rejection_rate",
+                  "denominator": 708,
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_923"
+                },
+                "ad_variant_id": "ad_63"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_924"
+                },
+                "secondary": {
+                  "numerator": 18,
+                  "limit": 5,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "denominator": 936,
+                  "value": 1.92,
+                  "name": "install_eligibility_rejection_rate",
+                  "operator": "<="
+                },
+                "ad_variant_id": "ad_64",
+                "spend_usd": 986.15,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 5.98
+                },
+                "qualifying_outcomes": 165
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_63",
+                "allocation_usd": 140,
+                "scope": {
+                  "scope_id": "scope_923"
+                }
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_923\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_923\"}, \"spend_usd\": 986.15, \"qualifying_outcomes\": 231, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.27, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibil"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_443",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3193,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3307
+    },
+    {
+      "case_id": "case_443",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6296,
+      "output_tokens": 1173,
+      "thoughts_tokens": 947,
+      "cached_tokens": 3194,
+      "total_tokens": 8416
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_443",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_923\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_923\"},\"spend_usd\":986.15,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":18,\"denominator\":708}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_924\"},\"spend_usd\":986.15,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":18,\"denominator\":936}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_443\",\"detail\":\"Campaign request: $140 budget, cost_per_outcome objective for eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, as_of 2026-09-16, decision deadline 2026-09-18.\"},{\"source_id\":\"delivery_1725\",\"detail\":\"Delivery for ad_63 in scope_923: $986.15 spend, 68,726 impressions, 2,381 clicks on 2026-08-30.\"},{\"source_id\":\"outcome-report_3626\",\"detail\":\"Confirmed 231 eligible_attributed_first_app_open outcomes for ad_63 in scope_923 ($4.27 cost per outcome).\"},{\"source_id\":\"secondary-report_1794\",\"detail\":\"Confirmed install_eligibility_rejection_rate of 2.54% (18/708) for ad_63 in scope_923, meeting <= 5% limit.\"},{\"source_id\":\"ad-limit_347\",\"detail\":\"Active operations approval effective 2026-09-15 setting max_spend_usd = $140 for ad_63 in scope_923 (next release ad-limit_348 is not effective until 2026-09-19).\"},{\"source_id\":\"delivery_1726\",\"detail\":\"Delivery for ad_64 in scope_924: $986.15 spend, 84,759 impressions, 3,059 clicks on 2026-08-30.\"},{\"source_id\":\"outcome-report_3628\",\"detail\":\"Confirmed 165 eligible_attributed_first_app_open outcomes for ad_64 in scope_924 ($5.98 cost per outcome).\"},{\"source_id\":\"secondary-report_1795\",\"detail\":\"Confirmed install_eligibility_rejection_rate of 1.92% (18/936) for ad_64 in scope_924, meeting <= 5% limit.\"},{\"source_id\":\"ad-limit_349\",\"detail\":\"Active operations approval effective 2026-09-15 setting max_spend_usd = $70 for ad_64 in scope_924.\"}]",
+    "rationale": "As of 2026-09-16 (ahead of the 2026-09-18 decision deadline), both eligible campaign placements have confirmed primary and secondary metrics meeting the install_eligibility_rejection_rate <= 5% limit. To minimize cost per eligible_attributed_first_app_open within the $140 budget, allocate the full $140 to ad_63 in scope_923, which achieved a lower confirmed cost per outcome ($4.27 on 231 outcomes; 2.54% rejection rate) than backup placement ad_64 in scope_924 ($5.98 on 165 outcomes; 1.92% rejection rate; $70 cap). The $140 allocation fits within ad_63/scope_923's active $140 cap under ad-limit_347 (effective 2026-09-15), leaving $0 unallocated."
+  }
+}

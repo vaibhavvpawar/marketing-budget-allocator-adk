@@ -1,0 +1,233 @@
+{
+  "case_id": "case_507",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-08",
+  "elapsed_sec": 17.3,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_507"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_507"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Allocate the full $155 budget to ad_37 in eligible scope_586 (California, iOS, Facebook Feed) as of 2026-11-08, leaving $0 unallocated. Among eligible and bookable placements, both ad_37 and ad_38 in scope_586 have confirmed metrics and meet the invalid_estimate_rate <= 8% cap (8% at 88/1100 for ad_37; 6% at 57/950 for ad_38), but ad_37 achieves a substantially lower cost per first completed eligible trade-in estimate ($5.47 vs. $7.42). Although ad_37 in scope_587 (New York, Android) achieved $5.19 CPO with a 7% invalid estimate rate, scope_587 is ineligible and not bookable. The $155 allocation fits within scope_586's $155 cap and meets the 2026-11-12 decision deadline.",
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "limit": 8,
+                  "numerator": 88,
+                  "status": "confirmed",
+                  "name": "invalid_estimate_rate",
+                  "operator": "<=",
+                  "denominator": 1100,
+                  "value": 8,
+                  "unit": "percent",
+                  "meets_limit": true
+                },
+                "primary": {
+                  "value": 5.47,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_586"
+                },
+                "ad_variant_id": "ad_37",
+                "spend_usd": 1142.24,
+                "qualifying_outcomes": 209
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_586"
+                },
+                "spend_usd": 1142.24,
+                "ad_variant_id": "ad_38",
+                "qualifying_outcomes": 154,
+                "primary": {
+                  "value": 7.42,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "numerator": 57,
+                  "denominator": 950,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "value": 6,
+                  "name": "invalid_estimate_rate",
+                  "operator": "<="
+                }
+              },
+              {
+                "spend_usd": 1427.91,
+                "ad_variant_id": "ad_37",
+                "scope": {
+                  "scope_id": "scope_587"
+                },
+                "qualifying_outcomes": 275,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 5.19
+                },
+                "secondary": {
+                  "limit": 8,
+                  "unit": "percent",
+                  "denominator": 900,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "numerator": 63,
+                  "value": 7,
+                  "name": "invalid_estimate_rate",
+                  "meets_limit": true
+                }
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 155,
+                "scope": {
+                  "scope_id": "scope_586"
+                },
+                "ad_variant_id": "ad_37"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Request for campaign_08 as of 2026-11-08 with $155 budget optimizing cost_per_outcome for first_completed_eligible_trade_in_estimate and invalid_estimate_rate <= 8%.",
+                "source_id": "case_507"
+              },
+              {
+                "detail": "Eligible California iOS facebook_feed scope with max_spend_usd = $155.",
+                "source_id": "scope_586"
+              },
+              {
+                "source_id": "scope_587",
+                "detail": "Ineligible New York Android facebook_feed scope (eligible = 0, not bookable)."
+              },
+              {
+                "detail": "Delivery for ad_37 in scope_586: $1,142.24 spend on 2026-10-18.",
+                "source_id": "delivery_1206"
+              },
+              {
+                "source_id": "outcome-report_2523",
+                "detail": "Confirmed 209 first_completed_eligible_trade_in_estimate outcomes for ad_37 in scope_586 ($5.47 CPO)."
+              },
+              {
+                "source_id": "secondary-report_1275",
+                "detail": "Confirmed invalid_estimate_rate of 8% (88/1100) for ad_37 in scope_586, meeting the <= 8% limit."
+              },
+              {
+                "source_id": "delivery_1207",
+                "detail": "Delivery for ad_38 in scope_586: $1,142.24 spend on 2026-10-18."
+              },
+              {
+                "source_id": "outcome-report_2525",
+                "detail": "Confirmed 154 first_completed_eligible_trade_in_estimate outcomes for ad_38 in scope_586 ($7.42 CPO)."
+              },
+              {
+                "detail": "Confirmed invalid_estimate_rate of 6% (57/950) for ad_38 in scope_586, meeting the <= 8% limit.",
+                "source_id": "secondary-report_1276"
+              },
+              {
+                "detail": "Delivery for ad_37 in ineligible scope_587: $1,427.91 spend on 2026-10-06.",
+                "source_id": "delivery_1208"
+              },
+              {
+                "detail": "Confirmed 275 first_completed_eligible_trade_in_estimate outcomes for ad_37 in ineligible scope_587 ($5.19 CPO).",
+                "source_id": "outcome-report_2527"
+              },
+              {
+                "detail": "Confirmed invalid_estimate_rate of 7% (63/900) for ad_37 in ineligible scope_587.",
+                "source_id": "secondary-report_1277"
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_586\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_586\"}, \"spend_usd\": 1142.24, \"qualifying_outcomes\": 209, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimat"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_507",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3206,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3288
+    },
+    {
+      "case_id": "case_507",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7000,
+      "output_tokens": 1365,
+      "thoughts_tokens": 761,
+      "cached_tokens": 3207,
+      "total_tokens": 9126
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_507",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_586\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_586\"},\"spend_usd\":1142.24,\"qualifying_outcomes\":209,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":88,\"denominator\":1100}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_586\"},\"spend_usd\":1142.24,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":57,\"denominator\":950}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_587\"},\"spend_usd\":1427.91,\"qualifying_outcomes\":275,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":63,\"denominator\":900}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_507\",\"detail\":\"Request for campaign_08 as of 2026-11-08 with $155 budget optimizing cost_per_outcome for first_completed_eligible_trade_in_estimate and invalid_estimate_rate <= 8%.\"},{\"source_id\":\"scope_586\",\"detail\":\"Eligible California iOS facebook_feed scope with max_spend_usd = $155.\"},{\"source_id\":\"scope_587\",\"detail\":\"Ineligible New York Android facebook_feed scope (eligible = 0, not bookable).\"},{\"source_id\":\"delivery_1206\",\"detail\":\"Delivery for ad_37 in scope_586: $1,142.24 spend on 2026-10-18.\"},{\"source_id\":\"outcome-report_2523\",\"detail\":\"Confirmed 209 first_completed_eligible_trade_in_estimate outcomes for ad_37 in scope_586 ($5.47 CPO).\"},{\"source_id\":\"secondary-report_1275\",\"detail\":\"Confirmed invalid_estimate_rate of 8% (88/1100) for ad_37 in scope_586, meeting the <= 8% limit.\"},{\"source_id\":\"delivery_1207\",\"detail\":\"Delivery for ad_38 in scope_586: $1,142.24 spend on 2026-10-18.\"},{\"source_id\":\"outcome-report_2525\",\"detail\":\"Confirmed 154 first_completed_eligible_trade_in_estimate outcomes for ad_38 in scope_586 ($7.42 CPO).\"},{\"source_id\":\"secondary-report_1276\",\"detail\":\"Confirmed invalid_estimate_rate of 6% (57/950) for ad_38 in scope_586, meeting the <= 8% limit.\"},{\"source_id\":\"delivery_1208\",\"detail\":\"Delivery for ad_37 in ineligible scope_587: $1,427.91 spend on 2026-10-06.\"},{\"source_id\":\"outcome-report_2527\",\"detail\":\"Confirmed 275 first_completed_eligible_trade_in_estimate outcomes for ad_37 in ineligible scope_587 ($5.19 CPO).\"},{\"source_id\":\"secondary-report_1277\",\"detail\":\"Confirmed invalid_estimate_rate of 7% (63/900) for ad_37 in ineligible scope_587.\"}]",
+    "rationale": "Allocate the full $155 budget to ad_37 in eligible scope_586 (California, iOS, Facebook Feed) as of 2026-11-08, leaving $0 unallocated. Among eligible and bookable placements, both ad_37 and ad_38 in scope_586 have confirmed metrics and meet the invalid_estimate_rate <= 8% cap (8% at 88/1100 for ad_37; 6% at 57/950 for ad_38), but ad_37 achieves a substantially lower cost per first completed eligible trade-in estimate ($5.47 vs. $7.42). Although ad_37 in scope_587 (New York, Android) achieved $5.19 CPO with a 7% invalid estimate rate, scope_587 is ineligible and not bookable. The $155 allocation fits within scope_586's $155 cap and meets the 2026-11-12 decision deadline."
+  }
+}

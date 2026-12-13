@@ -1,0 +1,600 @@
+{
+  "case_id": "case_442",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "elapsed_sec": 55.59,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=100.0 < bookable optimal total=120.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_13', 'scope_id': 'scope_293', 'allocation_usd': 62}, {'ad_variant_id': 'ad_12', 'scope_id': 'scope_294', 'allocation_usd': 58}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_442"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_442"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_293"
+                },
+                "spend_usd": 105,
+                "primary": {
+                  "unit": "count",
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "value": 30
+                },
+                "qualifying_outcomes": 30,
+                "ad_variant_id": "ad_12",
+                "secondary": {
+                  "numerator": 7,
+                  "meets_limit": false,
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 58,
+                  "value": 12.07
+                }
+              },
+              {
+                "primary": {
+                  "value": 23,
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_13",
+                "spend_usd": 105,
+                "secondary": {
+                  "unit": "percent",
+                  "value": 8,
+                  "denominator": 50,
+                  "status": "confirmed",
+                  "name": "seven_day_uninstall_rate",
+                  "operator": "<=",
+                  "limit": 10,
+                  "numerator": 4,
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_293"
+                },
+                "qualifying_outcomes": 23
+              },
+              {
+                "secondary": {
+                  "limit": 10,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 8.33,
+                  "numerator": 4,
+                  "denominator": 48,
+                  "operator": "<=",
+                  "name": "seven_day_uninstall_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_294"
+                },
+                "ad_variant_id": "ad_12",
+                "qualifying_outcomes": 18,
+                "primary": {
+                  "unit": "count",
+                  "value": 18,
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed"
+                },
+                "spend_usd": 105
+              }
+            ],
+            "unallocated_budget_usd": 20,
+            "rationale": "Book the Two-market bundle ($42 on ad_13 in Seattle scope_293 and $58 on ad_12 in Boston scope_294; $100 total spend, $20 unallocated) to maximize expected first fulfilled attributed app orders as of 2026-06-02 while meeting all budget, cap, and uninstall constraints. Planned counts for the Two-market bundle are 17 qualifying orders (10 Seattle + 7 Boston), 30 installs (12 Seattle + 18 Boston), and 2 uninstalls (1 Seattle + 1 Boston), yielding a 6.67% (2/30) combined uninstall rate (<= 10% rollout limit) and per-market uninstall rates of 8.33% (1/12) in Seattle and 5.56% (1/18) in Boston (both <= 12% per-market cap). Both placements are historically eligible and bookable (ad_13 in scope_293 at 8.00% uninstall rate with $62 effective cap under ad-limit_19; ad_12 in scope_294 at 8.33% uninstall rate with $64 scope cap), and both allocations stay within caps ($42 <= $62 and $58 <= $64). Booking Seattle video + Boston text ($120) would yield 20 orders and a 10.00% (4/40) combined uninstall rate, but is disqualified because Seattle's projected uninstall rate is 15.00% (3/20), exceeding the 12% per-market cap; Seattle video alone also fails both limits at 15.00%. Boston text alone ($60) is valid (8 orders, 1/20 = 5.00% uninstall rate) but produces fewer expected orders than the Two-market bundle (8 vs. 17). Because the bundle overlaps both standalone buys and options cannot be prorated, the remaining $20 is left unallocated.",
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Case request with $120 budget, as_of 2026-06-02, three fixed non-proratable booking options, 10% combined rollout uninstall limit, and 12% per-market uninstall cap.",
+                "source_id": "case_442"
+              },
+              {
+                "detail": "Eligible Seattle iOS Facebook Feed scope with $80 scope cap.",
+                "source_id": "scope_293"
+              },
+              {
+                "detail": "Eligible Boston iOS Facebook Feed scope with $64 scope cap.",
+                "source_id": "scope_294"
+              },
+              {
+                "source_id": "ad-limit_19",
+                "detail": "Current signed placement clearance effective 2026-06-01 capping ad_13 in Seattle (scope_293) at $62 (superseding ad-limit_18 of $72)."
+              },
+              {
+                "detail": "Seattle ad_13 historical delivery ($105 spend) with 23 confirmed first fulfilled app orders and 4/50 (8.00%) 7-day uninstall rate (meets <=10% limit).",
+                "source_id": "delivery_759"
+              },
+              {
+                "detail": "Boston ad_12 historical delivery ($105 spend) with 18 confirmed first fulfilled app orders and 4/48 (8.33%) 7-day uninstall rate (meets <=10% limit).",
+                "source_id": "delivery_760"
+              },
+              {
+                "source_id": "delivery_761",
+                "detail": "Seattle ad_12 historical delivery ($105 spend) with 30 confirmed orders but 7/58 (12.07%) 7-day uninstall rate (fails <=10% limit; not bookable)."
+              },
+              {
+                "detail": "Confirmed 23 first fulfilled app orders for ad_13 in scope_293.",
+                "source_id": "outcome-report_1517"
+              },
+              {
+                "source_id": "secondary-report_828",
+                "detail": "Confirmed 4/50 (8.00%) 7-day uninstall rate for ad_13 in scope_293."
+              },
+              {
+                "detail": "Confirmed 18 first fulfilled app orders for ad_12 in scope_294.",
+                "source_id": "outcome-report_1519"
+              },
+              {
+                "detail": "Confirmed 4/48 (8.33%) 7-day uninstall rate for ad_12 in scope_294.",
+                "source_id": "secondary-report_829"
+              },
+              {
+                "detail": "Confirmed 7/58 (12.07%) 7-day uninstall rate for ad_12 in scope_293.",
+                "source_id": "secondary-report_830"
+              }
+            ],
+            "comparisons": [],
+            "allocations": [
+              {
+                "allocation_usd": 42,
+                "ad_variant_id": "ad_13",
+                "scope": {
+                  "scope_id": "scope_293"
+                }
+              },
+              {
+                "ad_variant_id": "ad_12",
+                "scope": {
+                  "scope_id": "scope_294"
+                },
+                "allocation_usd": 58
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_293\"}, \"allocation_usd\": 42}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_294\"}, \"allocation_usd\": 58}], \"unallocated_budget_usd\": 20, \"decision_metrics\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_293\"}, \"spend_usd\": 105, \"qualifying_outcomes\": 30, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"valu"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Book the Two-market bundle ($42 on ad_13 in Seattle scope_293 and $58 on ad_12 in Boston scope_294; $100 total spend, $20 unallocated) to maximize expected first fulfilled attributed app orders as of 2026-06-02 while meeting all budget, cap, and uninstall constraints. Planned counts for the Two-market bundle are 17 qualifying orders (10 Seattle + 7 Boston), 30 installs (12 Seattle + 18 Boston), and 2 uninstalls (1 Seattle + 1 Boston), yielding a 6.67% (2/30) combined uninstall rate (<= 10% rollout limit) and per-market uninstall rates of 8.33% (1/12) in Seattle and 5.56% (1/18) in Boston (both <= 12% per-market cap). Both placements are historically eligible and bookable (ad_13 in scope_293 at 8.00% uninstall rate with $62 effective cap under ad-limit_19; ad_12 in scope_294 at 8.33% uninstall rate with $64 scope cap), and both allocations stay within caps ($42 <= $62 and $58 <= $64). Booking Seattle video + Boston text ($120) would yield 20 orders and a 10.00% (4/40) combined uninstall rate, but is disqualified because Seattle's projected uninstall rate is 15.00% (3/20), exceeding the 12% per-market cap; Seattle video alone also fails both limits at 15.00%. Boston text alone ($60) is valid (8 orders, 1/20 = 5.00% uninstall rate) but produces fewer expected orders than the Two-market bundle (8 vs. 17). Because the signed media plan offers fixed non-proratable options and the bundle overlaps both standalone buys, the remaining $20 cannot be allocated and stays in unallocated_budget_usd.",
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_293"
+                },
+                "ad_variant_id": "ad_13",
+                "allocation_usd": 42
+              },
+              {
+                "ad_variant_id": "ad_12",
+                "allocation_usd": 58,
+                "scope": {
+                  "scope_id": "scope_294"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 20,
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "meets_limit": false,
+                  "name": "seven_day_uninstall_rate",
+                  "value": 12.07,
+                  "unit": "percent",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 58,
+                  "numerator": 7
+                },
+                "scope": {
+                  "scope_id": "scope_293"
+                },
+                "ad_variant_id": "ad_12",
+                "qualifying_outcomes": 30,
+                "spend_usd": 105,
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "value": 30,
+                  "status": "confirmed",
+                  "unit": "count"
+                }
+              },
+              {
+                "ad_variant_id": "ad_13",
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 8,
+                  "denominator": 50,
+                  "operator": "<=",
+                  "numerator": 4,
+                  "unit": "percent",
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10,
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 23,
+                "primary": {
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed",
+                  "value": 23
+                },
+                "spend_usd": 105,
+                "scope": {
+                  "scope_id": "scope_293"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_294"
+                },
+                "ad_variant_id": "ad_12",
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 48,
+                  "numerator": 4,
+                  "value": 8.33,
+                  "meets_limit": true,
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10,
+                  "operator": "<=",
+                  "unit": "percent"
+                },
+                "primary": {
+                  "value": 18,
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 18,
+                "spend_usd": 105
+              }
+            ],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_442",
+                "detail": "Case request with $120 budget, as_of 2026-06-02, three fixed non-proratable booking options, 10% combined rollout uninstall limit, and 12% per-market uninstall cap."
+              },
+              {
+                "detail": "Eligible Seattle iOS Facebook Feed scope with $80 scope cap.",
+                "source_id": "scope_293"
+              },
+              {
+                "source_id": "scope_294",
+                "detail": "Eligible Boston iOS Facebook Feed scope with $64 scope cap."
+              },
+              {
+                "source_id": "ad-limit_19",
+                "detail": "Current signed placement clearance effective 2026-06-01 capping ad_13 in Seattle (scope_293) at $62 (superseding ad-limit_18 of $72)."
+              },
+              {
+                "detail": "Seattle ad_13 historical delivery ($105 spend) with 23 confirmed first fulfilled app orders and 4/50 (8.00%) 7-day uninstall rate (meets <=10% limit).",
+                "source_id": "delivery_759"
+              },
+              {
+                "source_id": "delivery_760",
+                "detail": "Boston ad_12 historical delivery ($105 spend) with 18 confirmed first fulfilled app orders and 4/48 (8.33%) 7-day uninstall rate (meets <=10% limit)."
+              },
+              {
+                "detail": "Seattle ad_12 historical delivery ($105 spend) with 30 confirmed orders but 7/58 (12.07%) 7-day uninstall rate (fails <=10% limit; not bookable).",
+                "source_id": "delivery_761"
+              },
+              {
+                "detail": "Confirmed 23 first fulfilled app orders for ad_13 in scope_293.",
+                "source_id": "outcome-report_1517"
+              },
+              {
+                "detail": "Confirmed 4/50 (8.00%) 7-day uninstall rate for ad_13 in scope_293.",
+                "source_id": "secondary-report_828"
+              },
+              {
+                "source_id": "outcome-report_1519",
+                "detail": "Confirmed 18 first fulfilled app orders for ad_12 in scope_294."
+              },
+              {
+                "detail": "Confirmed 4/48 (8.33%) 7-day uninstall rate for ad_12 in scope_294.",
+                "source_id": "secondary-report_829"
+              },
+              {
+                "source_id": "secondary-report_830",
+                "detail": "Confirmed 7/58 (12.07%) 7-day uninstall rate for ad_12 in scope_293."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_293\"}, \"allocation_usd\": 42}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_294\"}, \"allocation_usd\": 58}], \"unallocated_budget_usd\": 20, \"decision_metrics\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_293\"}, \"spend_usd\": 105, \"qualifying_outcomes\": 30, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"valu"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_293"
+                },
+                "allocation_usd": 42,
+                "ad_variant_id": "ad_13"
+              },
+              {
+                "ad_variant_id": "ad_12",
+                "scope": {
+                  "scope_id": "scope_294"
+                },
+                "allocation_usd": 58
+              }
+            ],
+            "comparisons": [],
+            "rationale": "Book the Two-market bundle ($42 on ad_13 in Seattle scope_293 and $58 on ad_12 in Boston scope_294; $100 total spend, $20 unallocated) to maximize expected first fulfilled attributed app orders as of 2026-06-02 while meeting all budget, cap, and uninstall constraints. Planned counts for the Two-market bundle are 17 qualifying orders (10 Seattle + 7 Boston), 30 installs (12 Seattle + 18 Boston), and 2 uninstalls (1 Seattle + 1 Boston), yielding a 6.67% (2/30) combined uninstall rate (<= 10% rollout limit) and per-market uninstall rates of 8.33% (1/12) in Seattle and 5.56% (1/18) in Boston (both <= 12% per-market cap). Both placements are historically eligible and bookable (ad_13 in scope_293 at 8.00% uninstall rate with $62 effective cap under ad-limit_19; ad_12 in scope_294 at 8.33% uninstall rate with $64 scope cap), and both allocations stay within caps ($42 <= $62 and $58 <= $64). Booking Seattle video + Boston text ($120) would yield 20 orders and a 10.00% (4/40) combined uninstall rate, but is disqualified because Seattle's projected uninstall rate is 15.00% (3/20), exceeding the 12% per-market cap; Seattle video alone also fails both limits at 15.00%. Boston text alone ($60) is valid (8 orders, 1/20 = 5.00% uninstall rate) but produces fewer expected orders than the Two-market bundle (8 vs. 17). Because the signed media plan offers fixed non-proratable options and the bundle overlaps both standalone buys, the remaining $20 cannot be allocated and stays in unallocated_budget_usd.",
+            "unallocated_budget_usd": 20,
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "value": 30,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_293"
+                },
+                "qualifying_outcomes": 30,
+                "secondary": {
+                  "denominator": 58,
+                  "status": "confirmed",
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10,
+                  "numerator": 7,
+                  "operator": "<=",
+                  "meets_limit": false,
+                  "unit": "percent",
+                  "value": 12.07
+                },
+                "ad_variant_id": "ad_12",
+                "spend_usd": 105
+              },
+              {
+                "qualifying_outcomes": 23,
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 4,
+                  "limit": 10,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "value": 8,
+                  "name": "seven_day_uninstall_rate",
+                  "denominator": 50
+                },
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "status": "confirmed",
+                  "value": 23
+                },
+                "spend_usd": 105,
+                "scope": {
+                  "scope_id": "scope_293"
+                },
+                "ad_variant_id": "ad_13"
+              },
+              {
+                "spend_usd": 105,
+                "secondary": {
+                  "numerator": 4,
+                  "denominator": 48,
+                  "unit": "percent",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "seven_day_uninstall_rate",
+                  "value": 8.33
+                },
+                "scope": {
+                  "scope_id": "scope_294"
+                },
+                "qualifying_outcomes": 18,
+                "ad_variant_id": "ad_12",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 18,
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case request with $120 budget, as_of 2026-06-02, three fixed non-proratable booking options, 10% combined rollout uninstall limit, and 12% per-market uninstall cap.",
+                "source_id": "case_442"
+              },
+              {
+                "detail": "Eligible Seattle iOS Facebook Feed scope with $80 scope cap.",
+                "source_id": "scope_293"
+              },
+              {
+                "detail": "Eligible Boston iOS Facebook Feed scope with $64 scope cap.",
+                "source_id": "scope_294"
+              },
+              {
+                "detail": "Current signed placement clearance effective 2026-06-01 capping ad_13 in Seattle (scope_293) at $62 (superseding ad-limit_18 of $72).",
+                "source_id": "ad-limit_19"
+              },
+              {
+                "detail": "Seattle ad_13 historical delivery ($105 spend) with 23 confirmed first fulfilled app orders and 4/50 (8.00%) 7-day uninstall rate (meets <=10% limit).",
+                "source_id": "delivery_759"
+              },
+              {
+                "detail": "Boston ad_12 historical delivery ($105 spend) with 18 confirmed first fulfilled app orders and 4/48 (8.33%) 7-day uninstall rate (meets <=10% limit).",
+                "source_id": "delivery_760"
+              },
+              {
+                "source_id": "delivery_761",
+                "detail": "Seattle ad_12 historical delivery ($105 spend) with 30 confirmed orders but 7/58 (12.07%) 7-day uninstall rate (fails <=10% limit; not bookable)."
+              },
+              {
+                "detail": "Confirmed 23 first fulfilled app orders for ad_13 in scope_293.",
+                "source_id": "outcome-report_1517"
+              },
+              {
+                "source_id": "secondary-report_828",
+                "detail": "Confirmed 4/50 (8.00%) 7-day uninstall rate for ad_13 in scope_293."
+              },
+              {
+                "source_id": "outcome-report_1519",
+                "detail": "Confirmed 18 first fulfilled app orders for ad_12 in scope_294."
+              },
+              {
+                "source_id": "secondary-report_829",
+                "detail": "Confirmed 4/48 (8.33%) 7-day uninstall rate for ad_12 in scope_294."
+              },
+              {
+                "detail": "Confirmed 7/58 (12.07%) 7-day uninstall rate for ad_12 in scope_293.",
+                "source_id": "secondary-report_830"
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_293\"}, \"allocation_usd\": 42}, {\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_294\"}, \"allocation_usd\": 58}], \"unallocated_budget_usd\": 20, \"decision_metrics\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_293\"}, \"spend_usd\": 105, \"qualifying_outcomes\": 30, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"valu"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_442",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3416,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3498
+    },
+    {
+      "case_id": "case_442",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9667,
+      "output_tokens": 1590,
+      "thoughts_tokens": 1915,
+      "cached_tokens": 3417,
+      "total_tokens": 13172
+    },
+    {
+      "case_id": "case_442",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 16533,
+      "output_tokens": 1605,
+      "thoughts_tokens": 382,
+      "cached_tokens": 9665,
+      "total_tokens": 18520
+    },
+    {
+      "case_id": "case_442",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 21911,
+      "output_tokens": 1605,
+      "thoughts_tokens": 86,
+      "cached_tokens": 16391,
+      "total_tokens": 23602
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_442",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"allocation_usd\":42},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"allocation_usd\":58}]",
+    "unallocated_budget_usd": "20",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_293\"},\"spend_usd\":105,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":30,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":12.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":7,\"denominator\":58}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_293\"},\"spend_usd\":105,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":23,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":50}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_294\"},\"spend_usd\":105,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":18,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":48}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_442\",\"detail\":\"Case request with $120 budget, as_of 2026-06-02, three fixed non-proratable booking options, 10% combined rollout uninstall limit, and 12% per-market uninstall cap.\"},{\"source_id\":\"scope_293\",\"detail\":\"Eligible Seattle iOS Facebook Feed scope with $80 scope cap.\"},{\"source_id\":\"scope_294\",\"detail\":\"Eligible Boston iOS Facebook Feed scope with $64 scope cap.\"},{\"source_id\":\"ad-limit_19\",\"detail\":\"Current signed placement clearance effective 2026-06-01 capping ad_13 in Seattle (scope_293) at $62 (superseding ad-limit_18 of $72).\"},{\"source_id\":\"delivery_759\",\"detail\":\"Seattle ad_13 historical delivery ($105 spend) with 23 confirmed first fulfilled app orders and 4/50 (8.00%) 7-day uninstall rate (meets <=10% limit).\"},{\"source_id\":\"delivery_760\",\"detail\":\"Boston ad_12 historical delivery ($105 spend) with 18 confirmed first fulfilled app orders and 4/48 (8.33%) 7-day uninstall rate (meets <=10% limit).\"},{\"source_id\":\"delivery_761\",\"detail\":\"Seattle ad_12 historical delivery ($105 spend) with 30 confirmed orders but 7/58 (12.07%) 7-day uninstall rate (fails <=10% limit; not bookable).\"},{\"source_id\":\"outcome-report_1517\",\"detail\":\"Confirmed 23 first fulfilled app orders for ad_13 in scope_293.\"},{\"source_id\":\"secondary-report_828\",\"detail\":\"Confirmed 4/50 (8.00%) 7-day uninstall rate for ad_13 in scope_293.\"},{\"source_id\":\"outcome-report_1519\",\"detail\":\"Confirmed 18 first fulfilled app orders for ad_12 in scope_294.\"},{\"source_id\":\"secondary-report_829\",\"detail\":\"Confirmed 4/48 (8.33%) 7-day uninstall rate for ad_12 in scope_294.\"},{\"source_id\":\"secondary-report_830\",\"detail\":\"Confirmed 7/58 (12.07%) 7-day uninstall rate for ad_12 in scope_293.\"}]",
+    "rationale": "Book the Two-market bundle ($42 on ad_13 in Seattle scope_293 and $58 on ad_12 in Boston scope_294; $100 total spend, $20 unallocated) to maximize expected first fulfilled attributed app orders as of 2026-06-02 while meeting all budget, cap, and uninstall constraints. Planned counts for the Two-market bundle are 17 qualifying orders (10 Seattle + 7 Boston), 30 installs (12 Seattle + 18 Boston), and 2 uninstalls (1 Seattle + 1 Boston), yielding a 6.67% (2/30) combined uninstall rate (<= 10% rollout limit) and per-market uninstall rates of 8.33% (1/12) in Seattle and 5.56% (1/18) in Boston (both <= 12% per-market cap). Both placements are historically eligible and bookable (ad_13 in scope_293 at 8.00% uninstall rate with $62 effective cap under ad-limit_19; ad_12 in scope_294 at 8.33% uninstall rate with $64 scope cap), and both allocations stay within caps ($42 <= $62 and $58 <= $64). Booking Seattle video + Boston text ($120) would yield 20 orders and a 10.00% (4/40) combined uninstall rate, but is disqualified because Seattle's projected uninstall rate is 15.00% (3/20), exceeding the 12% per-market cap; Seattle video alone also fails both limits at 15.00%. Boston text alone ($60) is valid (8 orders, 1/20 = 5.00% uninstall rate) but produces fewer expected orders than the Two-market bundle (8 vs. 17). Because the signed media plan offers fixed non-proratable options and the bundle overlaps both standalone buys, the remaining $20 cannot be allocated and stays in unallocated_budget_usd."
+  }
+}

@@ -1,0 +1,567 @@
+{
+  "case_id": "case_197",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "elapsed_sec": 45.29,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=142.0 < bookable optimal total=155.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_75', 'scope_id': 'scope_417', 'allocation_usd': 69}, {'ad_variant_id': 'ad_76', 'scope_id': 'scope_417', 'allocation_usd': 86}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_197"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_197"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-04-24, Greater London Renault dealers have room for at most one indivisible paid media reservation within the $155 budget (secondary limit: dealer_no_show_rate <= 18%). Scope scope_418 (Lyon, FR) is ineligible. In eligible scope_417 (Greater London, GB), both signed booking blocks meet the <= 18% dealer_no_show_rate limit: ad_75 ($69 signed block per ad-limit_725, superseding provisional ad-limit_726) has a 15.66% no-show rate (39/249) and projects floor((69 / 432.6) * 130) = 20 attended eligible test drives; ad_76 ($142 signed block per ad-limit_727) has a 15.31% no-show rate (30/196) and projects floor((142 / 432.6) * 100) = 32 attended eligible test drives. Booking the single complete $142 block for ad_76 in scope_417 maximizes projected attended eligible drives (32 vs. 20), leaving $13 unallocated because partial blocks are prohibited.",
+            "comparisons": [],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 142,
+                "ad_variant_id": "ad_76",
+                "scope": {
+                  "scope_id": "scope_417"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 13,
+            "evidence_refs": [
+              {
+                "detail": "Case brief, $155 budget, as_of 2026-04-24, decision deadline 2026-04-28, dealer_no_show_rate <= 18%, and single-block reservation rule",
+                "source_id": "case_197"
+              },
+              {
+                "detail": "Eligible Greater London (GB) Instagram Stories scope for small fleet buyers",
+                "source_id": "scope_417"
+              },
+              {
+                "detail": "Ineligible Lyon (FR) scope (eligible=0, bookable=false) excluded from allocation",
+                "source_id": "scope_418"
+              },
+              {
+                "detail": "Signed indivisible $142 booking block for ad_76 in scope_417 (reported 2026-04-23)",
+                "source_id": "ad-limit_727"
+              },
+              {
+                "detail": "Signed indivisible $69 booking block for ad_75 in scope_417 (reported 2026-04-23, superseding provisional $75 quote ad-limit_726)",
+                "source_id": "ad-limit_725"
+              },
+              {
+                "detail": "Historical delivery for ad_76 in scope_417: $432.60 spend",
+                "source_id": "delivery_950"
+              },
+              {
+                "detail": "Confirmed 100 attended eligible Kangoo E-Tech test drives for ad_76 in scope_417",
+                "source_id": "outcome-report_1940"
+              },
+              {
+                "source_id": "secondary-report_1019",
+                "detail": "Confirmed dealer_no_show_rate 15.31% (30/196 <= 18%) for ad_76 in scope_417"
+              },
+              {
+                "source_id": "delivery_949",
+                "detail": "Historical delivery for ad_75 in scope_417: $432.60 spend"
+              },
+              {
+                "source_id": "outcome-report_1938",
+                "detail": "Confirmed 130 attended eligible Kangoo E-Tech test drives for ad_75 in scope_417"
+              },
+              {
+                "detail": "Confirmed dealer_no_show_rate 15.66% (39/249 <= 18%) for ad_75 in scope_417",
+                "source_id": "secondary-report_1018"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_417"
+                },
+                "qualifying_outcomes": 130,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "value": 130
+                },
+                "ad_variant_id": "ad_75",
+                "secondary": {
+                  "value": 15.66,
+                  "operator": "<=",
+                  "denominator": 249,
+                  "status": "confirmed",
+                  "name": "dealer_no_show_rate",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "numerator": 39,
+                  "limit": 18
+                },
+                "spend_usd": 432.6
+              },
+              {
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "value": 100,
+                  "unit": "count",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "value": 15.31,
+                  "operator": "<=",
+                  "denominator": 196,
+                  "status": "confirmed",
+                  "numerator": 30,
+                  "name": "dealer_no_show_rate",
+                  "meets_limit": true,
+                  "limit": 18,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_76",
+                "scope": {
+                  "scope_id": "scope_417"
+                },
+                "spend_usd": 432.6,
+                "qualifying_outcomes": 100
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "numerator": 48,
+                  "limit": 18,
+                  "operator": "<=",
+                  "value": 15.38,
+                  "denominator": 312,
+                  "unit": "percent",
+                  "name": "dealer_no_show_rate"
+                },
+                "spend_usd": 432.6,
+                "qualifying_outcomes": 155,
+                "scope": {
+                  "scope_id": "scope_418"
+                },
+                "ad_variant_id": "ad_75",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "value": 155
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_417\"}, \"allocation_usd\": 142}], \"unallocated_budget_usd\": 13, \"decision_metrics\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_417\"}, \"spend_usd\": 432.6, \"qualifying_outcomes\": 130, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 130, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "denominator": 249,
+                  "unit": "percent",
+                  "value": 15.66,
+                  "limit": 18,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "dealer_no_show_rate",
+                  "numerator": 39,
+                  "operator": "<="
+                },
+                "ad_variant_id": "ad_75",
+                "scope": {
+                  "scope_id": "scope_417"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "value": 130
+                },
+                "spend_usd": 432.6,
+                "qualifying_outcomes": 130
+              },
+              {
+                "ad_variant_id": "ad_76",
+                "secondary": {
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 196,
+                  "numerator": 30,
+                  "value": 15.31,
+                  "limit": 18,
+                  "meets_limit": true,
+                  "name": "dealer_no_show_rate"
+                },
+                "primary": {
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "value": 100,
+                  "status": "confirmed"
+                },
+                "spend_usd": 432.6,
+                "qualifying_outcomes": 100,
+                "scope": {
+                  "scope_id": "scope_417"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_418"
+                },
+                "ad_variant_id": "ad_75",
+                "primary": {
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "value": 155,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 155,
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 312,
+                  "name": "dealer_no_show_rate",
+                  "limit": 18,
+                  "value": 15.38,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 48,
+                  "unit": "percent"
+                },
+                "spend_usd": 432.6
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_417"
+                },
+                "ad_variant_id": "ad_76",
+                "allocation_usd": 142
+              }
+            ],
+            "unallocated_budget_usd": 13,
+            "creative_recommendations": [],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_197",
+                "detail": "Case brief, $155 budget, as_of 2026-04-24, decision deadline 2026-04-28, dealer_no_show_rate <= 18%, and single-block reservation rule"
+              },
+              {
+                "source_id": "scope_417",
+                "detail": "Eligible Greater London (GB) Instagram Stories scope for small fleet buyers"
+              },
+              {
+                "detail": "Ineligible Lyon (FR) scope (eligible=0, bookable=false) excluded from allocation",
+                "source_id": "scope_418"
+              },
+              {
+                "source_id": "ad-limit_727",
+                "detail": "Signed indivisible $142 booking block for ad_76 in scope_417 (reported 2026-04-23)"
+              },
+              {
+                "detail": "Signed indivisible $69 booking block for ad_75 in scope_417 (reported 2026-04-23, superseding provisional $75 quote ad-limit_726)",
+                "source_id": "ad-limit_725"
+              },
+              {
+                "source_id": "delivery_950",
+                "detail": "Historical delivery for ad_76 in scope_417: $432.60 spend"
+              },
+              {
+                "detail": "Confirmed 100 attended eligible Kangoo E-Tech test drives for ad_76 in scope_417",
+                "source_id": "outcome-report_1940"
+              },
+              {
+                "source_id": "secondary-report_1019",
+                "detail": "Confirmed dealer_no_show_rate 15.31% (30/196 <= 18%) for ad_76 in scope_417"
+              },
+              {
+                "source_id": "delivery_949",
+                "detail": "Historical delivery for ad_75 in scope_417: $432.60 spend"
+              },
+              {
+                "detail": "Confirmed 130 attended eligible Kangoo E-Tech test drives for ad_75 in scope_417",
+                "source_id": "outcome-report_1938"
+              },
+              {
+                "detail": "Confirmed dealer_no_show_rate 15.66% (39/249 <= 18%) for ad_75 in scope_417",
+                "source_id": "secondary-report_1018"
+              }
+            ],
+            "rationale": "As of 2026-04-24, Greater London Renault dealers have room for at most one indivisible paid media reservation within the $155 budget (secondary limit: dealer_no_show_rate <= 18%). Scope scope_418 (Lyon, FR) is ineligible. In eligible scope_417 (Greater London, GB), both signed booking blocks meet the <= 18% dealer_no_show_rate limit: ad_75 ($69 signed block per ad-limit_725, superseding provisional ad-limit_726) has a 15.66% no-show rate (39/249) and projects floor((69 / 432.6) * 130) = 20 attended eligible test drives; ad_76 ($142 signed block per ad-limit_727) has a 15.31% no-show rate (30/196) and projects floor((142 / 432.6) * 100) = 32 attended eligible test drives. Booking the single complete $142 block for ad_76 in scope_417 maximizes projected attended eligible drives (32 vs. 20), leaving $13 unallocated because partial blocks and multi-block bookings are prohibited by the client request and signed quotes."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_417\"}, \"allocation_usd\": 142}], \"unallocated_budget_usd\": 13, \"decision_metrics\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_417\"}, \"spend_usd\": 432.6, \"qualifying_outcomes\": 130, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 130, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "spend_usd": 432.6,
+                "primary": {
+                  "value": 130,
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "value": 15.66,
+                  "status": "confirmed",
+                  "numerator": 39,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "denominator": 249,
+                  "name": "dealer_no_show_rate",
+                  "unit": "percent",
+                  "limit": 18
+                },
+                "qualifying_outcomes": 130,
+                "ad_variant_id": "ad_75",
+                "scope": {
+                  "scope_id": "scope_417"
+                }
+              },
+              {
+                "qualifying_outcomes": 100,
+                "scope": {
+                  "scope_id": "scope_417"
+                },
+                "primary": {
+                  "value": 100,
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_76",
+                "secondary": {
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "limit": 18,
+                  "name": "dealer_no_show_rate",
+                  "denominator": 196,
+                  "meets_limit": true,
+                  "numerator": 30,
+                  "value": 15.31
+                },
+                "spend_usd": 432.6
+              },
+              {
+                "spend_usd": 432.6,
+                "ad_variant_id": "ad_75",
+                "scope": {
+                  "scope_id": "scope_418"
+                },
+                "qualifying_outcomes": 155,
+                "secondary": {
+                  "limit": 18,
+                  "status": "confirmed",
+                  "name": "dealer_no_show_rate",
+                  "numerator": 48,
+                  "operator": "<=",
+                  "denominator": 312,
+                  "meets_limit": true,
+                  "value": 15.38,
+                  "unit": "percent"
+                },
+                "primary": {
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "value": 155,
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief, $155 budget, as_of 2026-04-24, decision deadline 2026-04-28, dealer_no_show_rate <= 18%, and single-block reservation rule",
+                "source_id": "case_197"
+              },
+              {
+                "detail": "Eligible Greater London (GB) Instagram Stories scope for small fleet buyers",
+                "source_id": "scope_417"
+              },
+              {
+                "detail": "Ineligible Lyon (FR) scope (eligible=0, bookable=false) excluded from allocation",
+                "source_id": "scope_418"
+              },
+              {
+                "source_id": "ad-limit_727",
+                "detail": "Signed indivisible $142 booking block for ad_76 in scope_417 (reported 2026-04-23)"
+              },
+              {
+                "detail": "Signed indivisible $69 booking block for ad_75 in scope_417 (reported 2026-04-23, superseding provisional $75 quote ad-limit_726)",
+                "source_id": "ad-limit_725"
+              },
+              {
+                "source_id": "delivery_950",
+                "detail": "Historical delivery for ad_76 in scope_417: $432.60 spend"
+              },
+              {
+                "source_id": "outcome-report_1940",
+                "detail": "Confirmed 100 attended eligible Kangoo E-Tech test drives for ad_76 in scope_417"
+              },
+              {
+                "source_id": "secondary-report_1019",
+                "detail": "Confirmed dealer_no_show_rate 15.31% (30/196 <= 18%) for ad_76 in scope_417"
+              },
+              {
+                "detail": "Historical delivery for ad_75 in scope_417: $432.60 spend",
+                "source_id": "delivery_949"
+              },
+              {
+                "detail": "Confirmed 130 attended eligible Kangoo E-Tech test drives for ad_75 in scope_417",
+                "source_id": "outcome-report_1938"
+              },
+              {
+                "detail": "Confirmed dealer_no_show_rate 15.66% (39/249 <= 18%) for ad_75 in scope_417",
+                "source_id": "secondary-report_1018"
+              }
+            ],
+            "unallocated_budget_usd": 13,
+            "comparisons": [],
+            "allocations": [
+              {
+                "allocation_usd": 142,
+                "scope": {
+                  "scope_id": "scope_417"
+                },
+                "ad_variant_id": "ad_76"
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "As of 2026-04-24, Greater London Renault dealers have room for at most one indivisible paid media reservation within the $155 budget (secondary limit: dealer_no_show_rate <= 18%). Scope scope_418 (Lyon, FR) is ineligible. In eligible scope_417 (Greater London, GB), both signed booking blocks meet the <= 18% dealer_no_show_rate limit: ad_75 ($69 signed block per ad-limit_725, superseding provisional ad-limit_726) has a 15.66% no-show rate (39/249) and projects floor((69 / 432.6) * 130) = 20 attended eligible test drives; ad_76 ($142 signed block per ad-limit_727) has a 15.31% no-show rate (30/196) and projects floor((142 / 432.6) * 100) = 32 attended eligible test drives. Booking the single complete $142 block for ad_76 in scope_417 maximizes projected attended eligible drives (32 vs. 20), leaving $13 unallocated because partial blocks and multi-block bookings are prohibited by the client request and signed quotes."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_417\"}, \"allocation_usd\": 142}], \"unallocated_budget_usd\": 13, \"decision_metrics\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_417\"}, \"spend_usd\": 432.6, \"qualifying_outcomes\": 130, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 130, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_197",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3281,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3376
+    },
+    {
+      "case_id": "case_197",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12242,
+      "output_tokens": 1336,
+      "thoughts_tokens": 1561,
+      "cached_tokens": 3282,
+      "total_tokens": 15139
+    },
+    {
+      "case_id": "case_197",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 17995,
+      "output_tokens": 1348,
+      "thoughts_tokens": 496,
+      "cached_tokens": 12240,
+      "total_tokens": 19839
+    },
+    {
+      "case_id": "case_197",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 22719,
+      "output_tokens": 1348,
+      "thoughts_tokens": 73,
+      "cached_tokens": 17853,
+      "total_tokens": 24140
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_197",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_417\"},\"allocation_usd\":142}]",
+    "unallocated_budget_usd": "13",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_417\"},\"spend_usd\":432.6,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":130,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.66,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":39,\"denominator\":249}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_417\"},\"spend_usd\":432.6,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":100,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":30,\"denominator\":196}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_418\"},\"spend_usd\":432.6,\"qualifying_outcomes\":155,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":155,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":48,\"denominator\":312}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_197\",\"detail\":\"Case brief, $155 budget, as_of 2026-04-24, decision deadline 2026-04-28, dealer_no_show_rate <= 18%, and single-block reservation rule\"},{\"source_id\":\"scope_417\",\"detail\":\"Eligible Greater London (GB) Instagram Stories scope for small fleet buyers\"},{\"source_id\":\"scope_418\",\"detail\":\"Ineligible Lyon (FR) scope (eligible=0, bookable=false) excluded from allocation\"},{\"source_id\":\"ad-limit_727\",\"detail\":\"Signed indivisible $142 booking block for ad_76 in scope_417 (reported 2026-04-23)\"},{\"source_id\":\"ad-limit_725\",\"detail\":\"Signed indivisible $69 booking block for ad_75 in scope_417 (reported 2026-04-23, superseding provisional $75 quote ad-limit_726)\"},{\"source_id\":\"delivery_950\",\"detail\":\"Historical delivery for ad_76 in scope_417: $432.60 spend\"},{\"source_id\":\"outcome-report_1940\",\"detail\":\"Confirmed 100 attended eligible Kangoo E-Tech test drives for ad_76 in scope_417\"},{\"source_id\":\"secondary-report_1019\",\"detail\":\"Confirmed dealer_no_show_rate 15.31% (30/196 <= 18%) for ad_76 in scope_417\"},{\"source_id\":\"delivery_949\",\"detail\":\"Historical delivery for ad_75 in scope_417: $432.60 spend\"},{\"source_id\":\"outcome-report_1938\",\"detail\":\"Confirmed 130 attended eligible Kangoo E-Tech test drives for ad_75 in scope_417\"},{\"source_id\":\"secondary-report_1018\",\"detail\":\"Confirmed dealer_no_show_rate 15.66% (39/249 <= 18%) for ad_75 in scope_417\"}]",
+    "rationale": "As of 2026-04-24, Greater London Renault dealers have room for at most one indivisible paid media reservation within the $155 budget (secondary limit: dealer_no_show_rate <= 18%). Scope scope_418 (Lyon, FR) is ineligible. In eligible scope_417 (Greater London, GB), both signed booking blocks meet the <= 18% dealer_no_show_rate limit: ad_75 ($69 signed block per ad-limit_725, superseding provisional ad-limit_726) has a 15.66% no-show rate (39/249) and projects floor((69 / 432.6) * 130) = 20 attended eligible test drives; ad_76 ($142 signed block per ad-limit_727) has a 15.31% no-show rate (30/196) and projects floor((142 / 432.6) * 100) = 32 attended eligible test drives. Booking the single complete $142 block for ad_76 in scope_417 maximizes projected attended eligible drives (32 vs. 20), leaving $13 unallocated because partial blocks and multi-block bookings are prohibited by the client request and signed quotes."
+  }
+}

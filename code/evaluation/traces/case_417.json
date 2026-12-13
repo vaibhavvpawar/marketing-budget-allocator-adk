@@ -1,0 +1,225 @@
+{
+  "case_id": "case_417",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "elapsed_sec": 19.55,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_417"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_417"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: $140 budget, cost_per_outcome objective (unique_confirmed_intended_guide_download), failed_guide_delivery_rate <= 8%, as_of 2026-02-22, decision deadline 2026-02-25.",
+                "source_id": "case_417"
+              },
+              {
+                "detail": "Eligible US iOS LinkedIn Feed scope (eligible=1, bookable=true).",
+                "source_id": "scope_540"
+              },
+              {
+                "source_id": "scope_541",
+                "detail": "Ineligible Canada Android LinkedIn Feed scope (eligible=0, bookable=false)."
+              },
+              {
+                "source_id": "delivery_1136",
+                "detail": "ad_24 in scope_540: $335.84 spend, 16,233 impressions, 572 clicks."
+              },
+              {
+                "source_id": "outcome-report_2368",
+                "detail": "ad_24 in scope_540: 84 confirmed unique intended guide downloads ($4.00 cost per outcome)."
+              },
+              {
+                "detail": "ad_24 in scope_540: failed_guide_delivery_rate 8% (20/250), meeting the <= 8% cap.",
+                "source_id": "secondary-report_1205"
+              },
+              {
+                "source_id": "delivery_1137",
+                "detail": "ad_25 in scope_540: $335.84 spend, 22,748 impressions, 426 clicks."
+              },
+              {
+                "detail": "ad_25 in scope_540: 64 confirmed unique intended guide downloads ($5.25 cost per outcome).",
+                "source_id": "outcome-report_2370"
+              },
+              {
+                "source_id": "secondary-report_1206",
+                "detail": "ad_25 in scope_540: failed_guide_delivery_rate 6% (9/150), meeting the <= 8% cap."
+              },
+              {
+                "detail": "ad_24 in scope_541 (ineligible): $419.76 spend, 108 confirmed downloads ($3.89 CPO), 7% failed delivery rate (21/300).",
+                "source_id": "delivery_1138"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_540"
+                },
+                "ad_variant_id": "ad_24",
+                "allocation_usd": 140
+              }
+            ],
+            "rationale": "As of 2026-02-22, all $140 of the budget is allocated to ad_24 in eligible scope_540 (US, iOS, LinkedIn Feed). Both eligible placements in scope_540 have confirmed metrics and satisfy the failed_guide_delivery_rate <= 8% cap: ad_24 achieves a lower cost per unique confirmed intended guide download at $4.00 (84 downloads on $335.84 spend; 8% failed delivery rate, 20/250) compared to ad_25 at $5.25 (64 downloads on $335.84 spend; 6% failed delivery rate, 9/150). Although ad_24 in scope_541 has a lower cost per outcome ($3.89), scope_541 is ineligible (eligible=0) and cannot receive budget. No spend cap restricts ad_24 in scope_540 below $140, leaving $0 unallocated.",
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "spend_usd": 335.84,
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "failed_guide_delivery_rate",
+                  "limit": 8,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 250,
+                  "numerator": 20,
+                  "value": 8
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 4
+                },
+                "scope": {
+                  "scope_id": "scope_540"
+                },
+                "ad_variant_id": "ad_24",
+                "qualifying_outcomes": 84
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_540"
+                },
+                "spend_usd": 335.84,
+                "qualifying_outcomes": 64,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.25
+                },
+                "ad_variant_id": "ad_25",
+                "secondary": {
+                  "meets_limit": true,
+                  "limit": 8,
+                  "name": "failed_guide_delivery_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 9,
+                  "denominator": 150,
+                  "value": 6,
+                  "unit": "percent"
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 3.89
+                },
+                "spend_usd": 419.76,
+                "qualifying_outcomes": 108,
+                "scope": {
+                  "scope_id": "scope_541"
+                },
+                "ad_variant_id": "ad_24",
+                "secondary": {
+                  "operator": "<=",
+                  "denominator": 300,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "limit": 8,
+                  "numerator": 21,
+                  "meets_limit": true,
+                  "name": "failed_guide_delivery_rate",
+                  "value": 7
+                }
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_540\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_540\"}, \"spend_usd\": 335.84, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_deliver"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_417",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3206,
+      "output_tokens": 53,
+      "thoughts_tokens": 63,
+      "cached_tokens": 0,
+      "total_tokens": 3322
+    },
+    {
+      "case_id": "case_417",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8097,
+      "output_tokens": 1250,
+      "thoughts_tokens": 852,
+      "cached_tokens": 3207,
+      "total_tokens": 10199
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_417",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_540\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_540\"},\"spend_usd\":335.84,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":20,\"denominator\":250}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_540\"},\"spend_usd\":335.84,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":9,\"denominator\":150}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_541\"},\"spend_usd\":419.76,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.89,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":21,\"denominator\":300}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_417\",\"detail\":\"Campaign request: $140 budget, cost_per_outcome objective (unique_confirmed_intended_guide_download), failed_guide_delivery_rate <= 8%, as_of 2026-02-22, decision deadline 2026-02-25.\"},{\"source_id\":\"scope_540\",\"detail\":\"Eligible US iOS LinkedIn Feed scope (eligible=1, bookable=true).\"},{\"source_id\":\"scope_541\",\"detail\":\"Ineligible Canada Android LinkedIn Feed scope (eligible=0, bookable=false).\"},{\"source_id\":\"delivery_1136\",\"detail\":\"ad_24 in scope_540: $335.84 spend, 16,233 impressions, 572 clicks.\"},{\"source_id\":\"outcome-report_2368\",\"detail\":\"ad_24 in scope_540: 84 confirmed unique intended guide downloads ($4.00 cost per outcome).\"},{\"source_id\":\"secondary-report_1205\",\"detail\":\"ad_24 in scope_540: failed_guide_delivery_rate 8% (20/250), meeting the <= 8% cap.\"},{\"source_id\":\"delivery_1137\",\"detail\":\"ad_25 in scope_540: $335.84 spend, 22,748 impressions, 426 clicks.\"},{\"source_id\":\"outcome-report_2370\",\"detail\":\"ad_25 in scope_540: 64 confirmed unique intended guide downloads ($5.25 cost per outcome).\"},{\"source_id\":\"secondary-report_1206\",\"detail\":\"ad_25 in scope_540: failed_guide_delivery_rate 6% (9/150), meeting the <= 8% cap.\"},{\"source_id\":\"delivery_1138\",\"detail\":\"ad_24 in scope_541 (ineligible): $419.76 spend, 108 confirmed downloads ($3.89 CPO), 7% failed delivery rate (21/300).\"}]",
+    "rationale": "As of 2026-02-22, all $140 of the budget is allocated to ad_24 in eligible scope_540 (US, iOS, LinkedIn Feed). Both eligible placements in scope_540 have confirmed metrics and satisfy the failed_guide_delivery_rate <= 8% cap: ad_24 achieves a lower cost per unique confirmed intended guide download at $4.00 (84 downloads on $335.84 spend; 8% failed delivery rate, 20/250) compared to ad_25 at $5.25 (64 downloads on $335.84 spend; 6% failed delivery rate, 9/150). Although ad_24 in scope_541 has a lower cost per outcome ($3.89), scope_541 is ineligible (eligible=0) and cannot receive budget. No spend cap restricts ad_24 in scope_540 below $140, leaving $0 unallocated."
+  }
+}

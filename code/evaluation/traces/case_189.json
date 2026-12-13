@@ -1,0 +1,229 @@
+{
+  "case_id": "case_189",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "elapsed_sec": 17.53,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_189"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_189"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 84,
+                "secondary": {
+                  "denominator": 60,
+                  "numerator": 50,
+                  "status": "confirmed",
+                  "limit": 82,
+                  "value": 83.33,
+                  "name": "correct_practice_org_share_of_workflow_starts",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": ">="
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 6.66
+                },
+                "spend_usd": 559.38,
+                "scope": {
+                  "scope_id": "scope_415"
+                },
+                "ad_variant_id": "ad_139"
+              },
+              {
+                "ad_variant_id": "ad_140",
+                "secondary": {
+                  "numerator": null,
+                  "unit": "percent",
+                  "operator": ">=",
+                  "denominator": null,
+                  "status": "pending",
+                  "meets_limit": null,
+                  "name": "correct_practice_org_share_of_workflow_starts",
+                  "value": null,
+                  "limit": 82
+                },
+                "scope": {
+                  "scope_id": "scope_415"
+                },
+                "spend_usd": 559.38,
+                "qualifying_outcomes": 108,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 5.18
+                }
+              },
+              {
+                "spend_usd": 559.38,
+                "qualifying_outcomes": 174,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 3.21
+                },
+                "scope": {
+                  "scope_id": "scope_416"
+                },
+                "ad_variant_id": "ad_139",
+                "secondary": {
+                  "status": "unavailable",
+                  "denominator": null,
+                  "operator": ">=",
+                  "numerator": null,
+                  "name": "correct_practice_org_share_of_workflow_starts",
+                  "meets_limit": null,
+                  "limit": 82,
+                  "value": null,
+                  "unit": "percent"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Request for campaign_30 as of 2026-11-13 (decision deadline 2026-11-16) with USD 130 budget, cost_per_outcome objective, and >= 82% practice-org workflow start share limit.",
+                "source_id": "case_189"
+              },
+              {
+                "detail": "Eligible US Northeast YouTube in-feed mobile iOS scope with max_spend_usd 130.",
+                "source_id": "scope_415"
+              },
+              {
+                "source_id": "scope_416",
+                "detail": "Ineligible PL Warsaw YouTube in-feed mobile Android scope (eligible=0)."
+              },
+              {
+                "source_id": "delivery_946",
+                "detail": "Delivery for ad_139 in scope_415 with spend_usd 559.38."
+              },
+              {
+                "source_id": "outcome-report_1934",
+                "detail": "Confirmed 84 first verified assigned workflows for ad_139 in scope_415 (cost_per_outcome USD 6.66)."
+              },
+              {
+                "detail": "Confirmed practice-org audit for ad_139 in scope_415: 50/60 = 83.33% (>= 82% limit met).",
+                "source_id": "secondary-report_2516"
+              },
+              {
+                "source_id": "delivery_947",
+                "detail": "Delivery for ad_140 in scope_415 with spend_usd 559.38."
+              },
+              {
+                "detail": "Confirmed 108 first verified assigned workflows for ad_140 in scope_415 (cost_per_outcome USD 5.18).",
+                "source_id": "outcome-report_1933"
+              },
+              {
+                "detail": "Pending practice-org audit for ad_140 in scope_415, settling on 2026-11-18 (after as_of 2026-11-13 and decision deadline 2026-11-16).",
+                "source_id": "secondary-report_2517"
+              },
+              {
+                "source_id": "delivery_948",
+                "detail": "Delivery for ad_139 in ineligible scope_416 with spend_usd 559.38."
+              },
+              {
+                "detail": "Confirmed 174 first verified assigned workflows for ad_139 in ineligible scope_416 (cost_per_outcome USD 3.21; secondary audit unavailable).",
+                "source_id": "outcome-report_1936"
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_415"
+                },
+                "allocation_usd": 130,
+                "ad_variant_id": "ad_139"
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "rationale": "Allocate the full USD 130 budget to ad_139 in scope_415 (US Northeast, YouTube in-feed, iOS), leaving USD 0 unallocated. As of the 2026-11-13 cutoff, ad_139 in scope_415 is the only eligible, bookable placement with both a confirmed primary cost per verified first completion (USD 6.66 across 84 qualifying outcomes on USD 559.38 spend) and a confirmed practice-organization audit meeting the >= 82% limit (50/60 = 83.33%). Although ad_140 in scope_415 has a lower confirmed cost per outcome (USD 5.18 across 108 outcomes), its practice-organization audit (secondary-report_2517) is pending until 2026-11-18—after both the 2026-11-13 cutoff and the 2026-11-16 decision deadline—so it must be deferred. Placement ad_139 in scope_416 (Warsaw, PL) is ineligible for the US Northeast campaign and has no practice-organization audit."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_415\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_415\"}, \"spend_usd\": 559.38, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.66, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"correct_practic"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_189",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3285,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3367
+    },
+    {
+      "case_id": "case_189",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8342,
+      "output_tokens": 1372,
+      "thoughts_tokens": 898,
+      "cached_tokens": 3286,
+      "total_tokens": 10612
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_189",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":83.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":82,\"meets_limit\":true,\"numerator\":50,\"denominator\":60}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_415\"},\"spend_usd\":559.38,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\">=\",\"limit\":82,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_416\"},\"spend_usd\":559.38,\"qualifying_outcomes\":174,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"correct_practice_org_share_of_workflow_starts\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\">=\",\"limit\":82,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_189\",\"detail\":\"Request for campaign_30 as of 2026-11-13 (decision deadline 2026-11-16) with USD 130 budget, cost_per_outcome objective, and >= 82% practice-org workflow start share limit.\"},{\"source_id\":\"scope_415\",\"detail\":\"Eligible US Northeast YouTube in-feed mobile iOS scope with max_spend_usd 130.\"},{\"source_id\":\"scope_416\",\"detail\":\"Ineligible PL Warsaw YouTube in-feed mobile Android scope (eligible=0).\"},{\"source_id\":\"delivery_946\",\"detail\":\"Delivery for ad_139 in scope_415 with spend_usd 559.38.\"},{\"source_id\":\"outcome-report_1934\",\"detail\":\"Confirmed 84 first verified assigned workflows for ad_139 in scope_415 (cost_per_outcome USD 6.66).\"},{\"source_id\":\"secondary-report_2516\",\"detail\":\"Confirmed practice-org audit for ad_139 in scope_415: 50/60 = 83.33% (>= 82% limit met).\"},{\"source_id\":\"delivery_947\",\"detail\":\"Delivery for ad_140 in scope_415 with spend_usd 559.38.\"},{\"source_id\":\"outcome-report_1933\",\"detail\":\"Confirmed 108 first verified assigned workflows for ad_140 in scope_415 (cost_per_outcome USD 5.18).\"},{\"source_id\":\"secondary-report_2517\",\"detail\":\"Pending practice-org audit for ad_140 in scope_415, settling on 2026-11-18 (after as_of 2026-11-13 and decision deadline 2026-11-16).\"},{\"source_id\":\"delivery_948\",\"detail\":\"Delivery for ad_139 in ineligible scope_416 with spend_usd 559.38.\"},{\"source_id\":\"outcome-report_1936\",\"detail\":\"Confirmed 174 first verified assigned workflows for ad_139 in ineligible scope_416 (cost_per_outcome USD 3.21; secondary audit unavailable).\"}]",
+    "rationale": "Allocate the full USD 130 budget to ad_139 in scope_415 (US Northeast, YouTube in-feed, iOS), leaving USD 0 unallocated. As of the 2026-11-13 cutoff, ad_139 in scope_415 is the only eligible, bookable placement with both a confirmed primary cost per verified first completion (USD 6.66 across 84 qualifying outcomes on USD 559.38 spend) and a confirmed practice-organization audit meeting the >= 82% limit (50/60 = 83.33%). Although ad_140 in scope_415 has a lower confirmed cost per outcome (USD 5.18 across 108 outcomes), its practice-organization audit (secondary-report_2517) is pending until 2026-11-18—after both the 2026-11-13 cutoff and the 2026-11-16 decision deadline—so it must be deferred. Placement ad_139 in scope_416 (Warsaw, PL) is ineligible for the US Northeast campaign and has no practice-organization audit."
+  }
+}

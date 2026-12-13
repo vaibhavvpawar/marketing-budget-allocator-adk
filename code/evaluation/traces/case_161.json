@@ -1,0 +1,275 @@
+{
+  "case_id": "case_161",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "elapsed_sec": 29.12,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_161"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_161"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "ad_variant_id": "ad_92",
+                "scope": {
+                  "scope_id": "scope_208"
+                },
+                "allocation_usd": 125
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "proposed_change": "Retain the size-availability opener (\"Check available Air Monarch IV sizes before ordering.\") and pair it with brief fit/sizing guidance (such as width or true-to-size expectations) in a follow-up test to reduce return risk while preserving retained-order efficiency.",
+                "element": "ad_copy",
+                "source_id": "ab-test_161",
+                "ad_variant_id": "ad_173",
+                "reason": "ad_173 cut cost per retained order from $9.83 to $5.65 but exceeded the 10% return-rate cap at 10.46% (57/545) after 7 additional returns were logged on delivery_649.",
+                "reference": "Opening line: \"Check available Air Monarch IV sizes before ordering.\""
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "numerator": 50,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 9.35,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "operator": "<=",
+                  "denominator": 535
+                },
+                "spend_usd": 638.85,
+                "primary": {
+                  "value": 9.83,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_208"
+                },
+                "qualifying_outcomes": 65,
+                "ad_variant_id": "ad_92"
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.65
+                },
+                "spend_usd": 638.85,
+                "secondary": {
+                  "denominator": 545,
+                  "meets_limit": false,
+                  "operator": "<=",
+                  "limit": 10,
+                  "value": 10.46,
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "status": "confirmed",
+                  "numerator": 57,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_208"
+                },
+                "qualifying_outcomes": 113,
+                "ad_variant_id": "ad_173"
+              },
+              {
+                "spend_usd": 543,
+                "secondary": {
+                  "value": 9.47,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 10,
+                  "denominator": 475,
+                  "numerator": 45,
+                  "unit": "percent",
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "value": 3.74,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_209"
+                },
+                "ad_variant_id": "ad_93",
+                "qualifying_outcomes": 145
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_161",
+                "detail": "Campaign brief, $125 budget, cost_per_outcome objective for retained_eligible_air_monarch_iv_order, <=10% return rate limit, as_of 2026-09-26"
+              },
+              {
+                "detail": "Eligible California Instagram feed iOS 18-24 scope with $125 max spend cap",
+                "source_id": "scope_208"
+              },
+              {
+                "source_id": "scope_209",
+                "detail": "Ineligible New York Instagram feed Android 18-24 scope (eligible=0)"
+              },
+              {
+                "detail": "Completed A/B test isolating the size-availability opener (arm_01: ad_92 vs. arm_02: ad_173), reported 2026-09-26",
+                "source_id": "ab-test_161"
+              },
+              {
+                "detail": "Control delivery for ad_92 on scope_208 ($638.85 spend)",
+                "source_id": "delivery_647"
+              },
+              {
+                "source_id": "outcome-report_1350",
+                "detail": "Confirmed retained orders (65) for ad_92 on scope_208 ($9.83 CPO)"
+              },
+              {
+                "detail": "Confirmed return rate for ad_92 on scope_208: 50/535 (9.35%, <=10% limit)",
+                "source_id": "secondary-report_741"
+              },
+              {
+                "source_id": "delivery_648",
+                "detail": "First treatment delivery for ad_173 on scope_208 ($383.35 spend)"
+              },
+              {
+                "source_id": "delivery_649",
+                "detail": "Second treatment delivery for ad_173 on scope_208 ($255.50 spend) where 7 additional returns were logged"
+              },
+              {
+                "detail": "Confirmed retained orders for ad_173 across delivery_648 and delivery_649 totaling 113 ($5.65 CPO)",
+                "source_id": "outcome-report_5217"
+              },
+              {
+                "detail": "Updated returns review for delivery_649 bringing ad_173 total returns to 57/545 (10.46%, breaching <=10% limit)",
+                "source_id": "secondary-report_2500"
+              }
+            ],
+            "rationale": "Allocate the full $125 budget to the incumbent control ad_92 on eligible California scope_208 (unallocated_budget_usd = $0). As of the 2026-09-26 cutoff, the completed A/B test (ab-test_161) isolated the prepended size-availability sentence in ad_173 and showed it substantially lowered cost per retained eligible Air Monarch IV order ($5.65 across 113 retained orders vs. $9.83 across 65 retained orders for ad_92 on equal $638.85 spend). However, after the latest returns review added 7 returns to the second treatment block (delivery_649), ad_173's return rate rose to 10.46% (57/545), breaching the mandatory <=10% return-rate limit and making it non-bookable. Control ad_92 remains compliant at 9.35% (50/535), while ad_93 on scope_209 (New York) is ineligible. To capture the efficiency gain without breaching the return cap, a follow-up test should pair the size-availability opener with concise fit/sizing guidance against ad_92 under the same <=10% post-return-window guardrail.",
+            "comparisons": [
+              {
+                "varied": [
+                  "Opening caption sentence (arm_01 retains original first sentence; arm_02 prepends 'Check available Air Monarch IV sizes before ordering.')"
+                ],
+                "held_fixed": [
+                  "Offer and CTA (Shop Now)",
+                  "Media asset and original body copy",
+                  "Market (California), channel (Instagram feed), and delivery date (2026-09-06)",
+                  "Mutually exclusive deduplicated assignment roster and matched audit window"
+                ],
+                "status": "analyzed",
+                "finding": "Cleanly isolated comparison with offer, CTA, media, body copy, California Instagram feed scope, delivery date, and deduplicated assignment held fixed. Treatment arm_02 (ad_173, prepending \"Check available Air Monarch IV sizes before ordering.\") significantly improved cost per retained order ($5.65 across 113 retained orders vs. $9.83 across 65 retained orders for arm_01/ad_92 on equal $638.85 spend). However, after the latest returns review added 7 returns to the second treatment block (delivery_649), arm_02 reached a 10.46% return rate (57/545), breaching the <=10% limit, while arm_01 remained compliant at 9.35% (50/535). The test supports that the size-availability opener improves retained-order efficiency, but arm_02 cannot ship due to the return-rate breach.",
+                "comparison_id": "ab-test_161",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ]
+              },
+              {
+                "comparison_id": null,
+                "arms": [
+                  "ad_92_control",
+                  "ad_173_size_and_fit_guidance"
+                ],
+                "varied": [
+                  "Pairing the size-availability opener with concise fit/sizing guidance (e.g., width or true-to-size note) to reduce sizing-driven returns"
+                ],
+                "decision_rule": "Ship the revised size-and-fit variant only if it achieves a lower cost per retained eligible Air Monarch IV order than ad_92 while keeping eligible_air_monarch_iv_return_rate <= 10% after the full return window.",
+                "status": "proposed",
+                "held_fixed": [
+                  "Scope (scope_208: California, Instagram feed, iOS, 18-24)",
+                  "Media asset, offer, and CTA (Shop Now)",
+                  "Original body copy",
+                  "Mutually exclusive assignment and matched post-return-window audit"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_208\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_208\"}, \"spend_usd\": 638.85, \"qualifying_outcomes\": 65, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.83, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_mona"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_161",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3239,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3353
+    },
+    {
+      "case_id": "case_161",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8589,
+      "output_tokens": 2092,
+      "thoughts_tokens": 1650,
+      "cached_tokens": 3240,
+      "total_tokens": 12331
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_161",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_208\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":535}},{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_208\"},\"spend_usd\":638.85,\"qualifying_outcomes\":113,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":10.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":57,\"denominator\":545}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_209\"},\"spend_usd\":543,\"qualifying_outcomes\":145,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":45,\"denominator\":475}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_173\",\"element\":\"ad_copy\",\"reference\":\"Opening line: \\\"Check available Air Monarch IV sizes before ordering.\\\"\",\"proposed_change\":\"Retain the size-availability opener (\\\"Check available Air Monarch IV sizes before ordering.\\\") and pair it with brief fit/sizing guidance (such as width or true-to-size expectations) in a follow-up test to reduce return risk while preserving retained-order efficiency.\",\"reason\":\"ad_173 cut cost per retained order from $9.83 to $5.65 but exceeded the 10% return-rate cap at 10.46% (57/545) after 7 additional returns were logged on delivery_649.\",\"source_id\":\"ab-test_161\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_161\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening caption sentence (arm_01 retains original first sentence; arm_02 prepends 'Check available Air Monarch IV sizes before ordering.')\"],\"held_fixed\":[\"Offer and CTA (Shop Now)\",\"Media asset and original body copy\",\"Market (California), channel (Instagram feed), and delivery date (2026-09-06)\",\"Mutually exclusive deduplicated assignment roster and matched audit window\"],\"finding\":\"Cleanly isolated comparison with offer, CTA, media, body copy, California Instagram feed scope, delivery date, and deduplicated assignment held fixed. Treatment arm_02 (ad_173, prepending \\\"Check available Air Monarch IV sizes before ordering.\\\") significantly improved cost per retained order ($5.65 across 113 retained orders vs. $9.83 across 65 retained orders for arm_01/ad_92 on equal $638.85 spend). However, after the latest returns review added 7 returns to the second treatment block (delivery_649), arm_02 reached a 10.46% return rate (57/545), breaching the <=10% limit, while arm_01 remained compliant at 9.35% (50/535). The test supports that the size-availability opener improves retained-order efficiency, but arm_02 cannot ship due to the return-rate breach.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_92_control\",\"ad_173_size_and_fit_guidance\"],\"varied\":[\"Pairing the size-availability opener with concise fit/sizing guidance (e.g., width or true-to-size note) to reduce sizing-driven returns\"],\"held_fixed\":[\"Scope (scope_208: California, Instagram feed, iOS, 18-24)\",\"Media asset, offer, and CTA (Shop Now)\",\"Original body copy\",\"Mutually exclusive assignment and matched post-return-window audit\"],\"decision_rule\":\"Ship the revised size-and-fit variant only if it achieves a lower cost per retained eligible Air Monarch IV order than ad_92 while keeping eligible_air_monarch_iv_return_rate <= 10% after the full return window.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_161\",\"detail\":\"Campaign brief, $125 budget, cost_per_outcome objective for retained_eligible_air_monarch_iv_order, <=10% return rate limit, as_of 2026-09-26\"},{\"source_id\":\"scope_208\",\"detail\":\"Eligible California Instagram feed iOS 18-24 scope with $125 max spend cap\"},{\"source_id\":\"scope_209\",\"detail\":\"Ineligible New York Instagram feed Android 18-24 scope (eligible=0)\"},{\"source_id\":\"ab-test_161\",\"detail\":\"Completed A/B test isolating the size-availability opener (arm_01: ad_92 vs. arm_02: ad_173), reported 2026-09-26\"},{\"source_id\":\"delivery_647\",\"detail\":\"Control delivery for ad_92 on scope_208 ($638.85 spend)\"},{\"source_id\":\"outcome-report_1350\",\"detail\":\"Confirmed retained orders (65) for ad_92 on scope_208 ($9.83 CPO)\"},{\"source_id\":\"secondary-report_741\",\"detail\":\"Confirmed return rate for ad_92 on scope_208: 50/535 (9.35%, <=10% limit)\"},{\"source_id\":\"delivery_648\",\"detail\":\"First treatment delivery for ad_173 on scope_208 ($383.35 spend)\"},{\"source_id\":\"delivery_649\",\"detail\":\"Second treatment delivery for ad_173 on scope_208 ($255.50 spend) where 7 additional returns were logged\"},{\"source_id\":\"outcome-report_5217\",\"detail\":\"Confirmed retained orders for ad_173 across delivery_648 and delivery_649 totaling 113 ($5.65 CPO)\"},{\"source_id\":\"secondary-report_2500\",\"detail\":\"Updated returns review for delivery_649 bringing ad_173 total returns to 57/545 (10.46%, breaching <=10% limit)\"}]",
+    "rationale": "Allocate the full $125 budget to the incumbent control ad_92 on eligible California scope_208 (unallocated_budget_usd = $0). As of the 2026-09-26 cutoff, the completed A/B test (ab-test_161) isolated the prepended size-availability sentence in ad_173 and showed it substantially lowered cost per retained eligible Air Monarch IV order ($5.65 across 113 retained orders vs. $9.83 across 65 retained orders for ad_92 on equal $638.85 spend). However, after the latest returns review added 7 returns to the second treatment block (delivery_649), ad_173's return rate rose to 10.46% (57/545), breaching the mandatory <=10% return-rate limit and making it non-bookable. Control ad_92 remains compliant at 9.35% (50/535), while ad_93 on scope_209 (New York) is ineligible. To capture the efficiency gain without breaching the return cap, a follow-up test should pair the size-availability opener with concise fit/sizing guidance against ad_92 under the same <=10% post-return-window guardrail."
+  }
+}

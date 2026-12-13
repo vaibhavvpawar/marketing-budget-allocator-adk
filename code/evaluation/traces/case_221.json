@@ -1,0 +1,584 @@
+{
+  "case_id": "case_221",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "elapsed_sec": 51.98,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=115.0 < bookable optimal total=130.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_139', 'scope_id': 'scope_1396', 'allocation_usd': 75}, {'ad_variant_id': 'ad_140', 'scope_id': 'scope_1397', 'allocation_usd': 55}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_221"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_221"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_139",
+                "secondary": {
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "workflow_verification_failure_rate",
+                  "limit": 12,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 9.15,
+                  "numerator": 70,
+                  "denominator": 765
+                },
+                "qualifying_outcomes": 120,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 5.97
+                },
+                "spend_usd": 717,
+                "scope": {
+                  "scope_id": "scope_1396"
+                }
+              },
+              {
+                "secondary": {
+                  "denominator": 280,
+                  "unit": "percent",
+                  "name": "workflow_verification_failure_rate",
+                  "status": "confirmed",
+                  "value": 8.93,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 25,
+                  "limit": 12
+                },
+                "qualifying_outcomes": 90,
+                "spend_usd": 717,
+                "scope": {
+                  "scope_id": "scope_1397"
+                },
+                "primary": {
+                  "value": 7.97,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_140"
+              }
+            ],
+            "comparisons": [
+              {
+                "available_for_test_usd": null,
+                "status": "proposed",
+                "comparison_id": null,
+                "fits_deadline": null,
+                "fits_budget": null,
+                "arms": [
+                  "ad_139 (control)",
+                  "ad_187 (result verification cue)"
+                ],
+                "varied": [
+                  "opening ad copy line adding explicit result verification cue ('Verify the assigned workflow result before finishing the exercise.')"
+                ],
+                "estimated_cost_usd": null,
+                "finding": null,
+                "held_fixed": [
+                  "video asset (automate-release-notes-1123269653856922.mp4)",
+                  "CTA (Download)",
+                  "base ad copy body",
+                  "scope_1396 targeting (YouTube youtube_in_feed, US Northeast, mobile iOS, 18+ New Copilot app users who viewed the sample workflow)",
+                  "attribution and workflow verification definitions"
+                ],
+                "decision_rule": "Once approved, run a randomized head-to-head split in scope_1396 with equal budgets; adopt ad_187 if it delivers a lower cost per first verified assigned workflow after install than ad_139 while keeping workflow_verification_failure_rate <= 12%, otherwise retain ad_139."
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_221",
+                "detail": "Campaign budget $130, as_of 2026-11-11, decision deadline 2026-11-14, secondary limit workflow_verification_failure_rate <= 12%, and shared cap of $115 effective 2026-11-10 covering ad_139 and ad_140 together (superseding $138 from 2026-11-04)."
+              },
+              {
+                "source_id": "delivery_2395",
+                "detail": "Confirmed $717 spend, 120 first verified assigned workflows ($5.97 CPO), and 70/765 (9.15%) workflow verification failure rate (<= 12%)."
+              },
+              {
+                "source_id": "outcome-report_5026",
+                "detail": "120 confirmed first_verified_assigned_workflow_after_install outcomes for ad_139 in scope_1396."
+              },
+              {
+                "source_id": "secondary-report_2406",
+                "detail": "70 verification failures out of 765 attributed new installs (9.15%) for ad_139 in scope_1396."
+              },
+              {
+                "detail": "Current signed spend clearance of $75 effective 2026-11-10 for ad_139 in scope_1396 (superseding $87 in ad-limit_517; ad-limit_520 for $130 is not effective until 2026-11-15, after the 2026-11-14 deadline).",
+                "source_id": "ad-limit_518"
+              },
+              {
+                "detail": "Confirmed $717 spend, 90 first verified assigned workflows ($7.97 CPO), and 25/280 (8.93%) workflow verification failure rate (<= 12%).",
+                "source_id": "delivery_2396"
+              },
+              {
+                "detail": "90 confirmed first_verified_assigned_workflow_after_install outcomes for ad_140 in scope_1397.",
+                "source_id": "outcome-report_5028"
+              },
+              {
+                "source_id": "secondary-report_2407",
+                "detail": "25 verification failures out of 280 attributed new installs (8.93%) for ad_140 in scope_1397."
+              },
+              {
+                "detail": "Current signed spend clearance of $55 effective 2026-11-10 for ad_140 in scope_1397.",
+                "source_id": "ad-limit_519"
+              },
+              {
+                "detail": "Draft variant pairing the same video (automate-release-notes-1123269653856922.mp4) and CTA (Download) as ad_139 with an added opening result verification cue in copy.",
+                "source_id": "ad_187"
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1396"
+                },
+                "ad_variant_id": "ad_139",
+                "allocation_usd": 75
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1397"
+                },
+                "ad_variant_id": "ad_140",
+                "allocation_usd": 40
+              }
+            ],
+            "unallocated_budget_usd": 15,
+            "rationale": "As of 2026-11-11 (ahead of the 2026-11-14 decision deadline), both eligible campaign placements have confirmed metrics meeting the secondary limit (workflow_verification_failure_rate <= 12%): ad_139 in scope_1396 achieved $5.97 cost per first verified assigned workflow after install (120 outcomes on $717 spend; 9.15% failure rate), and ad_140 in scope_1397 achieved $7.97 CPO (90 outcomes on $717 spend; 8.93% failure rate). Although $130 is available, the active shared cap effective 2026-11-10 limits combined spend across ad_139 and ad_140 to $115 (superseding the $138 cap from 2026-11-04). We prioritize the lower-CPO placement, allocating $75 to ad_139 (its active clearance under ad-limit_518; ad-limit_520's $130 cap does not take effect until 2026-11-15) and the remaining $40 of the shared cap to ad_140 (within its $55 clearance under ad-limit_519), leaving $15 unallocated. To test whether a result verification cue improves completed practice runs once approved, we recommend a controlled A/B comparison of ad_139 vs. ad_187 in scope_1396, holding the video asset, CTA, base copy, and targeting fixed while varying only the opening verification cue."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1396\"}, \"allocation_usd\": 75}, {\"ad_variant_id\": \"ad_140\", \"scope\": {\"scope_id\": \"scope_1397\"}, \"allocation_usd\": 40}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1396\"}, \"spend_usd\": 717, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "spend_usd": 717,
+                "scope": {
+                  "scope_id": "scope_1396"
+                },
+                "qualifying_outcomes": 120,
+                "ad_variant_id": "ad_139",
+                "primary": {
+                  "unit": "USD",
+                  "value": 5.97,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "numerator": 70,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "workflow_verification_failure_rate",
+                  "denominator": 765,
+                  "value": 9.15,
+                  "limit": 12,
+                  "meets_limit": true
+                }
+              },
+              {
+                "spend_usd": 717,
+                "scope": {
+                  "scope_id": "scope_1397"
+                },
+                "qualifying_outcomes": 90,
+                "ad_variant_id": "ad_140",
+                "secondary": {
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "denominator": 280,
+                  "value": 8.93,
+                  "numerator": 25,
+                  "limit": 12,
+                  "unit": "percent",
+                  "name": "workflow_verification_failure_rate"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 7.97,
+                  "unit": "USD"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign budget $130, as_of 2026-11-11, decision deadline 2026-11-14, secondary limit workflow_verification_failure_rate <= 12%, and shared cap of $115 effective 2026-11-10 covering ad_139 and ad_140 together (superseding $138 from 2026-11-04).",
+                "source_id": "case_221"
+              },
+              {
+                "source_id": "delivery_2395",
+                "detail": "Confirmed $717 spend, 120 first verified assigned workflows ($5.97 CPO), and 70/765 (9.15%) workflow verification failure rate (<= 12%)."
+              },
+              {
+                "source_id": "outcome-report_5026",
+                "detail": "120 confirmed first_verified_assigned_workflow_after_install outcomes for ad_139 in scope_1396."
+              },
+              {
+                "detail": "70 verification failures out of 765 attributed new installs (9.15%) for ad_139 in scope_1396.",
+                "source_id": "secondary-report_2406"
+              },
+              {
+                "source_id": "ad-limit_518",
+                "detail": "Current signed spend clearance of $75 effective 2026-11-10 for ad_139 in scope_1396 (superseding $87 in ad-limit_517; ad-limit_520 for $130 is not effective until 2026-11-15, after the 2026-11-14 deadline)."
+              },
+              {
+                "source_id": "delivery_2396",
+                "detail": "Confirmed $717 spend, 90 first verified assigned workflows ($7.97 CPO), and 25/280 (8.93%) workflow verification failure rate (<= 12%)."
+              },
+              {
+                "detail": "90 confirmed first_verified_assigned_workflow_after_install outcomes for ad_140 in scope_1397.",
+                "source_id": "outcome-report_5028"
+              },
+              {
+                "detail": "25 verification failures out of 280 attributed new installs (8.93%) for ad_140 in scope_1397.",
+                "source_id": "secondary-report_2407"
+              },
+              {
+                "detail": "Current signed spend clearance of $55 effective 2026-11-10 for ad_140 in scope_1397.",
+                "source_id": "ad-limit_519"
+              },
+              {
+                "source_id": "ad_187",
+                "detail": "Draft variant pairing the same video (automate-release-notes-1123269653856922.mp4) and CTA (Download) as ad_139 with an added opening result verification cue in copy."
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1396"
+                },
+                "allocation_usd": 75,
+                "ad_variant_id": "ad_139"
+              },
+              {
+                "ad_variant_id": "ad_140",
+                "allocation_usd": 40,
+                "scope": {
+                  "scope_id": "scope_1397"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arms": [
+                  "ad_139 (control)",
+                  "ad_187 (result verification cue)"
+                ],
+                "varied": [
+                  "opening ad copy line adding explicit result verification cue ('Verify the assigned workflow result before finishing the exercise.')"
+                ],
+                "held_fixed": [
+                  "video asset (automate-release-notes-1123269653856922.mp4)",
+                  "CTA (Download)",
+                  "base ad copy body",
+                  "scope_1396 targeting (YouTube youtube_in_feed, US Northeast, mobile iOS, 18+ New Copilot app users who viewed the sample workflow)",
+                  "attribution and workflow verification definitions"
+                ],
+                "status": "proposed",
+                "decision_rule": "Once approved, run a randomized head-to-head split in scope_1396 with equal budgets; adopt ad_187 if it delivers a lower cost per first verified assigned workflow after install than ad_139 while keeping workflow_verification_failure_rate <= 12%, otherwise retain ad_139."
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "As of 2026-11-11 (ahead of the 2026-11-14 decision deadline), both eligible campaign placements have confirmed metrics meeting the secondary limit (workflow_verification_failure_rate <= 12%): ad_139 in scope_1396 achieved $5.97 cost per first verified assigned workflow after install (120 outcomes on $717 spend; 9.15% failure rate), and ad_140 in scope_1397 achieved $7.97 CPO (90 outcomes on $717 spend; 8.93% failure rate). Although individual clearances sum to $130 ($75 for ad_139 under ad-limit_518 plus $55 for ad_140 under ad-limit_519; ad-limit_520's $130 cap for ad_139 is not effective until 2026-11-15), the active shared cap effective 2026-11-10 strictly limits combined spend across ad_139 and ad_140 to $115 (superseding the $138 shared cap from 2026-11-04). Prioritizing the lower-CPO placement, we allocate $75 to ad_139 (scope_1396) and the remaining $40 of the $115 shared cap to ad_140 (scope_1397), leaving $15 unallocated. To test whether a result verification cue improves completed practice runs once approved, we recommend a controlled A/B comparison of ad_139 vs. ad_187 in scope_1396, holding the video asset, CTA, base copy, and targeting fixed while varying only the opening verification cue.",
+            "unallocated_budget_usd": 15
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1396\"}, \"allocation_usd\": 75}, {\"ad_variant_id\": \"ad_140\", \"scope\": {\"scope_id\": \"scope_1397\"}, \"allocation_usd\": 40}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1396\"}, \"spend_usd\": 717, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-11-11 (ahead of the 2026-11-14 decision deadline), both eligible campaign placements have confirmed metrics meeting the secondary limit (workflow_verification_failure_rate <= 12%): ad_139 in scope_1396 achieved $5.97 cost per first verified assigned workflow after install (120 outcomes on $717 spend; 9.15% failure rate), and ad_140 in scope_1397 achieved $7.97 CPO (90 outcomes on $717 spend; 8.93% failure rate). Although individual clearances sum to $130 ($75 for ad_139 under ad-limit_518 plus $55 for ad_140 under ad-limit_519; ad-limit_520's $130 cap for ad_139 is not effective until 2026-11-15), the active shared cap effective 2026-11-10 strictly limits combined spend across ad_139 and ad_140 to $115 (superseding the $138 shared cap from 2026-11-04). Prioritizing the lower-CPO placement, we allocate $75 to ad_139 (scope_1396) and the remaining $40 of the $115 shared cap to ad_140 (scope_1397), leaving $15 unallocated. To test whether a result verification cue improves completed practice runs once approved, we recommend a controlled A/B comparison of ad_139 vs. ad_187 in scope_1396, holding the video asset, CTA, base copy, and targeting fixed while varying only the opening verification cue.",
+            "evidence_refs": [
+              {
+                "detail": "Campaign budget $130, as_of 2026-11-11, decision deadline 2026-11-14, secondary limit workflow_verification_failure_rate <= 12%, and shared cap of $115 effective 2026-11-10 covering ad_139 and ad_140 together (superseding $138 from 2026-11-04).",
+                "source_id": "case_221"
+              },
+              {
+                "detail": "Confirmed $717 spend, 120 first verified assigned workflows ($5.97 CPO), and 70/765 (9.15%) workflow verification failure rate (<= 12%).",
+                "source_id": "delivery_2395"
+              },
+              {
+                "detail": "120 confirmed first_verified_assigned_workflow_after_install outcomes for ad_139 in scope_1396.",
+                "source_id": "outcome-report_5026"
+              },
+              {
+                "source_id": "secondary-report_2406",
+                "detail": "70 verification failures out of 765 attributed new installs (9.15%) for ad_139 in scope_1396."
+              },
+              {
+                "detail": "Current signed spend clearance of $75 effective 2026-11-10 for ad_139 in scope_1396 (superseding $87 in ad-limit_517; ad-limit_520 for $130 is not effective until 2026-11-15, after the 2026-11-14 deadline).",
+                "source_id": "ad-limit_518"
+              },
+              {
+                "detail": "Confirmed $717 spend, 90 first verified assigned workflows ($7.97 CPO), and 25/280 (8.93%) workflow verification failure rate (<= 12%).",
+                "source_id": "delivery_2396"
+              },
+              {
+                "detail": "90 confirmed first_verified_assigned_workflow_after_install outcomes for ad_140 in scope_1397.",
+                "source_id": "outcome-report_5028"
+              },
+              {
+                "source_id": "secondary-report_2407",
+                "detail": "25 verification failures out of 280 attributed new installs (8.93%) for ad_140 in scope_1397."
+              },
+              {
+                "source_id": "ad-limit_519",
+                "detail": "Current signed spend clearance of $55 effective 2026-11-10 for ad_140 in scope_1397."
+              },
+              {
+                "source_id": "ad_187",
+                "detail": "Draft variant pairing the same video (automate-release-notes-1123269653856922.mp4) and CTA (Download) as ad_139 with an added opening result verification cue in copy."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 75,
+                "ad_variant_id": "ad_139",
+                "scope": {
+                  "scope_id": "scope_1396"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1397"
+                },
+                "ad_variant_id": "ad_140",
+                "allocation_usd": 40
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_139",
+                "qualifying_outcomes": 120,
+                "primary": {
+                  "unit": "USD",
+                  "value": 5.97,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "spend_usd": 717,
+                "scope": {
+                  "scope_id": "scope_1396"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "limit": 12,
+                  "operator": "<=",
+                  "value": 9.15,
+                  "status": "confirmed",
+                  "denominator": 765,
+                  "name": "workflow_verification_failure_rate",
+                  "numerator": 70
+                }
+              },
+              {
+                "ad_variant_id": "ad_140",
+                "qualifying_outcomes": 90,
+                "scope": {
+                  "scope_id": "scope_1397"
+                },
+                "spend_usd": 717,
+                "primary": {
+                  "unit": "USD",
+                  "value": 7.97,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "workflow_verification_failure_rate",
+                  "denominator": 280,
+                  "numerator": 25,
+                  "operator": "<=",
+                  "limit": 12,
+                  "unit": "percent",
+                  "value": 8.93
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "video asset (automate-release-notes-1123269653856922.mp4)",
+                  "CTA (Download)",
+                  "base ad copy body",
+                  "scope_1396 targeting (YouTube youtube_in_feed, US Northeast, mobile iOS, 18+ New Copilot app users who viewed the sample workflow)",
+                  "attribution and workflow verification definitions"
+                ],
+                "decision_rule": "Once approved, run a randomized head-to-head split in scope_1396 with equal budgets; adopt ad_187 if it delivers a lower cost per first verified assigned workflow after install than ad_139 while keeping workflow_verification_failure_rate <= 12%, otherwise retain ad_139.",
+                "arms": [
+                  "ad_139 (control)",
+                  "ad_187 (result verification cue)"
+                ],
+                "status": "proposed",
+                "varied": [
+                  "opening ad copy line adding explicit result verification cue ('Verify the assigned workflow result before finishing the exercise.')"
+                ]
+              }
+            ],
+            "unallocated_budget_usd": 15,
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1396\"}, \"allocation_usd\": 75}, {\"ad_variant_id\": \"ad_140\", \"scope\": {\"scope_id\": \"scope_1397\"}, \"allocation_usd\": 40}], \"unallocated_budget_usd\": 15, \"decision_metrics\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_1396\"}, \"spend_usd\": 717, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_221",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3321,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3416
+    },
+    {
+      "case_id": "case_268",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1520,
+      "output_tokens": 1997,
+      "thoughts_tokens": 3090,
+      "cached_tokens": 0,
+      "total_tokens": 6607
+    },
+    {
+      "case_id": "case_579",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1313,
+      "output_tokens": 960,
+      "thoughts_tokens": 1121,
+      "cached_tokens": 0,
+      "total_tokens": 3394
+    },
+    {
+      "case_id": "case_221",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8670,
+      "output_tokens": 1738,
+      "thoughts_tokens": 1652,
+      "cached_tokens": 3322,
+      "total_tokens": 12060
+    },
+    {
+      "case_id": "case_221",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 15573,
+      "output_tokens": 1734,
+      "thoughts_tokens": 735,
+      "cached_tokens": 8668,
+      "total_tokens": 18042
+    },
+    {
+      "case_id": "case_221",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 21667,
+      "output_tokens": 1734,
+      "thoughts_tokens": 92,
+      "cached_tokens": 15427,
+      "total_tokens": 23493
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_221",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1396\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1397\"},\"allocation_usd\":40}]",
+    "unallocated_budget_usd": "15",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_1396\"},\"spend_usd\":717,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.15,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":70,\"denominator\":765}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_1397\"},\"spend_usd\":717,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":25,\"denominator\":280}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_139 (control)\",\"ad_187 (result verification cue)\"],\"varied\":[\"opening ad copy line adding explicit result verification cue ('Verify the assigned workflow result before finishing the exercise.')\"],\"held_fixed\":[\"video asset (automate-release-notes-1123269653856922.mp4)\",\"CTA (Download)\",\"base ad copy body\",\"scope_1396 targeting (YouTube youtube_in_feed, US Northeast, mobile iOS, 18+ New Copilot app users who viewed the sample workflow)\",\"attribution and workflow verification definitions\"],\"decision_rule\":\"Once approved, run a randomized head-to-head split in scope_1396 with equal budgets; adopt ad_187 if it delivers a lower cost per first verified assigned workflow after install than ad_139 while keeping workflow_verification_failure_rate <= 12%, otherwise retain ad_139.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_221\",\"detail\":\"Campaign budget $130, as_of 2026-11-11, decision deadline 2026-11-14, secondary limit workflow_verification_failure_rate <= 12%, and shared cap of $115 effective 2026-11-10 covering ad_139 and ad_140 together (superseding $138 from 2026-11-04).\"},{\"source_id\":\"delivery_2395\",\"detail\":\"Confirmed $717 spend, 120 first verified assigned workflows ($5.97 CPO), and 70/765 (9.15%) workflow verification failure rate (<= 12%).\"},{\"source_id\":\"outcome-report_5026\",\"detail\":\"120 confirmed first_verified_assigned_workflow_after_install outcomes for ad_139 in scope_1396.\"},{\"source_id\":\"secondary-report_2406\",\"detail\":\"70 verification failures out of 765 attributed new installs (9.15%) for ad_139 in scope_1396.\"},{\"source_id\":\"ad-limit_518\",\"detail\":\"Current signed spend clearance of $75 effective 2026-11-10 for ad_139 in scope_1396 (superseding $87 in ad-limit_517; ad-limit_520 for $130 is not effective until 2026-11-15, after the 2026-11-14 deadline).\"},{\"source_id\":\"delivery_2396\",\"detail\":\"Confirmed $717 spend, 90 first verified assigned workflows ($7.97 CPO), and 25/280 (8.93%) workflow verification failure rate (<= 12%).\"},{\"source_id\":\"outcome-report_5028\",\"detail\":\"90 confirmed first_verified_assigned_workflow_after_install outcomes for ad_140 in scope_1397.\"},{\"source_id\":\"secondary-report_2407\",\"detail\":\"25 verification failures out of 280 attributed new installs (8.93%) for ad_140 in scope_1397.\"},{\"source_id\":\"ad-limit_519\",\"detail\":\"Current signed spend clearance of $55 effective 2026-11-10 for ad_140 in scope_1397.\"},{\"source_id\":\"ad_187\",\"detail\":\"Draft variant pairing the same video (automate-release-notes-1123269653856922.mp4) and CTA (Download) as ad_139 with an added opening result verification cue in copy.\"}]",
+    "rationale": "As of 2026-11-11 (ahead of the 2026-11-14 decision deadline), both eligible campaign placements have confirmed metrics meeting the secondary limit (workflow_verification_failure_rate <= 12%): ad_139 in scope_1396 achieved $5.97 cost per first verified assigned workflow after install (120 outcomes on $717 spend; 9.15% failure rate), and ad_140 in scope_1397 achieved $7.97 CPO (90 outcomes on $717 spend; 8.93% failure rate). Although individual clearances sum to $130 ($75 for ad_139 under ad-limit_518 plus $55 for ad_140 under ad-limit_519; ad-limit_520's $130 cap for ad_139 is not effective until 2026-11-15), the active shared cap effective 2026-11-10 strictly limits combined spend across ad_139 and ad_140 to $115 (superseding the $138 shared cap from 2026-11-04). Prioritizing the lower-CPO placement, we allocate $75 to ad_139 (scope_1396) and the remaining $40 of the $115 shared cap to ad_140 (scope_1397), leaving $15 unallocated. To test whether a result verification cue improves completed practice runs once approved, we recommend a controlled A/B comparison of ad_139 vs. ad_187 in scope_1396, holding the video asset, CTA, base copy, and targeting fixed while varying only the opening verification cue."
+  }
+}

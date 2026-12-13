@@ -1,0 +1,229 @@
+{
+  "case_id": "case_382",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "elapsed_sec": 14.96,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_382"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_382"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Request for one US Eastern Payment Link booking with $140 budget, cost_per_outcome objective, and first_attempt_assigned_test_link_share >= 95% as of 2026-10-23.",
+                "source_id": "case_382"
+              },
+              {
+                "detail": "Eligible US Eastern desktop Facebook Feed scope with $140 max spend cap.",
+                "source_id": "scope_525"
+              },
+              {
+                "detail": "Ineligible São Paulo, BR scope excluded from US Eastern booking.",
+                "source_id": "scope_526"
+              },
+              {
+                "source_id": "delivery_1113",
+                "detail": "Delivery for ad_107 in scope_525 ($632.03 spend)."
+              },
+              {
+                "detail": "Confirmed 91 qualifying outcomes for ad_107 in scope_525 ($6.95 cost per outcome).",
+                "source_id": "outcome-report_2320"
+              },
+              {
+                "detail": "Confirmed 95/100 (95%) first_attempt_assigned_test_link_share for ad_107 in scope_525, meeting the >= 95% floor.",
+                "source_id": "secondary-report_2522"
+              },
+              {
+                "detail": "Delivery for ad_108 in scope_525 ($632.03 spend).",
+                "source_id": "delivery_1114"
+              },
+              {
+                "detail": "Confirmed 119 qualifying outcomes for ad_108 in scope_525 ($5.31 cost per outcome).",
+                "source_id": "outcome-report_2319"
+              },
+              {
+                "detail": "Confirmed 91/100 (91%) first_attempt_assigned_test_link_share for ad_108 in scope_525, failing the >= 95% floor.",
+                "source_id": "secondary-report_2523"
+              },
+              {
+                "detail": "Delivery for ad_107 in ineligible scope_526 ($632.03 spend).",
+                "source_id": "delivery_1115"
+              },
+              {
+                "detail": "Confirmed 196 qualifying outcomes for ad_107 in ineligible scope_526 ($3.22 cost per outcome); secondary audit unavailable.",
+                "source_id": "outcome-report_2322"
+              }
+            ],
+            "rationale": "As of the 2026-10-23 evidence cutoff, Stripe's $140 US Eastern Payment Link booking is allocated in full ($140) to ad_107 in eligible scope_525, leaving $0 unallocated. ad_107 in scope_525 is the only bookable candidate that meets the required first_attempt_assigned_test_link_share >= 95% floor (95%, 95/100) with a confirmed cost per outcome of $6.95 across 91 qualifying checkouts, fitting within the $140 scope cap. ad_108 in scope_525 has a lower cost per outcome ($5.31) but is disqualified because its first-attempt routing audit is 91% (91/100), below the 95% floor. ad_107 in scope_526 (São Paulo, BR) is ineligible for the US Eastern booking and lacks a secondary audit.",
+            "decision_metrics": [
+              {
+                "spend_usd": 632.03,
+                "qualifying_outcomes": 91,
+                "ad_variant_id": "ad_107",
+                "secondary": {
+                  "denominator": 100,
+                  "operator": ">=",
+                  "numerator": 95,
+                  "value": 95,
+                  "limit": 95,
+                  "unit": "percent",
+                  "name": "first_attempt_assigned_test_link_share",
+                  "meets_limit": true,
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "value": 6.95,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_525"
+                }
+              },
+              {
+                "secondary": {
+                  "numerator": 91,
+                  "meets_limit": false,
+                  "name": "first_attempt_assigned_test_link_share",
+                  "operator": ">=",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 91,
+                  "denominator": 100,
+                  "limit": 95
+                },
+                "primary": {
+                  "value": 5.31,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_108",
+                "spend_usd": 632.03,
+                "scope": {
+                  "scope_id": "scope_525"
+                },
+                "qualifying_outcomes": 119
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_526"
+                },
+                "spend_usd": 632.03,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 3.22,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_107",
+                "qualifying_outcomes": 196,
+                "secondary": {
+                  "name": "first_attempt_assigned_test_link_share",
+                  "meets_limit": null,
+                  "unit": "percent",
+                  "denominator": null,
+                  "operator": ">=",
+                  "status": "unavailable",
+                  "value": null,
+                  "limit": 95,
+                  "numerator": null
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_107",
+                "scope": {
+                  "scope_id": "scope_525"
+                },
+                "allocation_usd": 140
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_525\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_525\"}, \"spend_usd\": 632.03, \"qualifying_outcomes\": 91, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_attempt_a"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_382",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3296,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3378
+    },
+    {
+      "case_id": "case_382",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8399,
+      "output_tokens": 1262,
+      "thoughts_tokens": 610,
+      "cached_tokens": 3297,
+      "total_tokens": 10271
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_382",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_525\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_525\"},\"spend_usd\":632.03,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_attempt_assigned_test_link_share\",\"value\":95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":95,\"meets_limit\":true,\"numerator\":95,\"denominator\":100}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_525\"},\"spend_usd\":632.03,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_attempt_assigned_test_link_share\",\"value\":91,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":95,\"meets_limit\":false,\"numerator\":91,\"denominator\":100}},{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_526\"},\"spend_usd\":632.03,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_attempt_assigned_test_link_share\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\">=\",\"limit\":95,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_382\",\"detail\":\"Request for one US Eastern Payment Link booking with $140 budget, cost_per_outcome objective, and first_attempt_assigned_test_link_share >= 95% as of 2026-10-23.\"},{\"source_id\":\"scope_525\",\"detail\":\"Eligible US Eastern desktop Facebook Feed scope with $140 max spend cap.\"},{\"source_id\":\"scope_526\",\"detail\":\"Ineligible São Paulo, BR scope excluded from US Eastern booking.\"},{\"source_id\":\"delivery_1113\",\"detail\":\"Delivery for ad_107 in scope_525 ($632.03 spend).\"},{\"source_id\":\"outcome-report_2320\",\"detail\":\"Confirmed 91 qualifying outcomes for ad_107 in scope_525 ($6.95 cost per outcome).\"},{\"source_id\":\"secondary-report_2522\",\"detail\":\"Confirmed 95/100 (95%) first_attempt_assigned_test_link_share for ad_107 in scope_525, meeting the >= 95% floor.\"},{\"source_id\":\"delivery_1114\",\"detail\":\"Delivery for ad_108 in scope_525 ($632.03 spend).\"},{\"source_id\":\"outcome-report_2319\",\"detail\":\"Confirmed 119 qualifying outcomes for ad_108 in scope_525 ($5.31 cost per outcome).\"},{\"source_id\":\"secondary-report_2523\",\"detail\":\"Confirmed 91/100 (91%) first_attempt_assigned_test_link_share for ad_108 in scope_525, failing the >= 95% floor.\"},{\"source_id\":\"delivery_1115\",\"detail\":\"Delivery for ad_107 in ineligible scope_526 ($632.03 spend).\"},{\"source_id\":\"outcome-report_2322\",\"detail\":\"Confirmed 196 qualifying outcomes for ad_107 in ineligible scope_526 ($3.22 cost per outcome); secondary audit unavailable.\"}]",
+    "rationale": "As of the 2026-10-23 evidence cutoff, Stripe's $140 US Eastern Payment Link booking is allocated in full ($140) to ad_107 in eligible scope_525, leaving $0 unallocated. ad_107 in scope_525 is the only bookable candidate that meets the required first_attempt_assigned_test_link_share >= 95% floor (95%, 95/100) with a confirmed cost per outcome of $6.95 across 91 qualifying checkouts, fitting within the $140 scope cap. ad_108 in scope_525 has a lower cost per outcome ($5.31) but is disqualified because its first-attempt routing audit is 91% (91/100), below the 95% floor. ad_107 in scope_526 (São Paulo, BR) is ineligible for the US Eastern booking and lacks a secondary audit."
+  }
+}

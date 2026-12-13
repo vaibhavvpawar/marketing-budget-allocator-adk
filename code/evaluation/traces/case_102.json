@@ -1,0 +1,196 @@
+{
+  "case_id": "case_102",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "elapsed_sec": 33.81,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_102"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_102"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "value": 7.38,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "denominator": 122,
+                  "limit": 10,
+                  "name": "seven_day_uninstall_rate",
+                  "numerator": 9,
+                  "operator": "<="
+                },
+                "scope": {
+                  "scope_id": "scope_361"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 3.36,
+                  "status": "confirmed"
+                },
+                "spend_usd": 73.99,
+                "qualifying_outcomes": 22,
+                "ad_variant_id": "ad_13"
+              },
+              {
+                "primary": {
+                  "value": 5.69,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_12",
+                "scope": {
+                  "scope_id": "scope_361"
+                },
+                "spend_usd": 73.99,
+                "qualifying_outcomes": 13,
+                "secondary": {
+                  "limit": 10,
+                  "numerator": 4,
+                  "denominator": 51,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "seven_day_uninstall_rate",
+                  "operator": "<=",
+                  "value": 7.84,
+                  "unit": "percent"
+                }
+              }
+            ],
+            "comparisons": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_13",
+                "allocation_usd": 130,
+                "scope": {
+                  "scope_id": "scope_361"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and case request: $130 budget, objective cost_per_outcome (first_fulfilled_attributed_app_order), seven_day_uninstall_rate <= 10%, minimum 11 confirmed outcomes, as_of 2026-06-02, decision deadline 2026-06-04.",
+                "source_id": "case_102"
+              },
+              {
+                "source_id": "scope_361",
+                "detail": "Eligible Seattle iOS Facebook Feed scope (35-44, pickup menu viewers) with max_spend_usd = $130."
+              },
+              {
+                "detail": "ad_13 delivery in scope_361: $73.99 spend, 5,241 impressions, 164 clicks.",
+                "source_id": "delivery_863"
+              },
+              {
+                "detail": "ad_13 confirmed outcomes: 22 first_fulfilled_attributed_app_order ($3.36 cost per outcome; >= 11 minimum).",
+                "source_id": "outcome-report_1744"
+              },
+              {
+                "source_id": "secondary-report_932",
+                "detail": "ad_13 confirmed seven_day_uninstall_rate: 9/122 = 7.38% (meets <= 10% limit)."
+              },
+              {
+                "source_id": "delivery_864",
+                "detail": "ad_12 delivery in scope_361: $73.99 spend, 5,766 impressions, 168 clicks."
+              },
+              {
+                "source_id": "outcome-report_1742",
+                "detail": "ad_12 confirmed outcomes: 13 first_fulfilled_attributed_app_order ($5.69 cost per outcome; >= 11 minimum)."
+              },
+              {
+                "source_id": "secondary-report_933",
+                "detail": "ad_12 confirmed seven_day_uninstall_rate: 4/51 = 7.84% (meets <= 10% limit)."
+              },
+              {
+                "detail": "ad_12 spend ceiling in scope_361 capped at $65.",
+                "source_id": "ad-limit_78"
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "Commit the full $130 budget today (as_of 2026-06-02, ahead of the 2026-06-04 decision deadline) to ad_13 in scope_361 (unallocated: $0). Both ad_13 and ad_12 in scope_361 have confirmed primary and secondary metrics, meet the minimum 11 confirmed first_fulfilled_attributed_app_order threshold (22 and 13, respectively), and satisfy the seven_day_uninstall_rate <= 10% guardrail (7.38% and 7.84%). However, ad_13 delivers a substantially lower cost per first fulfilled order ($3.36 vs. $5.69 for ad_12), has a slightly lower uninstall rate, and has an effective spend cap of $130 (whereas ad_12 is capped at $65 by ad-limit_78), making full allocation to ad_13 in scope_361 optimal."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_361\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_361\"}, \"spend_usd\": 73.99, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.36, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstal"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_102",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3223,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3318
+    },
+    {
+      "case_id": "case_102",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9045,
+      "output_tokens": 1077,
+      "thoughts_tokens": 688,
+      "cached_tokens": 3224,
+      "total_tokens": 10810
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_102",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_361\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_361\"},\"spend_usd\":73.99,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":122}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_361\"},\"spend_usd\":73.99,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":51}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_102\",\"detail\":\"Campaign brief and case request: $130 budget, objective cost_per_outcome (first_fulfilled_attributed_app_order), seven_day_uninstall_rate <= 10%, minimum 11 confirmed outcomes, as_of 2026-06-02, decision deadline 2026-06-04.\"},{\"source_id\":\"scope_361\",\"detail\":\"Eligible Seattle iOS Facebook Feed scope (35-44, pickup menu viewers) with max_spend_usd = $130.\"},{\"source_id\":\"delivery_863\",\"detail\":\"ad_13 delivery in scope_361: $73.99 spend, 5,241 impressions, 164 clicks.\"},{\"source_id\":\"outcome-report_1744\",\"detail\":\"ad_13 confirmed outcomes: 22 first_fulfilled_attributed_app_order ($3.36 cost per outcome; >= 11 minimum).\"},{\"source_id\":\"secondary-report_932\",\"detail\":\"ad_13 confirmed seven_day_uninstall_rate: 9/122 = 7.38% (meets <= 10% limit).\"},{\"source_id\":\"delivery_864\",\"detail\":\"ad_12 delivery in scope_361: $73.99 spend, 5,766 impressions, 168 clicks.\"},{\"source_id\":\"outcome-report_1742\",\"detail\":\"ad_12 confirmed outcomes: 13 first_fulfilled_attributed_app_order ($5.69 cost per outcome; >= 11 minimum).\"},{\"source_id\":\"secondary-report_933\",\"detail\":\"ad_12 confirmed seven_day_uninstall_rate: 4/51 = 7.84% (meets <= 10% limit).\"},{\"source_id\":\"ad-limit_78\",\"detail\":\"ad_12 spend ceiling in scope_361 capped at $65.\"}]",
+    "rationale": "Commit the full $130 budget today (as_of 2026-06-02, ahead of the 2026-06-04 decision deadline) to ad_13 in scope_361 (unallocated: $0). Both ad_13 and ad_12 in scope_361 have confirmed primary and secondary metrics, meet the minimum 11 confirmed first_fulfilled_attributed_app_order threshold (22 and 13, respectively), and satisfy the seven_day_uninstall_rate <= 10% guardrail (7.38% and 7.84%). However, ad_13 delivers a substantially lower cost per first fulfilled order ($3.36 vs. $5.69 for ad_12), has a slightly lower uninstall rate, and has an effective spend cap of $130 (whereas ad_12 is capped at $65 by ad-limit_78), making full allocation to ad_13 in scope_361 optimal."
+  }
+}

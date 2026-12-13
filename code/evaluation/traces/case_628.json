@@ -1,0 +1,260 @@
+{
+  "case_id": "case_628",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "elapsed_sec": 32.63,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_628"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_628"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "ad_variant_id": "ad_81",
+                "scope": {
+                  "scope_id": "scope_1449"
+                },
+                "allocation_usd": 60
+              },
+              {
+                "ad_variant_id": "ad_82",
+                "scope": {
+                  "scope_id": "scope_1450"
+                },
+                "allocation_usd": 90
+              }
+            ],
+            "comparisons": [
+              {
+                "varied": [
+                  "ad_copy sequence (ZIP availability check before vs. after the basket example)"
+                ],
+                "status": "proposed",
+                "held_fixed": [
+                  "video creative (grocery-feeding-a-household-1075967455322605.mp4)",
+                  "cta (Shop Now)",
+                  "scope_1449 (Atlanta, Instagram feed, mobile iOS, 35-54)",
+                  "audience",
+                  "equal budget split and flight dates"
+                ],
+                "decision_rule": "Select the variant with lower confirmed cost_per_outcome (cost per fulfilled_eligible_first_grocery_order) provided substitution_rate <= 10%.",
+                "comparison_id": null,
+                "arms": [
+                  "ad_81",
+                  "ad_221"
+                ]
+              }
+            ],
+            "rationale": "As of 2026-07-01, the $160 budget is allocated to the two eligible, bookable placements meeting the substitution_rate <= 10% limit: $60 to ad_81 in scope_1449 (Atlanta; $3.91 cost per fulfilled first grocery order, 6.67% substitution rate, capped by ad-limit_618) and $90 to ad_82 in scope_1450 (Chicago; $5.62 cost per fulfilled first grocery order, 7.89% substitution rate, capped by ad-limit_619). ad_84 in scope_1449 is excluded because its 14.95% substitution rate violates the 10% limit despite a lower $2.90 CPO. Because ad-limit_620 ($160 cap for ad_81) does not take effect until 2026-07-06 (after the 2026-07-05 decision deadline), $10 remains unallocated. The proposed creative comparison is still awaiting approval and has no confirmed data as of 2026-07-01, so it should not affect today's spend. Once approved, run a single-variable test comparing ad_81 (basket example before ZIP check) against ad_221 (ZIP check before basket example) in scope_1449, holding the video creative, CTA, audience, and placement constant.",
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 3.91,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1449"
+                },
+                "ad_variant_id": "ad_81",
+                "qualifying_outcomes": 230,
+                "secondary": {
+                  "value": 6.67,
+                  "denominator": 525,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "numerator": 35,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "substitution_rate"
+                },
+                "spend_usd": 898.9
+              },
+              {
+                "spend_usd": 898.9,
+                "secondary": {
+                  "unit": "percent",
+                  "value": 14.95,
+                  "numerator": 80,
+                  "denominator": 535,
+                  "status": "confirmed",
+                  "meets_limit": false,
+                  "operator": "<=",
+                  "name": "substitution_rate",
+                  "limit": 10
+                },
+                "scope": {
+                  "scope_id": "scope_1449"
+                },
+                "qualifying_outcomes": 310,
+                "ad_variant_id": "ad_84",
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 2.9
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 5.62
+                },
+                "ad_variant_id": "ad_82",
+                "secondary": {
+                  "meets_limit": true,
+                  "limit": 10,
+                  "unit": "percent",
+                  "name": "substitution_rate",
+                  "status": "confirmed",
+                  "value": 7.89,
+                  "denominator": 608,
+                  "operator": "<=",
+                  "numerator": 48
+                },
+                "spend_usd": 898.9,
+                "scope": {
+                  "scope_id": "scope_1450"
+                },
+                "qualifying_outcomes": 160
+              }
+            ],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_628",
+                "detail": "Case brief and request: $160 budget, cost_per_outcome objective for fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, as_of 2026-07-01, decision_deadline 2026-07-05."
+              },
+              {
+                "detail": "ad_81 in scope_1449 (Atlanta): $898.90 spend, 230 fulfilled first grocery orders ($3.91 CPO), 35/525 (6.67%) substitution_rate <= 10%.",
+                "source_id": "delivery_2462"
+              },
+              {
+                "source_id": "outcome-report_5160",
+                "detail": "Confirmed 230 fulfilled_eligible_first_grocery_order outcomes for ad_81 in scope_1449."
+              },
+              {
+                "source_id": "secondary-report_2473",
+                "detail": "Confirmed substitution_rate 6.67% (35/525) for ad_81 in scope_1449."
+              },
+              {
+                "source_id": "ad-limit_618",
+                "detail": "Current signed spend clearance of $60 for ad_81 in scope_1449 effective 2026-06-30 (ad-limit_620 for $160 is not effective until 2026-07-06)."
+              },
+              {
+                "detail": "ad_84 in scope_1449 (Atlanta): $898.90 spend, 310 fulfilled orders ($2.90 CPO), but 80/535 (14.95%) substitution_rate violates <= 10% limit; ineligible for funding.",
+                "source_id": "delivery_2464"
+              },
+              {
+                "source_id": "secondary-report_2475",
+                "detail": "Confirmed substitution_rate 14.95% (80/535) for ad_84 in scope_1449, exceeding 10% limit."
+              },
+              {
+                "detail": "ad_82 in scope_1450 (Chicago): $898.90 spend, 160 fulfilled first grocery orders ($5.62 CPO), 48/608 (7.89%) substitution_rate <= 10%.",
+                "source_id": "delivery_2463"
+              },
+              {
+                "detail": "Confirmed 160 fulfilled_eligible_first_grocery_order outcomes for ad_82 in scope_1450.",
+                "source_id": "outcome-report_5162"
+              },
+              {
+                "detail": "Confirmed substitution_rate 7.89% (48/608) for ad_82 in scope_1450.",
+                "source_id": "secondary-report_2474"
+              },
+              {
+                "detail": "Current signed spend clearance of $90 for ad_82 in scope_1450 effective 2026-06-30.",
+                "source_id": "ad-limit_619"
+              },
+              {
+                "detail": "Proposed test arm ad_221 places the ZIP availability check before the basket example while matching ad_81's video asset and Shop Now CTA.",
+                "source_id": "ad_221"
+              }
+            ],
+            "unallocated_budget_usd": 10
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_1449\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_1450\"}, \"allocation_usd\": 90}], \"unallocated_budget_usd\": 10, \"decision_metrics\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_1449\"}, \"spend_usd\": 898.9, \"qualifying_outcomes\": 230, \"primary\": {\"name\": \"cost_per_outcome\", \"valu"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_628",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3238,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3352
+    },
+    {
+      "case_id": "case_628",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6896,
+      "output_tokens": 1798,
+      "thoughts_tokens": 1860,
+      "cached_tokens": 3239,
+      "total_tokens": 10554
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_628",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1449\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1450\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_1449\"},\"spend_usd\":898.9,\"qualifying_outcomes\":230,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":525}},{\"ad_variant_id\":\"ad_84\",\"scope\":{\"scope_id\":\"scope_1449\"},\"spend_usd\":898.9,\"qualifying_outcomes\":310,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":14.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":80,\"denominator\":535}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_1450\"},\"spend_usd\":898.9,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":608}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_81\",\"ad_221\"],\"varied\":[\"ad_copy sequence (ZIP availability check before vs. after the basket example)\"],\"held_fixed\":[\"video creative (grocery-feeding-a-household-1075967455322605.mp4)\",\"cta (Shop Now)\",\"scope_1449 (Atlanta, Instagram feed, mobile iOS, 35-54)\",\"audience\",\"equal budget split and flight dates\"],\"decision_rule\":\"Select the variant with lower confirmed cost_per_outcome (cost per fulfilled_eligible_first_grocery_order) provided substitution_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_628\",\"detail\":\"Case brief and request: $160 budget, cost_per_outcome objective for fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, as_of 2026-07-01, decision_deadline 2026-07-05.\"},{\"source_id\":\"delivery_2462\",\"detail\":\"ad_81 in scope_1449 (Atlanta): $898.90 spend, 230 fulfilled first grocery orders ($3.91 CPO), 35/525 (6.67%) substitution_rate <= 10%.\"},{\"source_id\":\"outcome-report_5160\",\"detail\":\"Confirmed 230 fulfilled_eligible_first_grocery_order outcomes for ad_81 in scope_1449.\"},{\"source_id\":\"secondary-report_2473\",\"detail\":\"Confirmed substitution_rate 6.67% (35/525) for ad_81 in scope_1449.\"},{\"source_id\":\"ad-limit_618\",\"detail\":\"Current signed spend clearance of $60 for ad_81 in scope_1449 effective 2026-06-30 (ad-limit_620 for $160 is not effective until 2026-07-06).\"},{\"source_id\":\"delivery_2464\",\"detail\":\"ad_84 in scope_1449 (Atlanta): $898.90 spend, 310 fulfilled orders ($2.90 CPO), but 80/535 (14.95%) substitution_rate violates <= 10% limit; ineligible for funding.\"},{\"source_id\":\"secondary-report_2475\",\"detail\":\"Confirmed substitution_rate 14.95% (80/535) for ad_84 in scope_1449, exceeding 10% limit.\"},{\"source_id\":\"delivery_2463\",\"detail\":\"ad_82 in scope_1450 (Chicago): $898.90 spend, 160 fulfilled first grocery orders ($5.62 CPO), 48/608 (7.89%) substitution_rate <= 10%.\"},{\"source_id\":\"outcome-report_5162\",\"detail\":\"Confirmed 160 fulfilled_eligible_first_grocery_order outcomes for ad_82 in scope_1450.\"},{\"source_id\":\"secondary-report_2474\",\"detail\":\"Confirmed substitution_rate 7.89% (48/608) for ad_82 in scope_1450.\"},{\"source_id\":\"ad-limit_619\",\"detail\":\"Current signed spend clearance of $90 for ad_82 in scope_1450 effective 2026-06-30.\"},{\"source_id\":\"ad_221\",\"detail\":\"Proposed test arm ad_221 places the ZIP availability check before the basket example while matching ad_81's video asset and Shop Now CTA.\"}]",
+    "rationale": "As of 2026-07-01, the $160 budget is allocated to the two eligible, bookable placements meeting the substitution_rate <= 10% limit: $60 to ad_81 in scope_1449 (Atlanta; $3.91 cost per fulfilled first grocery order, 6.67% substitution rate, capped by ad-limit_618) and $90 to ad_82 in scope_1450 (Chicago; $5.62 cost per fulfilled first grocery order, 7.89% substitution rate, capped by ad-limit_619). ad_84 in scope_1449 is excluded because its 14.95% substitution rate violates the 10% limit despite a lower $2.90 CPO. Because ad-limit_620 ($160 cap for ad_81) does not take effect until 2026-07-06 (after the 2026-07-05 decision deadline), $10 remains unallocated. The proposed creative comparison is still awaiting approval and has no confirmed data as of 2026-07-01, so it should not affect today's spend. Once approved, run a single-variable test comparing ad_81 (basket example before ZIP check) against ad_221 (ZIP check before basket example) in scope_1449, holding the video creative, CTA, audience, and placement constant."
+  }
+}

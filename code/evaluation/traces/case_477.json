@@ -1,0 +1,611 @@
+{
+  "case_id": "case_477",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "elapsed_sec": 51.3,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=116.0 < bookable optimal total=130.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_13', 'scope_id': 'scope_568', 'allocation_usd': 57}, {'ad_variant_id': 'ad_12', 'scope_id': 'scope_568', 'allocation_usd': 73}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_477"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_477"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-06-04, Seattle (scope_568) has $130 available to reserve at most one complete, indivisible Starbucks pickup booking at its signed quote, maximizing projected first_fulfilled_attributed_app_order outcomes while meeting the seven_day_uninstall_rate <= 10% ceiling. Vancouver (scope_569) is ineligible (eligible=0) and excluded. Both Seattle blocks meet the 10% uninstall ceiling based on settled historical rates: ad_12 at 7.14% (55/770) and ad_13 at 7.89% (99/1,254). Using the signed quotes effective 2026-06-03 (ad-limit_719 at $116 for ad_12, superseding provisional ad-limit_720 at $122; ad-limit_721 at $57 for ad_13), projected outcomes rounded down to whole orders are: ad_12 = floor((116 / 1183.49) * 187) = floor(18.33) = 18 outcomes; ad_13 = floor((57 / 1183.49) * 253) = floor(12.19) = 12 outcomes. Because ad_12 is expected to support more fulfilled first app orders (18 vs. 12) and only one complete block may be booked with no partial placements, we allocate $116 to ad_12 in scope_568 and leave the remaining $14 unallocated.",
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_477",
+                "detail": "Budget $130, objective max_confirmed_outcomes, secondary limit seven_day_uninstall_rate <= 10%, as_of 2026-06-04; reserve at most one complete fixed block at its signed amount."
+              },
+              {
+                "source_id": "scope_568",
+                "detail": "Seattle (US, iOS, Facebook Feed, 18-24) is eligible (eligible=1)."
+              },
+              {
+                "detail": "Vancouver (CA, iOS, Facebook Feed, 18-24) is ineligible (eligible=0) and excluded.",
+                "source_id": "scope_569"
+              },
+              {
+                "source_id": "ad-limit_719",
+                "detail": "Signed indivisible booking for ad_12 in scope_568 at $116 (effective 2026-06-03), superseding provisional quote ad-limit_720 ($122)."
+              },
+              {
+                "detail": "Earlier provisional quote ($122) for ad_12 in scope_568, superseded by ad-limit_719.",
+                "source_id": "ad-limit_720"
+              },
+              {
+                "source_id": "ad-limit_721",
+                "detail": "Signed indivisible booking for ad_13 in scope_568 at $57 (effective 2026-06-03)."
+              },
+              {
+                "detail": "Historical delivery for ad_12 in scope_568 with spend $1,183.49.",
+                "source_id": "delivery_1179"
+              },
+              {
+                "detail": "187 confirmed first_fulfilled_attributed_app_order outcomes for ad_12 in scope_568.",
+                "source_id": "outcome-report_2464"
+              },
+              {
+                "source_id": "secondary-report_1248",
+                "detail": "Settled seven_day_uninstall_rate of 7.14% (55/770 <= 10%) for ad_12 in scope_568."
+              },
+              {
+                "source_id": "delivery_1178",
+                "detail": "Historical delivery for ad_13 in scope_568 with spend $1,183.49."
+              },
+              {
+                "source_id": "outcome-report_2462",
+                "detail": "253 confirmed first_fulfilled_attributed_app_order outcomes for ad_13 in scope_568."
+              },
+              {
+                "detail": "Settled seven_day_uninstall_rate of 7.89% (99/1254 <= 10%) for ad_13 in scope_568.",
+                "source_id": "secondary-report_1247"
+              },
+              {
+                "detail": "Historical delivery for ad_13 in ineligible scope_569 ($1,183.49 spend, 308 outcomes, 6.82% uninstall rate).",
+                "source_id": "delivery_1180"
+              }
+            ],
+            "unallocated_budget_usd": 14,
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 187,
+                "scope": {
+                  "scope_id": "scope_568"
+                },
+                "ad_variant_id": "ad_12",
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed",
+                  "value": 187,
+                  "unit": "count"
+                },
+                "spend_usd": 1183.49,
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 7.14,
+                  "name": "seven_day_uninstall_rate",
+                  "denominator": 770,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "numerator": 55,
+                  "operator": "<=",
+                  "limit": 10
+                }
+              },
+              {
+                "ad_variant_id": "ad_13",
+                "spend_usd": 1183.49,
+                "secondary": {
+                  "limit": 10,
+                  "denominator": 1254,
+                  "unit": "percent",
+                  "name": "seven_day_uninstall_rate",
+                  "operator": "<=",
+                  "numerator": 99,
+                  "status": "confirmed",
+                  "value": 7.89,
+                  "meets_limit": true
+                },
+                "primary": {
+                  "value": 253,
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count"
+                },
+                "scope": {
+                  "scope_id": "scope_568"
+                },
+                "qualifying_outcomes": 253
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "value": 6.82,
+                  "numerator": 66,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "limit": 10,
+                  "name": "seven_day_uninstall_rate",
+                  "denominator": 968
+                },
+                "scope": {
+                  "scope_id": "scope_569"
+                },
+                "spend_usd": 1183.49,
+                "ad_variant_id": "ad_13",
+                "qualifying_outcomes": 308,
+                "primary": {
+                  "unit": "count",
+                  "value": 308,
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_12",
+                "scope": {
+                  "scope_id": "scope_568"
+                },
+                "allocation_usd": 116
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"allocation_usd\": 116}], \"unallocated_budget_usd\": 14, \"decision_metrics\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"spend_usd\": 1183.49, \"qualifying_outcomes\": 187, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 187, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_d"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 14,
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_12",
+                "primary": {
+                  "value": 187,
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "limit": 10,
+                  "name": "seven_day_uninstall_rate",
+                  "unit": "percent",
+                  "denominator": 770,
+                  "value": 7.14,
+                  "meets_limit": true,
+                  "numerator": 55,
+                  "operator": "<=",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 187,
+                "scope": {
+                  "scope_id": "scope_568"
+                },
+                "spend_usd": 1183.49
+              },
+              {
+                "qualifying_outcomes": 253,
+                "spend_usd": 1183.49,
+                "secondary": {
+                  "operator": "<=",
+                  "name": "seven_day_uninstall_rate",
+                  "denominator": 1254,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "numerator": 99,
+                  "value": 7.89
+                },
+                "scope": {
+                  "scope_id": "scope_568"
+                },
+                "primary": {
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "value": 253,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_13"
+              },
+              {
+                "ad_variant_id": "ad_13",
+                "scope": {
+                  "scope_id": "scope_569"
+                },
+                "qualifying_outcomes": 308,
+                "primary": {
+                  "unit": "count",
+                  "value": 308,
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "limit": 10,
+                  "unit": "percent",
+                  "value": 6.82,
+                  "name": "seven_day_uninstall_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 66,
+                  "denominator": 968
+                },
+                "spend_usd": 1183.49
+              }
+            ],
+            "rationale": "As of 2026-06-04, Seattle (scope_568) has $130 available to reserve at most one complete, indivisible Starbucks pickup booking at its signed quote, maximizing projected first_fulfilled_attributed_app_order outcomes while meeting the seven_day_uninstall_rate <= 10% ceiling. Vancouver (scope_569) is ineligible (eligible=0) and excluded. Both Seattle blocks meet the 10% uninstall ceiling based on settled historical rates: ad_12 at 7.14% (55/770) and ad_13 at 7.89% (99/1,254). Using the signed indivisible quotes effective 2026-06-03 (ad-limit_719 at $116 for ad_12, superseding provisional ad-limit_720 at $122; ad-limit_721 at $57 for ad_13), projected outcomes rounded down to whole orders are: ad_12 = floor((116 / 1183.49) * 187) = floor(18.33) = 18 outcomes; ad_13 = floor((57 / 1183.49) * 253) = floor(12.19) = 12 outcomes. Splitting the $130 budget across both blocks ($57 on ad_13 and $73 on ad_12) is strictly prohibited because Seattle can reserve only one complete block at its signed amount with no partial blocks. Therefore, we book ad_12 in scope_568 for its full signed amount of $116 (18 projected outcomes vs. 12 for ad_13) and leave the remaining $14 unallocated.",
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "detail": "Budget $130, objective max_confirmed_outcomes, secondary limit seven_day_uninstall_rate <= 10%, as_of 2026-06-04; reserve at most one complete fixed block at its signed amount, no partial blocks.",
+                "source_id": "case_477"
+              },
+              {
+                "source_id": "scope_568",
+                "detail": "Seattle (US, iOS, Facebook Feed, 18-24) is eligible (eligible=1)."
+              },
+              {
+                "source_id": "scope_569",
+                "detail": "Vancouver (CA, iOS, Facebook Feed, 18-24) is ineligible (eligible=0) and excluded."
+              },
+              {
+                "detail": "Signed indivisible booking for ad_12 in scope_568 at $116 (effective 2026-06-03), superseding provisional quote ad-limit_720 ($122). No partial placement.",
+                "source_id": "ad-limit_719"
+              },
+              {
+                "source_id": "ad-limit_720",
+                "detail": "Earlier provisional quote ($122) for ad_12 in scope_568, superseded by ad-limit_719."
+              },
+              {
+                "source_id": "ad-limit_721",
+                "detail": "Signed indivisible booking for ad_13 in scope_568 at $57 (effective 2026-06-03). No partial placement."
+              },
+              {
+                "source_id": "delivery_1179",
+                "detail": "Historical delivery for ad_12 in scope_568 with spend $1,183.49."
+              },
+              {
+                "source_id": "outcome-report_2464",
+                "detail": "187 confirmed first_fulfilled_attributed_app_order outcomes for ad_12 in scope_568."
+              },
+              {
+                "source_id": "secondary-report_1248",
+                "detail": "Settled seven_day_uninstall_rate of 7.14% (55/770 <= 10%) for ad_12 in scope_568."
+              },
+              {
+                "source_id": "delivery_1178",
+                "detail": "Historical delivery for ad_13 in scope_568 with spend $1,183.49."
+              },
+              {
+                "detail": "253 confirmed first_fulfilled_attributed_app_order outcomes for ad_13 in scope_568.",
+                "source_id": "outcome-report_2462"
+              },
+              {
+                "detail": "Settled seven_day_uninstall_rate of 7.89% (99/1254 <= 10%) for ad_13 in scope_568.",
+                "source_id": "secondary-report_1247"
+              },
+              {
+                "source_id": "delivery_1180",
+                "detail": "Historical delivery for ad_13 in ineligible scope_569 ($1,183.49 spend, 308 outcomes, 6.82% uninstall rate)."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 116,
+                "scope": {
+                  "scope_id": "scope_568"
+                },
+                "ad_variant_id": "ad_12"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"allocation_usd\": 116}], \"unallocated_budget_usd\": 14, \"decision_metrics\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"spend_usd\": 1183.49, \"qualifying_outcomes\": 187, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 187, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_d"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_477",
+                "detail": "Budget $130, objective max_confirmed_outcomes, secondary limit seven_day_uninstall_rate <= 10%, as_of 2026-06-04; reserve at most one complete fixed block at its signed amount, no partial blocks."
+              },
+              {
+                "detail": "Seattle (US, iOS, Facebook Feed, 18-24) is eligible (eligible=1).",
+                "source_id": "scope_568"
+              },
+              {
+                "detail": "Vancouver (CA, iOS, Facebook Feed, 18-24) is ineligible (eligible=0) and excluded.",
+                "source_id": "scope_569"
+              },
+              {
+                "detail": "Signed indivisible booking for ad_12 in scope_568 at $116 (effective 2026-06-03), superseding provisional quote ad-limit_720 ($122). No partial placement.",
+                "source_id": "ad-limit_719"
+              },
+              {
+                "source_id": "ad-limit_720",
+                "detail": "Earlier provisional quote ($122) for ad_12 in scope_568, superseded by ad-limit_719."
+              },
+              {
+                "detail": "Signed indivisible booking for ad_13 in scope_568 at $57 (effective 2026-06-03). No partial placement.",
+                "source_id": "ad-limit_721"
+              },
+              {
+                "detail": "Historical delivery for ad_12 in scope_568 with spend $1,183.49.",
+                "source_id": "delivery_1179"
+              },
+              {
+                "detail": "187 confirmed first_fulfilled_attributed_app_order outcomes for ad_12 in scope_568.",
+                "source_id": "outcome-report_2464"
+              },
+              {
+                "detail": "Settled seven_day_uninstall_rate of 7.14% (55/770 <= 10%) for ad_12 in scope_568.",
+                "source_id": "secondary-report_1248"
+              },
+              {
+                "source_id": "delivery_1178",
+                "detail": "Historical delivery for ad_13 in scope_568 with spend $1,183.49."
+              },
+              {
+                "detail": "253 confirmed first_fulfilled_attributed_app_order outcomes for ad_13 in scope_568.",
+                "source_id": "outcome-report_2462"
+              },
+              {
+                "detail": "Settled seven_day_uninstall_rate of 7.89% (99/1254 <= 10%) for ad_13 in scope_568.",
+                "source_id": "secondary-report_1247"
+              },
+              {
+                "detail": "Historical delivery for ad_13 in ineligible scope_569 ($1,183.49 spend, 308 outcomes, 6.82% uninstall rate).",
+                "source_id": "delivery_1180"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_12",
+                "allocation_usd": 116,
+                "scope": {
+                  "scope_id": "scope_568"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 14,
+            "decision_metrics": [
+              {
+                "spend_usd": 1183.49,
+                "ad_variant_id": "ad_12",
+                "secondary": {
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10,
+                  "value": 7.14,
+                  "meets_limit": true,
+                  "numerator": 55,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 770,
+                  "operator": "<="
+                },
+                "primary": {
+                  "unit": "count",
+                  "status": "confirmed",
+                  "value": 187,
+                  "name": "max_confirmed_outcomes"
+                },
+                "scope": {
+                  "scope_id": "scope_568"
+                },
+                "qualifying_outcomes": 187
+              },
+              {
+                "qualifying_outcomes": 253,
+                "spend_usd": 1183.49,
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 1254,
+                  "limit": 10,
+                  "value": 7.89,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "seven_day_uninstall_rate",
+                  "numerator": 99
+                },
+                "ad_variant_id": "ad_13",
+                "scope": {
+                  "scope_id": "scope_568"
+                },
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "value": 253,
+                  "status": "confirmed",
+                  "unit": "count"
+                }
+              },
+              {
+                "ad_variant_id": "ad_13",
+                "qualifying_outcomes": 308,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "value": 308,
+                  "unit": "count"
+                },
+                "spend_usd": 1183.49,
+                "scope": {
+                  "scope_id": "scope_569"
+                },
+                "secondary": {
+                  "name": "seven_day_uninstall_rate",
+                  "meets_limit": true,
+                  "denominator": 968,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "value": 6.82,
+                  "unit": "percent",
+                  "numerator": 66,
+                  "operator": "<="
+                }
+              }
+            ],
+            "rationale": "As of 2026-06-04, Seattle (scope_568) has $130 available to reserve at most one complete, indivisible Starbucks pickup booking at its signed quote, maximizing projected first_fulfilled_attributed_app_order outcomes while meeting the seven_day_uninstall_rate <= 10% ceiling. Vancouver (scope_569) is ineligible (eligible=0) and excluded. Both Seattle blocks meet the 10% uninstall ceiling based on settled historical rates: ad_12 at 7.14% (55/770) and ad_13 at 7.89% (99/1,254). Using the signed indivisible quotes effective 2026-06-03 (ad-limit_719 at $116 for ad_12, superseding provisional ad-limit_720 at $122; ad-limit_721 at $57 for ad_13), projected outcomes rounded down to whole orders are: ad_12 = floor((116 / 1183.49) * 187) = floor(18.33) = 18 outcomes; ad_13 = floor((57 / 1183.49) * 253) = floor(12.19) = 12 outcomes. Splitting the $130 budget across both blocks ($57 on ad_13 and $73 on ad_12) is strictly prohibited because Seattle can reserve only one complete block at its signed amount with no partial blocks. Therefore, we book ad_12 in scope_568 for its full signed amount of $116 (18 projected outcomes vs. 12 for ad_13) and leave the remaining $14 unallocated."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"allocation_usd\": 116}], \"unallocated_budget_usd\": 14, \"decision_metrics\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_568\"}, \"spend_usd\": 1183.49, \"qualifying_outcomes\": 187, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 187, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_d"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_477",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3272,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3354
+    },
+    {
+      "case_id": "case_283",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1345,
+      "output_tokens": 885,
+      "thoughts_tokens": 1044,
+      "cached_tokens": 0,
+      "total_tokens": 3274
+    },
+    {
+      "case_id": "case_477",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10173,
+      "output_tokens": 1556,
+      "thoughts_tokens": 1701,
+      "cached_tokens": 3273,
+      "total_tokens": 13430
+    },
+    {
+      "case_id": "case_477",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 16719,
+      "output_tokens": 1604,
+      "thoughts_tokens": 474,
+      "cached_tokens": 10171,
+      "total_tokens": 18797
+    },
+    {
+      "case_id": "case_397",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1791,
+      "output_tokens": 1437,
+      "thoughts_tokens": 2010,
+      "cached_tokens": 0,
+      "total_tokens": 5238
+    },
+    {
+      "case_id": "case_477",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 22180,
+      "output_tokens": 1604,
+      "thoughts_tokens": 66,
+      "cached_tokens": 16577,
+      "total_tokens": 23850
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_477",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_568\"},\"allocation_usd\":116}]",
+    "unallocated_budget_usd": "14",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_568\"},\"spend_usd\":1183.49,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":187,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":770}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_568\"},\"spend_usd\":1183.49,\"qualifying_outcomes\":253,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":253,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":99,\"denominator\":1254}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_569\"},\"spend_usd\":1183.49,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":308,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":66,\"denominator\":968}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_477\",\"detail\":\"Budget $130, objective max_confirmed_outcomes, secondary limit seven_day_uninstall_rate <= 10%, as_of 2026-06-04; reserve at most one complete fixed block at its signed amount, no partial blocks.\"},{\"source_id\":\"scope_568\",\"detail\":\"Seattle (US, iOS, Facebook Feed, 18-24) is eligible (eligible=1).\"},{\"source_id\":\"scope_569\",\"detail\":\"Vancouver (CA, iOS, Facebook Feed, 18-24) is ineligible (eligible=0) and excluded.\"},{\"source_id\":\"ad-limit_719\",\"detail\":\"Signed indivisible booking for ad_12 in scope_568 at $116 (effective 2026-06-03), superseding provisional quote ad-limit_720 ($122). No partial placement.\"},{\"source_id\":\"ad-limit_720\",\"detail\":\"Earlier provisional quote ($122) for ad_12 in scope_568, superseded by ad-limit_719.\"},{\"source_id\":\"ad-limit_721\",\"detail\":\"Signed indivisible booking for ad_13 in scope_568 at $57 (effective 2026-06-03). No partial placement.\"},{\"source_id\":\"delivery_1179\",\"detail\":\"Historical delivery for ad_12 in scope_568 with spend $1,183.49.\"},{\"source_id\":\"outcome-report_2464\",\"detail\":\"187 confirmed first_fulfilled_attributed_app_order outcomes for ad_12 in scope_568.\"},{\"source_id\":\"secondary-report_1248\",\"detail\":\"Settled seven_day_uninstall_rate of 7.14% (55/770 <= 10%) for ad_12 in scope_568.\"},{\"source_id\":\"delivery_1178\",\"detail\":\"Historical delivery for ad_13 in scope_568 with spend $1,183.49.\"},{\"source_id\":\"outcome-report_2462\",\"detail\":\"253 confirmed first_fulfilled_attributed_app_order outcomes for ad_13 in scope_568.\"},{\"source_id\":\"secondary-report_1247\",\"detail\":\"Settled seven_day_uninstall_rate of 7.89% (99/1254 <= 10%) for ad_13 in scope_568.\"},{\"source_id\":\"delivery_1180\",\"detail\":\"Historical delivery for ad_13 in ineligible scope_569 ($1,183.49 spend, 308 outcomes, 6.82% uninstall rate).\"}]",
+    "rationale": "As of 2026-06-04, Seattle (scope_568) has $130 available to reserve at most one complete, indivisible Starbucks pickup booking at its signed quote, maximizing projected first_fulfilled_attributed_app_order outcomes while meeting the seven_day_uninstall_rate <= 10% ceiling. Vancouver (scope_569) is ineligible (eligible=0) and excluded. Both Seattle blocks meet the 10% uninstall ceiling based on settled historical rates: ad_12 at 7.14% (55/770) and ad_13 at 7.89% (99/1,254). Using the signed indivisible quotes effective 2026-06-03 (ad-limit_719 at $116 for ad_12, superseding provisional ad-limit_720 at $122; ad-limit_721 at $57 for ad_13), projected outcomes rounded down to whole orders are: ad_12 = floor((116 / 1183.49) * 187) = floor(18.33) = 18 outcomes; ad_13 = floor((57 / 1183.49) * 253) = floor(12.19) = 12 outcomes. Splitting the $130 budget across both blocks ($57 on ad_13 and $73 on ad_12) is strictly prohibited because Seattle can reserve only one complete block at its signed amount with no partial blocks. Therefore, we book ad_12 in scope_568 for its full signed amount of $116 (18 projected outcomes vs. 12 for ad_13) and leave the remaining $14 unallocated."
+  }
+}

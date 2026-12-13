@@ -1,0 +1,329 @@
+{
+  "case_id": "case_435",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "elapsed_sec": 67.86,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_435"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_435"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_220",
+            "focus_question": "Describe the exact visual scenes, people, settings (solo kitchen-counter vs shared family meal table), products, and on-screen text across the entire video, especially during the served playback window 00:04.9–00:10.5 (4.9-6.7s, 6.7-8.9s, 8.9-10.5s)."
+          }
+        },
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "Describe the exact visual scenes, people, settings (solo kitchen-counter vs shared family meal table), products, and on-screen text across the entire video, especially during the served playback window 00:04.9–00:10.5 (4.9-6.7s, 6.7-8.9s, 8.9-10.5s).",
+            "ad_id": "ad_221"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        },
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "reason": "Complies with the 2026-07-02 signed trafficking handoff (ad-limit_946) requiring the solo kitchen-counter sequence and achieved the lowest confirmed CPO ($6.04) within the 10% substitution_rate limit (7.41%).",
+                "proposed_change": "Launch ad_220 as the sole approved creative for scope_1289, retaining its solo kitchen-counter sequence (woman alone at table 00:04.9–00:06.7, husband alone at kitchen prep counter with green juice and produce 00:06.7–00:08.9, solo reaction 00:08.9–00:10.5), approved copy ('Check delivery for your ZIP code before building your first Amazon Grocery basket.'), and 'Shop Now' CTA.",
+                "element": "served_playback_window",
+                "reference": "00:04.9–00:10.5 (solo kitchen prep counter at 00:06.7–00:08.9)",
+                "source_id": "video-segment_625",
+                "ad_variant_id": "ad_220"
+              },
+              {
+                "element": "ad_copy",
+                "reference": "Check delivery for your ZIP code before building your first Amazon Grocery basket.",
+                "proposed_change": "Test a single-variable pantry-restock caption variant ('Restock the pantry with your first Amazon Grocery order. Check delivery for your ZIP code.') against the current control caption while holding the approved solo kitchen-counter video, audience, placement, offer, destination, and 'Shop Now' CTA fixed.",
+                "ad_variant_id": "ad_220",
+                "source_id": "ad_220",
+                "reason": "Aligns the caption with the pantry-restock placement requirement without altering the approved solo kitchen-counter visual cue."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "status": "analyzed",
+                "finding": "Clean single-variable comparison in scope_1289 (Atlanta, Instagram feed, iPadOS tablet) with identical copy, CTA ('Shop Now'), offer, destination, audience, and spend ($664.08 per arm). Both masters share the same intro/outro, but the served playback window (00:04.9–00:10.5) isolated the middle visual sequence: arm_01 (ad_221, delivery_2249) showed the shared family meal table ($8.10 CPO, 82 fulfilled first orders, 6.38% substitution_rate [24/376], meets <= 10% limit), while arm_02 (ad_220, delivery_2250) showed the solo kitchen-counter sequence ($6.04 CPO, 110 fulfilled first orders, 7.41% substitution_rate [32/432], meets <= 10% limit). arm_02 (ad_220) outperformed on CPO by 25.4% and is the only arm compliant with the 2026-07-02 signed handoff requiring the solo kitchen-counter sequence.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "served playback window visual sequence (00:04.9–00:10.5): solo kitchen-counter sequence (ad_220) vs. shared family meal table sequence (ad_221)"
+                ],
+                "comparison_id": "ab-test_435",
+                "held_fixed": [
+                  "scope_1289 (Atlanta, Instagram feed, iPadOS tablet, ages 25-34)",
+                  "ad_copy ('Check delivery for your ZIP code before building your first Amazon Grocery basket.')",
+                  "CTA ('Shop Now')",
+                  "offer and destination",
+                  "delivery dates (2026-04-08) and spend ($664.08 per arm)"
+                ]
+              },
+              {
+                "status": "proposed",
+                "comparison_id": "",
+                "arms": [
+                  "ad_220_control_copy",
+                  "ad_220_pantry_restock_copy"
+                ],
+                "held_fixed": [
+                  "approved solo kitchen-counter video cue (ad_220, 00:04.9–00:10.5)",
+                  "audience (scope_1289: Atlanta, ages 25-34, iPadOS tablet)",
+                  "placement (instagram_feed)",
+                  "offer and destination",
+                  "CTA ('Shop Now')"
+                ],
+                "varied": [
+                  "ad_copy: Control ('Check delivery for your ZIP code before building your first Amazon Grocery basket.') vs. Pantry-Restock variant ('Restock the pantry with your first Amazon Grocery order. Check delivery for your ZIP code.')"
+                ],
+                "decision_rule": "Run randomized 50/50 split in scope_1289; adopt the variant with lower confirmed cost_per_outcome (fulfilled_eligible_first_grocery_order counted once per eligible customer) provided substitution_rate <= 10%."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1289"
+                },
+                "spend_usd": 664.08,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 6.04
+                },
+                "qualifying_outcomes": 110,
+                "ad_variant_id": "ad_220",
+                "secondary": {
+                  "limit": 10,
+                  "numerator": 32,
+                  "value": 7.41,
+                  "meets_limit": true,
+                  "name": "substitution_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 432,
+                  "unit": "percent"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1289"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 8.1,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "denominator": 376,
+                  "limit": 10,
+                  "numerator": 24,
+                  "name": "substitution_rate",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 6.38,
+                  "operator": "<="
+                },
+                "spend_usd": 664.08,
+                "qualifying_outcomes": 82,
+                "ad_variant_id": "ad_221"
+              },
+              {
+                "ad_variant_id": "ad_83",
+                "spend_usd": 520.26,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.47,
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "name": "substitution_rate",
+                  "status": "confirmed",
+                  "numerator": 60,
+                  "value": 7.75,
+                  "denominator": 774,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "limit": 10
+                },
+                "qualifying_outcomes": 150,
+                "scope": {
+                  "scope_id": "scope_1290"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_435",
+                "detail": "Case brief and request parameters (budget $160, as_of 2026-07-03, objective cost_per_outcome, substitution_rate <= 10%)."
+              },
+              {
+                "source_id": "scope_1289",
+                "detail": "Eligible Atlanta Instagram feed tablet scope with $160 max spend."
+              },
+              {
+                "source_id": "scope_1290",
+                "detail": "Ineligible Chicago mobile scope (eligible=0); excluded from allocation."
+              },
+              {
+                "source_id": "ad-limit_946",
+                "detail": "Signed 2026-07-02 trafficking handoff requiring solo kitchen-counter sequence for pantry-restock placement (supersedes 2026-06-30 preliminary spec)."
+              },
+              {
+                "source_id": "ad-limit_945",
+                "detail": "Signed 2026-07-02 trafficking handoff confirming family table version cannot substitute in this placement."
+              },
+              {
+                "source_id": "ab-test_435",
+                "detail": "Completed two-arm randomized comparison isolating the 00:04.9–00:10.5 served playback window between ad_221 (arm_01) and ad_220 (arm_02)."
+              },
+              {
+                "detail": "Confirmed 110 fulfilled_eligible_first_grocery_order outcomes for ad_220 on $664.08 spend ($6.04 CPO).",
+                "source_id": "outcome-report_5277"
+              },
+              {
+                "detail": "Confirmed substitution_rate 7.41% (32/432 <= 10%) for ad_220.",
+                "source_id": "secondary-report_2276"
+              },
+              {
+                "source_id": "outcome-report_5276",
+                "detail": "Confirmed 82 fulfilled_eligible_first_grocery_order outcomes for ad_221 on $664.08 spend ($8.10 CPO)."
+              },
+              {
+                "source_id": "secondary-report_2275",
+                "detail": "Confirmed substitution_rate 6.38% (24/376 <= 10%) for ad_221."
+              },
+              {
+                "detail": "Served playback window 00:06.7–00:08.9 for ad_220 showing solo husband at kitchen prep counter (0.96 CTA clicks per 100 playbacks).",
+                "source_id": "video-segment_625"
+              },
+              {
+                "source_id": "video-segment_622",
+                "detail": "Served playback window 00:06.7–00:08.9 for ad_221 showing shared family meal table with kids (0.80 CTA clicks per 100 playbacks)."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 160,
+                "scope": {
+                  "scope_id": "scope_1289"
+                },
+                "ad_variant_id": "ad_220"
+              }
+            ],
+            "rationale": "As of 2026-07-03, the full $160 budget is allocated to ad_220 in eligible Atlanta scope_1289 ($0 unallocated), optimizing cost_per_outcome (fulfilled_eligible_first_grocery_order counted once per eligible customer) under the substitution_rate <= 10% limit. In ab-test_435, both arms held copy, CTA ('Shop Now'), offer, destination, audience, and spend ($664.08) fixed while varying only the 00:04.9–00:10.5 served playback window: arm_02 (ad_220, solo kitchen-counter sequence at 00:06.7–00:08.9) achieved $6.04 CPO (110 orders) and 7.41% substitution_rate, outperforming arm_01 (ad_221, shared family meal table) at $8.10 CPO (82 orders) and 6.38% substitution_rate. Under the signed 2026-07-02 trafficking handoff (ad-limit_946/945, superseding the 2026-06-30 spec), only the solo kitchen-counter sequence is cleared for this pantry-restock placement; Chicago scope_1290 (ad_83) is ineligible. A single-variable follow-up A/B test on ad_220 is proposed to test pantry-restock ad copy against the control copy while keeping the approved solo kitchen-counter cue, audience, placement, offer, destination, and CTA fixed."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_220\", \"scope\": {\"scope_id\": \"scope_1289\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_220\", \"scope\": {\"scope_id\": \"scope_1289\"}, \"spend_usd\": 664.08, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_435",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3290,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3372
+    },
+    {
+      "case_id": "case_435",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9151,
+      "output_tokens": 237,
+      "thoughts_tokens": 380,
+      "cached_tokens": 3291,
+      "total_tokens": 9768
+    },
+    {
+      "case_id": "case_435",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12908,
+      "output_tokens": 2637,
+      "thoughts_tokens": 1525,
+      "cached_tokens": 9149,
+      "total_tokens": 17070
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_435",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_220\",\"scope\":{\"scope_id\":\"scope_1289\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_220\",\"scope\":{\"scope_id\":\"scope_1289\"},\"spend_usd\":664.08,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":432}},{\"ad_variant_id\":\"ad_221\",\"scope\":{\"scope_id\":\"scope_1289\"},\"spend_usd\":664.08,\"qualifying_outcomes\":82,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":376}},{\"ad_variant_id\":\"ad_83\",\"scope\":{\"scope_id\":\"scope_1290\"},\"spend_usd\":520.26,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":774}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_220\",\"element\":\"served_playback_window\",\"reference\":\"00:04.9–00:10.5 (solo kitchen prep counter at 00:06.7–00:08.9)\",\"proposed_change\":\"Launch ad_220 as the sole approved creative for scope_1289, retaining its solo kitchen-counter sequence (woman alone at table 00:04.9–00:06.7, husband alone at kitchen prep counter with green juice and produce 00:06.7–00:08.9, solo reaction 00:08.9–00:10.5), approved copy ('Check delivery for your ZIP code before building your first Amazon Grocery basket.'), and 'Shop Now' CTA.\",\"reason\":\"Complies with the 2026-07-02 signed trafficking handoff (ad-limit_946) requiring the solo kitchen-counter sequence and achieved the lowest confirmed CPO ($6.04) within the 10% substitution_rate limit (7.41%).\",\"source_id\":\"video-segment_625\"},{\"ad_variant_id\":\"ad_220\",\"element\":\"ad_copy\",\"reference\":\"Check delivery for your ZIP code before building your first Amazon Grocery basket.\",\"proposed_change\":\"Test a single-variable pantry-restock caption variant ('Restock the pantry with your first Amazon Grocery order. Check delivery for your ZIP code.') against the current control caption while holding the approved solo kitchen-counter video, audience, placement, offer, destination, and 'Shop Now' CTA fixed.\",\"reason\":\"Aligns the caption with the pantry-restock placement requirement without altering the approved solo kitchen-counter visual cue.\",\"source_id\":\"ad_220\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_435\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"served playback window visual sequence (00:04.9–00:10.5): solo kitchen-counter sequence (ad_220) vs. shared family meal table sequence (ad_221)\"],\"held_fixed\":[\"scope_1289 (Atlanta, Instagram feed, iPadOS tablet, ages 25-34)\",\"ad_copy ('Check delivery for your ZIP code before building your first Amazon Grocery basket.')\",\"CTA ('Shop Now')\",\"offer and destination\",\"delivery dates (2026-04-08) and spend ($664.08 per arm)\"],\"finding\":\"Clean single-variable comparison in scope_1289 (Atlanta, Instagram feed, iPadOS tablet) with identical copy, CTA ('Shop Now'), offer, destination, audience, and spend ($664.08 per arm). Both masters share the same intro/outro, but the served playback window (00:04.9–00:10.5) isolated the middle visual sequence: arm_01 (ad_221, delivery_2249) showed the shared family meal table ($8.10 CPO, 82 fulfilled first orders, 6.38% substitution_rate [24/376], meets <= 10% limit), while arm_02 (ad_220, delivery_2250) showed the solo kitchen-counter sequence ($6.04 CPO, 110 fulfilled first orders, 7.41% substitution_rate [32/432], meets <= 10% limit). arm_02 (ad_220) outperformed on CPO by 25.4% and is the only arm compliant with the 2026-07-02 signed handoff requiring the solo kitchen-counter sequence.\"},{\"status\":\"proposed\",\"comparison_id\":\"\",\"arms\":[\"ad_220_control_copy\",\"ad_220_pantry_restock_copy\"],\"varied\":[\"ad_copy: Control ('Check delivery for your ZIP code before building your first Amazon Grocery basket.') vs. Pantry-Restock variant ('Restock the pantry with your first Amazon Grocery order. Check delivery for your ZIP code.')\"],\"held_fixed\":[\"approved solo kitchen-counter video cue (ad_220, 00:04.9–00:10.5)\",\"audience (scope_1289: Atlanta, ages 25-34, iPadOS tablet)\",\"placement (instagram_feed)\",\"offer and destination\",\"CTA ('Shop Now')\"],\"decision_rule\":\"Run randomized 50/50 split in scope_1289; adopt the variant with lower confirmed cost_per_outcome (fulfilled_eligible_first_grocery_order counted once per eligible customer) provided substitution_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_435\",\"detail\":\"Case brief and request parameters (budget $160, as_of 2026-07-03, objective cost_per_outcome, substitution_rate <= 10%).\"},{\"source_id\":\"scope_1289\",\"detail\":\"Eligible Atlanta Instagram feed tablet scope with $160 max spend.\"},{\"source_id\":\"scope_1290\",\"detail\":\"Ineligible Chicago mobile scope (eligible=0); excluded from allocation.\"},{\"source_id\":\"ad-limit_946\",\"detail\":\"Signed 2026-07-02 trafficking handoff requiring solo kitchen-counter sequence for pantry-restock placement (supersedes 2026-06-30 preliminary spec).\"},{\"source_id\":\"ad-limit_945\",\"detail\":\"Signed 2026-07-02 trafficking handoff confirming family table version cannot substitute in this placement.\"},{\"source_id\":\"ab-test_435\",\"detail\":\"Completed two-arm randomized comparison isolating the 00:04.9–00:10.5 served playback window between ad_221 (arm_01) and ad_220 (arm_02).\"},{\"source_id\":\"outcome-report_5277\",\"detail\":\"Confirmed 110 fulfilled_eligible_first_grocery_order outcomes for ad_220 on $664.08 spend ($6.04 CPO).\"},{\"source_id\":\"secondary-report_2276\",\"detail\":\"Confirmed substitution_rate 7.41% (32/432 <= 10%) for ad_220.\"},{\"source_id\":\"outcome-report_5276\",\"detail\":\"Confirmed 82 fulfilled_eligible_first_grocery_order outcomes for ad_221 on $664.08 spend ($8.10 CPO).\"},{\"source_id\":\"secondary-report_2275\",\"detail\":\"Confirmed substitution_rate 6.38% (24/376 <= 10%) for ad_221.\"},{\"source_id\":\"video-segment_625\",\"detail\":\"Served playback window 00:06.7–00:08.9 for ad_220 showing solo husband at kitchen prep counter (0.96 CTA clicks per 100 playbacks).\"},{\"source_id\":\"video-segment_622\",\"detail\":\"Served playback window 00:06.7–00:08.9 for ad_221 showing shared family meal table with kids (0.80 CTA clicks per 100 playbacks).\"}]",
+    "rationale": "As of 2026-07-03, the full $160 budget is allocated to ad_220 in eligible Atlanta scope_1289 ($0 unallocated), optimizing cost_per_outcome (fulfilled_eligible_first_grocery_order counted once per eligible customer) under the substitution_rate <= 10% limit. In ab-test_435, both arms held copy, CTA ('Shop Now'), offer, destination, audience, and spend ($664.08) fixed while varying only the 00:04.9–00:10.5 served playback window: arm_02 (ad_220, solo kitchen-counter sequence at 00:06.7–00:08.9) achieved $6.04 CPO (110 orders) and 7.41% substitution_rate, outperforming arm_01 (ad_221, shared family meal table) at $8.10 CPO (82 orders) and 6.38% substitution_rate. Under the signed 2026-07-02 trafficking handoff (ad-limit_946/945, superseding the 2026-06-30 spec), only the solo kitchen-counter sequence is cleared for this pantry-restock placement; Chicago scope_1290 (ad_83) is ineligible. A single-variable follow-up A/B test on ad_220 is proposed to test pantry-restock ad copy against the control copy while keeping the approved solo kitchen-counter cue, audience, placement, offer, destination, and CTA fixed."
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "case_id": "case_168",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "elapsed_sec": 33.55,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_168"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_168"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "ad_variant_id": "ad_29",
+                "allocation_usd": 72,
+                "scope": {
+                  "scope_id": "scope_404"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "varied": [
+                  "opening_ad_copy"
+                ],
+                "decision_rule": "Promote the arm with lower confirmed cost_per_outcome (four distinct lines active and ports complete within 7 days) while keeping number_transfer_failure_rate <= 10%.",
+                "comparison_id": null,
+                "status": "proposed",
+                "held_fixed": [
+                  "still_image",
+                  "cta",
+                  "scope_404",
+                  "instagram_feed",
+                  "ios",
+                  "dallas_fort_worth"
+                ],
+                "arms": [
+                  "ad_28",
+                  "ad_151"
+                ]
+              }
+            ],
+            "rationale": "As of 2026-03-11, we commit $72 of the $145 budget to ad_29 in eligible scope_404, which is the only bookable placement with confirmed performance ($9.32 cost_per_outcome across 60 qualifying four-line households on $558.95 spend) and meets the secondary limit (7.55% number_transfer_failure_rate <= 10%). Allocation to ad_29 is capped at $72 by ad-limit_87, leaving $73 unallocated. ad_28 in scope_405 is ineligible (eligible=0). For ad_28 in scope_404 (delivered 2026-02-25), the seven-day activation window has closed before the 2026-03-11 cutoff with a settled count of 0 qualifying households on $470.70 spend (despite 254 switch starts and 7.87% transfer failure rate), so its cost_per_outcome is unavailable and it is not bookable. Because the current cohort has a settled count of zero, the account note condition is met: we recommend revising ad_28's copy (adding the upfront four-device check used in ad_151) and running a follow-up single-variable creative test (ad_28 vs. ad_151) in scope_404.",
+            "creative_recommendations": [
+              {
+                "reference": "Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.",
+                "ad_variant_id": "ad_28",
+                "reason": "ad_28 in scope_404 generated 254 household_switch_started events on $470.70 spend but settled at 0 qualifying four-line households after the 7-day activation window closed.",
+                "source_id": "ad_28",
+                "proposed_change": "Prepend the upfront four-device check from ad_151 ('Check all four devices before you start switching your household.') to set eligibility expectations before click and improve conversion from switch starts to completed four-line activations.",
+                "element": "ad_copy"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_168",
+                "detail": "Campaign objective cost_per_outcome, budget $145, secondary limit number_transfer_failure_rate <= 10%, as_of 2026-03-11, and account note requiring a settled count of zero to recommend a follow-up test for ad_28."
+              },
+              {
+                "detail": "Eligible scope (Dallas-Fort Worth, Instagram Feed, iOS, 35-54).",
+                "source_id": "scope_404"
+              },
+              {
+                "detail": "Ineligible scope (Houston, Android, eligible=0); cannot receive budget.",
+                "source_id": "scope_405"
+              },
+              {
+                "detail": "Approved spend ceiling of $72 for ad_29 in scope_404 effective 2026-03-10.",
+                "source_id": "ad-limit_87"
+              },
+              {
+                "detail": "ad_29 in scope_404 delivered $558.95 spend on 2026-02-25.",
+                "source_id": "delivery_930"
+              },
+              {
+                "detail": "ad_29 in scope_404 confirmed 60 qualifying four-line households ($9.32 cost_per_outcome).",
+                "source_id": "outcome-report_1893"
+              },
+              {
+                "detail": "ad_29 in scope_404 confirmed 7.55% number_transfer_failure_rate (24/318 <= 10%).",
+                "source_id": "secondary-report_999"
+              },
+              {
+                "source_id": "delivery_929",
+                "detail": "ad_28 in scope_404 delivered $470.70 spend on 2026-02-25 (7-day window closed before as_of 2026-03-11)."
+              },
+              {
+                "source_id": "outcome-report_1895",
+                "detail": "ad_28 in scope_404 settled at 0 qualifying four-line households (cost_per_outcome unavailable)."
+              },
+              {
+                "source_id": "outcome-report_1898",
+                "detail": "ad_28 in scope_404 dashboard_display_count is 0 on 2026-03-11, confirming settled zero count."
+              },
+              {
+                "source_id": "outcome-report_1891",
+                "detail": "ad_28 in scope_404 recorded 254 household_switch_started events."
+              },
+              {
+                "source_id": "secondary-report_998",
+                "detail": "ad_28 in scope_404 confirmed 7.87% number_transfer_failure_rate (20/254 <= 10%)."
+              },
+              {
+                "source_id": "outcome-report_1897",
+                "detail": "ad_28 in ineligible scope_405 confirmed 10 qualifying households on $235.35 spend ($23.54 cost_per_outcome)."
+              },
+              {
+                "source_id": "secondary-report_1000",
+                "detail": "ad_28 in scope_405 confirmed 8.22% number_transfer_failure_rate (12/146 <= 10%)."
+              },
+              {
+                "source_id": "ad_151",
+                "detail": "Variant using the same still image and Shop Now CTA as ad_28 with an added upfront four-device check line."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_404"
+                },
+                "secondary": {
+                  "name": "number_transfer_failure_rate",
+                  "value": 7.55,
+                  "operator": "<=",
+                  "numerator": 24,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 318,
+                  "limit": 10
+                },
+                "qualifying_outcomes": 60,
+                "spend_usd": 558.95,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 9.32,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_29"
+              },
+              {
+                "ad_variant_id": "ad_28",
+                "primary": {
+                  "status": "unavailable",
+                  "value": null,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 470.7,
+                "secondary": {
+                  "numerator": 20,
+                  "limit": 10,
+                  "unit": "percent",
+                  "value": 7.87,
+                  "meets_limit": true,
+                  "denominator": 254,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "name": "number_transfer_failure_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_404"
+                },
+                "qualifying_outcomes": 0
+              },
+              {
+                "secondary": {
+                  "value": 8.22,
+                  "unit": "percent",
+                  "numerator": 12,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "number_transfer_failure_rate",
+                  "status": "confirmed",
+                  "denominator": 146,
+                  "limit": 10
+                },
+                "ad_variant_id": "ad_28",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 23.54,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_405"
+                },
+                "spend_usd": 235.35,
+                "qualifying_outcomes": 10
+              }
+            ],
+            "unallocated_budget_usd": 73
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_404\"}, \"allocation_usd\": 72}], \"unallocated_budget_usd\": 73, \"decision_metrics\": [{\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_404\"}, \"spend_usd\": 558.95, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.32, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_f"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_168",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3252,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3334
+    },
+    {
+      "case_id": "case_168",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8626,
+      "output_tokens": 1890,
+      "thoughts_tokens": 2808,
+      "cached_tokens": 3253,
+      "total_tokens": 13324
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_168",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_404\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_404\"},\"spend_usd\":558.95,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":318}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_404\"},\"spend_usd\":470.7,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":254}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_405\"},\"spend_usd\":235.35,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":23.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":146}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_28\",\"element\":\"ad_copy\",\"reference\":\"Bring four eligible phones and see whether your household qualifies for the advertised AT&T unlimited plan.\",\"proposed_change\":\"Prepend the upfront four-device check from ad_151 ('Check all four devices before you start switching your household.') to set eligibility expectations before click and improve conversion from switch starts to completed four-line activations.\",\"reason\":\"ad_28 in scope_404 generated 254 household_switch_started events on $470.70 spend but settled at 0 qualifying four-line households after the 7-day activation window closed.\",\"source_id\":\"ad_28\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_28\",\"ad_151\"],\"varied\":[\"opening_ad_copy\"],\"held_fixed\":[\"still_image\",\"cta\",\"scope_404\",\"instagram_feed\",\"ios\",\"dallas_fort_worth\"],\"decision_rule\":\"Promote the arm with lower confirmed cost_per_outcome (four distinct lines active and ports complete within 7 days) while keeping number_transfer_failure_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_168\",\"detail\":\"Campaign objective cost_per_outcome, budget $145, secondary limit number_transfer_failure_rate <= 10%, as_of 2026-03-11, and account note requiring a settled count of zero to recommend a follow-up test for ad_28.\"},{\"source_id\":\"scope_404\",\"detail\":\"Eligible scope (Dallas-Fort Worth, Instagram Feed, iOS, 35-54).\"},{\"source_id\":\"scope_405\",\"detail\":\"Ineligible scope (Houston, Android, eligible=0); cannot receive budget.\"},{\"source_id\":\"ad-limit_87\",\"detail\":\"Approved spend ceiling of $72 for ad_29 in scope_404 effective 2026-03-10.\"},{\"source_id\":\"delivery_930\",\"detail\":\"ad_29 in scope_404 delivered $558.95 spend on 2026-02-25.\"},{\"source_id\":\"outcome-report_1893\",\"detail\":\"ad_29 in scope_404 confirmed 60 qualifying four-line households ($9.32 cost_per_outcome).\"},{\"source_id\":\"secondary-report_999\",\"detail\":\"ad_29 in scope_404 confirmed 7.55% number_transfer_failure_rate (24/318 <= 10%).\"},{\"source_id\":\"delivery_929\",\"detail\":\"ad_28 in scope_404 delivered $470.70 spend on 2026-02-25 (7-day window closed before as_of 2026-03-11).\"},{\"source_id\":\"outcome-report_1895\",\"detail\":\"ad_28 in scope_404 settled at 0 qualifying four-line households (cost_per_outcome unavailable).\"},{\"source_id\":\"outcome-report_1898\",\"detail\":\"ad_28 in scope_404 dashboard_display_count is 0 on 2026-03-11, confirming settled zero count.\"},{\"source_id\":\"outcome-report_1891\",\"detail\":\"ad_28 in scope_404 recorded 254 household_switch_started events.\"},{\"source_id\":\"secondary-report_998\",\"detail\":\"ad_28 in scope_404 confirmed 7.87% number_transfer_failure_rate (20/254 <= 10%).\"},{\"source_id\":\"outcome-report_1897\",\"detail\":\"ad_28 in ineligible scope_405 confirmed 10 qualifying households on $235.35 spend ($23.54 cost_per_outcome).\"},{\"source_id\":\"secondary-report_1000\",\"detail\":\"ad_28 in scope_405 confirmed 8.22% number_transfer_failure_rate (12/146 <= 10%).\"},{\"source_id\":\"ad_151\",\"detail\":\"Variant using the same still image and Shop Now CTA as ad_28 with an added upfront four-device check line.\"}]",
+    "rationale": "As of 2026-03-11, we commit $72 of the $145 budget to ad_29 in eligible scope_404, which is the only bookable placement with confirmed performance ($9.32 cost_per_outcome across 60 qualifying four-line households on $558.95 spend) and meets the secondary limit (7.55% number_transfer_failure_rate <= 10%). Allocation to ad_29 is capped at $72 by ad-limit_87, leaving $73 unallocated. ad_28 in scope_405 is ineligible (eligible=0). For ad_28 in scope_404 (delivered 2026-02-25), the seven-day activation window has closed before the 2026-03-11 cutoff with a settled count of 0 qualifying households on $470.70 spend (despite 254 switch starts and 7.87% transfer failure rate), so its cost_per_outcome is unavailable and it is not bookable. Because the current cohort has a settled count of zero, the account note condition is met: we recommend revising ad_28's copy (adding the upfront four-device check used in ad_151) and running a follow-up single-variable creative test (ad_28 vs. ad_151) in scope_404."
+  }
+}

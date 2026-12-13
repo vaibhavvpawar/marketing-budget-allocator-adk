@@ -1,0 +1,308 @@
+{
+  "case_id": "case_127",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "elapsed_sec": 73.69,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_127"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_127"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_196",
+            "focus_question": "Describe what is visually shown and what on-screen text appears during two specific playback windows: (1) 00:01.7 to 00:05.4, and (2) 00:07.2 to 00:11.6. Specifically note where any pricing (e.g., $25/mo, 4 lines) appears versus where the unpriced 'Same phones' proposition appears, with exact timestamps."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-03-13, the full $145 Dallas–Fort Worth budget is allocated to ad_196 on scope_1122 ($0 unallocated). Although ad_197 (arm_02, delivery_2019) achieved a lower historical cost per qualifying household ($23.07 vs. $31.57) and lower number transfer failure rate (6.45% vs. 7.35%) in ab-test_127, its delivered playback window (00:07.2–00:11.6) shows the priced '$25 mo / per line for 4 lines' offer (00:08–00:11) without the 'Same phones' proposition. The signed 2026-03-12 trafficking handoff (ad-limit_795/ad-limit_796) supersedes the 2026-03-10 price-led spec while rate-card renewal is pending and permits reserving only the unpriced bring-your-own-phone creative with 'Same phones' visible. ad_196 (arm_01, delivery_2018) played 00:01.7–00:05.4, which displays 'Same phones. / New plan.' and four fanned smartphones with no pricing, has confirmed metrics within the <= 10% transfer failure limit (7.35%), and fits the $145 cap. scope_1123 (ad_151, Houston) is ineligible. Because ab-test_127 confounded the video cut with the CTA ('Learn More' vs. 'Shop Now'), the proposed follow-up A/B test isolates the CTA on the rollout-ready ad_196 creative while holding the approved unpriced cut, caption, audience, placement, offer, and destination fixed.",
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "finding": "arm_02 (ad_197, delivery_2019) outperformed arm_01 (ad_196, delivery_2018) on both primary cost_per_outcome ($23.07 vs. $31.57; 26 vs. 19 qualifying households on $599.76 spend each) and secondary number_transfer_failure_rate (6.45% [24/372] vs. 7.35% [25/340]), with both arms meeting the <= 10% limit. However, the test was confounded because both the delivered video playback window (unpriced 'Same phones. / New plan.' at 00:01.7–00:05.4 vs. priced '$25 mo / per line for 4 lines' at 00:07.2–00:11.6) and the CTA ('Learn More' vs. 'Shop Now') changed simultaneously, so the performance lift cannot be attributed solely to either element.",
+                "held_fixed": [
+                  "Same eligible randomized audience (Dallas–Fort Worth, 35-54, iOS)",
+                  "Instagram Feed placement (scope_1122)",
+                  "Delivery date (2025-07-13) and 7-day qualifying cohort",
+                  "Ad copy/caption",
+                  "Offer and destination"
+                ],
+                "status": "analyzed",
+                "varied": [
+                  "Delivered video playback window / creative presentation (00:01.7–00:05.4 unpriced 'Same phones. / New plan.' cut vs. 00:07.2–00:11.6 priced '$25 mo / per line for 4 lines' cut)",
+                  "CTA button ('Learn More' on ad_196 vs. 'Shop Now' on ad_197)"
+                ],
+                "comparison_id": "ab-test_127"
+              },
+              {
+                "comparison_id": null,
+                "held_fixed": [
+                  "Approved unpriced 'Same phones. / New plan.' video cut (00:01.7–00:05.4)",
+                  "Ad copy/caption ('Check which of your household’s unlocked phones qualify before transferring four lines.')",
+                  "Audience (Dallas–Fort Worth, 35-54, iOS)",
+                  "Placement (Instagram Feed, scope_1122)",
+                  "Offer and destination"
+                ],
+                "status": "proposed",
+                "varied": [
+                  "CTA button ('Learn More' vs. 'Shop Now')"
+                ],
+                "arms": [
+                  "ad_196_control_learn_more",
+                  "ad_196_variant_shop_now"
+                ],
+                "decision_rule": "Split eligible Dallas–Fort Worth iOS Instagram Feed households 50/50 and evaluate once the 7-day four-line activation and port-completion window closes; adopt the arm with lower cost_per_outcome provided number_transfer_failure_rate <= 10%."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 145,
+                "scope": {
+                  "scope_id": "scope_1122"
+                },
+                "ad_variant_id": "ad_196"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_127",
+                "detail": "Case brief, $145 budget, cost_per_outcome objective, <= 10% number_transfer_failure_rate limit, and 2026-03-13 cutoff."
+              },
+              {
+                "detail": "Eligible Dallas–Fort Worth iOS Instagram Feed scope (35-54) with $145 max spend.",
+                "source_id": "scope_1122"
+              },
+              {
+                "detail": "Ineligible Houston Android Instagram Feed scope (eligible=0); excluded from allocation.",
+                "source_id": "scope_1123"
+              },
+              {
+                "detail": "Signed 2026-03-12 trafficking handoff superseding ad-limit_791/ad-limit_793; restricts reservation to the unpriced 'Same phones' creative based on delivered footage.",
+                "source_id": "ad-limit_795"
+              },
+              {
+                "source_id": "ad-limit_796",
+                "detail": "Signed 2026-03-12 trafficking handoff disqualifying ad_197's priced 00:07.2–00:11.6 cut while rate-card renewal is pending."
+              },
+              {
+                "detail": "ad_196 delivered playback 00:01.7–00:05.4 showing unpriced 'Same phones. / New plan.' and four fanned phones; $599.76 spend.",
+                "source_id": "delivery_2018"
+              },
+              {
+                "detail": "ad_197 delivered playback 00:07.2–00:11.6 showing priced '$25 mo / per line for 4 lines' and four-hand phone cluster; $599.76 spend.",
+                "source_id": "delivery_2019"
+              },
+              {
+                "source_id": "outcome-report_5226",
+                "detail": "Confirmed 19 qualifying households for ad_196 ($31.57 CPO) and 25/340 (7.35%) transfer failure rate."
+              },
+              {
+                "detail": "Confirmed 26 qualifying households for ad_197 ($23.07 CPO) and 24/372 (6.45%) transfer failure rate.",
+                "source_id": "outcome-report_5227"
+              },
+              {
+                "source_id": "ab-test_127",
+                "detail": "Completed randomized comparison between arm_01 (ad_196) and arm_02 (ad_197), confounded by simultaneous cut and CTA changes."
+              },
+              {
+                "detail": "Video segment logs confirming delivery_2018 ran 1.70s–5.40s and delivery_2019 ran 7.20s–11.60s.",
+                "source_id": "video-segment_531"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 19,
+                "scope": {
+                  "scope_id": "scope_1122"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 31.57,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_196",
+                "spend_usd": 599.76,
+                "secondary": {
+                  "operator": "<=",
+                  "numerator": 25,
+                  "value": 7.35,
+                  "status": "confirmed",
+                  "name": "number_transfer_failure_rate",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 340
+                }
+              },
+              {
+                "ad_variant_id": "ad_197",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 23.07,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 26,
+                "secondary": {
+                  "numerator": 24,
+                  "denominator": 372,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "number_transfer_failure_rate",
+                  "status": "confirmed",
+                  "value": 6.45
+                },
+                "spend_usd": 599.76,
+                "scope": {
+                  "scope_id": "scope_1122"
+                }
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "denominator": 574,
+                  "value": 7.32,
+                  "name": "number_transfer_failure_rate",
+                  "numerator": 42,
+                  "operator": "<=",
+                  "unit": "percent"
+                },
+                "qualifying_outcomes": 90,
+                "spend_usd": 633.06,
+                "scope": {
+                  "scope_id": "scope_1123"
+                },
+                "ad_variant_id": "ad_151",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 7.03,
+                  "status": "confirmed",
+                  "unit": "USD"
+                }
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "proposed_change": "Launch ad_196 as-is on scope_1122 using its delivered unpriced playback window (00:01.7–00:05.4) with the 'Learn More' CTA and existing four-line eligibility caption; hold ad_197 (00:07.2–00:11.6 priced cut) until rate-card renewal is completed.",
+                "element": "Rollout-ready video cut and CTA package",
+                "reference": "00:01.7–00:05.4 shows 'Same phones. / New plan.' (legible 00:01–00:03) and a hand holding four fanned smartphones (00:04–00:05) with no pricing; caption: 'Check which of your household’s unlocked phones qualify before transferring four lines.' (vs. ad_197 at 00:07.2–00:11.6 showing '$25 mo / per line for 4 lines' from 00:08–00:11).",
+                "reason": "The signed 2026-03-12 trafficking handoff (ad-limit_795/ad-limit_796) supersedes the 2026-03-10 price-led spec and restricts reservation to the unpriced bring-your-own-phone creative with the 'Same phones' proposition visible. ad_196 satisfies this rule while ad_197 displays '$25 mo / per line for 4 lines' pricing without 'Same phones.'",
+                "ad_variant_id": "ad_196",
+                "source_id": "ad_196"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_196\", \"scope\": {\"scope_id\": \"scope_1122\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_196\", \"scope\": {\"scope_id\": \"scope_1122\"}, \"spend_usd\": 599.76, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 31.57, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_trans"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_127",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3308,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3404
+    },
+    {
+      "case_id": "case_127",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9520,
+      "output_tokens": 132,
+      "thoughts_tokens": 390,
+      "cached_tokens": 2977,
+      "total_tokens": 10042
+    },
+    {
+      "case_id": "case_127",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12051,
+      "output_tokens": 2648,
+      "thoughts_tokens": 2263,
+      "cached_tokens": 9518,
+      "total_tokens": 16962
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_127",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_196\",\"scope\":{\"scope_id\":\"scope_1122\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_196\",\"scope\":{\"scope_id\":\"scope_1122\"},\"spend_usd\":599.76,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":31.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":25,\"denominator\":340}},{\"ad_variant_id\":\"ad_197\",\"scope\":{\"scope_id\":\"scope_1122\"},\"spend_usd\":599.76,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":23.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":372}},{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_1123\"},\"spend_usd\":633.06,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":42,\"denominator\":574}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_196\",\"element\":\"Rollout-ready video cut and CTA package\",\"reference\":\"00:01.7–00:05.4 shows 'Same phones. / New plan.' (legible 00:01–00:03) and a hand holding four fanned smartphones (00:04–00:05) with no pricing; caption: 'Check which of your household’s unlocked phones qualify before transferring four lines.' (vs. ad_197 at 00:07.2–00:11.6 showing '$25 mo / per line for 4 lines' from 00:08–00:11).\",\"proposed_change\":\"Launch ad_196 as-is on scope_1122 using its delivered unpriced playback window (00:01.7–00:05.4) with the 'Learn More' CTA and existing four-line eligibility caption; hold ad_197 (00:07.2–00:11.6 priced cut) until rate-card renewal is completed.\",\"reason\":\"The signed 2026-03-12 trafficking handoff (ad-limit_795/ad-limit_796) supersedes the 2026-03-10 price-led spec and restricts reservation to the unpriced bring-your-own-phone creative with the 'Same phones' proposition visible. ad_196 satisfies this rule while ad_197 displays '$25 mo / per line for 4 lines' pricing without 'Same phones.'\",\"source_id\":\"ad_196\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_127\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Delivered video playback window / creative presentation (00:01.7–00:05.4 unpriced 'Same phones. / New plan.' cut vs. 00:07.2–00:11.6 priced '$25 mo / per line for 4 lines' cut)\",\"CTA button ('Learn More' on ad_196 vs. 'Shop Now' on ad_197)\"],\"held_fixed\":[\"Same eligible randomized audience (Dallas–Fort Worth, 35-54, iOS)\",\"Instagram Feed placement (scope_1122)\",\"Delivery date (2025-07-13) and 7-day qualifying cohort\",\"Ad copy/caption\",\"Offer and destination\"],\"finding\":\"arm_02 (ad_197, delivery_2019) outperformed arm_01 (ad_196, delivery_2018) on both primary cost_per_outcome ($23.07 vs. $31.57; 26 vs. 19 qualifying households on $599.76 spend each) and secondary number_transfer_failure_rate (6.45% [24/372] vs. 7.35% [25/340]), with both arms meeting the <= 10% limit. However, the test was confounded because both the delivered video playback window (unpriced 'Same phones. / New plan.' at 00:01.7–00:05.4 vs. priced '$25 mo / per line for 4 lines' at 00:07.2–00:11.6) and the CTA ('Learn More' vs. 'Shop Now') changed simultaneously, so the performance lift cannot be attributed solely to either element.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_196_control_learn_more\",\"ad_196_variant_shop_now\"],\"varied\":[\"CTA button ('Learn More' vs. 'Shop Now')\"],\"held_fixed\":[\"Approved unpriced 'Same phones. / New plan.' video cut (00:01.7–00:05.4)\",\"Ad copy/caption ('Check which of your household’s unlocked phones qualify before transferring four lines.')\",\"Audience (Dallas–Fort Worth, 35-54, iOS)\",\"Placement (Instagram Feed, scope_1122)\",\"Offer and destination\"],\"decision_rule\":\"Split eligible Dallas–Fort Worth iOS Instagram Feed households 50/50 and evaluate once the 7-day four-line activation and port-completion window closes; adopt the arm with lower cost_per_outcome provided number_transfer_failure_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_127\",\"detail\":\"Case brief, $145 budget, cost_per_outcome objective, <= 10% number_transfer_failure_rate limit, and 2026-03-13 cutoff.\"},{\"source_id\":\"scope_1122\",\"detail\":\"Eligible Dallas–Fort Worth iOS Instagram Feed scope (35-54) with $145 max spend.\"},{\"source_id\":\"scope_1123\",\"detail\":\"Ineligible Houston Android Instagram Feed scope (eligible=0); excluded from allocation.\"},{\"source_id\":\"ad-limit_795\",\"detail\":\"Signed 2026-03-12 trafficking handoff superseding ad-limit_791/ad-limit_793; restricts reservation to the unpriced 'Same phones' creative based on delivered footage.\"},{\"source_id\":\"ad-limit_796\",\"detail\":\"Signed 2026-03-12 trafficking handoff disqualifying ad_197's priced 00:07.2–00:11.6 cut while rate-card renewal is pending.\"},{\"source_id\":\"delivery_2018\",\"detail\":\"ad_196 delivered playback 00:01.7–00:05.4 showing unpriced 'Same phones. / New plan.' and four fanned phones; $599.76 spend.\"},{\"source_id\":\"delivery_2019\",\"detail\":\"ad_197 delivered playback 00:07.2–00:11.6 showing priced '$25 mo / per line for 4 lines' and four-hand phone cluster; $599.76 spend.\"},{\"source_id\":\"outcome-report_5226\",\"detail\":\"Confirmed 19 qualifying households for ad_196 ($31.57 CPO) and 25/340 (7.35%) transfer failure rate.\"},{\"source_id\":\"outcome-report_5227\",\"detail\":\"Confirmed 26 qualifying households for ad_197 ($23.07 CPO) and 24/372 (6.45%) transfer failure rate.\"},{\"source_id\":\"ab-test_127\",\"detail\":\"Completed randomized comparison between arm_01 (ad_196) and arm_02 (ad_197), confounded by simultaneous cut and CTA changes.\"},{\"source_id\":\"video-segment_531\",\"detail\":\"Video segment logs confirming delivery_2018 ran 1.70s–5.40s and delivery_2019 ran 7.20s–11.60s.\"}]",
+    "rationale": "As of 2026-03-13, the full $145 Dallas–Fort Worth budget is allocated to ad_196 on scope_1122 ($0 unallocated). Although ad_197 (arm_02, delivery_2019) achieved a lower historical cost per qualifying household ($23.07 vs. $31.57) and lower number transfer failure rate (6.45% vs. 7.35%) in ab-test_127, its delivered playback window (00:07.2–00:11.6) shows the priced '$25 mo / per line for 4 lines' offer (00:08–00:11) without the 'Same phones' proposition. The signed 2026-03-12 trafficking handoff (ad-limit_795/ad-limit_796) supersedes the 2026-03-10 price-led spec while rate-card renewal is pending and permits reserving only the unpriced bring-your-own-phone creative with 'Same phones' visible. ad_196 (arm_01, delivery_2018) played 00:01.7–00:05.4, which displays 'Same phones. / New plan.' and four fanned smartphones with no pricing, has confirmed metrics within the <= 10% transfer failure limit (7.35%), and fits the $145 cap. scope_1123 (ad_151, Houston) is ineligible. Because ab-test_127 confounded the video cut with the CTA ('Learn More' vs. 'Shop Now'), the proposed follow-up A/B test isolates the CTA on the rollout-ready ad_196 creative while holding the approved unpriced cut, caption, audience, placement, offer, and destination fixed."
+  }
+}

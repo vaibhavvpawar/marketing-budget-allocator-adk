@@ -1,0 +1,229 @@
+{
+  "case_id": "case_291",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "elapsed_sec": 21.5,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_291"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_291"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_475"
+                },
+                "allocation_usd": 160,
+                "ad_variant_id": "ad_128"
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Case brief and reservation rules: $160 full-budget alternative, $0.65 per-order incentive, <= 10% featured_bar_substitution_rate limit, cutoff 2026-05-07, deadline 2026-05-11.",
+                "source_id": "case_291"
+              },
+              {
+                "detail": "Eligible US Northeast YouTube in-feed mobile iOS scope with $160 max spend.",
+                "source_id": "scope_475"
+              },
+              {
+                "detail": "Ineligible CA Toronto Android scope (eligible=0); excluded from booking.",
+                "source_id": "scope_476"
+              },
+              {
+                "source_id": "ad-limit_761",
+                "detail": "Signed finance terms for ad_127 on scope_475: $160 full booking, $5.20 contribution per qualifying order before incentives."
+              },
+              {
+                "source_id": "ad-limit_763",
+                "detail": "Signed finance terms for ad_128 on scope_475: $160 full booking, $7.55 contribution per qualifying order before incentives."
+              },
+              {
+                "detail": "Historical delivery for ad_127 on scope_475: $1,059.52 spend on 2026-04-23.",
+                "source_id": "delivery_1037"
+              },
+              {
+                "source_id": "delivery_1038",
+                "detail": "Historical delivery for ad_128 on scope_475: $1,059.52 spend on 2026-04-23."
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_127 on scope_475: 308 retained orders.",
+                "source_id": "outcome-report_2143"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_128 on scope_475: 242 retained orders.",
+                "source_id": "outcome-report_2145"
+              },
+              {
+                "source_id": "secondary-report_1106",
+                "detail": "Confirmed secondary metric for ad_127 on scope_475: 75/975 = 7.69% substitution rate (<= 10%)."
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_128 on scope_475: 55/737 = 7.46% substitution rate (<= 10%).",
+                "source_id": "secondary-report_1107"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_127",
+                "spend_usd": 1059.52,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 341.88,
+                  "name": "net_value",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "value": 7.69,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "name": "featured_bar_substitution_rate",
+                  "denominator": 975,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "limit": 10,
+                  "numerator": 75
+                },
+                "scope": {
+                  "scope_id": "scope_475"
+                },
+                "qualifying_outcomes": 308
+              },
+              {
+                "secondary": {
+                  "value": 7.46,
+                  "denominator": 737,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "featured_bar_substitution_rate",
+                  "numerator": 55,
+                  "limit": 10
+                },
+                "primary": {
+                  "value": 610.28,
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_475"
+                },
+                "qualifying_outcomes": 242,
+                "spend_usd": 1059.52,
+                "ad_variant_id": "ad_128"
+              },
+              {
+                "spend_usd": 1059.52,
+                "qualifying_outcomes": 363,
+                "scope": {
+                  "scope_id": "scope_476"
+                },
+                "secondary": {
+                  "numerator": 88,
+                  "operator": "<=",
+                  "value": 7.02,
+                  "unit": "percent",
+                  "denominator": 1254,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "name": "featured_bar_substitution_rate"
+                },
+                "ad_variant_id": "ad_127",
+                "primary": {
+                  "value": null,
+                  "status": "unavailable",
+                  "name": "net_value",
+                  "unit": "USD"
+                }
+              }
+            ],
+            "rationale": "Allocate the full $160 reservation budget to ad_128 on eligible US Northeast scope_475 ($0 unallocated) as of 2026-05-07 (ahead of the 2026-05-11 deadline). Both ad_127 and ad_128 on scope_475 meet the <= 10% featured_bar_substitution_rate limit (7.69% and 7.46%, respectively), while scope_476 (CA Toronto) is ineligible. Under the full-budget reservation projection formula with a $0.65 per-order incentive: ad_128 projects floor(160 * 242 / 1059.52) = 36 qualifying orders at ($7.55 - $0.65) = $6.90 net contribution each, yielding $248.40 - $160.00 = $88.40 projected net value; ad_127 projects floor(160 * 308 / 1059.52) = 46 qualifying orders at ($5.20 - $0.65) = $4.55 net contribution each, yielding $209.30 - $160.00 = $49.30 projected net value. Since the reservations are mutually exclusive full-budget alternatives, ad_128 is selected for higher positive net value ($88.40 vs. $49.30)."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_475\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_475\"}, \"spend_usd\": 1059.52, \"qualifying_outcomes\": 308, \"primary\": {\"name\": \"net_value\", \"value\": 341.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_subst"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_291",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3308,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3407
+    },
+    {
+      "case_id": "case_291",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9706,
+      "output_tokens": 1421,
+      "thoughts_tokens": 1178,
+      "cached_tokens": 3309,
+      "total_tokens": 12305
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_291",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_475\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_475\"},\"spend_usd\":1059.52,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"net_value\",\"value\":341.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":75,\"denominator\":975}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_475\"},\"spend_usd\":1059.52,\"qualifying_outcomes\":242,\"primary\":{\"name\":\"net_value\",\"value\":610.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":737}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_476\"},\"spend_usd\":1059.52,\"qualifying_outcomes\":363,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":88,\"denominator\":1254}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_291\",\"detail\":\"Case brief and reservation rules: $160 full-budget alternative, $0.65 per-order incentive, <= 10% featured_bar_substitution_rate limit, cutoff 2026-05-07, deadline 2026-05-11.\"},{\"source_id\":\"scope_475\",\"detail\":\"Eligible US Northeast YouTube in-feed mobile iOS scope with $160 max spend.\"},{\"source_id\":\"scope_476\",\"detail\":\"Ineligible CA Toronto Android scope (eligible=0); excluded from booking.\"},{\"source_id\":\"ad-limit_761\",\"detail\":\"Signed finance terms for ad_127 on scope_475: $160 full booking, $5.20 contribution per qualifying order before incentives.\"},{\"source_id\":\"ad-limit_763\",\"detail\":\"Signed finance terms for ad_128 on scope_475: $160 full booking, $7.55 contribution per qualifying order before incentives.\"},{\"source_id\":\"delivery_1037\",\"detail\":\"Historical delivery for ad_127 on scope_475: $1,059.52 spend on 2026-04-23.\"},{\"source_id\":\"delivery_1038\",\"detail\":\"Historical delivery for ad_128 on scope_475: $1,059.52 spend on 2026-04-23.\"},{\"source_id\":\"outcome-report_2143\",\"detail\":\"Confirmed qualifying outcomes for ad_127 on scope_475: 308 retained orders.\"},{\"source_id\":\"outcome-report_2145\",\"detail\":\"Confirmed qualifying outcomes for ad_128 on scope_475: 242 retained orders.\"},{\"source_id\":\"secondary-report_1106\",\"detail\":\"Confirmed secondary metric for ad_127 on scope_475: 75/975 = 7.69% substitution rate (<= 10%).\"},{\"source_id\":\"secondary-report_1107\",\"detail\":\"Confirmed secondary metric for ad_128 on scope_475: 55/737 = 7.46% substitution rate (<= 10%).\"}]",
+    "rationale": "Allocate the full $160 reservation budget to ad_128 on eligible US Northeast scope_475 ($0 unallocated) as of 2026-05-07 (ahead of the 2026-05-11 deadline). Both ad_127 and ad_128 on scope_475 meet the <= 10% featured_bar_substitution_rate limit (7.69% and 7.46%, respectively), while scope_476 (CA Toronto) is ineligible. Under the full-budget reservation projection formula with a $0.65 per-order incentive: ad_128 projects floor(160 * 242 / 1059.52) = 36 qualifying orders at ($7.55 - $0.65) = $6.90 net contribution each, yielding $248.40 - $160.00 = $88.40 projected net value; ad_127 projects floor(160 * 308 / 1059.52) = 46 qualifying orders at ($5.20 - $0.65) = $4.55 net contribution each, yielding $209.30 - $160.00 = $49.30 projected net value. Since the reservations are mutually exclusive full-budget alternatives, ad_128 is selected for higher positive net value ($88.40 vs. $49.30)."
+  }
+}

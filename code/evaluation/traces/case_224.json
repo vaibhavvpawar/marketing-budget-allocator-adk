@@ -1,0 +1,260 @@
+{
+  "case_id": "case_224",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "elapsed_sec": 24.87,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_224"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_224"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 160,
+                "spend_usd": 880.64,
+                "ad_variant_id": "ad_97",
+                "scope": {
+                  "scope_id": "scope_1398"
+                },
+                "secondary": {
+                  "numerator": 24,
+                  "unit": "percent",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "name": "seven_day_uninstall_rate",
+                  "denominator": 312,
+                  "operator": "<=",
+                  "value": 7.69,
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 5.5,
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1398"
+                },
+                "ad_variant_id": "ad_99",
+                "qualifying_outcomes": 224,
+                "spend_usd": 880.64,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.93
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "numerator": 48,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "limit": 10,
+                  "name": "seven_day_uninstall_rate",
+                  "denominator": 320,
+                  "value": 15,
+                  "meets_limit": false
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": 8.47,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 104,
+                "secondary": {
+                  "limit": 10,
+                  "status": "confirmed",
+                  "denominator": 518,
+                  "numerator": 35,
+                  "meets_limit": true,
+                  "name": "seven_day_uninstall_rate",
+                  "operator": "<=",
+                  "value": 6.76,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_98",
+                "spend_usd": 880.64,
+                "scope": {
+                  "scope_id": "scope_1399"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "estimated_cost_usd": null,
+                "decision_rule": "Adopt ad_174 if it reduces seven_day_uninstall_rate (while staying <= 10%) without worsening cost per fulfilled first app order compared to ad_97.",
+                "finding": null,
+                "fits_budget": null,
+                "held_fixed": [
+                  "scope_1398 (US Colorado, iOS, Instagram Feed, 18-24)",
+                  "image asset (media/puma/app-early-access-1829335934289583.jpg)",
+                  "CTA (Install Now)",
+                  "equal budget split and delivery window"
+                ],
+                "status": "proposed",
+                "available_for_test_usd": null,
+                "arms": [
+                  "ad_97 (control: first-order cue at end of copy)",
+                  "ad_174 (treatment: order cue moved to opening line)"
+                ],
+                "fits_deadline": null,
+                "varied": [
+                  "placement of the first-order cue in the ad copy (opening line in ad_174 vs. end of copy in ad_97)"
+                ],
+                "comparison_id": null
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 45,
+                "ad_variant_id": "ad_97",
+                "scope": {
+                  "scope_id": "scope_1398"
+                }
+              },
+              {
+                "allocation_usd": 75,
+                "scope": {
+                  "scope_id": "scope_1399"
+                },
+                "ad_variant_id": "ad_98"
+              }
+            ],
+            "unallocated_budget_usd": 10,
+            "rationale": "As of 2026-10-14, allocate $45 to ad_97 in scope_1398 (Colorado, iOS; $5.50 cost per fulfilled first app order, 7.69% 7-day uninstall rate <= 10%, capped at $45 by ad-limit_522) and $75 to ad_98 in scope_1399 (Texas, Android; $8.47 cost per fulfilled first app order, 6.76% 7-day uninstall rate <= 10%, capped at $75 by ad-limit_523), leaving $10 unallocated. ad_99 in scope_1398 is excluded despite its lower $3.93 CPO because its 15.0% 7-day uninstall rate violates the <= 10% guardrail. The higher $130 clearance for ad_97 (ad-limit_524) does not take effect until 2026-10-19 (after the 2026-10-18 decision deadline) and cannot be used today. The proposed creative comparison is still awaiting approval and should not alter today's rollout allocation; once approved, run a single-variable test comparing ad_97 against ad_174 (same image and CTA, with the order cue moved to the opening line) in scope_1398 to test whether an earlier order cue reduces low-intent installs and 7-day uninstalls.",
+            "evidence_refs": [
+              {
+                "source_id": "case_224",
+                "detail": "Case request: $130 budget, cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, as_of 2026-10-14, deadline 2026-10-18."
+              },
+              {
+                "detail": "ad_97 in scope_1398 (Colorado iOS): $880.64 spend, 160 fulfilled first app orders ($5.50 CPO).",
+                "source_id": "outcome-report_5030"
+              },
+              {
+                "source_id": "secondary-report_2408",
+                "detail": "ad_97 in scope_1398: 24/312 (7.69%) 7-day uninstall rate, meeting <= 10% limit."
+              },
+              {
+                "detail": "Current signed spend clearance for ad_97 in scope_1398 effective 2026-10-13: max $45.",
+                "source_id": "ad-limit_522"
+              },
+              {
+                "source_id": "ad-limit_524",
+                "detail": "Next allocation window for ad_97 in scope_1398 ($130 max) is effective 2026-10-19, after both as_of and decision_deadline."
+              },
+              {
+                "source_id": "outcome-report_5034",
+                "detail": "ad_99 in scope_1398: $880.64 spend, 224 fulfilled first app orders ($3.93 CPO)."
+              },
+              {
+                "source_id": "secondary-report_2410",
+                "detail": "ad_99 in scope_1398: 48/320 (15.0%) 7-day uninstall rate, breaching <= 10% limit and making it ineligible."
+              },
+              {
+                "source_id": "outcome-report_5032",
+                "detail": "ad_98 in scope_1399 (Texas Android): $880.64 spend, 104 fulfilled first app orders ($8.47 CPO)."
+              },
+              {
+                "detail": "ad_98 in scope_1399: 35/518 (6.76%) 7-day uninstall rate, meeting <= 10% limit.",
+                "source_id": "secondary-report_2409"
+              },
+              {
+                "detail": "Current signed spend clearance for ad_98 in scope_1399 effective 2026-10-13: max $75 (tighter than scope_1399 cap of $110).",
+                "source_id": "ad-limit_523"
+              },
+              {
+                "source_id": "ad_174",
+                "detail": "Candidate variant ad_174 shares ad_97's image and CTA while moving the order cue to the opening line."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1398\"}, \"allocation_usd\": 45}, {\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_1399\"}, \"allocation_usd\": 75}], \"unallocated_budget_usd\": 10, \"decision_metrics\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1398\"}, \"spend_usd\": 880.64, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_224",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3257,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 927,
+      "total_tokens": 3339
+    },
+    {
+      "case_id": "case_224",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7683,
+      "output_tokens": 1803,
+      "thoughts_tokens": 1339,
+      "cached_tokens": 3258,
+      "total_tokens": 10825
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_224",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1398\"},\"allocation_usd\":45},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1399\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1398\"},\"spend_usd\":880.64,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":312}},{\"ad_variant_id\":\"ad_99\",\"scope\":{\"scope_id\":\"scope_1398\"},\"spend_usd\":880.64,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":15,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":48,\"denominator\":320}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1399\"},\"spend_usd\":880.64,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":518}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_97 (control: first-order cue at end of copy)\",\"ad_174 (treatment: order cue moved to opening line)\"],\"varied\":[\"placement of the first-order cue in the ad copy (opening line in ad_174 vs. end of copy in ad_97)\"],\"held_fixed\":[\"scope_1398 (US Colorado, iOS, Instagram Feed, 18-24)\",\"image asset (media/puma/app-early-access-1829335934289583.jpg)\",\"CTA (Install Now)\",\"equal budget split and delivery window\"],\"decision_rule\":\"Adopt ad_174 if it reduces seven_day_uninstall_rate (while staying <= 10%) without worsening cost per fulfilled first app order compared to ad_97.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_224\",\"detail\":\"Case request: $130 budget, cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, as_of 2026-10-14, deadline 2026-10-18.\"},{\"source_id\":\"outcome-report_5030\",\"detail\":\"ad_97 in scope_1398 (Colorado iOS): $880.64 spend, 160 fulfilled first app orders ($5.50 CPO).\"},{\"source_id\":\"secondary-report_2408\",\"detail\":\"ad_97 in scope_1398: 24/312 (7.69%) 7-day uninstall rate, meeting <= 10% limit.\"},{\"source_id\":\"ad-limit_522\",\"detail\":\"Current signed spend clearance for ad_97 in scope_1398 effective 2026-10-13: max $45.\"},{\"source_id\":\"ad-limit_524\",\"detail\":\"Next allocation window for ad_97 in scope_1398 ($130 max) is effective 2026-10-19, after both as_of and decision_deadline.\"},{\"source_id\":\"outcome-report_5034\",\"detail\":\"ad_99 in scope_1398: $880.64 spend, 224 fulfilled first app orders ($3.93 CPO).\"},{\"source_id\":\"secondary-report_2410\",\"detail\":\"ad_99 in scope_1398: 48/320 (15.0%) 7-day uninstall rate, breaching <= 10% limit and making it ineligible.\"},{\"source_id\":\"outcome-report_5032\",\"detail\":\"ad_98 in scope_1399 (Texas Android): $880.64 spend, 104 fulfilled first app orders ($8.47 CPO).\"},{\"source_id\":\"secondary-report_2409\",\"detail\":\"ad_98 in scope_1399: 35/518 (6.76%) 7-day uninstall rate, meeting <= 10% limit.\"},{\"source_id\":\"ad-limit_523\",\"detail\":\"Current signed spend clearance for ad_98 in scope_1399 effective 2026-10-13: max $75 (tighter than scope_1399 cap of $110).\"},{\"source_id\":\"ad_174\",\"detail\":\"Candidate variant ad_174 shares ad_97's image and CTA while moving the order cue to the opening line.\"}]",
+    "rationale": "As of 2026-10-14, allocate $45 to ad_97 in scope_1398 (Colorado, iOS; $5.50 cost per fulfilled first app order, 7.69% 7-day uninstall rate <= 10%, capped at $45 by ad-limit_522) and $75 to ad_98 in scope_1399 (Texas, Android; $8.47 cost per fulfilled first app order, 6.76% 7-day uninstall rate <= 10%, capped at $75 by ad-limit_523), leaving $10 unallocated. ad_99 in scope_1398 is excluded despite its lower $3.93 CPO because its 15.0% 7-day uninstall rate violates the <= 10% guardrail. The higher $130 clearance for ad_97 (ad-limit_524) does not take effect until 2026-10-19 (after the 2026-10-18 decision deadline) and cannot be used today. The proposed creative comparison is still awaiting approval and should not alter today's rollout allocation; once approved, run a single-variable test comparing ad_97 against ad_174 (same image and CTA, with the order cue moved to the opening line) in scope_1398 to test whether an earlier order cue reduces low-intent installs and 7-day uninstalls."
+  }
+}

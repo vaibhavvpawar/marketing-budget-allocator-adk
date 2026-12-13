@@ -1,0 +1,196 @@
+{
+  "case_id": "case_238",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "elapsed_sec": 18.14,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_238"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_238"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_238",
+                "detail": "Campaign brief and request: $130 budget, cost_per_outcome objective on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, minimum 9 confirmed outcomes, as_of 2026-10-14, deadline 2026-10-18."
+              },
+              {
+                "detail": "Eligible Google Display iOS scope in Colorado (age 35-44) with max_spend_usd of $130.",
+                "source_id": "scope_444"
+              },
+              {
+                "source_id": "delivery_989",
+                "detail": "ad_97 delivery in scope_444: $120.13 spend, 7,693 impressions, 218 clicks on 2026-10-03."
+              },
+              {
+                "detail": "ad_97 confirmed 20 fulfilled first app orders ($6.01 cost per outcome), exceeding the 9-outcome threshold.",
+                "source_id": "outcome-report_2035"
+              },
+              {
+                "detail": "ad_97 confirmed 7-day uninstall rate of 7.25% (5/69), meeting the <= 10% limit.",
+                "source_id": "secondary-report_1058"
+              },
+              {
+                "source_id": "delivery_990",
+                "detail": "ad_98 delivery in scope_444: $120.13 spend, 10,521 impressions, 369 clicks on 2026-10-03."
+              },
+              {
+                "detail": "ad_98 confirmed 11 fulfilled first app orders ($10.92 cost per outcome), meeting the 9-outcome threshold but less efficient than ad_97.",
+                "source_id": "outcome-report_2033"
+              },
+              {
+                "source_id": "secondary-report_1059",
+                "detail": "ad_98 confirmed 7-day uninstall rate of 7.95% (7/88), meeting the <= 10% limit."
+              },
+              {
+                "source_id": "ad-limit_95",
+                "detail": "Approved spend ceiling of $65 for ad_98 in scope_444 as of 2026-10-13."
+              }
+            ],
+            "comparisons": [],
+            "rationale": "Yes—we can commit the full $130 today (as of 2026-10-14, ahead of the 2026-10-18 booking deadline) to ad_97 in scope_444. Both ad_97 and ad_98 have confirmed performance meeting the minimum 9 fulfilled first app orders requirement and the <= 10% seven-day uninstall rate limit. However, ad_97 is substantially more efficient on the primary cost_per_outcome objective ($6.01 across 20 confirmed orders vs. $10.92 across 11 confirmed orders for ad_98), also has a lower seven-day uninstall rate (7.25% vs. 7.95%), and has an effective spend cap of $130 (whereas ad_98 is capped at $65 under ad-limit_95). Allocating the full $130 to ad_97 leaves $0 unallocated.",
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_97",
+                "scope": {
+                  "scope_id": "scope_444"
+                },
+                "allocation_usd": 130
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_97",
+                "qualifying_outcomes": 20,
+                "secondary": {
+                  "unit": "percent",
+                  "denominator": 69,
+                  "name": "seven_day_uninstall_rate",
+                  "numerator": 5,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 7.25,
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_444"
+                },
+                "spend_usd": 120.13,
+                "primary": {
+                  "unit": "USD",
+                  "value": 6.01,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "spend_usd": 120.13,
+                "qualifying_outcomes": 11,
+                "ad_variant_id": "ad_98",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 10.92,
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_444"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 88,
+                  "operator": "<=",
+                  "numerator": 7,
+                  "limit": 10,
+                  "value": 7.95,
+                  "unit": "percent",
+                  "name": "seven_day_uninstall_rate",
+                  "meets_limit": true
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_444\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_444\"}, \"spend_usd\": 120.13, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.01, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninsta"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_238",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3224,
+      "output_tokens": 53,
+      "thoughts_tokens": 71,
+      "cached_tokens": 0,
+      "total_tokens": 3348
+    },
+    {
+      "case_id": "case_238",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6735,
+      "output_tokens": 1108,
+      "thoughts_tokens": 998,
+      "cached_tokens": 3225,
+      "total_tokens": 8841
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_238",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_444\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_444\"},\"spend_usd\":120.13,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":5,\"denominator\":69}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_444\"},\"spend_usd\":120.13,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":7,\"denominator\":88}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_238\",\"detail\":\"Campaign brief and request: $130 budget, cost_per_outcome objective on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, minimum 9 confirmed outcomes, as_of 2026-10-14, deadline 2026-10-18.\"},{\"source_id\":\"scope_444\",\"detail\":\"Eligible Google Display iOS scope in Colorado (age 35-44) with max_spend_usd of $130.\"},{\"source_id\":\"delivery_989\",\"detail\":\"ad_97 delivery in scope_444: $120.13 spend, 7,693 impressions, 218 clicks on 2026-10-03.\"},{\"source_id\":\"outcome-report_2035\",\"detail\":\"ad_97 confirmed 20 fulfilled first app orders ($6.01 cost per outcome), exceeding the 9-outcome threshold.\"},{\"source_id\":\"secondary-report_1058\",\"detail\":\"ad_97 confirmed 7-day uninstall rate of 7.25% (5/69), meeting the <= 10% limit.\"},{\"source_id\":\"delivery_990\",\"detail\":\"ad_98 delivery in scope_444: $120.13 spend, 10,521 impressions, 369 clicks on 2026-10-03.\"},{\"source_id\":\"outcome-report_2033\",\"detail\":\"ad_98 confirmed 11 fulfilled first app orders ($10.92 cost per outcome), meeting the 9-outcome threshold but less efficient than ad_97.\"},{\"source_id\":\"secondary-report_1059\",\"detail\":\"ad_98 confirmed 7-day uninstall rate of 7.95% (7/88), meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_95\",\"detail\":\"Approved spend ceiling of $65 for ad_98 in scope_444 as of 2026-10-13.\"}]",
+    "rationale": "Yes—we can commit the full $130 today (as of 2026-10-14, ahead of the 2026-10-18 booking deadline) to ad_97 in scope_444. Both ad_97 and ad_98 have confirmed performance meeting the minimum 9 fulfilled first app orders requirement and the <= 10% seven-day uninstall rate limit. However, ad_97 is substantially more efficient on the primary cost_per_outcome objective ($6.01 across 20 confirmed orders vs. $10.92 across 11 confirmed orders for ad_98), also has a lower seven-day uninstall rate (7.25% vs. 7.95%), and has an effective spend cap of $130 (whereas ad_98 is capped at $65 under ad-limit_95). Allocating the full $130 to ad_97 leaves $0 unallocated."
+  }
+}

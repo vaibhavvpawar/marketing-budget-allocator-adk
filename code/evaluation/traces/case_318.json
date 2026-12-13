@@ -1,0 +1,256 @@
+{
+  "case_id": "case_318",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "elapsed_sec": 25.78,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_318"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_318"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request parameters: $155 budget, cost_per_outcome objective, invalid_estimate_rate <= 8%, as_of 2026-11-07.",
+                "source_id": "case_318"
+              },
+              {
+                "source_id": "ab-test_318",
+                "detail": "Randomized A/B test isolating the added opening qualification line between arm_01 (ad_37) and arm_02 (ad_154) in scope_156."
+              },
+              {
+                "detail": "Eligible California Google Display iOS scope (max_spend_usd: 155).",
+                "source_id": "scope_156"
+              },
+              {
+                "detail": "Ineligible New York Google Display Android scope (eligible: 0, bookable: false).",
+                "source_id": "scope_157"
+              },
+              {
+                "detail": "Treatment delivery (ad_154, scope_156): $574.98 spend, 150 qualifying outcomes ($3.83 CPO).",
+                "source_id": "outcome-report_1192"
+              },
+              {
+                "source_id": "secondary-report_659",
+                "detail": "Treatment secondary metric (ad_154, scope_156): 48/696 = 6.9% invalid_estimate_rate (<= 8%)."
+              },
+              {
+                "detail": "Control delivery (ad_37, scope_156): $574.98 spend, 66 qualifying outcomes ($8.71 CPO).",
+                "source_id": "outcome-report_1190"
+              },
+              {
+                "source_id": "secondary-report_658",
+                "detail": "Control secondary metric (ad_37, scope_156): 32/456 = 7.02% invalid_estimate_rate (<= 8%)."
+              },
+              {
+                "detail": "Ineligible NY delivery (ad_38, scope_157): $488.70 spend, 180 qualifying outcomes ($2.71 CPO).",
+                "source_id": "outcome-report_1194"
+              },
+              {
+                "detail": "Ineligible NY secondary metric (ad_38, scope_157): 36/522 = 6.9% invalid_estimate_rate (<= 8%).",
+                "source_id": "secondary-report_660"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_156"
+                },
+                "ad_variant_id": "ad_154",
+                "allocation_usd": 155
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "proposed_change": "Add the opening qualification line 'Check whether your Android model qualifies before starting an estimate.' before the existing headline, matching ad_154.",
+                "reference": "Opening line in ad_154 vs. control ad_37 in ab-test_318",
+                "source_id": "ab-test_318",
+                "ad_variant_id": "ad_37",
+                "element": "ad_copy",
+                "reason": "Isolated A/B test ab-test_318 proved this single edit reduced cost per completed eligible trade-in estimate from $8.71 to $3.83 while maintaining invalid_estimate_rate at 6.9% (<= 8% limit). Repeat in eligible California Google Display placements (scope_156) and test before generalizing to other regions/OS scopes such as New York/Android (scope_157) once eligible."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_154",
+                "scope": {
+                  "scope_id": "scope_156"
+                },
+                "secondary": {
+                  "numerator": 48,
+                  "unit": "percent",
+                  "limit": 8,
+                  "name": "invalid_estimate_rate",
+                  "denominator": 696,
+                  "value": 6.9,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed"
+                },
+                "spend_usd": 574.98,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 3.83,
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 150
+              },
+              {
+                "spend_usd": 574.98,
+                "scope": {
+                  "scope_id": "scope_156"
+                },
+                "qualifying_outcomes": 66,
+                "secondary": {
+                  "status": "confirmed",
+                  "numerator": 32,
+                  "unit": "percent",
+                  "value": 7.02,
+                  "meets_limit": true,
+                  "denominator": 456,
+                  "limit": 8,
+                  "name": "invalid_estimate_rate",
+                  "operator": "<="
+                },
+                "ad_variant_id": "ad_37",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 8.71,
+                  "unit": "USD"
+                }
+              },
+              {
+                "qualifying_outcomes": 180,
+                "spend_usd": 488.7,
+                "secondary": {
+                  "name": "invalid_estimate_rate",
+                  "denominator": 522,
+                  "limit": 8,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "value": 6.9,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 36
+                },
+                "scope": {
+                  "scope_id": "scope_157"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 2.71,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_38"
+              }
+            ],
+            "comparisons": [
+              {
+                "comparison_id": "ab-test_318",
+                "varied": [
+                  "Added opening line to ad copy: 'Check whether your Android model qualifies before starting an estimate.'"
+                ],
+                "status": "analyzed",
+                "held_fixed": [
+                  "Audience eligibility (Phone owners checking an upgrade trade-in estimate, 18-24, California, mobile iOS)",
+                  "Platform and placement (Google Ads, google_display)",
+                  "Delivery date (2026-10-23)",
+                  "Media asset (android-trade-in-1059952120380116.jpg)",
+                  "Offer and original body copy",
+                  "CTA label (Check trade-in value)",
+                  "Total arm spend ($574.98 per arm)"
+                ],
+                "finding": "Randomized A/B test isolated a single creative edit (adding an opening qualification line in arm_02 / ad_154). arm_02 outperformed arm_01 (ad_37) on primary cost_per_outcome ($3.83 across 150 qualifying outcomes vs. $8.71 across 66 qualifying outcomes at $574.98 spend each), while both arms met the invalid_estimate_rate <= 8% limit (6.9% [48/696] vs. 7.02% [32/456]). Because all other elements were held fixed, the lift in California Google Display (scope_156) is causally attributable to the opening line edit.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ]
+              }
+            ],
+            "rationale": "As of 2026-11-07, all outcome and secondary metrics are confirmed before the 2026-11-11 decision deadline. In randomized test ab-test_318 (scope_156: California, Google Display, mobile iOS, 18-24), adding the opening qualification line in ad_154 was cleanly isolated from all other variables and lowered cost per first completed eligible trade-in estimate from $8.71 (ad_37, 66 outcomes) to $3.83 (ad_154, 150 outcomes) while keeping invalid_estimate_rate compliant at 6.9% (<= 8%). We can causally claim this lift for the tested California iOS Google Display scope and allocate the full $155 budget to ad_154 in scope_156 (within its $155 cap, leaving $0 unallocated). Although ad_38 in scope_157 (New York, Android) achieved $2.71 CPO and 6.9% invalid_estimate_rate, scope_157 is ineligible (eligible=0, bookable=false) and cannot be funded today; the creative edit should only be generalized to other regions/OS scopes via testing once eligible."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_154\", \"scope\": {\"scope_id\": \"scope_156\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_154\", \"scope\": {\"scope_id\": \"scope_156\"}, \"spend_usd\": 574.98, \"qualifying_outcomes\": 150, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.83, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estima"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_318",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3205,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 927,
+      "total_tokens": 3287
+    },
+    {
+      "case_id": "case_318",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7798,
+      "output_tokens": 1873,
+      "thoughts_tokens": 1506,
+      "cached_tokens": 3206,
+      "total_tokens": 11177
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_318",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_154\",\"scope\":{\"scope_id\":\"scope_156\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_154\",\"scope\":{\"scope_id\":\"scope_156\"},\"spend_usd\":574.98,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":696}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_156\"},\"spend_usd\":574.98,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":32,\"denominator\":456}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_157\"},\"spend_usd\":488.7,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":522}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_37\",\"element\":\"ad_copy\",\"reference\":\"Opening line in ad_154 vs. control ad_37 in ab-test_318\",\"proposed_change\":\"Add the opening qualification line 'Check whether your Android model qualifies before starting an estimate.' before the existing headline, matching ad_154.\",\"reason\":\"Isolated A/B test ab-test_318 proved this single edit reduced cost per completed eligible trade-in estimate from $8.71 to $3.83 while maintaining invalid_estimate_rate at 6.9% (<= 8% limit). Repeat in eligible California Google Display placements (scope_156) and test before generalizing to other regions/OS scopes such as New York/Android (scope_157) once eligible.\",\"source_id\":\"ab-test_318\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_318\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to ad copy: 'Check whether your Android model qualifies before starting an estimate.'\"],\"held_fixed\":[\"Audience eligibility (Phone owners checking an upgrade trade-in estimate, 18-24, California, mobile iOS)\",\"Platform and placement (Google Ads, google_display)\",\"Delivery date (2026-10-23)\",\"Media asset (android-trade-in-1059952120380116.jpg)\",\"Offer and original body copy\",\"CTA label (Check trade-in value)\",\"Total arm spend ($574.98 per arm)\"],\"finding\":\"Randomized A/B test isolated a single creative edit (adding an opening qualification line in arm_02 / ad_154). arm_02 outperformed arm_01 (ad_37) on primary cost_per_outcome ($3.83 across 150 qualifying outcomes vs. $8.71 across 66 qualifying outcomes at $574.98 spend each), while both arms met the invalid_estimate_rate <= 8% limit (6.9% [48/696] vs. 7.02% [32/456]). Because all other elements were held fixed, the lift in California Google Display (scope_156) is causally attributable to the opening line edit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_318\",\"detail\":\"Case brief and request parameters: $155 budget, cost_per_outcome objective, invalid_estimate_rate <= 8%, as_of 2026-11-07.\"},{\"source_id\":\"ab-test_318\",\"detail\":\"Randomized A/B test isolating the added opening qualification line between arm_01 (ad_37) and arm_02 (ad_154) in scope_156.\"},{\"source_id\":\"scope_156\",\"detail\":\"Eligible California Google Display iOS scope (max_spend_usd: 155).\"},{\"source_id\":\"scope_157\",\"detail\":\"Ineligible New York Google Display Android scope (eligible: 0, bookable: false).\"},{\"source_id\":\"outcome-report_1192\",\"detail\":\"Treatment delivery (ad_154, scope_156): $574.98 spend, 150 qualifying outcomes ($3.83 CPO).\"},{\"source_id\":\"secondary-report_659\",\"detail\":\"Treatment secondary metric (ad_154, scope_156): 48/696 = 6.9% invalid_estimate_rate (<= 8%).\"},{\"source_id\":\"outcome-report_1190\",\"detail\":\"Control delivery (ad_37, scope_156): $574.98 spend, 66 qualifying outcomes ($8.71 CPO).\"},{\"source_id\":\"secondary-report_658\",\"detail\":\"Control secondary metric (ad_37, scope_156): 32/456 = 7.02% invalid_estimate_rate (<= 8%).\"},{\"source_id\":\"outcome-report_1194\",\"detail\":\"Ineligible NY delivery (ad_38, scope_157): $488.70 spend, 180 qualifying outcomes ($2.71 CPO).\"},{\"source_id\":\"secondary-report_660\",\"detail\":\"Ineligible NY secondary metric (ad_38, scope_157): 36/522 = 6.9% invalid_estimate_rate (<= 8%).\"}]",
+    "rationale": "As of 2026-11-07, all outcome and secondary metrics are confirmed before the 2026-11-11 decision deadline. In randomized test ab-test_318 (scope_156: California, Google Display, mobile iOS, 18-24), adding the opening qualification line in ad_154 was cleanly isolated from all other variables and lowered cost per first completed eligible trade-in estimate from $8.71 (ad_37, 66 outcomes) to $3.83 (ad_154, 150 outcomes) while keeping invalid_estimate_rate compliant at 6.9% (<= 8%). We can causally claim this lift for the tested California iOS Google Display scope and allocate the full $155 budget to ad_154 in scope_156 (within its $155 cap, leaving $0 unallocated). Although ad_38 in scope_157 (New York, Android) achieved $2.71 CPO and 6.9% invalid_estimate_rate, scope_157 is ineligible (eligible=0, bookable=false) and cannot be funded today; the creative edit should only be generalized to other regions/OS scopes via testing once eligible."
+  }
+}

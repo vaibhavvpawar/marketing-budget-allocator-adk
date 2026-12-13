@@ -1,0 +1,261 @@
+{
+  "case_id": "case_539",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "elapsed_sec": 34.72,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_539"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_539"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "status": "analyzed",
+                "comparison_id": "ab-test_539",
+                "varied": [
+                  "Opening line added to existing ad copy (\"Check your dresser model before requesting the free anchoring kit.\")"
+                ],
+                "held_fixed": [
+                  "audience eligibility (Dresser owners looking up anchoring instructions)",
+                  "platform and placement (Instagram feed, New York City, iOS)",
+                  "delivery date (2025-12-06)",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "CTA label (Learn More)",
+                  "total arm spend ($668.01)"
+                ],
+                "finding": "Randomized, unconfounded A/B test in scope_127 (New York City, Instagram feed, iOS, 2025-12-06). Isolating the single copy edit (adding the opening line \"Check your dresser model before requesting the free anchoring kit.\" in arm_02 / ad_143) increased confirmed eligible kit requests from 84 to 182 and reduced cost per outcome from $7.95 (arm_01 / ad_01) to $3.67 (arm_02 / ad_143) at equal spend ($668.01). Both arms met the <=12% kit_eligibility_rejection_rate limit (10.71% for arm_01 vs. 11.02% for arm_02). Because only the opening line varied under randomized assignment, the improvement can be credited to that edit within scope_127, where it can be repeated immediately. Results do not automatically generalize to scope_128 (Chicago, Android), which is also ineligible for booking.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case request: $120 budget, cost_per_outcome on confirmed_eligible_kit_request, secondary limit kit_eligibility_rejection_rate <= 12%, as_of 2026-01-30, deadline 2026-02-02.",
+                "source_id": "case_539"
+              },
+              {
+                "detail": "Randomized A/B test isolating the added opening line in ad_143 (arm_02) vs. control ad_01 (arm_01) in scope_127 on 2025-12-06, reported 2025-12-15.",
+                "source_id": "ab-test_539"
+              },
+              {
+                "source_id": "scope_127",
+                "detail": "Eligible, bookable scope (New York City, Instagram feed, iOS, max_spend_usd $120)."
+              },
+              {
+                "detail": "Ineligible, non-bookable scope (Chicago, Instagram feed, Android, eligible=0).",
+                "source_id": "scope_128"
+              },
+              {
+                "detail": "Treatment delivery for ad_143 in scope_127: $668.01 spend, 182 confirmed eligible kit requests ($3.67/outcome), 11.02% rejection rate (78/708).",
+                "source_id": "delivery_524"
+              },
+              {
+                "detail": "Control delivery for ad_01 in scope_127: $668.01 spend, 84 confirmed eligible kit requests ($7.95/outcome), 10.71% rejection rate (63/588).",
+                "source_id": "delivery_523"
+              },
+              {
+                "detail": "Confirmed eligible kit requests for ad_143 in scope_127 (182).",
+                "source_id": "outcome-report_1104"
+              },
+              {
+                "source_id": "secondary-report_613",
+                "detail": "Confirmed kit_eligibility_rejection_rate for ad_143 in scope_127 (78/708 = 11.02%, <= 12%)."
+              },
+              {
+                "detail": "Confirmed eligible kit requests for ad_01 in scope_127 (84).",
+                "source_id": "outcome-report_1102"
+              },
+              {
+                "source_id": "secondary-report_612",
+                "detail": "Confirmed kit_eligibility_rejection_rate for ad_01 in scope_127 (63/588 = 10.71%, <= 12%)."
+              },
+              {
+                "source_id": "delivery_525",
+                "detail": "Delivery for ad_05 in ineligible scope_128: $567.84 spend, 217 confirmed outcomes ($2.62/outcome), 10.83% rejection rate (91/840); excluded from booking because scope_128 is ineligible."
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "source_id": "ab-test_539",
+                "ad_variant_id": "ad_143",
+                "proposed_change": "Repeat the winning opening line (\"Check your dresser model before requesting the free anchoring kit.\") in eligible scope_127 (New York City, Instagram feed, iOS), and validate via a new test before generalizing to other scopes if they become eligible.",
+                "reason": "Isolated randomized test ab-test_539 showed this single copy edit reduced cost per confirmed eligible kit request from $7.95 to $3.67 while maintaining kit_eligibility_rejection_rate at 11.02% (<=12%).",
+                "element": "opening_copy_line",
+                "reference": "\"Check your dresser model before requesting the free anchoring kit.\""
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_127"
+                },
+                "ad_variant_id": "ad_143",
+                "allocation_usd": 120
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 7.95
+                },
+                "ad_variant_id": "ad_01",
+                "qualifying_outcomes": 84,
+                "scope": {
+                  "scope_id": "scope_127"
+                },
+                "spend_usd": 668.01,
+                "secondary": {
+                  "value": 10.71,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 588,
+                  "name": "kit_eligibility_rejection_rate",
+                  "limit": 12,
+                  "numerator": 63,
+                  "operator": "<="
+                }
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 3.67,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_143",
+                "qualifying_outcomes": 182,
+                "spend_usd": 668.01,
+                "secondary": {
+                  "denominator": 708,
+                  "value": 11.02,
+                  "status": "confirmed",
+                  "numerator": 78,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "limit": 12,
+                  "name": "kit_eligibility_rejection_rate",
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_127"
+                }
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 2.62,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 217,
+                "ad_variant_id": "ad_05",
+                "scope": {
+                  "scope_id": "scope_128"
+                },
+                "spend_usd": 567.84,
+                "secondary": {
+                  "name": "kit_eligibility_rejection_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 10.83,
+                  "operator": "<=",
+                  "limit": 12,
+                  "numerator": 91,
+                  "denominator": 840
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "rationale": "All $120 of the budget is allocated to ad_143 in scope_127 (New York City, Instagram feed, iOS), leaving $0 unallocated, based on confirmed fulfillment data available as of 2026-01-30. In randomized A/B test ab-test_539, adding the single opening line (\"Check your dresser model before requesting the free anchoring kit.\") in ad_143 (arm_02) while holding audience, placement, date, media, body copy, CTA, and spend ($668.01) fixed reduced cost per confirmed eligible kit request from $7.95 (84 outcomes, ad_01) to $3.67 (182 outcomes, ad_143), with kit_eligibility_rejection_rate at 11.02% (78/708), meeting the <=12% limit. We can therefore validly credit the single copy edit for the lift and repeat it in scope_127 up to its $120 cap. Although ad_05 in scope_128 (Chicago, Android) achieved $2.62 per outcome and a 10.83% rejection rate, scope_128 is ineligible (eligible=0) and not bookable, and the A/B test does not automatically prove the same copy lift outside scope_127."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_143\", \"scope\": {\"scope_id\": \"scope_127\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_127\"}, \"spend_usd\": 668.01, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.95, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_539",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3202,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3316
+    },
+    {
+      "case_id": "case_539",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7280,
+      "output_tokens": 2055,
+      "thoughts_tokens": 1417,
+      "cached_tokens": 3203,
+      "total_tokens": 10752
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_539",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_143\",\"scope\":{\"scope_id\":\"scope_127\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_127\"},\"spend_usd\":668.01,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":63,\"denominator\":588}},{\"ad_variant_id\":\"ad_143\",\"scope\":{\"scope_id\":\"scope_127\"},\"spend_usd\":668.01,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":11.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":78,\"denominator\":708}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_128\"},\"spend_usd\":567.84,\"qualifying_outcomes\":217,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":91,\"denominator\":840}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_143\",\"element\":\"opening_copy_line\",\"reference\":\"\\\"Check your dresser model before requesting the free anchoring kit.\\\"\",\"proposed_change\":\"Repeat the winning opening line (\\\"Check your dresser model before requesting the free anchoring kit.\\\") in eligible scope_127 (New York City, Instagram feed, iOS), and validate via a new test before generalizing to other scopes if they become eligible.\",\"reason\":\"Isolated randomized test ab-test_539 showed this single copy edit reduced cost per confirmed eligible kit request from $7.95 to $3.67 while maintaining kit_eligibility_rejection_rate at 11.02% (<=12%).\",\"source_id\":\"ab-test_539\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_539\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening line added to existing ad copy (\\\"Check your dresser model before requesting the free anchoring kit.\\\")\"],\"held_fixed\":[\"audience eligibility (Dresser owners looking up anchoring instructions)\",\"platform and placement (Instagram feed, New York City, iOS)\",\"delivery date (2025-12-06)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Learn More)\",\"total arm spend ($668.01)\"],\"finding\":\"Randomized, unconfounded A/B test in scope_127 (New York City, Instagram feed, iOS, 2025-12-06). Isolating the single copy edit (adding the opening line \\\"Check your dresser model before requesting the free anchoring kit.\\\" in arm_02 / ad_143) increased confirmed eligible kit requests from 84 to 182 and reduced cost per outcome from $7.95 (arm_01 / ad_01) to $3.67 (arm_02 / ad_143) at equal spend ($668.01). Both arms met the <=12% kit_eligibility_rejection_rate limit (10.71% for arm_01 vs. 11.02% for arm_02). Because only the opening line varied under randomized assignment, the improvement can be credited to that edit within scope_127, where it can be repeated immediately. Results do not automatically generalize to scope_128 (Chicago, Android), which is also ineligible for booking.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_539\",\"detail\":\"Case request: $120 budget, cost_per_outcome on confirmed_eligible_kit_request, secondary limit kit_eligibility_rejection_rate <= 12%, as_of 2026-01-30, deadline 2026-02-02.\"},{\"source_id\":\"ab-test_539\",\"detail\":\"Randomized A/B test isolating the added opening line in ad_143 (arm_02) vs. control ad_01 (arm_01) in scope_127 on 2025-12-06, reported 2025-12-15.\"},{\"source_id\":\"scope_127\",\"detail\":\"Eligible, bookable scope (New York City, Instagram feed, iOS, max_spend_usd $120).\"},{\"source_id\":\"scope_128\",\"detail\":\"Ineligible, non-bookable scope (Chicago, Instagram feed, Android, eligible=0).\"},{\"source_id\":\"delivery_524\",\"detail\":\"Treatment delivery for ad_143 in scope_127: $668.01 spend, 182 confirmed eligible kit requests ($3.67/outcome), 11.02% rejection rate (78/708).\"},{\"source_id\":\"delivery_523\",\"detail\":\"Control delivery for ad_01 in scope_127: $668.01 spend, 84 confirmed eligible kit requests ($7.95/outcome), 10.71% rejection rate (63/588).\"},{\"source_id\":\"outcome-report_1104\",\"detail\":\"Confirmed eligible kit requests for ad_143 in scope_127 (182).\"},{\"source_id\":\"secondary-report_613\",\"detail\":\"Confirmed kit_eligibility_rejection_rate for ad_143 in scope_127 (78/708 = 11.02%, <= 12%).\"},{\"source_id\":\"outcome-report_1102\",\"detail\":\"Confirmed eligible kit requests for ad_01 in scope_127 (84).\"},{\"source_id\":\"secondary-report_612\",\"detail\":\"Confirmed kit_eligibility_rejection_rate for ad_01 in scope_127 (63/588 = 10.71%, <= 12%).\"},{\"source_id\":\"delivery_525\",\"detail\":\"Delivery for ad_05 in ineligible scope_128: $567.84 spend, 217 confirmed outcomes ($2.62/outcome), 10.83% rejection rate (91/840); excluded from booking because scope_128 is ineligible.\"}]",
+    "rationale": "All $120 of the budget is allocated to ad_143 in scope_127 (New York City, Instagram feed, iOS), leaving $0 unallocated, based on confirmed fulfillment data available as of 2026-01-30. In randomized A/B test ab-test_539, adding the single opening line (\"Check your dresser model before requesting the free anchoring kit.\") in ad_143 (arm_02) while holding audience, placement, date, media, body copy, CTA, and spend ($668.01) fixed reduced cost per confirmed eligible kit request from $7.95 (84 outcomes, ad_01) to $3.67 (182 outcomes, ad_143), with kit_eligibility_rejection_rate at 11.02% (78/708), meeting the <=12% limit. We can therefore validly credit the single copy edit for the lift and repeat it in scope_127 up to its $120 cap. Although ad_05 in scope_128 (Chicago, Android) achieved $2.62 per outcome and a 10.83% rejection rate, scope_128 is ineligible (eligible=0) and not bookable, and the A/B test does not automatically prove the same copy lift outside scope_127."
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "case_id": "case_171",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-18",
+  "elapsed_sec": 59.81,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_171"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_171"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "Describe the video scenes, on-screen text, timestamps, multipack visuals, festive montage, and whether retailer availability appears or where it should appear. What key visual elements should be kept visible?",
+            "ad_id": "ad_68"
+          }
+        },
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "Describe the video scenes, on-screen text, timestamps, multipack visuals, festive montage, and how it compares to weekend retailer availability multipack video.",
+            "ad_id": "ad_67"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        },
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Budget USD 145, objective cost_per_outcome (fulfilled_featured_multipack_order), secondary limit stock_related_cancellation_rate <= 8%, as_of 2026-12-18, placement approval requires weekend retailer availability multipack video.",
+                "source_id": "case_171"
+              },
+              {
+                "source_id": "scope_1151",
+                "detail": "Eligible scope (Greater London, Facebook feed, 18-24, mobile iOS, max_spend_usd 145)."
+              },
+              {
+                "detail": "Ineligible scope (West Midlands, eligible=0, bookable=false).",
+                "source_id": "scope_1152"
+              },
+              {
+                "detail": "Weekend retailer availability multipack video ad copy and 5-second animated video (festive dance 00:00–00:02, reindeer wipe 00:02–00:03, sleigh end card with 2 single cans and \"Red Bull gives you wiiings.\" 00:03–00:05).",
+                "source_id": "ad_68"
+              },
+              {
+                "source_id": "ad_67",
+                "detail": "Holiday gathering multipack video ad (does not use weekend retailer availability copy)."
+              },
+              {
+                "source_id": "delivery_2059",
+                "detail": "Delivery for ad_68 in scope_1151: spend USD 546.98, 40,784 impressions, 1,469 clicks."
+              },
+              {
+                "source_id": "outcome-report_4327",
+                "detail": "Confirmed 119 fulfilled_featured_multipack_order outcomes for ad_68 in scope_1151 (CPA USD 4.60)."
+              },
+              {
+                "source_id": "secondary-report_2114",
+                "detail": "Confirmed stock_related_cancellation_rate 6% (21/350 <= 8%) for ad_68 in scope_1151."
+              },
+              {
+                "detail": "Delivery for ad_67 in scope_1151: spend USD 546.98, 41,100 impressions, 1,745 clicks.",
+                "source_id": "delivery_2058"
+              },
+              {
+                "detail": "Confirmed 119 fulfilled_featured_multipack_order outcomes for ad_67 in scope_1151 (CPA USD 4.60).",
+                "source_id": "outcome-report_4325"
+              },
+              {
+                "source_id": "secondary-report_2113",
+                "detail": "Confirmed stock_related_cancellation_rate 5% (21/420 <= 8%) for ad_67 in scope_1151."
+              },
+              {
+                "source_id": "delivery_2060",
+                "detail": "Delivery for ad_70 in ineligible scope_1152: spend USD 649.53, 161 outcomes (CPA USD 4.03), cancellation rate 5.79% (49/847)."
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "reason": "Preserves the core product, flavor, and brand recognition elements while keeping the 5-second holiday animation uncluttered.",
+                "reference": "00:03–00:05 end card (2 cans in sleigh + \"Red Bull gives you wiiings.\") and 00:00–00:03 festive animation",
+                "ad_variant_id": "ad_68",
+                "source_id": "ad_68",
+                "proposed_change": "Keep the 2 featured Red Bull cans (Red Bull Zero and Red Bull The Pink Edition Sugarfree Forest Fruits) in the illustrated pink-and-gold sleigh and the bottom tagline \"Red Bull gives you wiiings.\" clearly visible, along with the festive animated dancers and reindeer in 00:00–00:03.",
+                "element": "End-card product & brand elements (keep visible)"
+              },
+              {
+                "element": "Retailer availability placement (timing)",
+                "reference": "00:03–00:05 end card open white space (after 00:00–00:03 festive animation and reindeer wipe transition)",
+                "reason": "The video currently has no on-screen retailer availability text or multipack carton; placing it on the 00:03–00:05 end card aligns the frames with the weekend retailer availability multipack copy without interrupting the 00:00–00:03 animated hook.",
+                "proposed_change": "Do not place retailer availability before the festive montage (00:00–00:03). Instead, add the retailer availability line (and a multipack cue/CTA) on the 00:03–00:05 end card in the open white space above the sleigh or below \"Red Bull gives you wiiings.\"",
+                "ad_variant_id": "ad_68",
+                "source_id": "ad_68"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "value": 5,
+                  "unit": "percent",
+                  "denominator": 420,
+                  "operator": "<=",
+                  "limit": 8,
+                  "numerator": 21,
+                  "status": "confirmed",
+                  "name": "stock_related_cancellation_rate"
+                },
+                "qualifying_outcomes": 119,
+                "ad_variant_id": "ad_67",
+                "scope": {
+                  "scope_id": "scope_1151"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 4.6,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 546.98
+              },
+              {
+                "ad_variant_id": "ad_68",
+                "scope": {
+                  "scope_id": "scope_1151"
+                },
+                "primary": {
+                  "value": 4.6,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 6,
+                  "denominator": 350,
+                  "name": "stock_related_cancellation_rate",
+                  "limit": 8,
+                  "status": "confirmed",
+                  "numerator": 21,
+                  "operator": "<="
+                },
+                "spend_usd": 546.98,
+                "qualifying_outcomes": 119
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1152"
+                },
+                "spend_usd": 649.53,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 4.03,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 161,
+                "secondary": {
+                  "numerator": 49,
+                  "name": "stock_related_cancellation_rate",
+                  "limit": 8,
+                  "operator": "<=",
+                  "value": 5.79,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 847
+                },
+                "ad_variant_id": "ad_70"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 145,
+                "scope": {
+                  "scope_id": "scope_1151"
+                },
+                "ad_variant_id": "ad_68"
+              }
+            ],
+            "rationale": "As of 2026-12-18, only scope_1151 (Greater London, Facebook feed, mobile iOS, cap USD 145) is eligible; scope_1152 (ad_70) is ineligible and cannot be funded. Within scope_1151, both ad_67 and ad_68 have confirmed cost_per_outcome of USD 4.60 (119 fulfilled_featured_multipack_order outcomes on USD 546.98 spend) and meet the secondary limit of stock_related_cancellation_rate <= 8% (ad_67 at 5%, ad_68 at 6%). Because placement approval requires the shipped creative to use a weekend retailer availability multipack video, ad_68 (\"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\") is the only eligible ad that satisfies the placement review; allocate the full USD 145 to ad_68 in scope_1151 (USD 0 unallocated). Visually, keep the 00:03–00:05 end card's two featured cans (Red Bull Zero and Red Bull The Pink Edition Sugarfree Forest Fruits) in the pink-and-gold sleigh, the \"Red Bull gives you wiiings.\" tagline, and the 00:00–00:03 festive animation visible. Do not place retailer availability before the festive montage; place retailer availability (and a multipack cue) in the open white space on the 00:03–00:05 end card so it aligns with the copy without disrupting the opening animation."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1151\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1151\"}, \"spend_usd\": 546.98, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.6, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_c"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_171",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3215,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3314
+    },
+    {
+      "case_id": "case_275",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1340,
+      "output_tokens": 946,
+      "thoughts_tokens": 1449,
+      "cached_tokens": 0,
+      "total_tokens": 3735
+    },
+    {
+      "case_id": "case_171",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6001,
+      "output_tokens": 135,
+      "thoughts_tokens": 543,
+      "cached_tokens": 3216,
+      "total_tokens": 6679
+    },
+    {
+      "case_id": "case_171",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9169,
+      "output_tokens": 1973,
+      "thoughts_tokens": 1308,
+      "cached_tokens": 5999,
+      "total_tokens": 12450
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_171",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1151\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1151\"},\"spend_usd\":546.98,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":21,\"denominator\":420}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1151\"},\"spend_usd\":546.98,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":21,\"denominator\":350}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_1152\"},\"spend_usd\":649.53,\"qualifying_outcomes\":161,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.79,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":847}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_68\",\"element\":\"End-card product & brand elements (keep visible)\",\"reference\":\"00:03–00:05 end card (2 cans in sleigh + \\\"Red Bull gives you wiiings.\\\") and 00:00–00:03 festive animation\",\"proposed_change\":\"Keep the 2 featured Red Bull cans (Red Bull Zero and Red Bull The Pink Edition Sugarfree Forest Fruits) in the illustrated pink-and-gold sleigh and the bottom tagline \\\"Red Bull gives you wiiings.\\\" clearly visible, along with the festive animated dancers and reindeer in 00:00–00:03.\",\"reason\":\"Preserves the core product, flavor, and brand recognition elements while keeping the 5-second holiday animation uncluttered.\",\"source_id\":\"ad_68\"},{\"ad_variant_id\":\"ad_68\",\"element\":\"Retailer availability placement (timing)\",\"reference\":\"00:03–00:05 end card open white space (after 00:00–00:03 festive animation and reindeer wipe transition)\",\"proposed_change\":\"Do not place retailer availability before the festive montage (00:00–00:03). Instead, add the retailer availability line (and a multipack cue/CTA) on the 00:03–00:05 end card in the open white space above the sleigh or below \\\"Red Bull gives you wiiings.\\\"\",\"reason\":\"The video currently has no on-screen retailer availability text or multipack carton; placing it on the 00:03–00:05 end card aligns the frames with the weekend retailer availability multipack copy without interrupting the 00:00–00:03 animated hook.\",\"source_id\":\"ad_68\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_171\",\"detail\":\"Budget USD 145, objective cost_per_outcome (fulfilled_featured_multipack_order), secondary limit stock_related_cancellation_rate <= 8%, as_of 2026-12-18, placement approval requires weekend retailer availability multipack video.\"},{\"source_id\":\"scope_1151\",\"detail\":\"Eligible scope (Greater London, Facebook feed, 18-24, mobile iOS, max_spend_usd 145).\"},{\"source_id\":\"scope_1152\",\"detail\":\"Ineligible scope (West Midlands, eligible=0, bookable=false).\"},{\"source_id\":\"ad_68\",\"detail\":\"Weekend retailer availability multipack video ad copy and 5-second animated video (festive dance 00:00–00:02, reindeer wipe 00:02–00:03, sleigh end card with 2 single cans and \\\"Red Bull gives you wiiings.\\\" 00:03–00:05).\"},{\"source_id\":\"ad_67\",\"detail\":\"Holiday gathering multipack video ad (does not use weekend retailer availability copy).\"},{\"source_id\":\"delivery_2059\",\"detail\":\"Delivery for ad_68 in scope_1151: spend USD 546.98, 40,784 impressions, 1,469 clicks.\"},{\"source_id\":\"outcome-report_4327\",\"detail\":\"Confirmed 119 fulfilled_featured_multipack_order outcomes for ad_68 in scope_1151 (CPA USD 4.60).\"},{\"source_id\":\"secondary-report_2114\",\"detail\":\"Confirmed stock_related_cancellation_rate 6% (21/350 <= 8%) for ad_68 in scope_1151.\"},{\"source_id\":\"delivery_2058\",\"detail\":\"Delivery for ad_67 in scope_1151: spend USD 546.98, 41,100 impressions, 1,745 clicks.\"},{\"source_id\":\"outcome-report_4325\",\"detail\":\"Confirmed 119 fulfilled_featured_multipack_order outcomes for ad_67 in scope_1151 (CPA USD 4.60).\"},{\"source_id\":\"secondary-report_2113\",\"detail\":\"Confirmed stock_related_cancellation_rate 5% (21/420 <= 8%) for ad_67 in scope_1151.\"},{\"source_id\":\"delivery_2060\",\"detail\":\"Delivery for ad_70 in ineligible scope_1152: spend USD 649.53, 161 outcomes (CPA USD 4.03), cancellation rate 5.79% (49/847).\"}]",
+    "rationale": "As of 2026-12-18, only scope_1151 (Greater London, Facebook feed, mobile iOS, cap USD 145) is eligible; scope_1152 (ad_70) is ineligible and cannot be funded. Within scope_1151, both ad_67 and ad_68 have confirmed cost_per_outcome of USD 4.60 (119 fulfilled_featured_multipack_order outcomes on USD 546.98 spend) and meet the secondary limit of stock_related_cancellation_rate <= 8% (ad_67 at 5%, ad_68 at 6%). Because placement approval requires the shipped creative to use a weekend retailer availability multipack video, ad_68 (\"Picking up drinks for the weekend? Check whether the featured Red Bull multipack is available from your retailer.\") is the only eligible ad that satisfies the placement review; allocate the full USD 145 to ad_68 in scope_1151 (USD 0 unallocated). Visually, keep the 00:03–00:05 end card's two featured cans (Red Bull Zero and Red Bull The Pink Edition Sugarfree Forest Fruits) in the pink-and-gold sleigh, the \"Red Bull gives you wiiings.\" tagline, and the 00:00–00:03 festive animation visible. Do not place retailer availability before the festive montage; place retailer availability (and a multipack cue) in the open white space on the 00:03–00:05 end card so it aligns with the copy without disrupting the opening animation."
+  }
+}

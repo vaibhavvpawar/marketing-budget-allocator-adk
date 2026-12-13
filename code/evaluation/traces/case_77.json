@@ -1,0 +1,286 @@
+{
+  "case_id": "case_77",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "elapsed_sec": 30.2,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_77"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_77"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $120 budget, cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, as_of 2026-08-22.",
+                "source_id": "case_77"
+              },
+              {
+                "detail": "Eligible scope (Northeast, Facebook feed, mobile iOS, 35-54, max_spend_usd $120).",
+                "source_id": "scope_167"
+              },
+              {
+                "detail": "Ineligible scope (West Coast, Facebook feed, mobile Android, 35-54, eligible=0); cannot be booked.",
+                "source_id": "scope_168"
+              },
+              {
+                "detail": "Randomized A/B test in scope_167 on 2026-03-30 (reported 2026-04-08) comparing arm_01 (ad_46) vs. arm_02 (ad_158); both opening line and CTA changed simultaneously.",
+                "source_id": "ab-test_77"
+              },
+              {
+                "detail": "Control delivery (ad_46, scope_167): $720.12 spend, 78 confirmed downloads ($9.23 CPO), 7.14% failed delivery rate (36/504).",
+                "source_id": "delivery_584"
+              },
+              {
+                "source_id": "delivery_585",
+                "detail": "Treatment delivery (ad_158, scope_167): $720.12 spend, 162 confirmed downloads ($4.45 CPO), 7.14% failed delivery rate (48/672)."
+              },
+              {
+                "source_id": "delivery_586",
+                "detail": "Ineligible scope delivery (ad_47, scope_168): $612.12 spend, 192 confirmed downloads ($3.19 CPO), 7.07% failed delivery rate (42/594)."
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_46 in scope_167 (78 unique confirmed downloads).",
+                "source_id": "outcome-report_1224"
+              },
+              {
+                "source_id": "outcome-report_1226",
+                "detail": "Confirmed qualifying outcomes for ad_158 in scope_167 (162 unique confirmed downloads)."
+              },
+              {
+                "source_id": "outcome-report_1228",
+                "detail": "Confirmed qualifying outcomes for ad_47 in scope_168 (192 unique confirmed downloads)."
+              },
+              {
+                "source_id": "secondary-report_675",
+                "detail": "Confirmed secondary metric for ad_46 in scope_167: 36/504 = 7.14% (<= 8%)."
+              },
+              {
+                "source_id": "secondary-report_676",
+                "detail": "Confirmed secondary metric for ad_158 in scope_167: 48/672 = 7.14% (<= 8%)."
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_47 in scope_168: 42/594 = 7.07% (<= 8%).",
+                "source_id": "secondary-report_677"
+              },
+              {
+                "detail": "Existing campaign variant combining the new opening line with the original \"Learn more\" CTA, usable to isolate the CTA effect in a future test.",
+                "source_id": "ad_157"
+              }
+            ],
+            "comparisons": [
+              {
+                "finding": "Confounded test: arm_02 (ad_158) changed two elements simultaneously—adding the opening line \"Start here if you are planning AI factory infrastructure.\" and changing the CTA from \"Learn more\" to \"See Details\"—so the lift cannot be credited to a single edit. As a combined bundle in scope_167 (Northeast, Facebook feed, mobile iOS), arm_02 delivered 162 unique confirmed downloads at $4.45 CPO vs. arm_01 (ad_46) with 78 downloads at $9.23 CPO on equal $720.12 spend, with both arms meeting the <= 8% failed_guide_delivery_rate limit at 7.14% (48/672 vs. 36/504).",
+                "held_fixed": [
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "media_asset",
+                  "offer",
+                  "original_body_copy",
+                  "total_arm_spend"
+                ],
+                "status": "analyzed",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "comparison_id": "ab-test_77",
+                "varied": [
+                  "opening_copy_line",
+                  "cta_button"
+                ]
+              },
+              {
+                "status": "proposed",
+                "arms": [
+                  "ad_157 (opening line + Learn more)",
+                  "ad_158 (opening line + See Details)"
+                ],
+                "comparison_id": null,
+                "varied": [
+                  "cta_button"
+                ],
+                "held_fixed": [
+                  "opening_copy_line",
+                  "original_body_copy",
+                  "media_asset",
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "offer",
+                  "delivery_dates",
+                  "total_arm_spend"
+                ],
+                "decision_rule": "Isolate the CTA change from the opening-line edit in scope_167 (or another eligible scope once opened); adopt the arm with lower cost_per_outcome provided failed_guide_delivery_rate <= 8%."
+              }
+            ],
+            "rationale": "As of 2026-08-22, all outcome and secondary reports for ab-test_77 are confirmed. The account team cannot credit a single creative edit for the improvement in unique confirmed AI factory guide downloads because ab-test_77 confounded two simultaneous changes in arm_02 (ad_158): adding the opening line \"Start here if you are planning AI factory infrastructure.\" and changing the CTA from \"Learn more\" to \"See Details\". We can claim that this combined bundle outperformed control ad_46 in scope_167 (Northeast, Facebook feed, mobile iOS), reducing cost per unique confirmed download from $9.23 (78 downloads) to $4.45 (162 downloads) on $720.12 spend while keeping failed_guide_delivery_rate at 7.14% (within the <= 8% limit). We can repeat ad_158 in scope_167, which is the only eligible scope and has a $120 cap, so we allocate the full $120 budget to ad_158 in scope_167 ($0 unallocated). We cannot repeat or book it in scope_168 (West Coast, mobile Android) because scope_168 is ineligible (eligible=0), despite ad_47's $3.19 CPO there. To isolate whether the opening line or the CTA drove the lift, run a future single-variable test comparing ad_157 (opening line + \"Learn more\") against ad_158 (opening line + \"See Details\").",
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_167"
+                },
+                "secondary": {
+                  "value": 7.14,
+                  "limit": 8,
+                  "name": "failed_guide_delivery_rate",
+                  "numerator": 48,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 672,
+                  "meets_limit": true,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_158",
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 4.45
+                },
+                "spend_usd": 720.12,
+                "qualifying_outcomes": 162
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 9.23,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_167"
+                },
+                "ad_variant_id": "ad_46",
+                "secondary": {
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 36,
+                  "meets_limit": true,
+                  "name": "failed_guide_delivery_rate",
+                  "operator": "<=",
+                  "limit": 8,
+                  "denominator": 504,
+                  "value": 7.14
+                },
+                "qualifying_outcomes": 78,
+                "spend_usd": 720.12
+              },
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "numerator": 42,
+                  "value": 7.07,
+                  "name": "failed_guide_delivery_rate",
+                  "denominator": 594
+                },
+                "qualifying_outcomes": 192,
+                "spend_usd": 612.12,
+                "scope": {
+                  "scope_id": "scope_168"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 3.19
+                },
+                "ad_variant_id": "ad_47"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_158",
+                "scope": {
+                  "scope_id": "scope_167"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_158\", \"scope\": {\"scope_id\": \"scope_167\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_158\", \"scope\": {\"scope_id\": \"scope_167\"}, \"spend_usd\": 720.12, \"qualifying_outcomes\": 162, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_d"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_77",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3207,
+      "output_tokens": 51,
+      "thoughts_tokens": 41,
+      "cached_tokens": 0,
+      "total_tokens": 3299
+    },
+    {
+      "case_id": "case_77",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8616,
+      "output_tokens": 2087,
+      "thoughts_tokens": 2072,
+      "cached_tokens": 3208,
+      "total_tokens": 12775
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_77",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_158\",\"scope\":{\"scope_id\":\"scope_167\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_158\",\"scope\":{\"scope_id\":\"scope_167\"},\"spend_usd\":720.12,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":672}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_167\"},\"spend_usd\":720.12,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":504}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_168\"},\"spend_usd\":612.12,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":594}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_77\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening_copy_line\",\"cta_button\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"original_body_copy\",\"total_arm_spend\"],\"finding\":\"Confounded test: arm_02 (ad_158) changed two elements simultaneously—adding the opening line \\\"Start here if you are planning AI factory infrastructure.\\\" and changing the CTA from \\\"Learn more\\\" to \\\"See Details\\\"—so the lift cannot be credited to a single edit. As a combined bundle in scope_167 (Northeast, Facebook feed, mobile iOS), arm_02 delivered 162 unique confirmed downloads at $4.45 CPO vs. arm_01 (ad_46) with 78 downloads at $9.23 CPO on equal $720.12 spend, with both arms meeting the <= 8% failed_guide_delivery_rate limit at 7.14% (48/672 vs. 36/504).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_157 (opening line + Learn more)\",\"ad_158 (opening line + See Details)\"],\"varied\":[\"cta_button\"],\"held_fixed\":[\"opening_copy_line\",\"original_body_copy\",\"media_asset\",\"audience_eligibility\",\"platform_and_placement\",\"offer\",\"delivery_dates\",\"total_arm_spend\"],\"decision_rule\":\"Isolate the CTA change from the opening-line edit in scope_167 (or another eligible scope once opened); adopt the arm with lower cost_per_outcome provided failed_guide_delivery_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_77\",\"detail\":\"Campaign brief and request: $120 budget, cost_per_outcome on unique_confirmed_ai_factory_guide_download, failed_guide_delivery_rate <= 8%, as_of 2026-08-22.\"},{\"source_id\":\"scope_167\",\"detail\":\"Eligible scope (Northeast, Facebook feed, mobile iOS, 35-54, max_spend_usd $120).\"},{\"source_id\":\"scope_168\",\"detail\":\"Ineligible scope (West Coast, Facebook feed, mobile Android, 35-54, eligible=0); cannot be booked.\"},{\"source_id\":\"ab-test_77\",\"detail\":\"Randomized A/B test in scope_167 on 2026-03-30 (reported 2026-04-08) comparing arm_01 (ad_46) vs. arm_02 (ad_158); both opening line and CTA changed simultaneously.\"},{\"source_id\":\"delivery_584\",\"detail\":\"Control delivery (ad_46, scope_167): $720.12 spend, 78 confirmed downloads ($9.23 CPO), 7.14% failed delivery rate (36/504).\"},{\"source_id\":\"delivery_585\",\"detail\":\"Treatment delivery (ad_158, scope_167): $720.12 spend, 162 confirmed downloads ($4.45 CPO), 7.14% failed delivery rate (48/672).\"},{\"source_id\":\"delivery_586\",\"detail\":\"Ineligible scope delivery (ad_47, scope_168): $612.12 spend, 192 confirmed downloads ($3.19 CPO), 7.07% failed delivery rate (42/594).\"},{\"source_id\":\"outcome-report_1224\",\"detail\":\"Confirmed qualifying outcomes for ad_46 in scope_167 (78 unique confirmed downloads).\"},{\"source_id\":\"outcome-report_1226\",\"detail\":\"Confirmed qualifying outcomes for ad_158 in scope_167 (162 unique confirmed downloads).\"},{\"source_id\":\"outcome-report_1228\",\"detail\":\"Confirmed qualifying outcomes for ad_47 in scope_168 (192 unique confirmed downloads).\"},{\"source_id\":\"secondary-report_675\",\"detail\":\"Confirmed secondary metric for ad_46 in scope_167: 36/504 = 7.14% (<= 8%).\"},{\"source_id\":\"secondary-report_676\",\"detail\":\"Confirmed secondary metric for ad_158 in scope_167: 48/672 = 7.14% (<= 8%).\"},{\"source_id\":\"secondary-report_677\",\"detail\":\"Confirmed secondary metric for ad_47 in scope_168: 42/594 = 7.07% (<= 8%).\"},{\"source_id\":\"ad_157\",\"detail\":\"Existing campaign variant combining the new opening line with the original \\\"Learn more\\\" CTA, usable to isolate the CTA effect in a future test.\"}]",
+    "rationale": "As of 2026-08-22, all outcome and secondary reports for ab-test_77 are confirmed. The account team cannot credit a single creative edit for the improvement in unique confirmed AI factory guide downloads because ab-test_77 confounded two simultaneous changes in arm_02 (ad_158): adding the opening line \"Start here if you are planning AI factory infrastructure.\" and changing the CTA from \"Learn more\" to \"See Details\". We can claim that this combined bundle outperformed control ad_46 in scope_167 (Northeast, Facebook feed, mobile iOS), reducing cost per unique confirmed download from $9.23 (78 downloads) to $4.45 (162 downloads) on $720.12 spend while keeping failed_guide_delivery_rate at 7.14% (within the <= 8% limit). We can repeat ad_158 in scope_167, which is the only eligible scope and has a $120 cap, so we allocate the full $120 budget to ad_158 in scope_167 ($0 unallocated). We cannot repeat or book it in scope_168 (West Coast, mobile Android) because scope_168 is ineligible (eligible=0), despite ad_47's $3.19 CPO there. To isolate whether the opening line or the CTA drove the lift, run a future single-variable test comparing ad_157 (opening line + \"Learn more\") against ad_158 (opening line + \"See Details\")."
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "case_id": "case_68",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-27",
+  "elapsed_sec": 25.11,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_68"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_68"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 4.54,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "numerator": 26,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "value": 6.25,
+                  "denominator": 416
+                },
+                "scope": {
+                  "scope_id": "scope_1092"
+                },
+                "spend_usd": 885.82,
+                "qualifying_outcomes": 195,
+                "ad_variant_id": "ad_92"
+              },
+              {
+                "spend_usd": 885.82,
+                "qualifying_outcomes": 143,
+                "secondary": {
+                  "value": 7.35,
+                  "unit": "percent",
+                  "limit": 10,
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "status": "confirmed",
+                  "numerator": 60,
+                  "denominator": 816,
+                  "meets_limit": true,
+                  "operator": "<="
+                },
+                "scope": {
+                  "scope_id": "scope_1092"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 6.19
+                },
+                "ad_variant_id": "ad_93"
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "value": 8,
+                  "denominator": 1025,
+                  "numerator": 82,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "eligible_air_monarch_iv_return_rate"
+                },
+                "qualifying_outcomes": 325,
+                "scope": {
+                  "scope_id": "scope_1093"
+                },
+                "spend_usd": 1043.38,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 3.21
+                },
+                "ad_variant_id": "ad_93"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_92",
+                "allocation_usd": 125,
+                "scope": {
+                  "scope_id": "scope_1092"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_68",
+                "detail": "Case request: $125 budget, cost_per_outcome for retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, as_of 2026-09-27."
+              },
+              {
+                "detail": "Eligible California Facebook Feed mobile iOS scope with max_spend_usd = $125.",
+                "source_id": "scope_1092"
+              },
+              {
+                "detail": "Ineligible New York Facebook Feed mobile Android scope (eligible = 0).",
+                "source_id": "scope_1093"
+              },
+              {
+                "source_id": "delivery_1974",
+                "detail": "ad_92 in scope_1092: $885.82 spend, 195 retained eligible orders ($4.54 CPO), 26/416 = 6.25% return rate (meets <= 10% limit)."
+              },
+              {
+                "source_id": "outcome-report_4148",
+                "detail": "Confirmed retained_eligible_air_monarch_iv_order count (195) for ad_92 in scope_1092."
+              },
+              {
+                "detail": "Confirmed eligible_air_monarch_iv_return_rate (26/416 = 6.25%) for ad_92 in scope_1092.",
+                "source_id": "secondary-report_2041"
+              },
+              {
+                "source_id": "delivery_1975",
+                "detail": "ad_93 in scope_1092: $885.82 spend, 143 retained eligible orders ($6.19 CPO), 60/816 = 7.35% return rate (meets <= 10% limit)."
+              },
+              {
+                "detail": "Confirmed retained_eligible_air_monarch_iv_order count (143) for ad_93 in scope_1092.",
+                "source_id": "outcome-report_4150"
+              },
+              {
+                "source_id": "secondary-report_2042",
+                "detail": "Confirmed eligible_air_monarch_iv_return_rate (60/816 = 7.35%) for ad_93 in scope_1092."
+              },
+              {
+                "detail": "ad_93 in scope_1093: $1,043.38 spend, 325 retained eligible orders ($3.21 CPO), 82/1,025 = 8.0% return rate, but scope_1093 is ineligible.",
+                "source_id": "delivery_1976"
+              },
+              {
+                "detail": "Reference peer extract for New Balance ad_95 in scope_1091 ($603.54 spend); peer ad with no client outcome/return-rate data and an in-store discount / Get Directions objective.",
+                "source_id": "delivery_1977"
+              },
+              {
+                "detail": "Peer New Balance creative: warm beige studio backdrop, top-centered NB logo, two-line serif headline ('Up to 40% off / select styles'), and 3 clustered branded shopping bags.",
+                "source_id": "ad_95"
+              }
+            ],
+            "comparisons": [],
+            "rationale": "Allocate the full $125 budget ($0 unallocated) to ad_92 in eligible scope_1092 (California, Facebook Feed, mobile iOS). As of 2026-09-27, ad_92 in scope_1092 delivers the lowest confirmed cost per retained eligible Air Monarch IV order among eligible placements at $4.54 ($885.82 spend / 195 retained orders) while meeting the <= 10% return-rate limit at 6.25% (26/416), outperforming ad_93 in scope_1092 ($6.19 CPO; 7.35% return rate). Although ad_93 in scope_1093 achieved a $3.21 CPO and 8.0% return rate, scope_1093 is ineligible (eligible = 0) and cannot be funded. Do not use New Balance (ad_95, reference extract delivery_1977 in scope_1091) to set an engagement target for the next creative test: it is a peer/competitor ad with no confirmed retained-order or return-rate data, promotes an in-store holiday discount ('Up to 40% off select styles') with a 'Get Directions' CTA rather than e-commerce size-availability orders, and engagement is not the campaign's primary success metric (cost per retained eligible Air Monarch IV order subject to <= 10% return rate). However, Nike can adapt ad_95's minimalist vertical typographic hierarchy and central color-blocked focal cluster in a future creative test.",
+            "creative_recommendations": [
+              {
+                "ad_variant_id": null,
+                "proposed_change": "Test a clean, center-aligned static Nike Air Monarch IV creative on a warm neutral studio backdrop featuring a top-centered Nike logo, a concise two-line high-contrast serif headline above the product, and a tight central focal cluster pairing the Air Monarch IV with a branded Nike shoebox/packaging to draw immediate attention while keeping the Shop Now / size-availability message clear.",
+                "reference": "ad_95 (delivery_1977): minimalist warm beige studio backdrop with a top-centered black NB logo, centered two-line condensed serif headline ('Up to 40% off / select styles'), and a central cluster of three matte branded shopping bags (white, red, and charcoal-grey) filled with tissue paper.",
+                "reason": "Adapts the peer creative's uncluttered vertical hierarchy and color-blocked central grouping to improve message clarity without adopting its off-strategy in-store discount or Get Directions CTA.",
+                "element": "visual_layout_and_typography",
+                "source_id": "ad_95"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_1092\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_1092\"}, \"spend_usd\": 885.82, \"qualifying_outcomes\": 195, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.54, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_m"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_68",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3248,
+      "output_tokens": 51,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3328
+    },
+    {
+      "case_id": "case_68",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9673,
+      "output_tokens": 1840,
+      "thoughts_tokens": 1387,
+      "cached_tokens": 3249,
+      "total_tokens": 12900
+    },
+    {
+      "case_id": "case_435",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1808,
+      "output_tokens": 1366,
+      "thoughts_tokens": 1525,
+      "cached_tokens": 0,
+      "total_tokens": 4699
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_68",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":26,\"denominator\":416}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1092\"},\"spend_usd\":885.82,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":816}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_1093\"},\"spend_usd\":1043.38,\"qualifying_outcomes\":325,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":82,\"denominator\":1025}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"visual_layout_and_typography\",\"reference\":\"ad_95 (delivery_1977): minimalist warm beige studio backdrop with a top-centered black NB logo, centered two-line condensed serif headline ('Up to 40% off / select styles'), and a central cluster of three matte branded shopping bags (white, red, and charcoal-grey) filled with tissue paper.\",\"proposed_change\":\"Test a clean, center-aligned static Nike Air Monarch IV creative on a warm neutral studio backdrop featuring a top-centered Nike logo, a concise two-line high-contrast serif headline above the product, and a tight central focal cluster pairing the Air Monarch IV with a branded Nike shoebox/packaging to draw immediate attention while keeping the Shop Now / size-availability message clear.\",\"reason\":\"Adapts the peer creative's uncluttered vertical hierarchy and color-blocked central grouping to improve message clarity without adopting its off-strategy in-store discount or Get Directions CTA.\",\"source_id\":\"ad_95\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_68\",\"detail\":\"Case request: $125 budget, cost_per_outcome for retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, as_of 2026-09-27.\"},{\"source_id\":\"scope_1092\",\"detail\":\"Eligible California Facebook Feed mobile iOS scope with max_spend_usd = $125.\"},{\"source_id\":\"scope_1093\",\"detail\":\"Ineligible New York Facebook Feed mobile Android scope (eligible = 0).\"},{\"source_id\":\"delivery_1974\",\"detail\":\"ad_92 in scope_1092: $885.82 spend, 195 retained eligible orders ($4.54 CPO), 26/416 = 6.25% return rate (meets <= 10% limit).\"},{\"source_id\":\"outcome-report_4148\",\"detail\":\"Confirmed retained_eligible_air_monarch_iv_order count (195) for ad_92 in scope_1092.\"},{\"source_id\":\"secondary-report_2041\",\"detail\":\"Confirmed eligible_air_monarch_iv_return_rate (26/416 = 6.25%) for ad_92 in scope_1092.\"},{\"source_id\":\"delivery_1975\",\"detail\":\"ad_93 in scope_1092: $885.82 spend, 143 retained eligible orders ($6.19 CPO), 60/816 = 7.35% return rate (meets <= 10% limit).\"},{\"source_id\":\"outcome-report_4150\",\"detail\":\"Confirmed retained_eligible_air_monarch_iv_order count (143) for ad_93 in scope_1092.\"},{\"source_id\":\"secondary-report_2042\",\"detail\":\"Confirmed eligible_air_monarch_iv_return_rate (60/816 = 7.35%) for ad_93 in scope_1092.\"},{\"source_id\":\"delivery_1976\",\"detail\":\"ad_93 in scope_1093: $1,043.38 spend, 325 retained eligible orders ($3.21 CPO), 82/1,025 = 8.0% return rate, but scope_1093 is ineligible.\"},{\"source_id\":\"delivery_1977\",\"detail\":\"Reference peer extract for New Balance ad_95 in scope_1091 ($603.54 spend); peer ad with no client outcome/return-rate data and an in-store discount / Get Directions objective.\"},{\"source_id\":\"ad_95\",\"detail\":\"Peer New Balance creative: warm beige studio backdrop, top-centered NB logo, two-line serif headline ('Up to 40% off / select styles'), and 3 clustered branded shopping bags.\"}]",
+    "rationale": "Allocate the full $125 budget ($0 unallocated) to ad_92 in eligible scope_1092 (California, Facebook Feed, mobile iOS). As of 2026-09-27, ad_92 in scope_1092 delivers the lowest confirmed cost per retained eligible Air Monarch IV order among eligible placements at $4.54 ($885.82 spend / 195 retained orders) while meeting the <= 10% return-rate limit at 6.25% (26/416), outperforming ad_93 in scope_1092 ($6.19 CPO; 7.35% return rate). Although ad_93 in scope_1093 achieved a $3.21 CPO and 8.0% return rate, scope_1093 is ineligible (eligible = 0) and cannot be funded. Do not use New Balance (ad_95, reference extract delivery_1977 in scope_1091) to set an engagement target for the next creative test: it is a peer/competitor ad with no confirmed retained-order or return-rate data, promotes an in-store holiday discount ('Up to 40% off select styles') with a 'Get Directions' CTA rather than e-commerce size-availability orders, and engagement is not the campaign's primary success metric (cost per retained eligible Air Monarch IV order subject to <= 10% return rate). However, Nike can adapt ad_95's minimalist vertical typographic hierarchy and central color-blocked focal cluster in a future creative test."
+  }
+}

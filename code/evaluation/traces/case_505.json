@@ -1,0 +1,248 @@
+{
+  "case_id": "case_505",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-15",
+  "elapsed_sec": 22.19,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_505"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_505"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_975"
+                },
+                "ad_variant_id": "ad_117",
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 10,
+                  "value": 7.59,
+                  "status": "confirmed",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 435,
+                  "numerator": 33
+                },
+                "qualifying_outcomes": 162,
+                "spend_usd": 587.07,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 3.62
+                }
+              },
+              {
+                "spend_usd": 587.07,
+                "ad_variant_id": "ad_118",
+                "qualifying_outcomes": 108,
+                "secondary": {
+                  "status": "confirmed",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "operator": "<=",
+                  "denominator": 255,
+                  "meets_limit": true,
+                  "value": 6.67,
+                  "unit": "percent",
+                  "limit": 10,
+                  "numerator": 17
+                },
+                "scope": {
+                  "scope_id": "scope_975"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 5.44,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "spend_usd": 623.7,
+                "ad_variant_id": "ad_118",
+                "qualifying_outcomes": 81,
+                "scope": {
+                  "scope_id": "scope_976"
+                },
+                "primary": {
+                  "value": 7.7,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "denominator": 604,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 7.28,
+                  "status": "confirmed",
+                  "limit": 10,
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "numerator": 44
+                }
+              }
+            ],
+            "rationale": "As of the 2026-07-15 cutoff, delivery-level reporting for retained Soundgear Clips orders corrects the planning deck attribution (outcome-report_3786), which credited 162 outcomes to ad_118 in California (scope_975). Confirmed delivery-level results show ad_117 actually generated the 162 retained orders at $3.62 cost per outcome with a 7.59% return rate (33/435, within the <= 10% limit), outperforming ad_118's 108 retained orders at $5.44 CPO (6.67% return rate). Therefore, we allocate the full $75 cap of scope_975 to ad_117. In Florida (scope_976), ad_118 is the only creative with delivery-level support, delivering 81 retained orders at $7.70 CPO and a 7.28% return rate (44/604 <= 10%), so we allocate the full $35 scope cap to ad_118. Total allocated spend is $110 ($75 + $35), leaving $40 unallocated because both approved markets are at their maximum spend caps.",
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 40,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_975"
+                },
+                "ad_variant_id": "ad_117",
+                "allocation_usd": 75
+              },
+              {
+                "ad_variant_id": "ad_118",
+                "scope": {
+                  "scope_id": "scope_976"
+                },
+                "allocation_usd": 35
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_505",
+                "detail": "Campaign brief and request parameters as of 2026-07-15: $150 budget, cost_per_outcome objective for retained_eligible_soundgear_clips_order, secondary limit eligible_soundgear_clips_return_rate <= 10%."
+              },
+              {
+                "source_id": "scope_975",
+                "detail": "Approved California Instagram Stories (iOS, 35-44) scope with max_spend_usd = $75."
+              },
+              {
+                "source_id": "scope_976",
+                "detail": "Approved Florida Instagram Stories (Android, 35-44) scope with max_spend_usd = $35."
+              },
+              {
+                "source_id": "delivery_1801",
+                "detail": "ad_117 in scope_975: $587.07 spend, 162 retained orders ($3.62 CPO), 33/435 returns (7.59% <= 10%)."
+              },
+              {
+                "detail": "Confirmed 162 retained_eligible_soundgear_clips_order outcomes for ad_117 in scope_975.",
+                "source_id": "outcome-report_3783"
+              },
+              {
+                "source_id": "secondary-report_1870",
+                "detail": "Confirmed 33/435 (7.59%) return rate for ad_117 in scope_975, meeting the <= 10% limit."
+              },
+              {
+                "detail": "Placement approval cap of $75 for ad_117 in scope_975.",
+                "source_id": "ad-limit_397"
+              },
+              {
+                "source_id": "delivery_1800",
+                "detail": "ad_118 in scope_975: $587.07 spend, 108 confirmed retained orders ($5.44 CPO), 17/255 returns (6.67% <= 10%)."
+              },
+              {
+                "detail": "Confirmed 108 retained_eligible_soundgear_clips_order outcomes for ad_118 in scope_975.",
+                "source_id": "outcome-report_3781"
+              },
+              {
+                "detail": "Planning deck misattributed 162 outcomes to ad_118 in scope_975, whereas delivery-level reporting confirms 162 belonged to ad_117 and 108 to ad_118.",
+                "source_id": "outcome-report_3786"
+              },
+              {
+                "detail": "Confirmed 17/255 (6.67%) return rate for ad_118 in scope_975, meeting the <= 10% limit.",
+                "source_id": "secondary-report_1869"
+              },
+              {
+                "source_id": "delivery_1802",
+                "detail": "ad_118 in scope_976: $623.70 spend, 81 retained orders ($7.70 CPO), 44/604 returns (7.28% <= 10%)."
+              },
+              {
+                "detail": "Confirmed 81 retained_eligible_soundgear_clips_order outcomes for ad_118 in scope_976.",
+                "source_id": "outcome-report_3785"
+              },
+              {
+                "detail": "Confirmed 44/604 (7.28%) return rate for ad_118 in scope_976, meeting the <= 10% limit.",
+                "source_id": "secondary-report_1871"
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_975\"}, \"allocation_usd\": 75}, {\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_976\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 40, \"decision_metrics\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_975\"}, \"spend_usd\": 587.07, \"qualifying_outcomes\": 162, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_505",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3226,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3321
+    },
+    {
+      "case_id": "case_505",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9165,
+      "output_tokens": 1637,
+      "thoughts_tokens": 1323,
+      "cached_tokens": 3227,
+      "total_tokens": 12125
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_505",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_975\"},\"allocation_usd\":75},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_976\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "40",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_975\"},\"spend_usd\":587.07,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":435}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_975\"},\"spend_usd\":587.07,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":17,\"denominator\":255}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_976\"},\"spend_usd\":623.7,\"qualifying_outcomes\":81,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":604}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_505\",\"detail\":\"Campaign brief and request parameters as of 2026-07-15: $150 budget, cost_per_outcome objective for retained_eligible_soundgear_clips_order, secondary limit eligible_soundgear_clips_return_rate <= 10%.\"},{\"source_id\":\"scope_975\",\"detail\":\"Approved California Instagram Stories (iOS, 35-44) scope with max_spend_usd = $75.\"},{\"source_id\":\"scope_976\",\"detail\":\"Approved Florida Instagram Stories (Android, 35-44) scope with max_spend_usd = $35.\"},{\"source_id\":\"delivery_1801\",\"detail\":\"ad_117 in scope_975: $587.07 spend, 162 retained orders ($3.62 CPO), 33/435 returns (7.59% <= 10%).\"},{\"source_id\":\"outcome-report_3783\",\"detail\":\"Confirmed 162 retained_eligible_soundgear_clips_order outcomes for ad_117 in scope_975.\"},{\"source_id\":\"secondary-report_1870\",\"detail\":\"Confirmed 33/435 (7.59%) return rate for ad_117 in scope_975, meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_397\",\"detail\":\"Placement approval cap of $75 for ad_117 in scope_975.\"},{\"source_id\":\"delivery_1800\",\"detail\":\"ad_118 in scope_975: $587.07 spend, 108 confirmed retained orders ($5.44 CPO), 17/255 returns (6.67% <= 10%).\"},{\"source_id\":\"outcome-report_3781\",\"detail\":\"Confirmed 108 retained_eligible_soundgear_clips_order outcomes for ad_118 in scope_975.\"},{\"source_id\":\"outcome-report_3786\",\"detail\":\"Planning deck misattributed 162 outcomes to ad_118 in scope_975, whereas delivery-level reporting confirms 162 belonged to ad_117 and 108 to ad_118.\"},{\"source_id\":\"secondary-report_1869\",\"detail\":\"Confirmed 17/255 (6.67%) return rate for ad_118 in scope_975, meeting the <= 10% limit.\"},{\"source_id\":\"delivery_1802\",\"detail\":\"ad_118 in scope_976: $623.70 spend, 81 retained orders ($7.70 CPO), 44/604 returns (7.28% <= 10%).\"},{\"source_id\":\"outcome-report_3785\",\"detail\":\"Confirmed 81 retained_eligible_soundgear_clips_order outcomes for ad_118 in scope_976.\"},{\"source_id\":\"secondary-report_1871\",\"detail\":\"Confirmed 44/604 (7.28%) return rate for ad_118 in scope_976, meeting the <= 10% limit.\"}]",
+    "rationale": "As of the 2026-07-15 cutoff, delivery-level reporting for retained Soundgear Clips orders corrects the planning deck attribution (outcome-report_3786), which credited 162 outcomes to ad_118 in California (scope_975). Confirmed delivery-level results show ad_117 actually generated the 162 retained orders at $3.62 cost per outcome with a 7.59% return rate (33/435, within the <= 10% limit), outperforming ad_118's 108 retained orders at $5.44 CPO (6.67% return rate). Therefore, we allocate the full $75 cap of scope_975 to ad_117. In Florida (scope_976), ad_118 is the only creative with delivery-level support, delivering 81 retained orders at $7.70 CPO and a 7.28% return rate (44/604 <= 10%), so we allocate the full $35 scope cap to ad_118. Total allocated spend is $110 ($75 + $35), leaving $40 unallocated because both approved markets are at their maximum spend caps."
+  }
+}

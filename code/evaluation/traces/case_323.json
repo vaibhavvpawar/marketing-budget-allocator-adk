@@ -1,0 +1,225 @@
+{
+  "case_id": "case_323",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "elapsed_sec": 21.55,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_323"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_323"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and constraints: $120 budget, as_of 2026-01-29, decision deadline 2026-02-01, objective cost_per_outcome for confirmed_eligible_kit_request, secondary limit kit_eligibility_rejection_rate <= 12%.",
+                "source_id": "case_323"
+              },
+              {
+                "detail": "Eligible New York City (US) Facebook Feed iOS scope with max_spend_usd = $120.",
+                "source_id": "scope_490"
+              },
+              {
+                "detail": "Ineligible Toronto (CA) Facebook Feed Android scope (eligible = 0, bookable = false); excluded from funding despite $3.99 cost per outcome.",
+                "source_id": "scope_491"
+              },
+              {
+                "detail": "ad_01 delivery in scope_490: $111.83 spend, 11,022 impressions, 363 clicks.",
+                "source_id": "delivery_1061"
+              },
+              {
+                "source_id": "outcome-report_5211",
+                "detail": "Latest signed seven-day reconciliation for ad_01 in scope_490 as of 2026-01-29: 27 confirmed_eligible_kit_request outcomes ($4.14 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_1130",
+                "detail": "Secondary metric report for ad_01 in scope_490: 12/129 kit_eligibility_rejection_rate = 9.3% (<= 12% limit)."
+              },
+              {
+                "detail": "ad_05 delivery in scope_490: $111.83 spend, 7,798 impressions, 333 clicks.",
+                "source_id": "delivery_1062"
+              },
+              {
+                "detail": "Signed seven-day reconciliation for ad_05 in scope_490: 17 confirmed_eligible_kit_request outcomes ($6.58 cost per outcome).",
+                "source_id": "outcome-report_2199"
+              },
+              {
+                "source_id": "secondary-report_1131",
+                "detail": "Secondary metric report for ad_05 in scope_490: 10/104 kit_eligibility_rejection_rate = 9.62% (<= 12% limit)."
+              },
+              {
+                "source_id": "delivery_1063",
+                "detail": "ad_01 delivery in ineligible scope_491: $111.83 spend, 28 confirmed outcomes (outcome-report_2202), 9/93 rejection rate = 9.68% (secondary-report_1132)."
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "ad_variant_id": "ad_01",
+                "scope": {
+                  "scope_id": "scope_490"
+                },
+                "allocation_usd": 120
+              }
+            ],
+            "rationale": "Allocate the full $120 budget to ad_01 in scope_490 (New York City, US, Facebook Feed, iOS), leaving $0 unallocated. As of the 2026-01-29 cutoff, using the latest signed seven-day reconciliation per delivery for confirmed_eligible_kit_request (counting one eligible request per household after fulfillment confirmation), ad_01 in scope_490 achieved 27 confirmed outcomes on $111.83 spend ($4.14 cost per outcome; outcome-report_5211) with a 9.3% kit_eligibility_rejection_rate (12/129; secondary-report_1130), meeting the <= 12% limit. By contrast, ad_05 in scope_490 achieved 17 confirmed outcomes on $111.83 spend ($6.58 cost per outcome; outcome-report_2199) with a 9.62% rejection rate (10/104; secondary-report_1131). Operational dashboard counts (e.g., 129 kit_request_started for ad_01 and 104 for ad_05) are used only to explain demand and as rejection-rate denominators, not as qualifying outcomes. Although ad_01 in scope_491 (Toronto, CA) had a lower cost per outcome ($3.99 on 28 confirmed outcomes; outcome-report_2202), scope_491 is ineligible (eligible = 0, bookable = false) and excluded from funding. The $120 allocation fits within scope_490's $120 effective spend cap.",
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 27,
+                "scope": {
+                  "scope_id": "scope_490"
+                },
+                "secondary": {
+                  "limit": 12,
+                  "meets_limit": true,
+                  "name": "kit_eligibility_rejection_rate",
+                  "value": 9.3,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 12,
+                  "denominator": 129,
+                  "operator": "<="
+                },
+                "spend_usd": 111.83,
+                "primary": {
+                  "unit": "USD",
+                  "value": 4.14,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_01"
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "numerator": 10,
+                  "value": 9.62,
+                  "denominator": 104,
+                  "name": "kit_eligibility_rejection_rate",
+                  "operator": "<=",
+                  "limit": 12
+                },
+                "ad_variant_id": "ad_05",
+                "spend_usd": 111.83,
+                "qualifying_outcomes": 17,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 6.58
+                },
+                "scope": {
+                  "scope_id": "scope_490"
+                }
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "name": "kit_eligibility_rejection_rate",
+                  "operator": "<=",
+                  "limit": 12,
+                  "unit": "percent",
+                  "value": 9.68,
+                  "numerator": 9,
+                  "denominator": 93
+                },
+                "spend_usd": 111.83,
+                "qualifying_outcomes": 28,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 3.99,
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_491"
+                },
+                "ad_variant_id": "ad_01"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_490\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_490\"}, \"spend_usd\": 111.83, \"qualifying_outcomes\": 27, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.14, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_r"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_323",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3266,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3361
+    },
+    {
+      "case_id": "case_323",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6543,
+      "output_tokens": 1495,
+      "thoughts_tokens": 928,
+      "cached_tokens": 3267,
+      "total_tokens": 8966
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_323",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_490\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_490\"},\"spend_usd\":111.83,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.3,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":12,\"denominator\":129}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_490\"},\"spend_usd\":111.83,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":10,\"denominator\":104}},{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_491\"},\"spend_usd\":111.83,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":9,\"denominator\":93}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_323\",\"detail\":\"Case brief and constraints: $120 budget, as_of 2026-01-29, decision deadline 2026-02-01, objective cost_per_outcome for confirmed_eligible_kit_request, secondary limit kit_eligibility_rejection_rate <= 12%.\"},{\"source_id\":\"scope_490\",\"detail\":\"Eligible New York City (US) Facebook Feed iOS scope with max_spend_usd = $120.\"},{\"source_id\":\"scope_491\",\"detail\":\"Ineligible Toronto (CA) Facebook Feed Android scope (eligible = 0, bookable = false); excluded from funding despite $3.99 cost per outcome.\"},{\"source_id\":\"delivery_1061\",\"detail\":\"ad_01 delivery in scope_490: $111.83 spend, 11,022 impressions, 363 clicks.\"},{\"source_id\":\"outcome-report_5211\",\"detail\":\"Latest signed seven-day reconciliation for ad_01 in scope_490 as of 2026-01-29: 27 confirmed_eligible_kit_request outcomes ($4.14 cost per outcome).\"},{\"source_id\":\"secondary-report_1130\",\"detail\":\"Secondary metric report for ad_01 in scope_490: 12/129 kit_eligibility_rejection_rate = 9.3% (<= 12% limit).\"},{\"source_id\":\"delivery_1062\",\"detail\":\"ad_05 delivery in scope_490: $111.83 spend, 7,798 impressions, 333 clicks.\"},{\"source_id\":\"outcome-report_2199\",\"detail\":\"Signed seven-day reconciliation for ad_05 in scope_490: 17 confirmed_eligible_kit_request outcomes ($6.58 cost per outcome).\"},{\"source_id\":\"secondary-report_1131\",\"detail\":\"Secondary metric report for ad_05 in scope_490: 10/104 kit_eligibility_rejection_rate = 9.62% (<= 12% limit).\"},{\"source_id\":\"delivery_1063\",\"detail\":\"ad_01 delivery in ineligible scope_491: $111.83 spend, 28 confirmed outcomes (outcome-report_2202), 9/93 rejection rate = 9.68% (secondary-report_1132).\"}]",
+    "rationale": "Allocate the full $120 budget to ad_01 in scope_490 (New York City, US, Facebook Feed, iOS), leaving $0 unallocated. As of the 2026-01-29 cutoff, using the latest signed seven-day reconciliation per delivery for confirmed_eligible_kit_request (counting one eligible request per household after fulfillment confirmation), ad_01 in scope_490 achieved 27 confirmed outcomes on $111.83 spend ($4.14 cost per outcome; outcome-report_5211) with a 9.3% kit_eligibility_rejection_rate (12/129; secondary-report_1130), meeting the <= 12% limit. By contrast, ad_05 in scope_490 achieved 17 confirmed outcomes on $111.83 spend ($6.58 cost per outcome; outcome-report_2199) with a 9.62% rejection rate (10/104; secondary-report_1131). Operational dashboard counts (e.g., 129 kit_request_started for ad_01 and 104 for ad_05) are used only to explain demand and as rejection-rate denominators, not as qualifying outcomes. Although ad_01 in scope_491 (Toronto, CA) had a lower cost per outcome ($3.99 on 28 confirmed outcomes; outcome-report_2202), scope_491 is ineligible (eligible = 0, bookable = false) and excluded from funding. The $120 allocation fits within scope_490's $120 effective spend cap."
+  }
+}

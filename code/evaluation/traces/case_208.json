@@ -1,0 +1,316 @@
+{
+  "case_id": "case_208",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "elapsed_sec": 31.39,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_208"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_208"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "rationale": "Allocate the full USD 145 budget to ad_28 in scope_766 (Dallas–Fort Worth, Facebook Feed, mobile iOS), leaving USD 0 unallocated. All deliveries occurred on 2025-10-04, so their 7-day activation windows are closed and confirmed as of 2026-03-14, and all placements meet the secondary limit (number_transfer_failure_rate <= 10%). The scope breakdown by region and device/OS is decisive: while ad_29 appears more efficient in aggregate across all scopes and on Dallas–Fort Worth desktop web (scope_767, USD 4.73 CPO) and Houston mobile Android (scope_768, USD 6.83 CPO), neither of those scopes can receive spend (scope_767 has max_spend_usd = 0 and scope_768 has eligible = 0). Within the only eligible, bookable scope (scope_766, mobile iOS, cap USD 145), ad_28 delivers a significantly lower cost per qualifying household (USD 5.58 across 132 households, 5.71% failure rate) than ad_29 (USD 8.78 across 84 households, 7.25% failure rate).",
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_766"
+                },
+                "ad_variant_id": "ad_28",
+                "allocation_usd": 145
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Request: USD 145 budget, cost_per_outcome objective on four_distinct_lines_active_and_ports_complete, secondary limit number_transfer_failure_rate <= 10%, as_of 2026-03-14, deadline 2026-03-18.",
+                "source_id": "case_208"
+              },
+              {
+                "detail": "Dallas–Fort Worth mobile iOS scope: eligible=1, max_spend_usd=145 (only bookable scope).",
+                "source_id": "scope_766"
+              },
+              {
+                "detail": "Dallas–Fort Worth desktop web scope: eligible=1, max_spend_usd=0 (not bookable).",
+                "source_id": "scope_767"
+              },
+              {
+                "source_id": "scope_768",
+                "detail": "Houston mobile Android scope: eligible=0 (not bookable)."
+              },
+              {
+                "source_id": "delivery_1484",
+                "detail": "ad_28 in scope_766: USD 737.16 spend on 2025-10-04."
+              },
+              {
+                "source_id": "outcome-report_3123",
+                "detail": "ad_28 in scope_766: 132 confirmed qualifying households (USD 5.58 CPO)."
+              },
+              {
+                "source_id": "secondary-report_1553",
+                "detail": "ad_28 in scope_766: 10/175 number transfer failures (5.71% <= 10%)."
+              },
+              {
+                "source_id": "delivery_1485",
+                "detail": "ad_29 in scope_766: USD 737.16 spend on 2025-10-04."
+              },
+              {
+                "detail": "ad_29 in scope_766: 84 confirmed qualifying households (USD 8.78 CPO).",
+                "source_id": "outcome-report_3125"
+              },
+              {
+                "detail": "ad_29 in scope_766: 25/345 number transfer failures (7.25% <= 10%).",
+                "source_id": "secondary-report_1554"
+              },
+              {
+                "detail": "ad_28 in scope_767: USD 737.16 spend, 78 outcomes (USD 9.45 CPO), 9/135 (6.67%) failure rate; cap is USD 0.",
+                "source_id": "delivery_1486"
+              },
+              {
+                "detail": "ad_29 in scope_767: USD 737.16 spend, 156 outcomes (USD 4.73 CPO), 39/522 (7.47%) failure rate; cap is USD 0.",
+                "source_id": "delivery_1487"
+              },
+              {
+                "detail": "ad_28 in scope_768: USD 1965.72 spend, 150 outcomes (USD 13.10 CPO), 28/392 (7.14%) failure rate; ineligible scope.",
+                "source_id": "delivery_1488"
+              },
+              {
+                "detail": "ad_29 in scope_768: USD 1392.36 spend, 204 outcomes (USD 6.83 CPO), 58/783 (7.41%) failure rate; ineligible scope.",
+                "source_id": "delivery_1489"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_766"
+                },
+                "qualifying_outcomes": 132,
+                "primary": {
+                  "value": 5.58,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 737.16,
+                "ad_variant_id": "ad_28",
+                "secondary": {
+                  "status": "confirmed",
+                  "name": "number_transfer_failure_rate",
+                  "value": 5.71,
+                  "denominator": 175,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "numerator": 10,
+                  "unit": "percent",
+                  "operator": "<="
+                }
+              },
+              {
+                "primary": {
+                  "value": 8.78,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 737.16,
+                "secondary": {
+                  "name": "number_transfer_failure_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "limit": 10,
+                  "value": 7.25,
+                  "numerator": 25,
+                  "meets_limit": true,
+                  "denominator": 345,
+                  "unit": "percent"
+                },
+                "qualifying_outcomes": 84,
+                "scope": {
+                  "scope_id": "scope_766"
+                },
+                "ad_variant_id": "ad_29"
+              },
+              {
+                "secondary": {
+                  "limit": 10,
+                  "name": "number_transfer_failure_rate",
+                  "value": 6.67,
+                  "status": "confirmed",
+                  "numerator": 9,
+                  "denominator": 135,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true
+                },
+                "spend_usd": 737.16,
+                "qualifying_outcomes": 78,
+                "scope": {
+                  "scope_id": "scope_767"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 9.45,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_28"
+              },
+              {
+                "ad_variant_id": "ad_29",
+                "qualifying_outcomes": 156,
+                "scope": {
+                  "scope_id": "scope_767"
+                },
+                "secondary": {
+                  "name": "number_transfer_failure_rate",
+                  "status": "confirmed",
+                  "numerator": 39,
+                  "operator": "<=",
+                  "value": 7.47,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "denominator": 522,
+                  "unit": "percent"
+                },
+                "spend_usd": 737.16,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.73,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_768"
+                },
+                "qualifying_outcomes": 150,
+                "ad_variant_id": "ad_28",
+                "secondary": {
+                  "numerator": 28,
+                  "unit": "percent",
+                  "limit": 10,
+                  "value": 7.14,
+                  "status": "confirmed",
+                  "name": "number_transfer_failure_rate",
+                  "operator": "<=",
+                  "denominator": 392,
+                  "meets_limit": true
+                },
+                "spend_usd": 1965.72,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 13.1
+                }
+              },
+              {
+                "primary": {
+                  "value": 6.83,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 1392.36,
+                "secondary": {
+                  "limit": 10,
+                  "value": 7.41,
+                  "numerator": 58,
+                  "name": "number_transfer_failure_rate",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "denominator": 783
+                },
+                "qualifying_outcomes": 204,
+                "scope": {
+                  "scope_id": "scope_768"
+                },
+                "ad_variant_id": "ad_29"
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_766\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_766\"}, \"spend_usd\": 737.16, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_208",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3216,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3311
+    },
+    {
+      "case_id": "case_208",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7809,
+      "output_tokens": 2009,
+      "thoughts_tokens": 1082,
+      "cached_tokens": 3217,
+      "total_tokens": 10900
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_208",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_766\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_766\"},\"spend_usd\":737.16,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":5.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":10,\"denominator\":175}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_766\"},\"spend_usd\":737.16,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":25,\"denominator\":345}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_767\"},\"spend_usd\":737.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":135}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_767\"},\"spend_usd\":737.16,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":39,\"denominator\":522}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_768\"},\"spend_usd\":1965.72,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":392}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_768\"},\"spend_usd\":1392.36,\"qualifying_outcomes\":204,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":58,\"denominator\":783}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_208\",\"detail\":\"Request: USD 145 budget, cost_per_outcome objective on four_distinct_lines_active_and_ports_complete, secondary limit number_transfer_failure_rate <= 10%, as_of 2026-03-14, deadline 2026-03-18.\"},{\"source_id\":\"scope_766\",\"detail\":\"Dallas–Fort Worth mobile iOS scope: eligible=1, max_spend_usd=145 (only bookable scope).\"},{\"source_id\":\"scope_767\",\"detail\":\"Dallas–Fort Worth desktop web scope: eligible=1, max_spend_usd=0 (not bookable).\"},{\"source_id\":\"scope_768\",\"detail\":\"Houston mobile Android scope: eligible=0 (not bookable).\"},{\"source_id\":\"delivery_1484\",\"detail\":\"ad_28 in scope_766: USD 737.16 spend on 2025-10-04.\"},{\"source_id\":\"outcome-report_3123\",\"detail\":\"ad_28 in scope_766: 132 confirmed qualifying households (USD 5.58 CPO).\"},{\"source_id\":\"secondary-report_1553\",\"detail\":\"ad_28 in scope_766: 10/175 number transfer failures (5.71% <= 10%).\"},{\"source_id\":\"delivery_1485\",\"detail\":\"ad_29 in scope_766: USD 737.16 spend on 2025-10-04.\"},{\"source_id\":\"outcome-report_3125\",\"detail\":\"ad_29 in scope_766: 84 confirmed qualifying households (USD 8.78 CPO).\"},{\"source_id\":\"secondary-report_1554\",\"detail\":\"ad_29 in scope_766: 25/345 number transfer failures (7.25% <= 10%).\"},{\"source_id\":\"delivery_1486\",\"detail\":\"ad_28 in scope_767: USD 737.16 spend, 78 outcomes (USD 9.45 CPO), 9/135 (6.67%) failure rate; cap is USD 0.\"},{\"source_id\":\"delivery_1487\",\"detail\":\"ad_29 in scope_767: USD 737.16 spend, 156 outcomes (USD 4.73 CPO), 39/522 (7.47%) failure rate; cap is USD 0.\"},{\"source_id\":\"delivery_1488\",\"detail\":\"ad_28 in scope_768: USD 1965.72 spend, 150 outcomes (USD 13.10 CPO), 28/392 (7.14%) failure rate; ineligible scope.\"},{\"source_id\":\"delivery_1489\",\"detail\":\"ad_29 in scope_768: USD 1392.36 spend, 204 outcomes (USD 6.83 CPO), 58/783 (7.41%) failure rate; ineligible scope.\"}]",
+    "rationale": "Allocate the full USD 145 budget to ad_28 in scope_766 (Dallas–Fort Worth, Facebook Feed, mobile iOS), leaving USD 0 unallocated. All deliveries occurred on 2025-10-04, so their 7-day activation windows are closed and confirmed as of 2026-03-14, and all placements meet the secondary limit (number_transfer_failure_rate <= 10%). The scope breakdown by region and device/OS is decisive: while ad_29 appears more efficient in aggregate across all scopes and on Dallas–Fort Worth desktop web (scope_767, USD 4.73 CPO) and Houston mobile Android (scope_768, USD 6.83 CPO), neither of those scopes can receive spend (scope_767 has max_spend_usd = 0 and scope_768 has eligible = 0). Within the only eligible, bookable scope (scope_766, mobile iOS, cap USD 145), ad_28 delivers a significantly lower cost per qualifying household (USD 5.58 across 132 households, 5.71% failure rate) than ad_29 (USD 8.78 across 84 households, 7.25% failure rate)."
+  }
+}

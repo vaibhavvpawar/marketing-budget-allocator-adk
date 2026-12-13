@@ -1,0 +1,281 @@
+{
+  "case_id": "case_112",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "elapsed_sec": 22.95,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_112"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_112"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "spend_usd": 863.12,
+                "scope": {
+                  "scope_id": "scope_204"
+                },
+                "qualifying_outcomes": 224,
+                "ad_variant_id": "ad_172",
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 3.85
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "denominator": 904,
+                  "unit": "percent",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "numerator": 80,
+                  "value": 8.85,
+                  "status": "confirmed",
+                  "name": "first_order_delivery_failure_rate"
+                }
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "limit": 10,
+                  "value": 9.09,
+                  "numerator": 55,
+                  "status": "confirmed",
+                  "denominator": 605,
+                  "operator": "<=",
+                  "name": "first_order_delivery_failure_rate"
+                },
+                "ad_variant_id": "ad_85",
+                "scope": {
+                  "scope_id": "scope_204"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 7.71,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 863.12,
+                "qualifying_outcomes": 112
+              },
+              {
+                "secondary": {
+                  "denominator": 776,
+                  "name": "first_order_delivery_failure_rate",
+                  "value": 9.28,
+                  "limit": 10,
+                  "unit": "percent",
+                  "numerator": 72,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 264,
+                "ad_variant_id": "ad_86",
+                "scope": {
+                  "scope_id": "scope_205"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 2.78,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "spend_usd": 733.6
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_172",
+                "allocation_usd": 120,
+                "scope": {
+                  "scope_id": "scope_204"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_112",
+                "detail": "Campaign brief, $120 budget, cost_per_outcome objective, <=10% delivery failure limit, as_of 2026-11-20."
+              },
+              {
+                "detail": "Randomized A/B test in scope_204 where both opening copy line and CTA ('Shop Now' -> 'Learn More') varied simultaneously.",
+                "source_id": "ab-test_112"
+              },
+              {
+                "detail": "Eligible Hyderabad Google Display iOS scope with max_spend_usd of $120.",
+                "source_id": "scope_204"
+              },
+              {
+                "source_id": "scope_205",
+                "detail": "Ineligible (eligible=0) Pune Google Display Android scope; cannot be booked."
+              },
+              {
+                "detail": "Control arm_01 (ad_85) in scope_204: $863.12 spend.",
+                "source_id": "delivery_640"
+              },
+              {
+                "detail": "Treatment arm_02 (ad_172) in scope_204: $863.12 spend.",
+                "source_id": "delivery_641"
+              },
+              {
+                "detail": "ad_86 in ineligible scope_205: $733.60 spend.",
+                "source_id": "delivery_642"
+              },
+              {
+                "detail": "Confirmed 112 qualifying first paid delivered eligible app orders for delivery_640 ($7.71 CPO).",
+                "source_id": "outcome-report_1336"
+              },
+              {
+                "detail": "Confirmed 224 qualifying first paid delivered eligible app orders for delivery_641 ($3.85 CPO).",
+                "source_id": "outcome-report_1338"
+              },
+              {
+                "source_id": "outcome-report_1340",
+                "detail": "Confirmed 264 qualifying first paid delivered eligible app orders for delivery_642 ($2.78 CPO)."
+              },
+              {
+                "source_id": "secondary-report_734",
+                "detail": "Confirmed 9.09% (55/605) delivery failure rate for delivery_640 (meets <=10% limit)."
+              },
+              {
+                "detail": "Confirmed 8.85% (80/904) delivery failure rate for delivery_641 (meets <=10% limit).",
+                "source_id": "secondary-report_735"
+              },
+              {
+                "source_id": "secondary-report_736",
+                "detail": "Confirmed 9.28% (72/776) delivery failure rate for delivery_642 (meets <=10% limit)."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "media_asset",
+                  "offer",
+                  "original_body_copy",
+                  "total_arm_spend"
+                ],
+                "finding": "In scope_204 (Hyderabad, Google Display iOS), treatment arm_02 (ad_172) reduced cost_per_outcome from $7.71 (112 outcomes on $863.12) to $3.85 (224 outcomes on $863.12) while keeping first_order_delivery_failure_rate within the <=10% limit (8.85% vs 9.09% for arm_01/ad_85). However, because both the opening copy line and the CTA ('Shop Now' to 'Learn More') changed together, the two edits are confounded: we can claim the combined change improved performance in scope_204, but cannot credit a single creative edit.",
+                "comparison_id": "ab-test_112",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "opening_copy_line",
+                  "cta"
+                ],
+                "status": "analyzed"
+              },
+              {
+                "arms": [
+                  "ad_171 (added opening line + Shop Now)",
+                  "ad_172 (added opening line + Learn More)"
+                ],
+                "held_fixed": [
+                  "scope_204",
+                  "media_asset",
+                  "opening_copy_line",
+                  "original_body_copy",
+                  "offer",
+                  "delivery_dates",
+                  "arm_spend"
+                ],
+                "decision_rule": "Isolate the CTA effect in scope_204 by holding the added PIN-code opening line fixed; adopt the lower cost_per_outcome arm that maintains first_order_delivery_failure_rate <= 10%.",
+                "varied": [
+                  "cta"
+                ],
+                "status": "proposed",
+                "comparison_id": ""
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "Based on evidence as of 2026-11-20, we cannot credit a single creative edit for the lift in ab-test_112 because arm_02 (ad_172) changed two elements simultaneously relative to control arm_01 (ad_85): it added the PIN-code delivery opening line and changed the CTA from 'Shop Now' to 'Learn More'. We can claim that the combined creative package doubled first paid delivered eligible app orders (224 vs. 112 on equal $863.12 spend), cutting cost_per_outcome from $7.71 to $3.85 while maintaining first_order_delivery_failure_rate within the <=10% limit (8.85% vs. 9.09%). We can repeat this winning combined variant (ad_172) in scope_204 (Hyderabad, Google Display iOS), which is the only eligible and bookable scope, allocating the full $120 budget (matching its $120 cap) with $0 unallocated. Although ad_86 in scope_205 (Pune, Android) achieved $2.78 CPO and 9.28% failure rate, scope_205 is ineligible (eligible=0) and cannot be funded. To isolate whether the opening line or CTA drove the gain, a follow-up single-variable test (e.g., ad_171 vs. ad_172) is required."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_172\", \"scope\": {\"scope_id\": \"scope_204\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_172\", \"scope\": {\"scope_id\": \"scope_204\"}, \"spend_usd\": 863.12, \"qualifying_outcomes\": 224, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.85, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_de"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_112",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3215,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3314
+    },
+    {
+      "case_id": "case_112",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10880,
+      "output_tokens": 1858,
+      "thoughts_tokens": 1228,
+      "cached_tokens": 3216,
+      "total_tokens": 13966
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_112",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_172\",\"scope\":{\"scope_id\":\"scope_204\"},\"spend_usd\":863.12,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.85,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":80,\"denominator\":904}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_204\"},\"spend_usd\":863.12,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":55,\"denominator\":605}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_205\"},\"spend_usd\":733.6,\"qualifying_outcomes\":264,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":776}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_112\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening_copy_line\",\"cta\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"original_body_copy\",\"total_arm_spend\"],\"finding\":\"In scope_204 (Hyderabad, Google Display iOS), treatment arm_02 (ad_172) reduced cost_per_outcome from $7.71 (112 outcomes on $863.12) to $3.85 (224 outcomes on $863.12) while keeping first_order_delivery_failure_rate within the <=10% limit (8.85% vs 9.09% for arm_01/ad_85). However, because both the opening copy line and the CTA ('Shop Now' to 'Learn More') changed together, the two edits are confounded: we can claim the combined change improved performance in scope_204, but cannot credit a single creative edit.\"},{\"status\":\"proposed\",\"comparison_id\":\"\",\"arms\":[\"ad_171 (added opening line + Shop Now)\",\"ad_172 (added opening line + Learn More)\"],\"varied\":[\"cta\"],\"held_fixed\":[\"scope_204\",\"media_asset\",\"opening_copy_line\",\"original_body_copy\",\"offer\",\"delivery_dates\",\"arm_spend\"],\"decision_rule\":\"Isolate the CTA effect in scope_204 by holding the added PIN-code opening line fixed; adopt the lower cost_per_outcome arm that maintains first_order_delivery_failure_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_112\",\"detail\":\"Campaign brief, $120 budget, cost_per_outcome objective, <=10% delivery failure limit, as_of 2026-11-20.\"},{\"source_id\":\"ab-test_112\",\"detail\":\"Randomized A/B test in scope_204 where both opening copy line and CTA ('Shop Now' -> 'Learn More') varied simultaneously.\"},{\"source_id\":\"scope_204\",\"detail\":\"Eligible Hyderabad Google Display iOS scope with max_spend_usd of $120.\"},{\"source_id\":\"scope_205\",\"detail\":\"Ineligible (eligible=0) Pune Google Display Android scope; cannot be booked.\"},{\"source_id\":\"delivery_640\",\"detail\":\"Control arm_01 (ad_85) in scope_204: $863.12 spend.\"},{\"source_id\":\"delivery_641\",\"detail\":\"Treatment arm_02 (ad_172) in scope_204: $863.12 spend.\"},{\"source_id\":\"delivery_642\",\"detail\":\"ad_86 in ineligible scope_205: $733.60 spend.\"},{\"source_id\":\"outcome-report_1336\",\"detail\":\"Confirmed 112 qualifying first paid delivered eligible app orders for delivery_640 ($7.71 CPO).\"},{\"source_id\":\"outcome-report_1338\",\"detail\":\"Confirmed 224 qualifying first paid delivered eligible app orders for delivery_641 ($3.85 CPO).\"},{\"source_id\":\"outcome-report_1340\",\"detail\":\"Confirmed 264 qualifying first paid delivered eligible app orders for delivery_642 ($2.78 CPO).\"},{\"source_id\":\"secondary-report_734\",\"detail\":\"Confirmed 9.09% (55/605) delivery failure rate for delivery_640 (meets <=10% limit).\"},{\"source_id\":\"secondary-report_735\",\"detail\":\"Confirmed 8.85% (80/904) delivery failure rate for delivery_641 (meets <=10% limit).\"},{\"source_id\":\"secondary-report_736\",\"detail\":\"Confirmed 9.28% (72/776) delivery failure rate for delivery_642 (meets <=10% limit).\"}]",
+    "rationale": "Based on evidence as of 2026-11-20, we cannot credit a single creative edit for the lift in ab-test_112 because arm_02 (ad_172) changed two elements simultaneously relative to control arm_01 (ad_85): it added the PIN-code delivery opening line and changed the CTA from 'Shop Now' to 'Learn More'. We can claim that the combined creative package doubled first paid delivered eligible app orders (224 vs. 112 on equal $863.12 spend), cutting cost_per_outcome from $7.71 to $3.85 while maintaining first_order_delivery_failure_rate within the <=10% limit (8.85% vs. 9.09%). We can repeat this winning combined variant (ad_172) in scope_204 (Hyderabad, Google Display iOS), which is the only eligible and bookable scope, allocating the full $120 budget (matching its $120 cap) with $0 unallocated. Although ad_86 in scope_205 (Pune, Android) achieved $2.78 CPO and 9.28% failure rate, scope_205 is ineligible (eligible=0) and cannot be funded. To isolate whether the opening line or CTA drove the gain, a follow-up single-variable test (e.g., ad_171 vs. ad_172) is required."
+  }
+}

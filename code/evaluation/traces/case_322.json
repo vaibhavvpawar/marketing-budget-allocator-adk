@@ -1,0 +1,235 @@
+{
+  "case_id": "case_322",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "elapsed_sec": 20.13,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_322"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_322"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-07-26 (ahead of the 2026-07-28 decision deadline), the $135 budget is allocated in full to ad_102 in eligible scope_488 (Los Angeles, Facebook Feed, iPadOS tablet, max spend $135). Between the two eligible, bookable placements in scope_488, ad_102 achieves a lower confirmed cost per fulfilled paid featured tiramisu drink order ($4.34 across 231 orders on $1,002.10 spend) than ad_101 ($5.69 across 176 orders on $1,002.10 spend), while meeting the paid pickup cancellation rate cap of <= 8% at exactly 8.0% (70/875). Although ad_102 in scope_489 (Orange County) has a lower CPO ($4.22) and 7.0% cancellation rate, scope_489 is ineligible for booking. All $135 is allocated within the $135 cap, leaving $0 unallocated.",
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Campaign request for case_322: $135 budget, cost_per_outcome objective for fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, as_of 2026-07-26, deadline 2026-07-28.",
+                "source_id": "case_322"
+              },
+              {
+                "source_id": "scope_488",
+                "detail": "Eligible scope (Los Angeles, Facebook Feed, tablet/iPadOS, 18-24) with max_spend_usd = $135."
+              },
+              {
+                "detail": "Ineligible scope (Orange County, Facebook Feed, mobile/Android, 18-24; eligible = 0), excluded from allocation.",
+                "source_id": "scope_489"
+              },
+              {
+                "source_id": "delivery_1058",
+                "detail": "ad_102 in scope_488 spent $1,002.10 on 2026-07-12."
+              },
+              {
+                "source_id": "outcome-report_2191",
+                "detail": "Confirmed 231 fulfilled paid featured tiramisu drink orders for ad_102 in scope_488 ($4.34 CPO)."
+              },
+              {
+                "source_id": "secondary-report_1127",
+                "detail": "Confirmed 70/875 (8.0%) paid pickup cancellation rate for ad_102 in scope_488, meeting the <= 8% limit."
+              },
+              {
+                "detail": "ad_101 in scope_488 spent $1,002.10 on 2026-07-12.",
+                "source_id": "delivery_1059"
+              },
+              {
+                "source_id": "outcome-report_2193",
+                "detail": "Confirmed 176 fulfilled paid featured tiramisu drink orders for ad_101 in scope_488 ($5.69 CPO)."
+              },
+              {
+                "source_id": "secondary-report_1128",
+                "detail": "Confirmed 54/900 (6.0%) paid pickup cancellation rate for ad_101 in scope_488, meeting the <= 8% limit."
+              },
+              {
+                "source_id": "delivery_1060",
+                "detail": "ad_102 in ineligible scope_489 spent $1,252.68 on 2026-06-30, with 297 fulfilled orders ($4.22 CPO) and 77/1100 (7.0%) cancellation rate."
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_488"
+                },
+                "ad_variant_id": "ad_102",
+                "allocation_usd": 135
+              }
+            ],
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "spend_usd": 1002.1,
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 900,
+                  "value": 6,
+                  "operator": "<=",
+                  "numerator": 54,
+                  "unit": "percent",
+                  "limit": 8,
+                  "name": "paid_pickup_cancellation_rate",
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_101",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 5.69,
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_488"
+                },
+                "qualifying_outcomes": 176
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_488"
+                },
+                "qualifying_outcomes": 231,
+                "secondary": {
+                  "limit": 8,
+                  "denominator": 875,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 8,
+                  "name": "paid_pickup_cancellation_rate",
+                  "unit": "percent",
+                  "numerator": 70
+                },
+                "spend_usd": 1002.1,
+                "ad_variant_id": "ad_102",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.34
+                }
+              },
+              {
+                "spend_usd": 1252.68,
+                "ad_variant_id": "ad_102",
+                "qualifying_outcomes": 297,
+                "scope": {
+                  "scope_id": "scope_489"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 4.22,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "denominator": 1100,
+                  "name": "paid_pickup_cancellation_rate",
+                  "numerator": 77,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "value": 7
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_488\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_488\"}, \"spend_usd\": 1002.1, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.69, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_ca"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_322",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3217,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3299
+    },
+    {
+      "case_id": "case_322",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9499,
+      "output_tokens": 1348,
+      "thoughts_tokens": 808,
+      "cached_tokens": 3218,
+      "total_tokens": 11655
+    },
+    {
+      "case_id": "case_397",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 871,
+      "output_tokens": 1119,
+      "thoughts_tokens": 1713,
+      "cached_tokens": 0,
+      "total_tokens": 3703
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_322",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_488\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_488\"},\"spend_usd\":1002.1,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":54,\"denominator\":900}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_488\"},\"spend_usd\":1002.1,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":70,\"denominator\":875}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_489\"},\"spend_usd\":1252.68,\"qualifying_outcomes\":297,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":77,\"denominator\":1100}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_322\",\"detail\":\"Campaign request for case_322: $135 budget, cost_per_outcome objective for fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, as_of 2026-07-26, deadline 2026-07-28.\"},{\"source_id\":\"scope_488\",\"detail\":\"Eligible scope (Los Angeles, Facebook Feed, tablet/iPadOS, 18-24) with max_spend_usd = $135.\"},{\"source_id\":\"scope_489\",\"detail\":\"Ineligible scope (Orange County, Facebook Feed, mobile/Android, 18-24; eligible = 0), excluded from allocation.\"},{\"source_id\":\"delivery_1058\",\"detail\":\"ad_102 in scope_488 spent $1,002.10 on 2026-07-12.\"},{\"source_id\":\"outcome-report_2191\",\"detail\":\"Confirmed 231 fulfilled paid featured tiramisu drink orders for ad_102 in scope_488 ($4.34 CPO).\"},{\"source_id\":\"secondary-report_1127\",\"detail\":\"Confirmed 70/875 (8.0%) paid pickup cancellation rate for ad_102 in scope_488, meeting the <= 8% limit.\"},{\"source_id\":\"delivery_1059\",\"detail\":\"ad_101 in scope_488 spent $1,002.10 on 2026-07-12.\"},{\"source_id\":\"outcome-report_2193\",\"detail\":\"Confirmed 176 fulfilled paid featured tiramisu drink orders for ad_101 in scope_488 ($5.69 CPO).\"},{\"source_id\":\"secondary-report_1128\",\"detail\":\"Confirmed 54/900 (6.0%) paid pickup cancellation rate for ad_101 in scope_488, meeting the <= 8% limit.\"},{\"source_id\":\"delivery_1060\",\"detail\":\"ad_102 in ineligible scope_489 spent $1,252.68 on 2026-06-30, with 297 fulfilled orders ($4.22 CPO) and 77/1100 (7.0%) cancellation rate.\"}]",
+    "rationale": "As of 2026-07-26 (ahead of the 2026-07-28 decision deadline), the $135 budget is allocated in full to ad_102 in eligible scope_488 (Los Angeles, Facebook Feed, iPadOS tablet, max spend $135). Between the two eligible, bookable placements in scope_488, ad_102 achieves a lower confirmed cost per fulfilled paid featured tiramisu drink order ($4.34 across 231 orders on $1,002.10 spend) than ad_101 ($5.69 across 176 orders on $1,002.10 spend), while meeting the paid pickup cancellation rate cap of <= 8% at exactly 8.0% (70/875). Although ad_102 in scope_489 (Orange County) has a lower CPO ($4.22) and 7.0% cancellation rate, scope_489 is ineligible for booking. All $135 is allocated within the $135 cap, leaving $0 unallocated."
+  }
+}

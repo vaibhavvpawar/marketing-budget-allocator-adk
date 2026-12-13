@@ -1,0 +1,261 @@
+{
+  "case_id": "case_55",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "elapsed_sec": 26.0,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_55"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_55"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "arms": [
+                  "ad_46_control",
+                  "ad_46_download_cta_revision"
+                ],
+                "available_for_test_usd": null,
+                "estimated_cost_usd": null,
+                "held_fixed": [
+                  "scope_338 (US Northeast, mobile iOS, facebook_feed, ages 25-44)",
+                  "ad_46 visual asset (ai-factory-build-1713723466935127.jpg)",
+                  "guide delivery funnel and attribution window"
+                ],
+                "decision_rule": "Promote the revised ad_46 creative only if it achieves confirmed unique_confirmed_ai_factory_guide_download outcomes at a competitive cost_per_outcome (benchmark: ad_47 at $5.28) while keeping failed_guide_delivery_rate <= 8%.",
+                "fits_budget": null,
+                "status": "proposed",
+                "varied": [
+                  "CTA (Learn more vs. Download) and headline/body framing (general overview vs. cost-and-capacity download value proposition)"
+                ],
+                "comparison_id": null,
+                "finding": null,
+                "fits_deadline": null
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_46",
+                "element": "CTA and ad copy framing",
+                "proposed_change": "Change the CTA from \"Learn more\" to \"Download\" and revise the copy to lead with concrete infrastructure sizing, cost, and capacity considerations (similar to ad_47) rather than a generic \"Read the NVIDIA DGX guide\" overview.",
+                "reference": "Current ad_46 CTA: \"Learn more\"; copy: \"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\"",
+                "source_id": "ad_46",
+                "reason": "ad_46 recorded 0 settled unique confirmed AI factory guide downloads in scope_338 despite 725 form submissions, whereas ad_47 in the same scope achieved 60 confirmed downloads at $5.28/outcome with a direct \"Download\" CTA and explicit infrastructure-team framing."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 60,
+                "ad_variant_id": "ad_47",
+                "scope": {
+                  "scope_id": "scope_338"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_55",
+                "detail": "Case brief, $120 budget, cost_per_outcome objective, failed_guide_delivery_rate <= 8% limit, as_of 2026-08-19, and account note requiring a settled zero count for ad_46 before recommending a follow-up test."
+              },
+              {
+                "detail": "Eligible scope (US Northeast, mobile iOS, facebook_feed, max_spend_usd $120).",
+                "source_id": "scope_338"
+              },
+              {
+                "detail": "Ineligible scope (US West Coast, mobile Android, facebook_feed, eligible=0).",
+                "source_id": "scope_339"
+              },
+              {
+                "source_id": "delivery_829",
+                "detail": "ad_47 delivery in scope_338: $316.95 spend, 1,058 clicks, 29,469 impressions."
+              },
+              {
+                "source_id": "outcome-report_1659",
+                "detail": "ad_47 confirmed 60 unique_confirmed_ai_factory_guide_download outcomes ($5.28 cost_per_outcome) in scope_338."
+              },
+              {
+                "source_id": "secondary-report_898",
+                "detail": "ad_47 failed_guide_delivery_rate confirmed at 5.31% (30/565 <= 8%) in scope_338."
+              },
+              {
+                "detail": "Approved spend ceiling of $60 for ad_47 in scope_338 effective 2026-08-18.",
+                "source_id": "ad-limit_72"
+              },
+              {
+                "detail": "ad_46 delivery in scope_338: $266.90 spend, 1,558 clicks, 36,034 impressions.",
+                "source_id": "delivery_828"
+              },
+              {
+                "source_id": "outcome-report_1661",
+                "detail": "ad_46 settled count of 0 unique_confirmed_ai_factory_guide_download outcomes in scope_338 (cost_per_outcome unavailable)."
+              },
+              {
+                "source_id": "secondary-report_897",
+                "detail": "ad_46 failed_guide_delivery_rate confirmed at 5.52% (40/725 <= 8%) in scope_338."
+              },
+              {
+                "source_id": "delivery_830",
+                "detail": "ad_46 in ineligible scope_339: $133.45 spend, 10 confirmed outcomes ($13.34/outcome), 5.17% failed_guide_delivery_rate."
+              }
+            ],
+            "unallocated_budget_usd": 60,
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_46",
+                "spend_usd": 266.9,
+                "scope": {
+                  "scope_id": "scope_338"
+                },
+                "primary": {
+                  "status": "unavailable",
+                  "value": null,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "value": 5.52,
+                  "status": "confirmed",
+                  "name": "failed_guide_delivery_rate",
+                  "limit": 8,
+                  "denominator": 725,
+                  "unit": "percent",
+                  "numerator": 40,
+                  "meets_limit": true,
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 0
+              },
+              {
+                "ad_variant_id": "ad_47",
+                "scope": {
+                  "scope_id": "scope_338"
+                },
+                "qualifying_outcomes": 60,
+                "spend_usd": 316.95,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 5.28
+                },
+                "secondary": {
+                  "denominator": 565,
+                  "numerator": 30,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "limit": 8,
+                  "name": "failed_guide_delivery_rate",
+                  "status": "confirmed",
+                  "value": 5.31,
+                  "meets_limit": true
+                }
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "value": 5.17,
+                  "name": "failed_guide_delivery_rate",
+                  "numerator": 15,
+                  "unit": "percent",
+                  "denominator": 290,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_339"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 13.34,
+                  "unit": "USD"
+                },
+                "spend_usd": 133.45,
+                "qualifying_outcomes": 10,
+                "ad_variant_id": "ad_46"
+              }
+            ],
+            "rationale": "As of the 2026-08-19 cutoff (decision deadline 2026-08-22), the campaign objective is to minimize cost_per_outcome for unique_confirmed_ai_factory_guide_download while keeping failed_guide_delivery_rate <= 8% within the $120 budget. Only ad_47 in eligible scope_338 is bookable with confirmed performance: it delivered 60 qualifying outcomes at $5.28/outcome and a 5.31% failed delivery rate (30/565 <= 8%). Because ad-limit_72 caps ad_47 in scope_338 at $60, we commit $60 to (ad_47, scope_338) and hold the remaining $60 unallocated. ad_46 in scope_338 has a settled count of 0 qualifying outcomes (outcome-report_1661; cost_per_outcome unavailable) despite 725 form submissions and a 5.52% failed delivery rate, so it cannot be funded now; however, because its current cohort has a settled count of zero, the account note's condition is met and we recommend a follow-up creative test for ad_46 revising its CTA and copy toward ad_47's direct download framing. ad_46 in scope_339 is ineligible (eligible=0) and excluded from funding."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_338\"}, \"allocation_usd\": 60}], \"unallocated_budget_usd\": 60, \"decision_metrics\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_338\"}, \"spend_usd\": 266.9, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"va"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_55",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3239,
+      "output_tokens": 51,
+      "thoughts_tokens": 28,
+      "cached_tokens": 0,
+      "total_tokens": 3318
+    },
+    {
+      "case_id": "case_55",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8058,
+      "output_tokens": 1873,
+      "thoughts_tokens": 1393,
+      "cached_tokens": 3240,
+      "total_tokens": 11324
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_55",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":266.9,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":725}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_338\"},\"spend_usd\":316.95,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":565}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_339\"},\"spend_usd\":133.45,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":15,\"denominator\":290}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"CTA and ad copy framing\",\"reference\":\"Current ad_46 CTA: \\\"Learn more\\\"; copy: \\\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\\\"\",\"proposed_change\":\"Change the CTA from \\\"Learn more\\\" to \\\"Download\\\" and revise the copy to lead with concrete infrastructure sizing, cost, and capacity considerations (similar to ad_47) rather than a generic \\\"Read the NVIDIA DGX guide\\\" overview.\",\"reason\":\"ad_46 recorded 0 settled unique confirmed AI factory guide downloads in scope_338 despite 725 form submissions, whereas ad_47 in the same scope achieved 60 confirmed downloads at $5.28/outcome with a direct \\\"Download\\\" CTA and explicit infrastructure-team framing.\",\"source_id\":\"ad_46\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_46_control\",\"ad_46_download_cta_revision\"],\"varied\":[\"CTA (Learn more vs. Download) and headline/body framing (general overview vs. cost-and-capacity download value proposition)\"],\"held_fixed\":[\"scope_338 (US Northeast, mobile iOS, facebook_feed, ages 25-44)\",\"ad_46 visual asset (ai-factory-build-1713723466935127.jpg)\",\"guide delivery funnel and attribution window\"],\"decision_rule\":\"Promote the revised ad_46 creative only if it achieves confirmed unique_confirmed_ai_factory_guide_download outcomes at a competitive cost_per_outcome (benchmark: ad_47 at $5.28) while keeping failed_guide_delivery_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_55\",\"detail\":\"Case brief, $120 budget, cost_per_outcome objective, failed_guide_delivery_rate <= 8% limit, as_of 2026-08-19, and account note requiring a settled zero count for ad_46 before recommending a follow-up test.\"},{\"source_id\":\"scope_338\",\"detail\":\"Eligible scope (US Northeast, mobile iOS, facebook_feed, max_spend_usd $120).\"},{\"source_id\":\"scope_339\",\"detail\":\"Ineligible scope (US West Coast, mobile Android, facebook_feed, eligible=0).\"},{\"source_id\":\"delivery_829\",\"detail\":\"ad_47 delivery in scope_338: $316.95 spend, 1,058 clicks, 29,469 impressions.\"},{\"source_id\":\"outcome-report_1659\",\"detail\":\"ad_47 confirmed 60 unique_confirmed_ai_factory_guide_download outcomes ($5.28 cost_per_outcome) in scope_338.\"},{\"source_id\":\"secondary-report_898\",\"detail\":\"ad_47 failed_guide_delivery_rate confirmed at 5.31% (30/565 <= 8%) in scope_338.\"},{\"source_id\":\"ad-limit_72\",\"detail\":\"Approved spend ceiling of $60 for ad_47 in scope_338 effective 2026-08-18.\"},{\"source_id\":\"delivery_828\",\"detail\":\"ad_46 delivery in scope_338: $266.90 spend, 1,558 clicks, 36,034 impressions.\"},{\"source_id\":\"outcome-report_1661\",\"detail\":\"ad_46 settled count of 0 unique_confirmed_ai_factory_guide_download outcomes in scope_338 (cost_per_outcome unavailable).\"},{\"source_id\":\"secondary-report_897\",\"detail\":\"ad_46 failed_guide_delivery_rate confirmed at 5.52% (40/725 <= 8%) in scope_338.\"},{\"source_id\":\"delivery_830\",\"detail\":\"ad_46 in ineligible scope_339: $133.45 spend, 10 confirmed outcomes ($13.34/outcome), 5.17% failed_guide_delivery_rate.\"}]",
+    "rationale": "As of the 2026-08-19 cutoff (decision deadline 2026-08-22), the campaign objective is to minimize cost_per_outcome for unique_confirmed_ai_factory_guide_download while keeping failed_guide_delivery_rate <= 8% within the $120 budget. Only ad_47 in eligible scope_338 is bookable with confirmed performance: it delivered 60 qualifying outcomes at $5.28/outcome and a 5.31% failed delivery rate (30/565 <= 8%). Because ad-limit_72 caps ad_47 in scope_338 at $60, we commit $60 to (ad_47, scope_338) and hold the remaining $60 unallocated. ad_46 in scope_338 has a settled count of 0 qualifying outcomes (outcome-report_1661; cost_per_outcome unavailable) despite 725 form submissions and a 5.52% failed delivery rate, so it cannot be funded now; however, because its current cohort has a settled count of zero, the account note's condition is met and we recommend a follow-up creative test for ad_46 revising its CTA and copy toward ad_47's direct download framing. ad_46 in scope_339 is ineligible (eligible=0) and excluded from funding."
+  }
+}

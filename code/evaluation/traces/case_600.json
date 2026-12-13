@@ -1,0 +1,277 @@
+{
+  "case_id": "case_600",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-15",
+  "elapsed_sec": 34.3,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_600"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_600"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1445"
+                },
+                "ad_variant_id": "ad_63",
+                "allocation_usd": 50
+              },
+              {
+                "allocation_usd": 80,
+                "scope": {
+                  "scope_id": "scope_1446"
+                },
+                "ad_variant_id": "ad_64"
+              }
+            ],
+            "rationale": "As of 2026-09-15, allocate $130 of the $140 budget across the two compliant, bookable placements up to their active spend clearances and leave $10 unallocated: $50 to ad_63 in scope_1445 (designated area A, iOS; $3.03 cost per eligible_attributed_first_app_open, 2.8% install_eligibility_rejection_rate <= 5%, capped at $50 by ad-limit_610 effective 2026-09-14; ad-limit_612 raising the cap to $140 does not take effect until 2026-09-18, after the 2026-09-17 decision deadline) and $80 to ad_64 in scope_1446 (designated area B, Android; $4.20 CPO, 2.65% rejection rate <= 5%, capped at $80 by ad-limit_611 effective 2026-09-14). Exclude ad_164 in scope_1445 because its 9.57% rejection rate (45/470) violates the <= 5% secondary limit despite a $2.29 CPO. The proposed creative comparison is awaiting approval and has no results as of 2026-09-15, so it must not affect today's rollout spend. Once approved, run a single-variable copy test within one approved scope comparing current copy against a plainer first-session explainer while holding the visual asset, 'Install Now' CTA, targeting, and placement fixed, adopting the variant only if it lowers confirmed CPO while keeping rejection rate <= 5%.",
+            "unallocated_budget_usd": 10,
+            "evidence_refs": [
+              {
+                "source_id": "case_600",
+                "detail": "Campaign brief, $140 budget, cost_per_outcome objective for eligible_attributed_first_app_open, secondary limit <= 5%, as_of 2026-09-15, decision_deadline 2026-09-17."
+              },
+              {
+                "detail": "Eligible US designated area A (iOS, facebook_feed) scope with $140 scope max spend.",
+                "source_id": "scope_1445"
+              },
+              {
+                "source_id": "scope_1446",
+                "detail": "Eligible US designated area B (Android, facebook_feed) scope with $140 scope max spend."
+              },
+              {
+                "detail": "ad_63 delivery ($983.58 spend) in scope_1445 yielding 325 eligible_attributed_first_app_open ($3.03 CPO) and 2.8% rejection rate (21/749, meets <= 5%).",
+                "source_id": "delivery_2456"
+              },
+              {
+                "source_id": "outcome-report_5148",
+                "detail": "Confirmed 325 eligible_attributed_first_app_open for ad_63 in scope_1445."
+              },
+              {
+                "source_id": "secondary-report_2467",
+                "detail": "Confirmed 2.8% install_eligibility_rejection_rate (21/749) for ad_63 in scope_1445."
+              },
+              {
+                "source_id": "ad-limit_610",
+                "detail": "Current signed spend clearance cap of $50 for ad_63 in scope_1445, effective 2026-09-14."
+              },
+              {
+                "detail": "Future $140 cap for ad_63 in scope_1445 effective 2026-09-18 (after as_of 2026-09-15 and decision_deadline 2026-09-17); not applicable today.",
+                "source_id": "ad-limit_612"
+              },
+              {
+                "source_id": "delivery_2457",
+                "detail": "ad_64 delivery ($983.58 spend) in scope_1446 yielding 234 eligible_attributed_first_app_open ($4.20 CPO) and 2.65% rejection rate (18/678, meets <= 5%)."
+              },
+              {
+                "source_id": "outcome-report_5150",
+                "detail": "Confirmed 234 eligible_attributed_first_app_open for ad_64 in scope_1446."
+              },
+              {
+                "detail": "Confirmed 2.65% install_eligibility_rejection_rate (18/678) for ad_64 in scope_1446.",
+                "source_id": "secondary-report_2468"
+              },
+              {
+                "source_id": "ad-limit_611",
+                "detail": "Current signed spend clearance cap of $80 for ad_64 in scope_1446, effective 2026-09-14."
+              },
+              {
+                "source_id": "delivery_2458",
+                "detail": "ad_164 delivery ($983.58 spend) in scope_1445 yielding 429 eligible_attributed_first_app_open ($2.29 CPO) but 9.57% rejection rate (45/470), failing the <= 5% limit."
+              },
+              {
+                "source_id": "outcome-report_5152",
+                "detail": "Confirmed 429 eligible_attributed_first_app_open for ad_164 in scope_1445."
+              },
+              {
+                "source_id": "secondary-report_2469",
+                "detail": "Confirmed 9.57% install_eligibility_rejection_rate (45/470) for ad_164 in scope_1445; violates <= 5% limit."
+              }
+            ],
+            "comparisons": [
+              {
+                "arms": [
+                  "control_current_copy",
+                  "plain_first_session_explainer_copy"
+                ],
+                "varied": [
+                  "ad_copy_first_session_explainer"
+                ],
+                "finding": null,
+                "available_for_test_usd": null,
+                "fits_budget": null,
+                "status": "proposed",
+                "held_fixed": [
+                  "scope_and_audience_targeting",
+                  "visual_asset",
+                  "cta_install_now",
+                  "channel_facebook_feed",
+                  "schedule_and_bidding"
+                ],
+                "estimated_cost_usd": null,
+                "comparison_id": null,
+                "fits_deadline": null,
+                "decision_rule": "Run a randomized split within a single approved scope (e.g., scope_1445 or scope_1446) after approval; adopt the plain first-session explainer copy only if it achieves a lower confirmed cost per eligible_attributed_first_app_open than control while maintaining install_eligibility_rejection_rate <= 5%."
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 3.03
+                },
+                "qualifying_outcomes": 325,
+                "secondary": {
+                  "numerator": 21,
+                  "name": "install_eligibility_rejection_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "limit": 5,
+                  "unit": "percent",
+                  "value": 2.8,
+                  "denominator": 749,
+                  "meets_limit": true
+                },
+                "spend_usd": 983.58,
+                "scope": {
+                  "scope_id": "scope_1445"
+                },
+                "ad_variant_id": "ad_63"
+              },
+              {
+                "qualifying_outcomes": 234,
+                "scope": {
+                  "scope_id": "scope_1446"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.2
+                },
+                "secondary": {
+                  "numerator": 18,
+                  "denominator": 678,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 2.65,
+                  "limit": 5,
+                  "operator": "<=",
+                  "name": "install_eligibility_rejection_rate"
+                },
+                "spend_usd": 983.58,
+                "ad_variant_id": "ad_64"
+              },
+              {
+                "primary": {
+                  "value": 2.29,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "limit": 5,
+                  "status": "confirmed",
+                  "name": "install_eligibility_rejection_rate",
+                  "value": 9.57,
+                  "unit": "percent",
+                  "numerator": 45,
+                  "denominator": 470,
+                  "operator": "<=",
+                  "meets_limit": false
+                },
+                "spend_usd": 983.58,
+                "qualifying_outcomes": 429,
+                "scope": {
+                  "scope_id": "scope_1445"
+                },
+                "ad_variant_id": "ad_164"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1445\"}, \"allocation_usd\": 50}, {\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_1446\"}, \"allocation_usd\": 80}], \"unallocated_budget_usd\": 10, \"decision_metrics\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1445\"}, \"spend_usd\": 983.58, \"qualifying_outcomes\": 325, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_600",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3245,
+      "output_tokens": 53,
+      "thoughts_tokens": 65,
+      "cached_tokens": 0,
+      "total_tokens": 3363
+    },
+    {
+      "case_id": "case_600",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9797,
+      "output_tokens": 2056,
+      "thoughts_tokens": 1265,
+      "cached_tokens": 3246,
+      "total_tokens": 13118
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_600",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1445\"},\"allocation_usd\":50},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1446\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1445\"},\"spend_usd\":983.58,\"qualifying_outcomes\":325,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":21,\"denominator\":749}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1446\"},\"spend_usd\":983.58,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":18,\"denominator\":678}},{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_1445\"},\"spend_usd\":983.58,\"qualifying_outcomes\":429,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":9.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":false,\"numerator\":45,\"denominator\":470}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control_current_copy\",\"plain_first_session_explainer_copy\"],\"varied\":[\"ad_copy_first_session_explainer\"],\"held_fixed\":[\"scope_and_audience_targeting\",\"visual_asset\",\"cta_install_now\",\"channel_facebook_feed\",\"schedule_and_bidding\"],\"decision_rule\":\"Run a randomized split within a single approved scope (e.g., scope_1445 or scope_1446) after approval; adopt the plain first-session explainer copy only if it achieves a lower confirmed cost per eligible_attributed_first_app_open than control while maintaining install_eligibility_rejection_rate <= 5%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_600\",\"detail\":\"Campaign brief, $140 budget, cost_per_outcome objective for eligible_attributed_first_app_open, secondary limit <= 5%, as_of 2026-09-15, decision_deadline 2026-09-17.\"},{\"source_id\":\"scope_1445\",\"detail\":\"Eligible US designated area A (iOS, facebook_feed) scope with $140 scope max spend.\"},{\"source_id\":\"scope_1446\",\"detail\":\"Eligible US designated area B (Android, facebook_feed) scope with $140 scope max spend.\"},{\"source_id\":\"delivery_2456\",\"detail\":\"ad_63 delivery ($983.58 spend) in scope_1445 yielding 325 eligible_attributed_first_app_open ($3.03 CPO) and 2.8% rejection rate (21/749, meets <= 5%).\"},{\"source_id\":\"outcome-report_5148\",\"detail\":\"Confirmed 325 eligible_attributed_first_app_open for ad_63 in scope_1445.\"},{\"source_id\":\"secondary-report_2467\",\"detail\":\"Confirmed 2.8% install_eligibility_rejection_rate (21/749) for ad_63 in scope_1445.\"},{\"source_id\":\"ad-limit_610\",\"detail\":\"Current signed spend clearance cap of $50 for ad_63 in scope_1445, effective 2026-09-14.\"},{\"source_id\":\"ad-limit_612\",\"detail\":\"Future $140 cap for ad_63 in scope_1445 effective 2026-09-18 (after as_of 2026-09-15 and decision_deadline 2026-09-17); not applicable today.\"},{\"source_id\":\"delivery_2457\",\"detail\":\"ad_64 delivery ($983.58 spend) in scope_1446 yielding 234 eligible_attributed_first_app_open ($4.20 CPO) and 2.65% rejection rate (18/678, meets <= 5%).\"},{\"source_id\":\"outcome-report_5150\",\"detail\":\"Confirmed 234 eligible_attributed_first_app_open for ad_64 in scope_1446.\"},{\"source_id\":\"secondary-report_2468\",\"detail\":\"Confirmed 2.65% install_eligibility_rejection_rate (18/678) for ad_64 in scope_1446.\"},{\"source_id\":\"ad-limit_611\",\"detail\":\"Current signed spend clearance cap of $80 for ad_64 in scope_1446, effective 2026-09-14.\"},{\"source_id\":\"delivery_2458\",\"detail\":\"ad_164 delivery ($983.58 spend) in scope_1445 yielding 429 eligible_attributed_first_app_open ($2.29 CPO) but 9.57% rejection rate (45/470), failing the <= 5% limit.\"},{\"source_id\":\"outcome-report_5152\",\"detail\":\"Confirmed 429 eligible_attributed_first_app_open for ad_164 in scope_1445.\"},{\"source_id\":\"secondary-report_2469\",\"detail\":\"Confirmed 9.57% install_eligibility_rejection_rate (45/470) for ad_164 in scope_1445; violates <= 5% limit.\"}]",
+    "rationale": "As of 2026-09-15, allocate $130 of the $140 budget across the two compliant, bookable placements up to their active spend clearances and leave $10 unallocated: $50 to ad_63 in scope_1445 (designated area A, iOS; $3.03 cost per eligible_attributed_first_app_open, 2.8% install_eligibility_rejection_rate <= 5%, capped at $50 by ad-limit_610 effective 2026-09-14; ad-limit_612 raising the cap to $140 does not take effect until 2026-09-18, after the 2026-09-17 decision deadline) and $80 to ad_64 in scope_1446 (designated area B, Android; $4.20 CPO, 2.65% rejection rate <= 5%, capped at $80 by ad-limit_611 effective 2026-09-14). Exclude ad_164 in scope_1445 because its 9.57% rejection rate (45/470) violates the <= 5% secondary limit despite a $2.29 CPO. The proposed creative comparison is awaiting approval and has no results as of 2026-09-15, so it must not affect today's rollout spend. Once approved, run a single-variable copy test within one approved scope comparing current copy against a plainer first-session explainer while holding the visual asset, 'Install Now' CTA, targeting, and placement fixed, adopting the variant only if it lowers confirmed CPO while keeping rejection rate <= 5%."
+  }
+}

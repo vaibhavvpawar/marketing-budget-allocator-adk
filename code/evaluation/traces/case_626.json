@@ -1,0 +1,229 @@
+{
+  "case_id": "case_626",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "elapsed_sec": 19.49,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_626"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_626"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $160 full-budget reservation alternatives in Atlanta, net_value objective, $1.25 per-order incentive, substitution_rate <= 10%, as_of 2026-07-03.",
+                "source_id": "case_626"
+              },
+              {
+                "detail": "Eligible US Atlanta mobile iOS Facebook feed scope (max_spend_usd = $160).",
+                "source_id": "scope_649"
+              },
+              {
+                "detail": "Ineligible MX Monterrey tablet Android scope (eligible = 0).",
+                "source_id": "scope_650"
+              },
+              {
+                "source_id": "ad-limit_758",
+                "detail": "Signed finance terms for ad_81 in scope_649: $160 full booking, $11.60 contribution per qualifying order before $1.25 incentive."
+              },
+              {
+                "detail": "Signed finance terms for ad_82 in scope_649: $160 full booking, $6.75 contribution per qualifying order before $1.25 incentive.",
+                "source_id": "ad-limit_760"
+              },
+              {
+                "source_id": "delivery_1304",
+                "detail": "Historical delivery for ad_81 in scope_649: $589.60 spend."
+              },
+              {
+                "detail": "Historical delivery for ad_82 in scope_649: $589.60 spend.",
+                "source_id": "delivery_1305"
+              },
+              {
+                "detail": "Historical qualifying outcomes for ad_81 in scope_649: 96 fulfilled eligible first grocery orders.",
+                "source_id": "outcome-report_2748"
+              },
+              {
+                "source_id": "outcome-report_2747",
+                "detail": "Historical qualifying outcomes for ad_82 in scope_649: 128 fulfilled eligible first grocery orders."
+              },
+              {
+                "source_id": "secondary-report_1373",
+                "detail": "Settled substitution_rate for ad_81 in scope_649: 64/800 = 8.00% (<= 10%)."
+              },
+              {
+                "source_id": "secondary-report_1374",
+                "detail": "Settled substitution_rate for ad_82 in scope_649: 48/664 = 7.23% (<= 10%)."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "net_value",
+                  "value": 404,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 96,
+                "secondary": {
+                  "value": 8,
+                  "name": "substitution_rate",
+                  "numerator": 64,
+                  "status": "confirmed",
+                  "denominator": 800,
+                  "limit": 10,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_81",
+                "spend_usd": 589.6,
+                "scope": {
+                  "scope_id": "scope_649"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_649"
+                },
+                "spend_usd": 589.6,
+                "qualifying_outcomes": 128,
+                "primary": {
+                  "unit": "USD",
+                  "value": 114.4,
+                  "name": "net_value",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_82",
+                "secondary": {
+                  "limit": 10,
+                  "name": "substitution_rate",
+                  "denominator": 664,
+                  "operator": "<=",
+                  "value": 7.23,
+                  "numerator": 48,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true
+                }
+              },
+              {
+                "ad_variant_id": "ad_81",
+                "spend_usd": 589.6,
+                "qualifying_outcomes": 216,
+                "scope": {
+                  "scope_id": "scope_650"
+                },
+                "primary": {
+                  "name": "net_value",
+                  "status": "unavailable",
+                  "value": null,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "name": "substitution_rate",
+                  "meets_limit": true,
+                  "value": 7.29,
+                  "status": "confirmed",
+                  "numerator": 56,
+                  "denominator": 768,
+                  "limit": 10,
+                  "unit": "percent"
+                }
+              }
+            ],
+            "rationale": "Allocate the full $160 budget to ad_81 in scope_649 (Atlanta, US) and leave $0 unallocated, based on settled evidence as of 2026-07-03. Both eligible Atlanta full-budget reservations meet the substitution_rate <= 10% limit (ad_81 at 8.00%, 64/800; ad_82 at 7.23%, 48/664). Projecting whole qualifying outcomes for a $160 reservation using historical outcomes per ad dollar: ad_81 yields floor(160 * 96 / 589.60) = 26 orders, which at $11.60 contribution minus $1.25 incentive ($10.35 net per order) produces $269.10 total contribution and $109.10 projected net value after the $160 booking cost. By contrast, ad_82 yields floor(160 * 128 / 589.60) = 34 orders, which at $6.75 minus $1.25 ($5.50 net per order) produces $187.00 total contribution and $27.00 projected net value. Scope scope_650 (Monterrey, MX) is ineligible and lacks signed reservation terms. Because the reservations are mutually exclusive full-budget alternatives, ad_81 in scope_649 is selected as the highest positive net-value placement.",
+            "allocations": [
+              {
+                "ad_variant_id": "ad_81",
+                "allocation_usd": 160,
+                "scope": {
+                  "scope_id": "scope_649"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_649\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_649\"}, \"spend_usd\": 589.6, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"net_value\", \"value\": 404, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_626",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3291,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3373
+    },
+    {
+      "case_id": "case_626",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9938,
+      "output_tokens": 1355,
+      "thoughts_tokens": 909,
+      "cached_tokens": 3292,
+      "total_tokens": 12202
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_626",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_649\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"net_value\",\"value\":404,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":800}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_649\"},\"spend_usd\":589.6,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"value\":114.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":664}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_650\"},\"spend_usd\":589.6,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":56,\"denominator\":768}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_626\",\"detail\":\"Case brief and request: $160 full-budget reservation alternatives in Atlanta, net_value objective, $1.25 per-order incentive, substitution_rate <= 10%, as_of 2026-07-03.\"},{\"source_id\":\"scope_649\",\"detail\":\"Eligible US Atlanta mobile iOS Facebook feed scope (max_spend_usd = $160).\"},{\"source_id\":\"scope_650\",\"detail\":\"Ineligible MX Monterrey tablet Android scope (eligible = 0).\"},{\"source_id\":\"ad-limit_758\",\"detail\":\"Signed finance terms for ad_81 in scope_649: $160 full booking, $11.60 contribution per qualifying order before $1.25 incentive.\"},{\"source_id\":\"ad-limit_760\",\"detail\":\"Signed finance terms for ad_82 in scope_649: $160 full booking, $6.75 contribution per qualifying order before $1.25 incentive.\"},{\"source_id\":\"delivery_1304\",\"detail\":\"Historical delivery for ad_81 in scope_649: $589.60 spend.\"},{\"source_id\":\"delivery_1305\",\"detail\":\"Historical delivery for ad_82 in scope_649: $589.60 spend.\"},{\"source_id\":\"outcome-report_2748\",\"detail\":\"Historical qualifying outcomes for ad_81 in scope_649: 96 fulfilled eligible first grocery orders.\"},{\"source_id\":\"outcome-report_2747\",\"detail\":\"Historical qualifying outcomes for ad_82 in scope_649: 128 fulfilled eligible first grocery orders.\"},{\"source_id\":\"secondary-report_1373\",\"detail\":\"Settled substitution_rate for ad_81 in scope_649: 64/800 = 8.00% (<= 10%).\"},{\"source_id\":\"secondary-report_1374\",\"detail\":\"Settled substitution_rate for ad_82 in scope_649: 48/664 = 7.23% (<= 10%).\"}]",
+    "rationale": "Allocate the full $160 budget to ad_81 in scope_649 (Atlanta, US) and leave $0 unallocated, based on settled evidence as of 2026-07-03. Both eligible Atlanta full-budget reservations meet the substitution_rate <= 10% limit (ad_81 at 8.00%, 64/800; ad_82 at 7.23%, 48/664). Projecting whole qualifying outcomes for a $160 reservation using historical outcomes per ad dollar: ad_81 yields floor(160 * 96 / 589.60) = 26 orders, which at $11.60 contribution minus $1.25 incentive ($10.35 net per order) produces $269.10 total contribution and $109.10 projected net value after the $160 booking cost. By contrast, ad_82 yields floor(160 * 128 / 589.60) = 34 orders, which at $6.75 minus $1.25 ($5.50 net per order) produces $187.00 total contribution and $27.00 projected net value. Scope scope_650 (Monterrey, MX) is ineligible and lacks signed reservation terms. Because the reservations are mutually exclusive full-budget alternatives, ad_81 in scope_649 is selected as the highest positive net-value placement."
+  }
+}

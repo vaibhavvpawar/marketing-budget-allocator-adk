@@ -1,0 +1,196 @@
+{
+  "case_id": "case_635",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-11",
+  "elapsed_sec": 17.4,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_635"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_635"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 5.09,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 10.53,
+                  "numerator": 10,
+                  "operator": "<=",
+                  "name": "workflow_verification_failure_rate",
+                  "limit": 12,
+                  "meets_limit": true,
+                  "denominator": 95
+                },
+                "spend_usd": 106.94,
+                "scope": {
+                  "scope_id": "scope_654"
+                },
+                "ad_variant_id": "ad_139",
+                "qualifying_outcomes": 21
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 8.91,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 12,
+                "spend_usd": 106.94,
+                "secondary": {
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "name": "workflow_verification_failure_rate",
+                  "value": 9.82,
+                  "unit": "percent",
+                  "denominator": 112,
+                  "limit": 12,
+                  "numerator": 11
+                },
+                "scope": {
+                  "scope_id": "scope_654"
+                },
+                "ad_variant_id": "ad_140"
+              }
+            ],
+            "rationale": "Yes, the full $130 can be committed today (as of 2026-11-11, ahead of the 2026-11-14 booking deadline) to ad_139 in scope_654. Both ad_139 and ad_140 have confirmed primary and secondary metrics, meet the secondary guardrail (workflow_verification_failure_rate <= 12%), and exceed the client's 10-confirmed-outcome minimum (21 and 12 outcomes, respectively). However, ad_139 delivers a substantially better cost per first verified assigned workflow ($5.09 vs. $8.91 for ad_140) while maintaining a compliant 10.53% failure rate (10/95). Because ad_139 has an effective cap of $130 in scope_654, allocating the entire $130 to ad_139 maximizes expected verified workflows and leaves $0 unallocated.",
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_635",
+                "detail": "Campaign request: $130 budget, cost_per_outcome objective on first_verified_assigned_workflow_after_install, secondary limit workflow_verification_failure_rate <= 12%, minimum 10 confirmed outcomes, cutoff 2026-11-11, deadline 2026-11-14."
+              },
+              {
+                "detail": "Eligible LinkedIn Feed scope (US Northeast, mobile iOS, 35-54) with max_spend_usd = 130.",
+                "source_id": "scope_654"
+              },
+              {
+                "detail": "Delivery for ad_139 in scope_654 with $106.94 spend (7,400 impressions, 219 clicks).",
+                "source_id": "delivery_1312"
+              },
+              {
+                "source_id": "outcome-report_2766",
+                "detail": "Confirmed 21 qualifying outcomes for ad_139 in scope_654 ($5.09 cost per outcome), meeting the >= 10 outcomes threshold."
+              },
+              {
+                "source_id": "secondary-report_1381",
+                "detail": "Confirmed workflow_verification_failure_rate of 10.53% (10/95) for ad_139 in scope_654, meeting the <= 12% limit."
+              },
+              {
+                "detail": "Delivery for ad_140 in scope_654 with $106.94 spend (4,767 impressions, 112 clicks).",
+                "source_id": "delivery_1313"
+              },
+              {
+                "detail": "Confirmed 12 qualifying outcomes for ad_140 in scope_654 ($8.91 cost per outcome), meeting the >= 10 outcomes threshold.",
+                "source_id": "outcome-report_2764"
+              },
+              {
+                "source_id": "secondary-report_1382",
+                "detail": "Confirmed workflow_verification_failure_rate of 9.82% (11/112) for ad_140 in scope_654, meeting the <= 12% limit."
+              },
+              {
+                "detail": "Approved spend ceiling of $65 for ad_140 in scope_654 effective 2026-11-10.",
+                "source_id": "ad-limit_130"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_139",
+                "scope": {
+                  "scope_id": "scope_654"
+                },
+                "allocation_usd": 130
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_654\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_654\"}, \"spend_usd\": 106.94, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.09, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verifi"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_635",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3223,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3318
+    },
+    {
+      "case_id": "case_635",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7948,
+      "output_tokens": 1127,
+      "thoughts_tokens": 796,
+      "cached_tokens": 3224,
+      "total_tokens": 9871
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_635",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_654\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_654\"},\"spend_usd\":106.94,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":10,\"denominator\":95}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_654\"},\"spend_usd\":106.94,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":9.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":11,\"denominator\":112}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_635\",\"detail\":\"Campaign request: $130 budget, cost_per_outcome objective on first_verified_assigned_workflow_after_install, secondary limit workflow_verification_failure_rate <= 12%, minimum 10 confirmed outcomes, cutoff 2026-11-11, deadline 2026-11-14.\"},{\"source_id\":\"scope_654\",\"detail\":\"Eligible LinkedIn Feed scope (US Northeast, mobile iOS, 35-54) with max_spend_usd = 130.\"},{\"source_id\":\"delivery_1312\",\"detail\":\"Delivery for ad_139 in scope_654 with $106.94 spend (7,400 impressions, 219 clicks).\"},{\"source_id\":\"outcome-report_2766\",\"detail\":\"Confirmed 21 qualifying outcomes for ad_139 in scope_654 ($5.09 cost per outcome), meeting the >= 10 outcomes threshold.\"},{\"source_id\":\"secondary-report_1381\",\"detail\":\"Confirmed workflow_verification_failure_rate of 10.53% (10/95) for ad_139 in scope_654, meeting the <= 12% limit.\"},{\"source_id\":\"delivery_1313\",\"detail\":\"Delivery for ad_140 in scope_654 with $106.94 spend (4,767 impressions, 112 clicks).\"},{\"source_id\":\"outcome-report_2764\",\"detail\":\"Confirmed 12 qualifying outcomes for ad_140 in scope_654 ($8.91 cost per outcome), meeting the >= 10 outcomes threshold.\"},{\"source_id\":\"secondary-report_1382\",\"detail\":\"Confirmed workflow_verification_failure_rate of 9.82% (11/112) for ad_140 in scope_654, meeting the <= 12% limit.\"},{\"source_id\":\"ad-limit_130\",\"detail\":\"Approved spend ceiling of $65 for ad_140 in scope_654 effective 2026-11-10.\"}]",
+    "rationale": "Yes, the full $130 can be committed today (as of 2026-11-11, ahead of the 2026-11-14 booking deadline) to ad_139 in scope_654. Both ad_139 and ad_140 have confirmed primary and secondary metrics, meet the secondary guardrail (workflow_verification_failure_rate <= 12%), and exceed the client's 10-confirmed-outcome minimum (21 and 12 outcomes, respectively). However, ad_139 delivers a substantially better cost per first verified assigned workflow ($5.09 vs. $8.91 for ad_140) while maintaining a compliant 10.53% failure rate (10/95). Because ad_139 has an effective cap of $130 in scope_654, allocating the entire $130 to ad_139 maximizes expected verified workflows and leaves $0 unallocated."
+  }
+}

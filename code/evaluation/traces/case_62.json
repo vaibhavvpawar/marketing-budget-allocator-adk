@@ -1,0 +1,200 @@
+{
+  "case_id": "case_62",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "elapsed_sec": 21.87,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_62"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_62"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 63,
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 4.07,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "value": 9.72,
+                  "denominator": 720,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "first_exercise_test_failure_rate",
+                  "status": "confirmed",
+                  "limit": 12,
+                  "numerator": 70
+                },
+                "ad_variant_id": "ad_135",
+                "spend_usd": 447.55,
+                "scope": {
+                  "scope_id": "scope_674"
+                },
+                "qualifying_outcomes": 110
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_675"
+                },
+                "spend_usd": 447.55,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.59
+                },
+                "ad_variant_id": "ad_136",
+                "secondary": {
+                  "numerator": 60,
+                  "operator": "<=",
+                  "limit": 12,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 10.34,
+                  "denominator": 580,
+                  "name": "first_exercise_test_failure_rate",
+                  "unit": "percent"
+                },
+                "qualifying_outcomes": 80
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 62,
+                "ad_variant_id": "ad_136",
+                "scope": {
+                  "scope_id": "scope_675"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign request with $125 budget, cost_per_outcome objective, <=12% first_exercise_test_failure_rate limit, as_of 2026-10-07, and decision_deadline 2026-10-10.",
+                "source_id": "case_62"
+              },
+              {
+                "detail": "Delivery for ad_135 in scope_674: $447.55 spend on 2026-09-19.",
+                "source_id": "delivery_1345"
+              },
+              {
+                "source_id": "outcome-report_2833",
+                "detail": "Confirmed 110 qualifying first_submitted_review_of_passing_agent_change outcomes for ad_135 in scope_674 ($4.07 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_1414",
+                "detail": "Confirmed 70/720 (9.72%) first_exercise_test_failure_rate for ad_135 in scope_674, meeting <=12% limit."
+              },
+              {
+                "detail": "Effective 2026-10-06, ad_135 in scope_674 has max_spend_usd = $0 (remaining_capacity = 0); local capacity cannot be transferred.",
+                "source_id": "ad-limit_138"
+              },
+              {
+                "detail": "Next $125 capacity release for ad_135 in scope_674 is effective 2026-10-11, after the 2026-10-07 cutoff and 2026-10-10 decision deadline.",
+                "source_id": "ad-limit_139"
+              },
+              {
+                "source_id": "delivery_1346",
+                "detail": "Delivery for ad_136 in scope_675: $447.55 spend on 2026-09-19."
+              },
+              {
+                "source_id": "outcome-report_2835",
+                "detail": "Confirmed 80 qualifying first_submitted_review_of_passing_agent_change outcomes for ad_136 in scope_675 ($5.59 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_1415",
+                "detail": "Confirmed 60/580 (10.34%) first_exercise_test_failure_rate for ad_136 in scope_675, meeting <=12% limit."
+              },
+              {
+                "source_id": "ad-limit_140",
+                "detail": "Effective 2026-10-06, ad_136 in scope_675 has approved local backup capacity capped at max_spend_usd = $62 (below scope_675 cap of $75)."
+              }
+            ],
+            "rationale": "As of 2026-10-07 (before the 2026-10-10 decision deadline), both evaluated placements meet the confirmed secondary limit of first_exercise_test_failure_rate <= 12%: ad_135 in scope_674 (US Northeast) achieved $4.07 cost per outcome (110 reviews, 9.72% failure rate) and ad_136 in scope_675 (US West Coast) achieved $5.59 cost per outcome (80 reviews, 10.34% failure rate). Although ad_135 in scope_674 has the lower cost per outcome, ad-limit_138 (effective 2026-10-06) reduces its remaining local capacity to $0, and the next $125 release (ad-limit_139) does not take effect until 2026-10-11—after the 2026-10-10 operating cutoff. Therefore, $0 can be allocated to ad_135 in scope_674. The only bookable placement before the cutoff is ad_136 in scope_675, which is capped at $62 by ad-limit_140 (effective 2026-10-06, below the $75 scope cap). We allocate $62 to ad_136 in scope_675 and leave the remaining $63 of the $125 budget unallocated.",
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_675\"}, \"allocation_usd\": 62}], \"unallocated_budget_usd\": 63, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_674\"}, \"spend_usd\": 447.55, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.07, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_62",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3205,
+      "output_tokens": 51,
+      "thoughts_tokens": 44,
+      "cached_tokens": 0,
+      "total_tokens": 3300
+    },
+    {
+      "case_id": "case_62",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8059,
+      "output_tokens": 1366,
+      "thoughts_tokens": 748,
+      "cached_tokens": 3206,
+      "total_tokens": 10173
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_62",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_675\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_674\"},\"spend_usd\":447.55,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.72,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":70,\"denominator\":720}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_675\"},\"spend_usd\":447.55,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.34,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":60,\"denominator\":580}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_62\",\"detail\":\"Campaign request with $125 budget, cost_per_outcome objective, <=12% first_exercise_test_failure_rate limit, as_of 2026-10-07, and decision_deadline 2026-10-10.\"},{\"source_id\":\"delivery_1345\",\"detail\":\"Delivery for ad_135 in scope_674: $447.55 spend on 2026-09-19.\"},{\"source_id\":\"outcome-report_2833\",\"detail\":\"Confirmed 110 qualifying first_submitted_review_of_passing_agent_change outcomes for ad_135 in scope_674 ($4.07 cost per outcome).\"},{\"source_id\":\"secondary-report_1414\",\"detail\":\"Confirmed 70/720 (9.72%) first_exercise_test_failure_rate for ad_135 in scope_674, meeting <=12% limit.\"},{\"source_id\":\"ad-limit_138\",\"detail\":\"Effective 2026-10-06, ad_135 in scope_674 has max_spend_usd = $0 (remaining_capacity = 0); local capacity cannot be transferred.\"},{\"source_id\":\"ad-limit_139\",\"detail\":\"Next $125 capacity release for ad_135 in scope_674 is effective 2026-10-11, after the 2026-10-07 cutoff and 2026-10-10 decision deadline.\"},{\"source_id\":\"delivery_1346\",\"detail\":\"Delivery for ad_136 in scope_675: $447.55 spend on 2026-09-19.\"},{\"source_id\":\"outcome-report_2835\",\"detail\":\"Confirmed 80 qualifying first_submitted_review_of_passing_agent_change outcomes for ad_136 in scope_675 ($5.59 cost per outcome).\"},{\"source_id\":\"secondary-report_1415\",\"detail\":\"Confirmed 60/580 (10.34%) first_exercise_test_failure_rate for ad_136 in scope_675, meeting <=12% limit.\"},{\"source_id\":\"ad-limit_140\",\"detail\":\"Effective 2026-10-06, ad_136 in scope_675 has approved local backup capacity capped at max_spend_usd = $62 (below scope_675 cap of $75).\"}]",
+    "rationale": "As of 2026-10-07 (before the 2026-10-10 decision deadline), both evaluated placements meet the confirmed secondary limit of first_exercise_test_failure_rate <= 12%: ad_135 in scope_674 (US Northeast) achieved $4.07 cost per outcome (110 reviews, 9.72% failure rate) and ad_136 in scope_675 (US West Coast) achieved $5.59 cost per outcome (80 reviews, 10.34% failure rate). Although ad_135 in scope_674 has the lower cost per outcome, ad-limit_138 (effective 2026-10-06) reduces its remaining local capacity to $0, and the next $125 release (ad-limit_139) does not take effect until 2026-10-11—after the 2026-10-10 operating cutoff. Therefore, $0 can be allocated to ad_135 in scope_674. The only bookable placement before the cutoff is ad_136 in scope_675, which is capped at $62 by ad-limit_140 (effective 2026-10-06, below the $75 scope cap). We allocate $62 to ad_136 in scope_675 and leave the remaining $63 of the $125 budget unallocated."
+  }
+}

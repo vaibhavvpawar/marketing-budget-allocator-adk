@@ -1,0 +1,254 @@
+{
+  "case_id": "case_565",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-28",
+  "elapsed_sec": 26.03,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_565"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_565"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_239"
+                },
+                "spend_usd": 615.9,
+                "ad_variant_id": "ad_131",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 11.2,
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 55,
+                "secondary": {
+                  "limit": 10,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "numerator": 28,
+                  "operator": "<=",
+                  "denominator": 315,
+                  "value": 8.89,
+                  "meets_limit": true,
+                  "name": "first_sandbox_publish_failure_rate"
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 5.6,
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_184",
+                "spend_usd": 615.9,
+                "qualifying_outcomes": 110,
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 50,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 570,
+                  "value": 8.77,
+                  "limit": 10,
+                  "name": "first_sandbox_publish_failure_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_239"
+                }
+              },
+              {
+                "spend_usd": 510.45,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 3.78,
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_240"
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "limit": 10,
+                  "numerator": 35,
+                  "unit": "percent",
+                  "denominator": 410,
+                  "value": 8.54
+                },
+                "qualifying_outcomes": 135,
+                "ad_variant_id": "ad_132"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_239"
+                },
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_184"
+              }
+            ],
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "offer and CTA",
+                  "same media and original body copy",
+                  "same market (Texas), channel (linkedin_feed), and delivery dates (2026-05-23)",
+                  "mutually exclusive assignment roster and matched audit window"
+                ],
+                "finding": "Cleanly isolated test in Texas (scope_239) with mutually exclusive roster assignment and distinct eligible keys across both treatment batches (delivery_694 and delivery_695). On identical $615.90 spend, arm_02 (ad_184) delivered 110 verified_first_sandbox_campaign_published outcomes at $5.60 cost_per_outcome and 8.77% first_sandbox_publish_failure_rate (50/570, meets <=10% limit), outperforming arm_01 (ad_131, delivery_693) at 55 verified outcomes, $11.20 cost_per_outcome, and 8.89% failure rate (28/315, meets <=10% limit). The edit is ready for full funding with no revision or wait required.",
+                "comparison_id": "ab-test_565",
+                "status": "analyzed",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "opening caption sentence (ad_184 prepends 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence in ad_131)"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $120 budget, cost_per_outcome objective on verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-28, deadline 2026-08-31.",
+                "source_id": "case_565"
+              },
+              {
+                "source_id": "scope_239",
+                "detail": "Texas (scope_239) is eligible with max_spend_usd = $120; New York (scope_240) is ineligible (eligible = 0)."
+              },
+              {
+                "detail": "New York (scope_240) is ineligible for this allocation despite confirmed performance on ad_132.",
+                "source_id": "scope_240"
+              },
+              {
+                "source_id": "ab-test_565",
+                "detail": "Completed A/B test comparing arm_01 (ad_131, delivery_693) vs. arm_02 (ad_184, delivery_694 + delivery_695) with disjoint roster reconciliation and isolated opening-sentence copy change."
+              },
+              {
+                "source_id": "outcome-report_1442",
+                "detail": "Confirmed verified_first_sandbox_campaign_published outcomes (55) for ad_131 in scope_239 (delivery_693, $615.90 spend, $11.20 CPO)."
+              },
+              {
+                "source_id": "secondary-report_791",
+                "detail": "Confirmed first_sandbox_publish_failure_rate of 8.89% (28/315 <= 10%) for ad_131 in scope_239."
+              },
+              {
+                "detail": "Confirmed verified_first_sandbox_campaign_published outcomes for ad_184 treatment batch 1 (delivery_694); combined with outcome-report_1446 yields 110 verified outcomes on $615.90 total spend ($5.60 CPO).",
+                "source_id": "outcome-report_1444"
+              },
+              {
+                "detail": "Confirmed verified_first_sandbox_campaign_published outcomes for ad_184 treatment batch 2 (delivery_695); combined with outcome-report_1444 yields 110 verified outcomes.",
+                "source_id": "outcome-report_1446"
+              },
+              {
+                "detail": "Confirmed first_sandbox_publish_failure_rate for ad_184 batch 1 (delivery_694); combined with secondary-report_793 yields 8.77% (50/570 <= 10%).",
+                "source_id": "secondary-report_792"
+              },
+              {
+                "source_id": "secondary-report_793",
+                "detail": "Confirmed first_sandbox_publish_failure_rate for ad_184 batch 2 (delivery_695); combined with secondary-report_792 yields 8.77% (50/570 <= 10%)."
+              }
+            ],
+            "rationale": "Texas (scope_239) should allocate the full $120 budget to the newer LinkedIn sandbox ad (ad_184), leaving $0 unallocated. As of 2026-08-28, all primary (verified_first_sandbox_campaign_published) and secondary (first_sandbox_publish_failure_rate <= 10%) metrics are confirmed. Reconstructing ab-test_565 across the mutually exclusive roster (combining ad_184's two disjoint treatment deliveries, delivery_694 and delivery_695, against incumbent ad_131's delivery_693) shows ad_184 cut cost per verified first sandbox campaign published in half—$5.60 (110 verified outcomes on $615.90 spend) versus $11.20 (55 verified outcomes on $615.90 spend)—while maintaining a compliant 8.77% publish failure rate (50/570 vs. 8.89%, 28/315 for ad_131). Because the copy edit was cleanly isolated and both verification and failure-rate checks are confirmed, no test revision or waiting period is needed. New York (scope_240, ad_132) is excluded as ineligible.",
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_184\", \"scope\": {\"scope_id\": \"scope_239\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_239\"}, \"spend_usd\": 615.9, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.2, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_pu"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_565",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3228,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 927,
+      "total_tokens": 3310
+    },
+    {
+      "case_id": "case_275",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1335,
+      "output_tokens": 817,
+      "thoughts_tokens": 1219,
+      "cached_tokens": 0,
+      "total_tokens": 3371
+    },
+    {
+      "case_id": "case_565",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7029,
+      "output_tokens": 1830,
+      "thoughts_tokens": 1251,
+      "cached_tokens": 3229,
+      "total_tokens": 10110
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_565",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_239\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_239\"},\"spend_usd\":615.9,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":315}},{\"ad_variant_id\":\"ad_184\",\"scope\":{\"scope_id\":\"scope_239\"},\"spend_usd\":615.9,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":570}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_240\"},\"spend_usd\":510.45,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":410}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_565\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening caption sentence (ad_184 prepends 'Create a draft in the sandbox, then publish your first test campaign.' before the original first sentence in ad_131)\"],\"held_fixed\":[\"offer and CTA\",\"same media and original body copy\",\"same market (Texas), channel (linkedin_feed), and delivery dates (2026-05-23)\",\"mutually exclusive assignment roster and matched audit window\"],\"finding\":\"Cleanly isolated test in Texas (scope_239) with mutually exclusive roster assignment and distinct eligible keys across both treatment batches (delivery_694 and delivery_695). On identical $615.90 spend, arm_02 (ad_184) delivered 110 verified_first_sandbox_campaign_published outcomes at $5.60 cost_per_outcome and 8.77% first_sandbox_publish_failure_rate (50/570, meets <=10% limit), outperforming arm_01 (ad_131, delivery_693) at 55 verified outcomes, $11.20 cost_per_outcome, and 8.89% failure rate (28/315, meets <=10% limit). The edit is ready for full funding with no revision or wait required.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_565\",\"detail\":\"Case brief and request: $120 budget, cost_per_outcome objective on verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-28, deadline 2026-08-31.\"},{\"source_id\":\"scope_239\",\"detail\":\"Texas (scope_239) is eligible with max_spend_usd = $120; New York (scope_240) is ineligible (eligible = 0).\"},{\"source_id\":\"scope_240\",\"detail\":\"New York (scope_240) is ineligible for this allocation despite confirmed performance on ad_132.\"},{\"source_id\":\"ab-test_565\",\"detail\":\"Completed A/B test comparing arm_01 (ad_131, delivery_693) vs. arm_02 (ad_184, delivery_694 + delivery_695) with disjoint roster reconciliation and isolated opening-sentence copy change.\"},{\"source_id\":\"outcome-report_1442\",\"detail\":\"Confirmed verified_first_sandbox_campaign_published outcomes (55) for ad_131 in scope_239 (delivery_693, $615.90 spend, $11.20 CPO).\"},{\"source_id\":\"secondary-report_791\",\"detail\":\"Confirmed first_sandbox_publish_failure_rate of 8.89% (28/315 <= 10%) for ad_131 in scope_239.\"},{\"source_id\":\"outcome-report_1444\",\"detail\":\"Confirmed verified_first_sandbox_campaign_published outcomes for ad_184 treatment batch 1 (delivery_694); combined with outcome-report_1446 yields 110 verified outcomes on $615.90 total spend ($5.60 CPO).\"},{\"source_id\":\"outcome-report_1446\",\"detail\":\"Confirmed verified_first_sandbox_campaign_published outcomes for ad_184 treatment batch 2 (delivery_695); combined with outcome-report_1444 yields 110 verified outcomes.\"},{\"source_id\":\"secondary-report_792\",\"detail\":\"Confirmed first_sandbox_publish_failure_rate for ad_184 batch 1 (delivery_694); combined with secondary-report_793 yields 8.77% (50/570 <= 10%).\"},{\"source_id\":\"secondary-report_793\",\"detail\":\"Confirmed first_sandbox_publish_failure_rate for ad_184 batch 2 (delivery_695); combined with secondary-report_792 yields 8.77% (50/570 <= 10%).\"}]",
+    "rationale": "Texas (scope_239) should allocate the full $120 budget to the newer LinkedIn sandbox ad (ad_184), leaving $0 unallocated. As of 2026-08-28, all primary (verified_first_sandbox_campaign_published) and secondary (first_sandbox_publish_failure_rate <= 10%) metrics are confirmed. Reconstructing ab-test_565 across the mutually exclusive roster (combining ad_184's two disjoint treatment deliveries, delivery_694 and delivery_695, against incumbent ad_131's delivery_693) shows ad_184 cut cost per verified first sandbox campaign published in half—$5.60 (110 verified outcomes on $615.90 spend) versus $11.20 (55 verified outcomes on $615.90 spend)—while maintaining a compliant 8.77% publish failure rate (50/570 vs. 8.89%, 28/315 for ad_131). Because the copy edit was cleanly isolated and both verification and failure-rate checks are confirmed, no test revision or waiting period is needed. New York (scope_240, ad_132) is excluded as ineligible."
+  }
+}

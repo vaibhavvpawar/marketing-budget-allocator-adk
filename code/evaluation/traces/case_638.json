@@ -1,0 +1,270 @@
+{
+  "case_id": "case_638",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "elapsed_sec": 33.55,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_638"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_638"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "reason": "The uncropped image displays another store's address (Waluj Mahanagar, Sambhajinagar, Maharashtra-431136) in the bottom 24% (~81.5%–86% height), violating the production rule. Cropping to the top 76% removes the mismatched address so no other store address is displayed while preserving the Amul branding, storefront visual, and headline.",
+                "source_id": "ad_188",
+                "proposed_change": "Ship the approved signed placement crop displaying only the top 76% of the storefront image while keeping the Marathi Panchvati copy and 'Learn more' CTA unchanged.",
+                "element": "image_crop",
+                "reference": "Bottom 24% (~81.5%–86% height): 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO / WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136'",
+                "ad_variant_id": "ad_188"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "rationale": "Allocate the full $150 USD budget to ad_188 in eligible Nashik scope scope_1453 ($0 unallocated), conditioned on shipping the approved top-76% placement crop before the 2026-05-24 deadline. As of 2026-05-22, the historical randomized test (ab-test_638) cleanly isolated primary ad copy language (English vs. Marathi) while holding audience, placement, date, creative asset, CTA, and spend ($115.62/arm) fixed. Marathi copy (ad_188) outperformed English copy (ad_71) with a lower confirmed cost per verified in-store purchase ($4.28 vs. $7.23; 27 vs. 16 purchases) while both met the <=10% invalid campaign code rate limit (8.41% vs. 9.17%). Visual inspection of the shared storefront image shows a mismatched store address (Waluj Mahanagar, Sambhajinagar, Maharashtra-431136) in the bottom 24% (~81.5%–86% height), so the uncropped asset cannot run. However, the approved top-76% crop completely removes that address while keeping the confirmed Marathi Panchvati copy and 'Learn more' CTA unchanged, satisfying the production rule. Parbhani ad_72 (scope_1454) is ineligible and excluded.",
+            "comparisons": [
+              {
+                "fits_deadline": null,
+                "held_fixed": [
+                  "audience_eligibility (shoppers near participating parlours, preferred language Marathi)",
+                  "platform_and_placement (Facebook feed, Nashik)",
+                  "delivery_date (2026-05-11)",
+                  "media_asset (nashik-scooping-parlour-1931441694681199.jpg)",
+                  "offer",
+                  "destination",
+                  "cta_label (Learn more)",
+                  "total_arm_spend ($115.62)"
+                ],
+                "status": "analyzed",
+                "decision_rule": null,
+                "comparison_id": "ab-test_638",
+                "fits_budget": null,
+                "finding": "The randomized test cleanly isolated primary ad copy language (English in arm_01/ad_71 vs. Marathi in arm_02/ad_188) at equal spend ($115.62 per arm). Marathi copy (arm_02) outperformed English copy (arm_01) on cost per verified in-store purchase ($4.28 vs. $7.23; 27 vs. 16 outcomes). Both arms met the <=10% invalid campaign code rate limit (8.41% [9/107] for arm_02 vs. 9.17% [10/109] for arm_01).",
+                "estimated_cost_usd": null,
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "primary_ad_copy_language (English vs. Marathi)"
+                ],
+                "available_for_test_usd": null
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_188",
+                "scope": {
+                  "scope_id": "scope_1453"
+                },
+                "allocation_usd": 150
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Budget $150, objective cost_per_outcome (verified_eligible_in_store_purchase), secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-22, deadline 2026-05-24, production rule and top-76% crop approval.",
+                "source_id": "case_638"
+              },
+              {
+                "source_id": "scope_1453",
+                "detail": "Eligible Nashik Facebook feed scope (Marathi preferred, max_spend_usd $150)."
+              },
+              {
+                "detail": "Ineligible Parbhani Facebook feed scope (eligible=0, not bookable for Panchvati/Nashik rollout).",
+                "source_id": "scope_1454"
+              },
+              {
+                "detail": "Marathi Panchvati copy variant; uses nashik-scooping-parlour-1931441694681199.jpg which has Sambhajinagar address at ~81.5%–86% height (removed by top-76% crop).",
+                "source_id": "ad_188"
+              },
+              {
+                "source_id": "ad_71",
+                "detail": "English Panchvati copy control variant; same storefront image asset as ad_188."
+              },
+              {
+                "source_id": "ad_72",
+                "detail": "Parbhani variant in ineligible scope_1454."
+              },
+              {
+                "detail": "Randomized A/B test isolating English (arm_01/ad_71) vs. Marathi (arm_02/ad_188) copy at $115.62 spend per arm.",
+                "source_id": "ab-test_638"
+              },
+              {
+                "detail": "ad_188 deliveries totaling $115.62 spend, 27 verified purchases ($4.28 CPO), and 9/107 (8.41%) invalid campaign code rate.",
+                "source_id": "delivery_2469"
+              },
+              {
+                "source_id": "delivery_2470",
+                "detail": "Second delivery for ad_188 in arm_02 ($46.25 of $115.62 total spend)."
+              },
+              {
+                "detail": "ad_71 control delivery ($115.62 spend, 16 verified purchases, $7.23 CPO, 10/109 = 9.17% invalid code rate).",
+                "source_id": "delivery_2468"
+              },
+              {
+                "source_id": "outcome-report_5174",
+                "detail": "Confirmed outcome reports for ad_188 (27 total verified in-store purchases)."
+              },
+              {
+                "detail": "Confirmed secondary reports for ad_188 (9/107 = 8.41% <= 10%).",
+                "source_id": "secondary-report_2480"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 4.28,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "spend_usd": 115.62,
+                "qualifying_outcomes": 27,
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 107,
+                  "name": "invalid_campaign_code_rate",
+                  "numerator": 9,
+                  "limit": 10,
+                  "operator": "<=",
+                  "value": 8.41,
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_188",
+                "scope": {
+                  "scope_id": "scope_1453"
+                }
+              },
+              {
+                "primary": {
+                  "value": 7.23,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_71",
+                "spend_usd": 115.62,
+                "scope": {
+                  "scope_id": "scope_1453"
+                },
+                "secondary": {
+                  "numerator": 10,
+                  "operator": "<=",
+                  "denominator": 109,
+                  "limit": 10,
+                  "value": 9.17,
+                  "status": "confirmed",
+                  "name": "invalid_campaign_code_rate",
+                  "meets_limit": true,
+                  "unit": "percent"
+                },
+                "qualifying_outcomes": 16
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 3.07
+                },
+                "ad_variant_id": "ad_72",
+                "scope": {
+                  "scope_id": "scope_1454"
+                },
+                "spend_usd": 98.27,
+                "qualifying_outcomes": 32,
+                "secondary": {
+                  "name": "invalid_campaign_code_rate",
+                  "denominator": 124,
+                  "value": 8.87,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "limit": 10,
+                  "numerator": 11,
+                  "meets_limit": true,
+                  "unit": "percent"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_188\", \"scope\": {\"scope_id\": \"scope_1453\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_188\", \"scope\": {\"scope_id\": \"scope_1453\"}, \"spend_usd\": 115.62, \"qualifying_outcomes\": 27, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campa"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_638",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3295,
+      "output_tokens": 53,
+      "thoughts_tokens": 165,
+      "cached_tokens": 0,
+      "total_tokens": 3513
+    },
+    {
+      "case_id": "case_638",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10109,
+      "output_tokens": 2081,
+      "thoughts_tokens": 2223,
+      "cached_tokens": 3296,
+      "total_tokens": 14413
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_638",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_188\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":115.62,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":107}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1453\"},\"spend_usd\":115.62,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":10,\"denominator\":109}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1454\"},\"spend_usd\":98.27,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":11,\"denominator\":124}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_188\",\"element\":\"image_crop\",\"reference\":\"Bottom 24% (~81.5%–86% height): 'PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO / WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136'\",\"proposed_change\":\"Ship the approved signed placement crop displaying only the top 76% of the storefront image while keeping the Marathi Panchvati copy and 'Learn more' CTA unchanged.\",\"reason\":\"The uncropped image displays another store's address (Waluj Mahanagar, Sambhajinagar, Maharashtra-431136) in the bottom 24% (~81.5%–86% height), violating the production rule. Cropping to the top 76% removes the mismatched address so no other store address is displayed while preserving the Amul branding, storefront visual, and headline.\",\"source_id\":\"ad_188\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_638\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary_ad_copy_language (English vs. Marathi)\"],\"held_fixed\":[\"audience_eligibility (shoppers near participating parlours, preferred language Marathi)\",\"platform_and_placement (Facebook feed, Nashik)\",\"delivery_date (2026-05-11)\",\"media_asset (nashik-scooping-parlour-1931441694681199.jpg)\",\"offer\",\"destination\",\"cta_label (Learn more)\",\"total_arm_spend ($115.62)\"],\"finding\":\"The randomized test cleanly isolated primary ad copy language (English in arm_01/ad_71 vs. Marathi in arm_02/ad_188) at equal spend ($115.62 per arm). Marathi copy (arm_02) outperformed English copy (arm_01) on cost per verified in-store purchase ($4.28 vs. $7.23; 27 vs. 16 outcomes). Both arms met the <=10% invalid campaign code rate limit (8.41% [9/107] for arm_02 vs. 9.17% [10/109] for arm_01).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_638\",\"detail\":\"Budget $150, objective cost_per_outcome (verified_eligible_in_store_purchase), secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-22, deadline 2026-05-24, production rule and top-76% crop approval.\"},{\"source_id\":\"scope_1453\",\"detail\":\"Eligible Nashik Facebook feed scope (Marathi preferred, max_spend_usd $150).\"},{\"source_id\":\"scope_1454\",\"detail\":\"Ineligible Parbhani Facebook feed scope (eligible=0, not bookable for Panchvati/Nashik rollout).\"},{\"source_id\":\"ad_188\",\"detail\":\"Marathi Panchvati copy variant; uses nashik-scooping-parlour-1931441694681199.jpg which has Sambhajinagar address at ~81.5%–86% height (removed by top-76% crop).\"},{\"source_id\":\"ad_71\",\"detail\":\"English Panchvati copy control variant; same storefront image asset as ad_188.\"},{\"source_id\":\"ad_72\",\"detail\":\"Parbhani variant in ineligible scope_1454.\"},{\"source_id\":\"ab-test_638\",\"detail\":\"Randomized A/B test isolating English (arm_01/ad_71) vs. Marathi (arm_02/ad_188) copy at $115.62 spend per arm.\"},{\"source_id\":\"delivery_2469\",\"detail\":\"ad_188 deliveries totaling $115.62 spend, 27 verified purchases ($4.28 CPO), and 9/107 (8.41%) invalid campaign code rate.\"},{\"source_id\":\"delivery_2470\",\"detail\":\"Second delivery for ad_188 in arm_02 ($46.25 of $115.62 total spend).\"},{\"source_id\":\"delivery_2468\",\"detail\":\"ad_71 control delivery ($115.62 spend, 16 verified purchases, $7.23 CPO, 10/109 = 9.17% invalid code rate).\"},{\"source_id\":\"outcome-report_5174\",\"detail\":\"Confirmed outcome reports for ad_188 (27 total verified in-store purchases).\"},{\"source_id\":\"secondary-report_2480\",\"detail\":\"Confirmed secondary reports for ad_188 (9/107 = 8.41% <= 10%).\"}]",
+    "rationale": "Allocate the full $150 USD budget to ad_188 in eligible Nashik scope scope_1453 ($0 unallocated), conditioned on shipping the approved top-76% placement crop before the 2026-05-24 deadline. As of 2026-05-22, the historical randomized test (ab-test_638) cleanly isolated primary ad copy language (English vs. Marathi) while holding audience, placement, date, creative asset, CTA, and spend ($115.62/arm) fixed. Marathi copy (ad_188) outperformed English copy (ad_71) with a lower confirmed cost per verified in-store purchase ($4.28 vs. $7.23; 27 vs. 16 purchases) while both met the <=10% invalid campaign code rate limit (8.41% vs. 9.17%). Visual inspection of the shared storefront image shows a mismatched store address (Waluj Mahanagar, Sambhajinagar, Maharashtra-431136) in the bottom 24% (~81.5%–86% height), so the uncropped asset cannot run. However, the approved top-76% crop completely removes that address while keeping the confirmed Marathi Panchvati copy and 'Learn more' CTA unchanged, satisfying the production rule. Parbhani ad_72 (scope_1454) is ineligible and excluded."
+  }
+}

@@ -1,0 +1,298 @@
+{
+  "case_id": "case_304",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "elapsed_sec": 59.63,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_304"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_304"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_124",
+            "focus_question": "Describe the visual scenes, on-screen text, timestamps, product details, and key visual elements in this QuietComfort Coastal Collection headphones video so we know what exactly to keep visible."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 155,
+                "scope": {
+                  "scope_id": "scope_1227"
+                },
+                "ad_variant_id": "ad_124"
+              }
+            ],
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "video_asset (coastal-quietcomfort-headphones-4530401040552792.mp4)",
+                  "cta (Check availability)",
+                  "scope_1227 (Facebook Feed, US New York, mobile iOS, 55+)"
+                ],
+                "varied": [
+                  "ad_copy lead-in order (Limited-edition Coastal Collection first vs. actual SKU availability before the collection message)"
+                ],
+                "comparison_id": null,
+                "decision_rule": "Adopt the SKU-availability-first copy if it achieves higher confirmed net_value per dollar on retained_eligible_coastal_collection_order while keeping coastal_collection_return_rate <= 8%.",
+                "arms": [
+                  "ad_124_control_collection_first",
+                  "ad_124_variant_sku_availability_first"
+                ],
+                "status": "proposed"
+              }
+            ],
+            "rationale": "As of 2026-06-19, we allocate the full $155 budget to ad_124 in eligible scope_1227 (Facebook Feed, New York, mobile iOS, 55+; $0 unallocated). While ad_123 and ad_124 tied on confirmed net_value ($3,132.78 from 84 retained eligible orders on $395.22 spend; $7.93 net_value/$1), only ad_124 uses the required QuietComfort Coastal Collection headphones video creative and also achieves a slightly lower confirmed return rate (4.84%, 15/310 vs. 5.0%, 18/360, both <= 8%). ad_126 in scope_1228 is ineligible (eligible = 0). In ad_124's 12-second video, keep visible the 00:00–00:01 Coastal Collection hero shot and 'COASTAL / LIMITED-EDITION COLLECTION' lockup, the 00:05–00:07 bottom-left 'QuietComfort / Headphones (2nd Gen)' product title, the 00:07–00:09 standalone denim product shot showing the light blue/white colorway with coral/orange accents, and the 00:09–00:12 'BOSE' end card. Because no completed A/B test isolates leading with actual SKU availability before the collection message, we propose a controlled A/B test holding ad_124's video, 'Check availability' CTA, and scope_1227 fixed while varying only the opening copy order.",
+            "evidence_refs": [
+              {
+                "source_id": "case_304",
+                "detail": "Request brief: $155 budget, net_value objective ($42/retained eligible order), coastal_collection_return_rate <= 8%, placement approval requires QuietComfort Coastal Collection headphones creative, as_of 2026-06-19."
+              },
+              {
+                "source_id": "scope_1227",
+                "detail": "Eligible bookable scope (Facebook Feed, US New York, mobile iOS, 55+, max_spend_usd = $155)."
+              },
+              {
+                "detail": "Ineligible scope (Massachusetts, Android, eligible = 0); ad_126 cannot be booked here despite confirmed $4,613.28 net_value.",
+                "source_id": "scope_1228"
+              },
+              {
+                "detail": "Selected QuietComfort Headphones (2nd Gen) Coastal Collection video ad (12s mp4, 'Check availability' CTA) meeting placement approval.",
+                "source_id": "ad_124"
+              },
+              {
+                "detail": "Excluded Sport Open Earbuds static image ad; tied on net_value ($3,132.78) but fails placement requirement for QuietComfort headphones creative.",
+                "source_id": "ad_123"
+              },
+              {
+                "detail": "Delivery for ad_124 in scope_1227: $395.22 spend, 35,884 impressions, 1,036 clicks.",
+                "source_id": "delivery_2164"
+              },
+              {
+                "source_id": "outcome-report_4546",
+                "detail": "Confirmed 84 retained_eligible_coastal_collection_order outcomes for ad_124 in scope_1227 ($3,132.78 net_value)."
+              },
+              {
+                "detail": "Confirmed 4.84% coastal_collection_return_rate (15/310 <= 8%) for ad_124 in scope_1227.",
+                "source_id": "secondary-report_2204"
+              },
+              {
+                "source_id": "outcome-report_4544",
+                "detail": "Confirmed 84 retained_eligible_coastal_collection_order outcomes ($3,132.78 net_value) for ad_123 in scope_1227."
+              },
+              {
+                "detail": "Confirmed 5.0% coastal_collection_return_rate (18/360 <= 8%) for ad_123 in scope_1227.",
+                "source_id": "secondary-report_2203"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_123",
+                "secondary": {
+                  "limit": 8,
+                  "denominator": 360,
+                  "meets_limit": true,
+                  "name": "coastal_collection_return_rate",
+                  "numerator": 18,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 5,
+                  "status": "confirmed"
+                },
+                "spend_usd": 395.22,
+                "qualifying_outcomes": 84,
+                "primary": {
+                  "value": 3132.78,
+                  "name": "net_value",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1227"
+                }
+              },
+              {
+                "qualifying_outcomes": 84,
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 15,
+                  "operator": "<=",
+                  "denominator": 310,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 4.84,
+                  "name": "coastal_collection_return_rate",
+                  "limit": 8
+                },
+                "ad_variant_id": "ad_124",
+                "scope": {
+                  "scope_id": "scope_1227"
+                },
+                "spend_usd": 395.22,
+                "primary": {
+                  "unit": "USD",
+                  "name": "net_value",
+                  "status": "confirmed",
+                  "value": 3132.78
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1228"
+                },
+                "qualifying_outcomes": 120,
+                "spend_usd": 426.72,
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 5.65,
+                  "operator": "<=",
+                  "name": "coastal_collection_return_rate",
+                  "numerator": 42,
+                  "unit": "percent",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "denominator": 744
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "net_value",
+                  "value": 4613.28,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_126"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "source_id": "ad_124",
+                "ad_variant_id": "ad_124",
+                "proposed_change": "Keep the 00:00–00:01 Coastal Collection hero shot visible, showing the light blue/white QuietComfort Headphones (2nd Gen) with coral/orange inner earcup mesh beside the 3 stacked earbud cases, along with the bottom-center 'COASTAL / LIMITED-EDITION COLLECTION' title and top-right 'BOSE' logo.",
+                "reason": "Confirms placement-review compliance for QuietComfort Coastal Collection headphones creative and establishes the limited-edition colorway immediately.",
+                "element": "opening_hero_and_collection_lockup",
+                "reference": "00:00–00:01"
+              },
+              {
+                "ad_variant_id": "ad_124",
+                "source_id": "ad_124",
+                "element": "product_name_and_safe_zone_overlays",
+                "proposed_change": "Keep the bottom-left 'QuietComfort / Headphones (2nd Gen)' title (00:05–00:07), 'Soak up / epic sound' text (00:01–00:04), standalone headphones-on-denim product shot (00:07–00:09), and centered horizontal-bar 'BOSE' end card (00:09–00:12) unobstructed by platform UI overlays.",
+                "reference": "00:01–00:12",
+                "reason": "Preserves explicit product identification and colorway/brand visibility across the full 12-second spot."
+              },
+              {
+                "element": "ad_copy_sku_availability_lead",
+                "proposed_change": "Test placing actual SKU availability before the 'Limited-edition Coastal Collection' message (and remove the duplicated 'Limited-edition Coastal Collection' phrase) in a controlled A/B test rather than changing the live winner unverified.",
+                "source_id": "ad_124",
+                "ad_variant_id": "ad_124",
+                "reference": "ad_copy: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'",
+                "reason": "No completed A/B test isolates SKU-availability-first copy on QuietComfort headphones creative; testing it isolates whether upfront stock clarity improves net_value or further lowers the 4.84% return rate."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1227\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1227\"}, \"spend_usd\": 395.22, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"net_value\", \"value\": 3132.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collectio"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_304",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3220,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3319
+    },
+    {
+      "case_id": "case_304",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6083,
+      "output_tokens": 70,
+      "thoughts_tokens": 360,
+      "cached_tokens": 3221,
+      "total_tokens": 6513
+    },
+    {
+      "case_id": "case_304",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8186,
+      "output_tokens": 2179,
+      "thoughts_tokens": 1631,
+      "cached_tokens": 6081,
+      "total_tokens": 11996
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_304",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1227\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1227\"},\"spend_usd\":395.22,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"value\":3132.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":360}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1227\"},\"spend_usd\":395.22,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"net_value\",\"value\":3132.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":15,\"denominator\":310}},{\"ad_variant_id\":\"ad_126\",\"scope\":{\"scope_id\":\"scope_1228\"},\"spend_usd\":426.72,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"net_value\",\"value\":4613.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":744}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_124\",\"element\":\"opening_hero_and_collection_lockup\",\"reference\":\"00:00–00:01\",\"proposed_change\":\"Keep the 00:00–00:01 Coastal Collection hero shot visible, showing the light blue/white QuietComfort Headphones (2nd Gen) with coral/orange inner earcup mesh beside the 3 stacked earbud cases, along with the bottom-center 'COASTAL / LIMITED-EDITION COLLECTION' title and top-right 'BOSE' logo.\",\"reason\":\"Confirms placement-review compliance for QuietComfort Coastal Collection headphones creative and establishes the limited-edition colorway immediately.\",\"source_id\":\"ad_124\"},{\"ad_variant_id\":\"ad_124\",\"element\":\"product_name_and_safe_zone_overlays\",\"reference\":\"00:01–00:12\",\"proposed_change\":\"Keep the bottom-left 'QuietComfort / Headphones (2nd Gen)' title (00:05–00:07), 'Soak up / epic sound' text (00:01–00:04), standalone headphones-on-denim product shot (00:07–00:09), and centered horizontal-bar 'BOSE' end card (00:09–00:12) unobstructed by platform UI overlays.\",\"reason\":\"Preserves explicit product identification and colorway/brand visibility across the full 12-second spot.\",\"source_id\":\"ad_124\"},{\"ad_variant_id\":\"ad_124\",\"element\":\"ad_copy_sku_availability_lead\",\"reference\":\"ad_copy: 'QuietComfort Headphones (2nd Gen). Limited-edition Coastal Collection. Limited-edition Coastal Collection'\",\"proposed_change\":\"Test placing actual SKU availability before the 'Limited-edition Coastal Collection' message (and remove the duplicated 'Limited-edition Coastal Collection' phrase) in a controlled A/B test rather than changing the live winner unverified.\",\"reason\":\"No completed A/B test isolates SKU-availability-first copy on QuietComfort headphones creative; testing it isolates whether upfront stock clarity improves net_value or further lowers the 4.84% return rate.\",\"source_id\":\"ad_124\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_124_control_collection_first\",\"ad_124_variant_sku_availability_first\"],\"varied\":[\"ad_copy lead-in order (Limited-edition Coastal Collection first vs. actual SKU availability before the collection message)\"],\"held_fixed\":[\"video_asset (coastal-quietcomfort-headphones-4530401040552792.mp4)\",\"cta (Check availability)\",\"scope_1227 (Facebook Feed, US New York, mobile iOS, 55+)\"],\"decision_rule\":\"Adopt the SKU-availability-first copy if it achieves higher confirmed net_value per dollar on retained_eligible_coastal_collection_order while keeping coastal_collection_return_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_304\",\"detail\":\"Request brief: $155 budget, net_value objective ($42/retained eligible order), coastal_collection_return_rate <= 8%, placement approval requires QuietComfort Coastal Collection headphones creative, as_of 2026-06-19.\"},{\"source_id\":\"scope_1227\",\"detail\":\"Eligible bookable scope (Facebook Feed, US New York, mobile iOS, 55+, max_spend_usd = $155).\"},{\"source_id\":\"scope_1228\",\"detail\":\"Ineligible scope (Massachusetts, Android, eligible = 0); ad_126 cannot be booked here despite confirmed $4,613.28 net_value.\"},{\"source_id\":\"ad_124\",\"detail\":\"Selected QuietComfort Headphones (2nd Gen) Coastal Collection video ad (12s mp4, 'Check availability' CTA) meeting placement approval.\"},{\"source_id\":\"ad_123\",\"detail\":\"Excluded Sport Open Earbuds static image ad; tied on net_value ($3,132.78) but fails placement requirement for QuietComfort headphones creative.\"},{\"source_id\":\"delivery_2164\",\"detail\":\"Delivery for ad_124 in scope_1227: $395.22 spend, 35,884 impressions, 1,036 clicks.\"},{\"source_id\":\"outcome-report_4546\",\"detail\":\"Confirmed 84 retained_eligible_coastal_collection_order outcomes for ad_124 in scope_1227 ($3,132.78 net_value).\"},{\"source_id\":\"secondary-report_2204\",\"detail\":\"Confirmed 4.84% coastal_collection_return_rate (15/310 <= 8%) for ad_124 in scope_1227.\"},{\"source_id\":\"outcome-report_4544\",\"detail\":\"Confirmed 84 retained_eligible_coastal_collection_order outcomes ($3,132.78 net_value) for ad_123 in scope_1227.\"},{\"source_id\":\"secondary-report_2203\",\"detail\":\"Confirmed 5.0% coastal_collection_return_rate (18/360 <= 8%) for ad_123 in scope_1227.\"}]",
+    "rationale": "As of 2026-06-19, we allocate the full $155 budget to ad_124 in eligible scope_1227 (Facebook Feed, New York, mobile iOS, 55+; $0 unallocated). While ad_123 and ad_124 tied on confirmed net_value ($3,132.78 from 84 retained eligible orders on $395.22 spend; $7.93 net_value/$1), only ad_124 uses the required QuietComfort Coastal Collection headphones video creative and also achieves a slightly lower confirmed return rate (4.84%, 15/310 vs. 5.0%, 18/360, both <= 8%). ad_126 in scope_1228 is ineligible (eligible = 0). In ad_124's 12-second video, keep visible the 00:00–00:01 Coastal Collection hero shot and 'COASTAL / LIMITED-EDITION COLLECTION' lockup, the 00:05–00:07 bottom-left 'QuietComfort / Headphones (2nd Gen)' product title, the 00:07–00:09 standalone denim product shot showing the light blue/white colorway with coral/orange accents, and the 00:09–00:12 'BOSE' end card. Because no completed A/B test isolates leading with actual SKU availability before the collection message, we propose a controlled A/B test holding ad_124's video, 'Check availability' CTA, and scope_1227 fixed while varying only the opening copy order."
+  }
+}

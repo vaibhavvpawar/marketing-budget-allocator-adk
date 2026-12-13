@@ -1,0 +1,246 @@
+{
+  "case_id": "case_582",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "elapsed_sec": 20.68,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_582"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_582"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "rationale": "As of 2026-05-23, the reference extract delivery_2331 (ad_72 in ineligible scope_1346) does not provide a usable benchmark for this client's objective: it only reports 1,004 outbound_clicks (outcome-report_4895) on USD 319 spend, with no receipt-verified eligible in-store purchase outcomes or invalid_campaign_code_rate measurements. Meanwhile, the stronger past campaign result in scope_1349 (delivery_2330, ad_71 at USD 3.98 CPO and 7.5% invalid code rate) is from an ineligible, non-bookable scope. Among the two eligible, bookable placements with confirmed receipt-verified outcomes and compliant invalid_campaign_code_rate (<= 10%), ad_72 in scope_1347 (Parbhani, iOS) achieves a lower cost per verified in-store purchase (USD 5.63 across 60 outcomes; 7.5% invalid code rate) than ad_71 in scope_1348 (Nashik, Android, USD 7.68 across 44 outcomes; 7.69% invalid code rate). Allocate the full USD 150 budget (matching the USD 150 scope cap) to ad_72 in scope_1347, leaving USD 0 unallocated.",
+            "evidence_refs": [
+              {
+                "source_id": "case_582",
+                "detail": "Campaign brief and request: USD 150 budget, objective cost_per_outcome for verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-23, decision deadline 2026-05-25."
+              },
+              {
+                "detail": "Reference extract (2026-04-21, ad_72, scope_1346, ineligible): USD 319 spend with only outbound_click reported (outcome-report_4895: 1,004 clicks); no verified_eligible_in_store_purchase or invalid_campaign_code_rate data available.",
+                "source_id": "delivery_2331"
+              },
+              {
+                "source_id": "scope_1347",
+                "detail": "Eligible Parbhani iOS placement (max_spend_usd 150): ad_72 delivered USD 337.76 spend, 60 verified_eligible_in_store_purchase outcomes (USD 5.63 CPO), and 7.5% invalid_campaign_code_rate (12/160, meets <= 10% limit)."
+              },
+              {
+                "source_id": "outcome-report_4889",
+                "detail": "Confirmed 60 verified_eligible_in_store_purchase outcomes for ad_72 in scope_1347 (delivery_2328)."
+              },
+              {
+                "detail": "Confirmed invalid_campaign_code_rate of 7.5% (12/160) for ad_72 in scope_1347 (delivery_2328), meeting the <= 10% limit.",
+                "source_id": "secondary-report_2344"
+              },
+              {
+                "detail": "Eligible Nashik Android placement (max_spend_usd 150): ad_71 delivered USD 337.76 spend, 44 verified_eligible_in_store_purchase outcomes (USD 7.68 CPO), and 7.69% invalid_campaign_code_rate (20/260, meets <= 10% limit).",
+                "source_id": "scope_1348"
+              },
+              {
+                "source_id": "outcome-report_4891",
+                "detail": "Confirmed 44 verified_eligible_in_store_purchase outcomes for ad_71 in scope_1348 (delivery_2329)."
+              },
+              {
+                "detail": "Confirmed invalid_campaign_code_rate of 7.69% (20/260) for ad_71 in scope_1348 (delivery_2329), meeting the <= 10% limit.",
+                "source_id": "secondary-report_2345"
+              },
+              {
+                "detail": "Ineligible past Nashik Android placement (delivery_2330, 2026-04-14): ad_71 achieved USD 3.98 CPO (100 outcomes on USD 397.84 spend, outcome-report_4893) and 7.5% invalid_campaign_code_rate (36/480, secondary-report_2346), but is not eligible or bookable.",
+                "source_id": "scope_1349"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "name": "invalid_campaign_code_rate",
+                  "limit": 10,
+                  "operator": "<=",
+                  "meets_limit": null,
+                  "denominator": null,
+                  "numerator": null,
+                  "value": null,
+                  "unit": "percent",
+                  "status": "unavailable"
+                },
+                "scope": {
+                  "scope_id": "scope_1346"
+                },
+                "qualifying_outcomes": null,
+                "primary": {
+                  "status": "unavailable",
+                  "value": null,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_72",
+                "spend_usd": 319
+              },
+              {
+                "qualifying_outcomes": 60,
+                "ad_variant_id": "ad_72",
+                "scope": {
+                  "scope_id": "scope_1347"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.63,
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "operator": "<=",
+                  "denominator": 160,
+                  "numerator": 12,
+                  "value": 7.5,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "invalid_campaign_code_rate",
+                  "limit": 10
+                },
+                "spend_usd": 337.76
+              },
+              {
+                "qualifying_outcomes": 44,
+                "secondary": {
+                  "denominator": 260,
+                  "value": 7.69,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "name": "invalid_campaign_code_rate",
+                  "numerator": 20
+                },
+                "scope": {
+                  "scope_id": "scope_1348"
+                },
+                "ad_variant_id": "ad_71",
+                "primary": {
+                  "value": 7.68,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "spend_usd": 337.76
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 36,
+                  "meets_limit": true,
+                  "limit": 10,
+                  "denominator": 480,
+                  "name": "invalid_campaign_code_rate",
+                  "value": 7.5
+                },
+                "qualifying_outcomes": 100,
+                "ad_variant_id": "ad_71",
+                "spend_usd": 397.84,
+                "scope": {
+                  "scope_id": "scope_1349"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 3.98,
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "ad_variant_id": "ad_72",
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_1347"
+                }
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1347\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1346\"}, \"spend_usd\": 319, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"unit\": \"percent\", \"status\": "
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_582",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3225,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3307
+    },
+    {
+      "case_id": "case_582",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9158,
+      "output_tokens": 1705,
+      "thoughts_tokens": 1073,
+      "cached_tokens": 3226,
+      "total_tokens": 11936
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_582",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1347\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1346\"},\"spend_usd\":319,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1347\"},\"spend_usd\":337.76,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":160}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1348\"},\"spend_usd\":337.76,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":260}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1349\"},\"spend_usd\":397.84,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":480}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_582\",\"detail\":\"Campaign brief and request: USD 150 budget, objective cost_per_outcome for verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-23, decision deadline 2026-05-25.\"},{\"source_id\":\"delivery_2331\",\"detail\":\"Reference extract (2026-04-21, ad_72, scope_1346, ineligible): USD 319 spend with only outbound_click reported (outcome-report_4895: 1,004 clicks); no verified_eligible_in_store_purchase or invalid_campaign_code_rate data available.\"},{\"source_id\":\"scope_1347\",\"detail\":\"Eligible Parbhani iOS placement (max_spend_usd 150): ad_72 delivered USD 337.76 spend, 60 verified_eligible_in_store_purchase outcomes (USD 5.63 CPO), and 7.5% invalid_campaign_code_rate (12/160, meets <= 10% limit).\"},{\"source_id\":\"outcome-report_4889\",\"detail\":\"Confirmed 60 verified_eligible_in_store_purchase outcomes for ad_72 in scope_1347 (delivery_2328).\"},{\"source_id\":\"secondary-report_2344\",\"detail\":\"Confirmed invalid_campaign_code_rate of 7.5% (12/160) for ad_72 in scope_1347 (delivery_2328), meeting the <= 10% limit.\"},{\"source_id\":\"scope_1348\",\"detail\":\"Eligible Nashik Android placement (max_spend_usd 150): ad_71 delivered USD 337.76 spend, 44 verified_eligible_in_store_purchase outcomes (USD 7.68 CPO), and 7.69% invalid_campaign_code_rate (20/260, meets <= 10% limit).\"},{\"source_id\":\"outcome-report_4891\",\"detail\":\"Confirmed 44 verified_eligible_in_store_purchase outcomes for ad_71 in scope_1348 (delivery_2329).\"},{\"source_id\":\"secondary-report_2345\",\"detail\":\"Confirmed invalid_campaign_code_rate of 7.69% (20/260) for ad_71 in scope_1348 (delivery_2329), meeting the <= 10% limit.\"},{\"source_id\":\"scope_1349\",\"detail\":\"Ineligible past Nashik Android placement (delivery_2330, 2026-04-14): ad_71 achieved USD 3.98 CPO (100 outcomes on USD 397.84 spend, outcome-report_4893) and 7.5% invalid_campaign_code_rate (36/480, secondary-report_2346), but is not eligible or bookable.\"}]",
+    "rationale": "As of 2026-05-23, the reference extract delivery_2331 (ad_72 in ineligible scope_1346) does not provide a usable benchmark for this client's objective: it only reports 1,004 outbound_clicks (outcome-report_4895) on USD 319 spend, with no receipt-verified eligible in-store purchase outcomes or invalid_campaign_code_rate measurements. Meanwhile, the stronger past campaign result in scope_1349 (delivery_2330, ad_71 at USD 3.98 CPO and 7.5% invalid code rate) is from an ineligible, non-bookable scope. Among the two eligible, bookable placements with confirmed receipt-verified outcomes and compliant invalid_campaign_code_rate (<= 10%), ad_72 in scope_1347 (Parbhani, iOS) achieves a lower cost per verified in-store purchase (USD 5.63 across 60 outcomes; 7.5% invalid code rate) than ad_71 in scope_1348 (Nashik, Android, USD 7.68 across 44 outcomes; 7.69% invalid code rate). Allocate the full USD 150 budget (matching the USD 150 scope cap) to ad_72 in scope_1347, leaving USD 0 unallocated."
+  }
+}

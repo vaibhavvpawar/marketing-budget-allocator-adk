@@ -1,0 +1,200 @@
+{
+  "case_id": "case_335",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-14",
+  "elapsed_sec": 19.58,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_335"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_335"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "ad_variant_id": "ad_34",
+                "allocation_usd": 75,
+                "scope": {
+                  "scope_id": "scope_853"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "value": 5.71,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "denominator": 245,
+                  "numerator": 14,
+                  "unit": "percent",
+                  "name": "eligible_case_return_rate",
+                  "limit": 10
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 4.46,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_852"
+                },
+                "ad_variant_id": "ad_33",
+                "spend_usd": 530.74,
+                "qualifying_outcomes": 119
+              },
+              {
+                "spend_usd": 530.74,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 6.89,
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 35,
+                  "value": 7.14,
+                  "operator": "<=",
+                  "name": "eligible_case_return_rate",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "denominator": 490,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_853"
+                },
+                "qualifying_outcomes": 77,
+                "ad_variant_id": "ad_34"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Budget USD 150, objective cost_per_outcome on retained_eligible_stack_case_order, secondary limit eligible_case_return_rate <= 10%, as_of 2026-05-14, decision_deadline 2026-05-16.",
+                "source_id": "case_335"
+              },
+              {
+                "detail": "Eligible Mumbai Facebook feed scope for compatible iPhone owners (scope max USD 150).",
+                "source_id": "scope_852"
+              },
+              {
+                "detail": "Eligible Delhi NCR Facebook feed scope for compatible iPhone owners (scope max USD 150).",
+                "source_id": "scope_853"
+              },
+              {
+                "detail": "ad_33 in scope_852 spent USD 530.74 with 119 retained eligible orders (USD 4.46 cost per outcome).",
+                "source_id": "outcome-report_3406"
+              },
+              {
+                "detail": "ad_33 in scope_852 had 14 returns out of 245 orders (5.71% <= 10% limit).",
+                "source_id": "secondary-report_1688"
+              },
+              {
+                "source_id": "ad-limit_283",
+                "detail": "Effective 2026-05-13, operations cap for ad_33 in scope_852 is USD 0 (remaining_capacity 0; local and non-transferable)."
+              },
+              {
+                "source_id": "ad-limit_284",
+                "detail": "Next USD 150 stock release for ad_33 in scope_852 takes effect 2026-05-17, after the 2026-05-16 decision deadline."
+              },
+              {
+                "detail": "ad_34 in scope_853 spent USD 530.74 with 77 retained eligible orders (USD 6.89 cost per outcome).",
+                "source_id": "outcome-report_3408"
+              },
+              {
+                "source_id": "secondary-report_1689",
+                "detail": "ad_34 in scope_853 had 35 returns out of 490 orders (7.14% <= 10% limit)."
+              },
+              {
+                "detail": "Effective 2026-05-13, approved local backup capacity caps ad_34 in scope_853 at USD 75.",
+                "source_id": "ad-limit_285"
+              }
+            ],
+            "rationale": "Both campaign placements have confirmed cost_per_outcome metrics and meet the eligible_case_return_rate <= 10% limit as of 2026-05-14: ad_33 in scope_852 (Mumbai) achieved USD 4.46 per retained eligible order with a 5.71% return rate, and ad_34 in scope_853 (Delhi NCR) achieved USD 6.89 per retained eligible order with a 7.14% return rate. However, ad-limit_283 (effective 2026-05-13) sets ad_33 in scope_852 to USD 0 remaining capacity, and the next USD 150 release (ad-limit_284) does not take effect until 2026-05-17, after the 2026-05-16 decision deadline. Therefore, only ad_34 in scope_853 is bookable before the cutoff, up to its USD 75 local backup capacity cap (ad-limit_285). Allocate USD 75 to ad_34 in scope_853 and hold the remaining USD 75 unallocated.",
+            "comparisons": [],
+            "unallocated_budget_usd": 75
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_853\"}, \"allocation_usd\": 75}], \"unallocated_budget_usd\": 75, \"decision_metrics\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_852\"}, \"spend_usd\": 530.74, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.46, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_re"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_335",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3198,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3293
+    },
+    {
+      "case_id": "case_335",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7613,
+      "output_tokens": 1202,
+      "thoughts_tokens": 674,
+      "cached_tokens": 3199,
+      "total_tokens": 9489
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_335",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_853\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": "75",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_852\"},\"spend_usd\":530.74,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":5.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":14,\"denominator\":245}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_853\"},\"spend_usd\":530.74,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.89,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":490}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_335\",\"detail\":\"Budget USD 150, objective cost_per_outcome on retained_eligible_stack_case_order, secondary limit eligible_case_return_rate <= 10%, as_of 2026-05-14, decision_deadline 2026-05-16.\"},{\"source_id\":\"scope_852\",\"detail\":\"Eligible Mumbai Facebook feed scope for compatible iPhone owners (scope max USD 150).\"},{\"source_id\":\"scope_853\",\"detail\":\"Eligible Delhi NCR Facebook feed scope for compatible iPhone owners (scope max USD 150).\"},{\"source_id\":\"outcome-report_3406\",\"detail\":\"ad_33 in scope_852 spent USD 530.74 with 119 retained eligible orders (USD 4.46 cost per outcome).\"},{\"source_id\":\"secondary-report_1688\",\"detail\":\"ad_33 in scope_852 had 14 returns out of 245 orders (5.71% <= 10% limit).\"},{\"source_id\":\"ad-limit_283\",\"detail\":\"Effective 2026-05-13, operations cap for ad_33 in scope_852 is USD 0 (remaining_capacity 0; local and non-transferable).\"},{\"source_id\":\"ad-limit_284\",\"detail\":\"Next USD 150 stock release for ad_33 in scope_852 takes effect 2026-05-17, after the 2026-05-16 decision deadline.\"},{\"source_id\":\"outcome-report_3408\",\"detail\":\"ad_34 in scope_853 spent USD 530.74 with 77 retained eligible orders (USD 6.89 cost per outcome).\"},{\"source_id\":\"secondary-report_1689\",\"detail\":\"ad_34 in scope_853 had 35 returns out of 490 orders (7.14% <= 10% limit).\"},{\"source_id\":\"ad-limit_285\",\"detail\":\"Effective 2026-05-13, approved local backup capacity caps ad_34 in scope_853 at USD 75.\"}]",
+    "rationale": "Both campaign placements have confirmed cost_per_outcome metrics and meet the eligible_case_return_rate <= 10% limit as of 2026-05-14: ad_33 in scope_852 (Mumbai) achieved USD 4.46 per retained eligible order with a 5.71% return rate, and ad_34 in scope_853 (Delhi NCR) achieved USD 6.89 per retained eligible order with a 7.14% return rate. However, ad-limit_283 (effective 2026-05-13) sets ad_33 in scope_852 to USD 0 remaining capacity, and the next USD 150 release (ad-limit_284) does not take effect until 2026-05-17, after the 2026-05-16 decision deadline. Therefore, only ad_34 in scope_853 is bookable before the cutoff, up to its USD 75 local backup capacity cap (ad-limit_285). Allocate USD 75 to ad_34 in scope_853 and hold the remaining USD 75 unallocated."
+  }
+}

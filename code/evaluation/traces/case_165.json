@@ -1,0 +1,215 @@
+{
+  "case_id": "case_165",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "elapsed_sec": 59.81,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_165"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_165"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_135",
+                "scope": {
+                  "scope_id": "scope_1388"
+                },
+                "qualifying_outcomes": 96,
+                "secondary": {
+                  "status": "confirmed",
+                  "limit": 12,
+                  "operator": "<=",
+                  "name": "first_exercise_test_failure_rate",
+                  "meets_limit": true,
+                  "denominator": 506,
+                  "unit": "percent",
+                  "numerator": 46,
+                  "value": 9.09
+                },
+                "spend_usd": 438.06,
+                "primary": {
+                  "unit": "USD",
+                  "value": 4.56,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1389"
+                },
+                "spend_usd": 438.06,
+                "secondary": {
+                  "numerator": 27,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "value": 10.47,
+                  "operator": "<=",
+                  "denominator": 258,
+                  "limit": 12,
+                  "status": "confirmed",
+                  "name": "first_exercise_test_failure_rate"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 7.3
+                },
+                "qualifying_outcomes": 60,
+                "ad_variant_id": "ad_136"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1388"
+                },
+                "allocation_usd": 72,
+                "ad_variant_id": "ad_135"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1389"
+                },
+                "allocation_usd": 53,
+                "ad_variant_id": "ad_136"
+              }
+            ],
+            "rationale": "Both ad_135 ($4.56 CPO) and ad_136 ($7.30 CPO) meet the secondary failure rate limit of <= 12%. Under the effective shared spend limit published on 2026-10-05 ($125 budget), ad_135 is capped at $72 (ad-limit_502) and ad_136 is capped at $53 (ad-limit_503), fully allocating the $125 budget ($72 + $53 = $125). A future A/B test is proposed to evaluate whether showing a passing test result before demo preview improves efficiency.",
+            "evidence_refs": [
+              {
+                "detail": "Current spend clearance for ad_135 effective 2026-10-05 capping allocation at $72",
+                "source_id": "ad-limit_502"
+              },
+              {
+                "detail": "Current spend clearance for ad_136 effective 2026-10-05 capping allocation at $53",
+                "source_id": "ad-limit_503"
+              },
+              {
+                "source_id": "outcome-report_5006",
+                "detail": "Confirmed cost per outcome $4.56 with failure rate 9.09% (46/506)"
+              },
+              {
+                "detail": "Confirmed cost per outcome $7.30 with failure rate 10.47% (27/258)",
+                "source_id": "outcome-report_5008"
+              }
+            ],
+            "comparisons": [
+              {
+                "estimated_cost_usd": null,
+                "decision_rule": "If the variant showing a passing test result before demo preview yields lower cost per outcome while keeping test failure rate <= 12%, roll out that creative structure.",
+                "status": "proposed",
+                "varied": [
+                  "video opening showing passing test result before demo preview"
+                ],
+                "arms": [
+                  "ad_135",
+                  "ad_136"
+                ],
+                "finding": null,
+                "fits_budget": null,
+                "comparison_id": null,
+                "held_fixed": [
+                  "platform",
+                  "cta"
+                ],
+                "fits_deadline": null,
+                "available_for_test_usd": 0
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_1388\"}, \"allocation_usd\": 72}, {\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_1389\"}, \"allocation_usd\": 53}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_1388\"}, \"spend_usd\": 438.06, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"cost_per_outcome\", \"va"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_165",
+      "source": "adk_llm_agent",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 3303,
+      "output_tokens": 48,
+      "thoughts_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 3351
+    },
+    {
+      "case_id": "case_454",
+      "source": "inspect_creative_media",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 1266,
+      "output_tokens": 279,
+      "thoughts_tokens": 385,
+      "cached_tokens": 0,
+      "total_tokens": 1930
+    },
+    {
+      "case_id": "case_165",
+      "source": "adk_llm_agent",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 6748,
+      "output_tokens": 876,
+      "thoughts_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 7624
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_165",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"allocation_usd\":53}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1388\"},\"spend_usd\":438.06,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":46,\"denominator\":506}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1389\"},\"spend_usd\":438.06,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":27,\"denominator\":258}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_135\",\"ad_136\"],\"varied\":[\"video opening showing passing test result before demo preview\"],\"held_fixed\":[\"platform\",\"cta\"],\"decision_rule\":\"If the variant showing a passing test result before demo preview yields lower cost per outcome while keeping test failure rate <= 12%, roll out that creative structure.\",\"available_for_test_usd\":0}]",
+    "evidence_refs_json": "[{\"source_id\":\"ad-limit_502\",\"detail\":\"Current spend clearance for ad_135 effective 2026-10-05 capping allocation at $72\"},{\"source_id\":\"ad-limit_503\",\"detail\":\"Current spend clearance for ad_136 effective 2026-10-05 capping allocation at $53\"},{\"source_id\":\"outcome-report_5006\",\"detail\":\"Confirmed cost per outcome $4.56 with failure rate 9.09% (46/506)\"},{\"source_id\":\"outcome-report_5008\",\"detail\":\"Confirmed cost per outcome $7.30 with failure rate 10.47% (27/258)\"}]",
+    "rationale": "Both ad_135 ($4.56 CPO) and ad_136 ($7.30 CPO) meet the secondary failure rate limit of <= 12%. Under the effective shared spend limit published on 2026-10-05 ($125 budget), ad_135 is capped at $72 (ad-limit_502) and ad_136 is capped at $53 (ad-limit_503), fully allocating the $125 budget ($72 + $53 = $125). A future A/B test is proposed to evaluate whether showing a passing test result before demo preview improves efficiency."
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "case_id": "case_629",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-23",
+  "elapsed_sec": 16.25,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_629"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_629"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_629",
+                "detail": "Case brief and request: USD 155 budget, cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, as_of 2026-04-23, decision deadline 2026-04-27."
+              },
+              {
+                "detail": "ad_75 in scope_1077 (Greater London, Instagram Stories): USD 290.96 spend, 88 qualifying attended test drives (USD 3.31/outcome).",
+                "source_id": "outcome-report_4109"
+              },
+              {
+                "source_id": "secondary-report_2024",
+                "detail": "ad_75 in scope_1077: dealer_no_show_rate 15.62% (60/384), meeting the <= 18% limit."
+              },
+              {
+                "source_id": "ad-limit_484",
+                "detail": "Updated operations limit effective 2026-04-22 sets ad_75 / scope_1077 max_spend_usd to 0 (0 remaining capacity; local and non-transferable)."
+              },
+              {
+                "detail": "Next appointment release for ad_75 / scope_1077 (max_spend_usd 155) is not effective until 2026-04-28, after the 2026-04-27 operating cutoff.",
+                "source_id": "ad-limit_485"
+              },
+              {
+                "detail": "ad_76 in scope_1078 (West Midlands, Instagram Stories): USD 290.96 spend, 64 qualifying attended test drives (USD 4.55/outcome).",
+                "source_id": "outcome-report_4111"
+              },
+              {
+                "detail": "ad_76 in scope_1078: dealer_no_show_rate 15.07% (44/292), meeting the <= 18% limit.",
+                "source_id": "secondary-report_2025"
+              },
+              {
+                "detail": "Approved local backup capacity effective 2026-04-22 caps ad_76 / scope_1078 at USD 77.",
+                "source_id": "ad-limit_486"
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 78,
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "value": 15.62,
+                  "limit": 18,
+                  "numerator": 60,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "dealer_no_show_rate",
+                  "status": "confirmed",
+                  "denominator": 384,
+                  "unit": "percent"
+                },
+                "spend_usd": 290.96,
+                "ad_variant_id": "ad_75",
+                "qualifying_outcomes": 88,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 3.31,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1077"
+                }
+              },
+              {
+                "qualifying_outcomes": 64,
+                "ad_variant_id": "ad_76",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 4.55,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1078"
+                },
+                "spend_usd": 290.96,
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 15.07,
+                  "limit": 18,
+                  "name": "dealer_no_show_rate",
+                  "numerator": 44,
+                  "operator": "<=",
+                  "denominator": 292,
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 77,
+                "scope": {
+                  "scope_id": "scope_1078"
+                },
+                "ad_variant_id": "ad_76"
+              }
+            ],
+            "comparisons": [],
+            "rationale": "As of 2026-04-23 and prior to the 2026-04-27 decision deadline, both evaluated placements meet the dealer_no_show_rate <= 18% limit with confirmed cost_per_outcome results, but only ad_76 in scope_1078 (West Midlands) has bookable dealer appointment capacity. Although ad_75 in scope_1077 (Greater London) achieved a lower cost per attended eligible test drive (USD 3.31 vs. USD 4.55) with a 15.62% no-show rate, ad-limit_484 reduced its available capacity to USD 0 effective 2026-04-22, and the next USD 155 release (ad-limit_485) does not take effect until 2026-04-28, after the operating cutoff. Consequently, we allocate USD 77 to ad_76 in scope_1078—its full approved local backup cap under ad-limit_486 (15.07% no-show rate, USD 4.55/outcome)—and hold the remaining USD 78 of the USD 155 budget unallocated."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_1078\"}, \"allocation_usd\": 77}], \"unallocated_budget_usd\": 78, \"decision_metrics\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_1077\"}, \"spend_usd\": 290.96, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.31, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_629",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3206,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3301
+    },
+    {
+      "case_id": "case_629",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11705,
+      "output_tokens": 1190,
+      "thoughts_tokens": 929,
+      "cached_tokens": 3207,
+      "total_tokens": 13824
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_629",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1078\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1077\"},\"spend_usd\":290.96,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":60,\"denominator\":384}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1078\"},\"spend_usd\":290.96,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":44,\"denominator\":292}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_629\",\"detail\":\"Case brief and request: USD 155 budget, cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, as_of 2026-04-23, decision deadline 2026-04-27.\"},{\"source_id\":\"outcome-report_4109\",\"detail\":\"ad_75 in scope_1077 (Greater London, Instagram Stories): USD 290.96 spend, 88 qualifying attended test drives (USD 3.31/outcome).\"},{\"source_id\":\"secondary-report_2024\",\"detail\":\"ad_75 in scope_1077: dealer_no_show_rate 15.62% (60/384), meeting the <= 18% limit.\"},{\"source_id\":\"ad-limit_484\",\"detail\":\"Updated operations limit effective 2026-04-22 sets ad_75 / scope_1077 max_spend_usd to 0 (0 remaining capacity; local and non-transferable).\"},{\"source_id\":\"ad-limit_485\",\"detail\":\"Next appointment release for ad_75 / scope_1077 (max_spend_usd 155) is not effective until 2026-04-28, after the 2026-04-27 operating cutoff.\"},{\"source_id\":\"outcome-report_4111\",\"detail\":\"ad_76 in scope_1078 (West Midlands, Instagram Stories): USD 290.96 spend, 64 qualifying attended test drives (USD 4.55/outcome).\"},{\"source_id\":\"secondary-report_2025\",\"detail\":\"ad_76 in scope_1078: dealer_no_show_rate 15.07% (44/292), meeting the <= 18% limit.\"},{\"source_id\":\"ad-limit_486\",\"detail\":\"Approved local backup capacity effective 2026-04-22 caps ad_76 / scope_1078 at USD 77.\"}]",
+    "rationale": "As of 2026-04-23 and prior to the 2026-04-27 decision deadline, both evaluated placements meet the dealer_no_show_rate <= 18% limit with confirmed cost_per_outcome results, but only ad_76 in scope_1078 (West Midlands) has bookable dealer appointment capacity. Although ad_75 in scope_1077 (Greater London) achieved a lower cost per attended eligible test drive (USD 3.31 vs. USD 4.55) with a 15.62% no-show rate, ad-limit_484 reduced its available capacity to USD 0 effective 2026-04-22, and the next USD 155 release (ad-limit_485) does not take effect until 2026-04-28, after the operating cutoff. Consequently, we allocate USD 77 to ad_76 in scope_1078—its full approved local backup cap under ad-limit_486 (15.07% no-show rate, USD 4.55/outcome)—and hold the remaining USD 78 of the USD 155 budget unallocated."
+  }
+}

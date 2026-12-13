@@ -1,0 +1,244 @@
+{
+  "case_id": "case_533",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "elapsed_sec": 25.68,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_533"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_533"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 10,
+            "evidence_refs": [
+              {
+                "detail": "Case request: $160 budget, as_of 2026-03-24, decision deadline 2026-03-27, objective cost_per_outcome on retained_eligible_fold8_switcher_order with eligible_fold8_return_rate <= 10%.",
+                "source_id": "case_533"
+              },
+              {
+                "source_id": "outcome-report_5138",
+                "detail": "ad_41 in scope_1442 (CA, Instagram Stories, iOS) delivered 242 retained orders at $4.63 CPO and 5.56% return rate (20/360), meeting the <= 10% limit."
+              },
+              {
+                "detail": "Confirmed return rate for ad_41 in scope_1442: 20/360 = 5.56% (<= 10%).",
+                "source_id": "secondary-report_2462"
+              },
+              {
+                "source_id": "ad-limit_606",
+                "detail": "Active spend cap of $60 for ad_41 in scope_1442 effective 2026-03-23 (the $160 cap ad-limit_608 does not take effect until 2026-03-28, after the decision deadline)."
+              },
+              {
+                "detail": "ad_42 in scope_1443 (TX, Instagram Stories, Android) delivered 165 retained orders at $6.79 CPO and 6.67% return rate (39/585), meeting the <= 10% limit.",
+                "source_id": "outcome-report_5140"
+              },
+              {
+                "source_id": "secondary-report_2463",
+                "detail": "Confirmed return rate for ad_42 in scope_1443: 39/585 = 6.67% (<= 10%)."
+              },
+              {
+                "source_id": "ad-limit_607",
+                "detail": "Active spend cap of $90 for ad_42 in scope_1443 effective 2026-03-23 (tighter than the $135 scope cap)."
+              },
+              {
+                "detail": "ad_45 in scope_1442 had a 15.0% return rate (105/700), exceeding the 10% limit and disqualifying it from funding despite its $3.40 CPO.",
+                "source_id": "secondary-report_2464"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "name": "eligible_fold8_return_rate",
+                  "operator": "<=",
+                  "numerator": 20,
+                  "denominator": 360,
+                  "value": 5.56
+                },
+                "primary": {
+                  "value": 4.63,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_41",
+                "qualifying_outcomes": 242,
+                "spend_usd": 1121.01,
+                "scope": {
+                  "scope_id": "scope_1442"
+                }
+              },
+              {
+                "primary": {
+                  "value": 3.4,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_1442"
+                },
+                "secondary": {
+                  "limit": 10,
+                  "operator": "<=",
+                  "name": "eligible_fold8_return_rate",
+                  "denominator": 700,
+                  "value": 15,
+                  "status": "confirmed",
+                  "meets_limit": false,
+                  "unit": "percent",
+                  "numerator": 105
+                },
+                "spend_usd": 1121.01,
+                "ad_variant_id": "ad_45",
+                "qualifying_outcomes": 330
+              },
+              {
+                "ad_variant_id": "ad_42",
+                "qualifying_outcomes": 165,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 6.79
+                },
+                "spend_usd": 1121.01,
+                "scope": {
+                  "scope_id": "scope_1443"
+                },
+                "secondary": {
+                  "name": "eligible_fold8_return_rate",
+                  "denominator": 585,
+                  "operator": "<=",
+                  "value": 6.67,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 39,
+                  "limit": 10
+                }
+              }
+            ],
+            "rationale": "As of 2026-03-24, we allocate $150 of the $160 budget across the two compliant, bookable placements and leave $10 unallocated. In California (scope_1442), ad_41 achieves the best compliant cost_per_outcome ($4.63 on 242 retained Fold8 switcher orders) with a 5.56% return rate (<= 10%), so we fund it up to its active $60 cap (ad-limit_606; the $160 cap in ad-limit_608 is not effective until 2026-03-28, after the 2026-03-27 decision deadline). ad_45 in scope_1442 is excluded because its 15.0% return rate (105/700) violates the 10% secondary limit. In Texas (scope_1443), ad_42 achieves $6.79 CPO (165 retained orders) with a 6.67% return rate (<= 10%), so we fund it up to its active $90 cap (ad-limit_607). Because the remaining $10 cannot be placed without exceeding active caps or funding a non-compliant ad, it remains unallocated. The proposed creative comparison should NOT affect today's spend because it is still awaiting approval; once approved, we recommend a controlled A/B test isolating opening workflow timing (current cast-led opening vs. showing the exact switching/sharing workflow in the opening seconds) while holding scope, copy, CTA, offer, and pacing fixed.",
+            "allocations": [
+              {
+                "ad_variant_id": "ad_41",
+                "allocation_usd": 60,
+                "scope": {
+                  "scope_id": "scope_1442"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1443"
+                },
+                "ad_variant_id": "ad_42",
+                "allocation_usd": 90
+              }
+            ],
+            "comparisons": [
+              {
+                "comparison_id": null,
+                "held_fixed": [
+                  "scope (region, platform, channel, OS, age_band, audience)",
+                  "ad_copy",
+                  "cta",
+                  "product_offer_and_landing_page",
+                  "equal_budget_split_and_flight_window"
+                ],
+                "decision_rule": "Once the test is approved and the return window settles, adopt the early-workflow cut if it delivers a lower cost_per_outcome for retained_eligible_fold8_switcher_order while keeping eligible_fold8_return_rate <= 10%.",
+                "status": "proposed",
+                "varied": [
+                  "opening_scene_timing (current cast-led opening vs. showing the exact switching/sharing workflow in the opening seconds)"
+                ],
+                "arms": [
+                  "control_current_cut",
+                  "variant_early_workflow_cut"
+                ]
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_1442\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_1443\"}, \"allocation_usd\": 90}], \"unallocated_budget_usd\": 10, \"decision_metrics\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_1442\"}, \"spend_usd\": 1121.01, \"qualifying_outcomes\": 242, \"primary\": {\"name\": \"cost_per_outcome\", \"va"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_533",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3254,
+      "output_tokens": 53,
+      "thoughts_tokens": 70,
+      "cached_tokens": 927,
+      "total_tokens": 3377
+    },
+    {
+      "case_id": "case_533",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10267,
+      "output_tokens": 1672,
+      "thoughts_tokens": 1599,
+      "cached_tokens": 3255,
+      "total_tokens": 13538
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_533",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1442\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1443\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1442\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":242,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":360}},{\"ad_variant_id\":\"ad_45\",\"scope\":{\"scope_id\":\"scope_1442\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":330,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":15,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":105,\"denominator\":700}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1443\"},\"spend_usd\":1121.01,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":39,\"denominator\":585}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control_current_cut\",\"variant_early_workflow_cut\"],\"varied\":[\"opening_scene_timing (current cast-led opening vs. showing the exact switching/sharing workflow in the opening seconds)\"],\"held_fixed\":[\"scope (region, platform, channel, OS, age_band, audience)\",\"ad_copy\",\"cta\",\"product_offer_and_landing_page\",\"equal_budget_split_and_flight_window\"],\"decision_rule\":\"Once the test is approved and the return window settles, adopt the early-workflow cut if it delivers a lower cost_per_outcome for retained_eligible_fold8_switcher_order while keeping eligible_fold8_return_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_533\",\"detail\":\"Case request: $160 budget, as_of 2026-03-24, decision deadline 2026-03-27, objective cost_per_outcome on retained_eligible_fold8_switcher_order with eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"outcome-report_5138\",\"detail\":\"ad_41 in scope_1442 (CA, Instagram Stories, iOS) delivered 242 retained orders at $4.63 CPO and 5.56% return rate (20/360), meeting the <= 10% limit.\"},{\"source_id\":\"secondary-report_2462\",\"detail\":\"Confirmed return rate for ad_41 in scope_1442: 20/360 = 5.56% (<= 10%).\"},{\"source_id\":\"ad-limit_606\",\"detail\":\"Active spend cap of $60 for ad_41 in scope_1442 effective 2026-03-23 (the $160 cap ad-limit_608 does not take effect until 2026-03-28, after the decision deadline).\"},{\"source_id\":\"outcome-report_5140\",\"detail\":\"ad_42 in scope_1443 (TX, Instagram Stories, Android) delivered 165 retained orders at $6.79 CPO and 6.67% return rate (39/585), meeting the <= 10% limit.\"},{\"source_id\":\"secondary-report_2463\",\"detail\":\"Confirmed return rate for ad_42 in scope_1443: 39/585 = 6.67% (<= 10%).\"},{\"source_id\":\"ad-limit_607\",\"detail\":\"Active spend cap of $90 for ad_42 in scope_1443 effective 2026-03-23 (tighter than the $135 scope cap).\"},{\"source_id\":\"secondary-report_2464\",\"detail\":\"ad_45 in scope_1442 had a 15.0% return rate (105/700), exceeding the 10% limit and disqualifying it from funding despite its $3.40 CPO.\"}]",
+    "rationale": "As of 2026-03-24, we allocate $150 of the $160 budget across the two compliant, bookable placements and leave $10 unallocated. In California (scope_1442), ad_41 achieves the best compliant cost_per_outcome ($4.63 on 242 retained Fold8 switcher orders) with a 5.56% return rate (<= 10%), so we fund it up to its active $60 cap (ad-limit_606; the $160 cap in ad-limit_608 is not effective until 2026-03-28, after the 2026-03-27 decision deadline). ad_45 in scope_1442 is excluded because its 15.0% return rate (105/700) violates the 10% secondary limit. In Texas (scope_1443), ad_42 achieves $6.79 CPO (165 retained orders) with a 6.67% return rate (<= 10%), so we fund it up to its active $90 cap (ad-limit_607). Because the remaining $10 cannot be placed without exceeding active caps or funding a non-compliant ad, it remains unallocated. The proposed creative comparison should NOT affect today's spend because it is still awaiting approval; once approved, we recommend a controlled A/B test isolating opening workflow timing (current cast-led opening vs. showing the exact switching/sharing workflow in the opening seconds) while holding scope, copy, CTA, offer, and pacing fixed."
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "case_id": "case_599",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "elapsed_sec": 45.28,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_599"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_599"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "finding": null,
+                "fits_budget": null,
+                "fits_deadline": null,
+                "comparison_id": null,
+                "estimated_cost_usd": null,
+                "decision_rule": "Adopt the instruction line only if ad_162 achieves lower confirmed cost_per_outcome than ad_58 while maintaining two_channel_publication_failure_rate <= 12%.",
+                "varied": [
+                  "Presence of instruction line ('Open the preview and check both publishing destinations.')"
+                ],
+                "available_for_test_usd": null,
+                "arms": [
+                  "ad_58 (baseline: calendar-first, no checklist)",
+                  "ad_162 (adds preview & both-destinations instruction)"
+                ],
+                "status": "proposed",
+                "held_fixed": [
+                  "scope_1358 (US Eastern, desktop, macOS, workspace_prompt)",
+                  "Calendar-first proof ('Open on the calendar')",
+                  "No checklist",
+                  "CTA ('Schedule a test post')"
+                ]
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_58",
+                "scope": {
+                  "scope_id": "scope_1358"
+                },
+                "spend_usd": 581.98,
+                "qualifying_outcomes": 105,
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "limit": 12,
+                  "numerator": 42,
+                  "operator": "<=",
+                  "value": 9.68,
+                  "name": "two_channel_publication_failure_rate",
+                  "denominator": 434
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 5.54,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1358"
+                },
+                "qualifying_outcomes": 105,
+                "secondary": {
+                  "name": "two_channel_publication_failure_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 427,
+                  "unit": "percent",
+                  "value": 8.2,
+                  "limit": 12,
+                  "numerator": 35
+                },
+                "primary": {
+                  "value": 5.54,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 581.98,
+                "ad_variant_id": "ad_61"
+              },
+              {
+                "ad_variant_id": "ad_59",
+                "qualifying_outcomes": 147,
+                "spend_usd": 614.25,
+                "scope": {
+                  "scope_id": "scope_1359"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 4.18,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "numerator": 77,
+                  "name": "two_channel_publication_failure_rate",
+                  "denominator": 756,
+                  "status": "confirmed",
+                  "limit": 12,
+                  "value": 10.19,
+                  "meets_limit": true,
+                  "unit": "percent"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $135 budget, cost_per_outcome objective, two_channel_publication_failure_rate <= 12%, as_of 2026-04-09, placement approval requires calendar-first text proof with no checklist.",
+                "source_id": "case_599"
+              },
+              {
+                "source_id": "scope_1358",
+                "detail": "Eligible US Eastern workspace_prompt scope (eligible=1, max_spend_usd=135)."
+              },
+              {
+                "detail": "Ineligible US Pacific workspace_prompt scope (eligible=0, bookable=false).",
+                "source_id": "scope_1359"
+              },
+              {
+                "detail": "ad_58 copy uses calendar-first proof ('Open on the calendar') with no checklist and CTA 'Schedule a test post'.",
+                "source_id": "ad_58"
+              },
+              {
+                "source_id": "ad_61",
+                "detail": "ad_61 copy uses 'Open on the scheduled post preview' and 'Scheduling checklist', failing placement review."
+              },
+              {
+                "source_id": "ad_59",
+                "detail": "ad_59 includes 'Scheduling checklist' and ran only in ineligible scope_1359."
+              },
+              {
+                "source_id": "ad_162",
+                "detail": "ad_162 adds 'Open the preview and check both publishing destinations.' to calendar-first copy, but has no delivery data as of 2026-04-09."
+              },
+              {
+                "source_id": "delivery_2342",
+                "detail": "ad_58 delivery in scope_1358: $581.98 spend, 105 confirmed cross-posts ($5.54 CPO), 42/434 failure rate (9.68% <= 12%)."
+              },
+              {
+                "detail": "ad_58 confirmed first_confirmed_two_channel_cross_post outcomes (105).",
+                "source_id": "outcome-report_4918"
+              },
+              {
+                "detail": "ad_58 confirmed two_channel_publication_failure_rate (42/434 = 9.68%).",
+                "source_id": "secondary-report_2356"
+              },
+              {
+                "detail": "ad_61 delivery in scope_1358: $581.98 spend, 105 confirmed cross-posts ($5.54 CPO), 35/427 failure rate (8.2% <= 12%).",
+                "source_id": "delivery_2343"
+              },
+              {
+                "source_id": "delivery_2344",
+                "detail": "ad_59 delivery in ineligible scope_1359: $614.25 spend, 147 confirmed cross-posts ($4.18 CPO), 77/756 failure rate (10.19% <= 12%)."
+              }
+            ],
+            "rationale": "As of 2026-04-09, allocate the full $135 budget to ad_58 in eligible scope_1358 (US Eastern, cap $135), leaving $0 unallocated. ad_58 is the only existing ad with confirmed delivery data that satisfies both the secondary limit (9.68% <= 12% two-channel publication failure rate, $5.54 cost per confirmed cross-post across 105 outcomes) and the placement review requirement for calendar-first text proof ('Open on the calendar') with no checklist. ad_61 in scope_1358 matches ad_58's $5.54 CPO and has a lower 8.2% failure rate, but fails placement review because it uses 'Open on the scheduled post preview' and includes 'Scheduling checklist'. ad_59 in scope_1359 ($4.18 CPO, 10.19% failure rate) is ineligible (scope_1359 is not bookable) and also includes 'Scheduling checklist'. Keep 'Schedule a test post' and 'Open on the calendar' visible with no checklist; do not add the preview/both-destinations instruction ('Open the preview and check both publishing destinations.', as in untested ad_162) to today's funded creative until it is validated in a controlled A/B test against ad_58.",
+            "creative_recommendations": [
+              {
+                "element": "calendar_first_text_proof",
+                "source_id": "ad_58",
+                "proposed_change": "Keep 'Schedule a test post' and 'Open on the calendar' visible, with no 'Scheduling checklist' line.",
+                "ad_variant_id": "ad_58",
+                "reference": "Schedule a test post / Open on the calendar",
+                "reason": "Satisfies the placement review requirement for calendar-first text proof with no checklist while preserving ad_58's confirmed $5.54 cost per outcome and 9.68% failure rate (<= 12%)."
+              },
+              {
+                "source_id": "ad_162",
+                "element": "preview_and_publishing_status_instruction",
+                "ad_variant_id": "ad_58",
+                "proposed_change": "Do not add the instruction pointing to the preview and both publishing destinations to today's funded creative without testing; instead, test ad_162 ('Open the preview and check both publishing destinations.') against ad_58 in a controlled A/B test.",
+                "reference": "Open the preview and check both publishing destinations.",
+                "reason": "ad_162 and ad_163 have no delivery or outcome data as of 2026-04-09, so adding the instruction line is unproven, whereas ad_58 is already confirmed compliant and meets the <= 12% failure-rate limit."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1358"
+                },
+                "ad_variant_id": "ad_58",
+                "allocation_usd": 135
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1358\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1358\"}, \"spend_usd\": 581.98, \"qualifying_outcomes\": 105, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.54, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_pu"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_599",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3227,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3324
+    },
+    {
+      "case_id": "case_599",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6002,
+      "output_tokens": 1980,
+      "thoughts_tokens": 1866,
+      "cached_tokens": 3228,
+      "total_tokens": 9848
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_599",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1358\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1358\"},\"spend_usd\":581.98,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":42,\"denominator\":434}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1358\"},\"spend_usd\":581.98,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":427}},{\"ad_variant_id\":\"ad_59\",\"scope\":{\"scope_id\":\"scope_1359\"},\"spend_usd\":614.25,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":77,\"denominator\":756}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_58\",\"element\":\"calendar_first_text_proof\",\"reference\":\"Schedule a test post / Open on the calendar\",\"proposed_change\":\"Keep 'Schedule a test post' and 'Open on the calendar' visible, with no 'Scheduling checklist' line.\",\"reason\":\"Satisfies the placement review requirement for calendar-first text proof with no checklist while preserving ad_58's confirmed $5.54 cost per outcome and 9.68% failure rate (<= 12%).\",\"source_id\":\"ad_58\"},{\"ad_variant_id\":\"ad_58\",\"element\":\"preview_and_publishing_status_instruction\",\"reference\":\"Open the preview and check both publishing destinations.\",\"proposed_change\":\"Do not add the instruction pointing to the preview and both publishing destinations to today's funded creative without testing; instead, test ad_162 ('Open the preview and check both publishing destinations.') against ad_58 in a controlled A/B test.\",\"reason\":\"ad_162 and ad_163 have no delivery or outcome data as of 2026-04-09, so adding the instruction line is unproven, whereas ad_58 is already confirmed compliant and meets the <= 12% failure-rate limit.\",\"source_id\":\"ad_162\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_58 (baseline: calendar-first, no checklist)\",\"ad_162 (adds preview & both-destinations instruction)\"],\"varied\":[\"Presence of instruction line ('Open the preview and check both publishing destinations.')\"],\"held_fixed\":[\"scope_1358 (US Eastern, desktop, macOS, workspace_prompt)\",\"Calendar-first proof ('Open on the calendar')\",\"No checklist\",\"CTA ('Schedule a test post')\"],\"decision_rule\":\"Adopt the instruction line only if ad_162 achieves lower confirmed cost_per_outcome than ad_58 while maintaining two_channel_publication_failure_rate <= 12%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_599\",\"detail\":\"Campaign brief and request: $135 budget, cost_per_outcome objective, two_channel_publication_failure_rate <= 12%, as_of 2026-04-09, placement approval requires calendar-first text proof with no checklist.\"},{\"source_id\":\"scope_1358\",\"detail\":\"Eligible US Eastern workspace_prompt scope (eligible=1, max_spend_usd=135).\"},{\"source_id\":\"scope_1359\",\"detail\":\"Ineligible US Pacific workspace_prompt scope (eligible=0, bookable=false).\"},{\"source_id\":\"ad_58\",\"detail\":\"ad_58 copy uses calendar-first proof ('Open on the calendar') with no checklist and CTA 'Schedule a test post'.\"},{\"source_id\":\"ad_61\",\"detail\":\"ad_61 copy uses 'Open on the scheduled post preview' and 'Scheduling checklist', failing placement review.\"},{\"source_id\":\"ad_59\",\"detail\":\"ad_59 includes 'Scheduling checklist' and ran only in ineligible scope_1359.\"},{\"source_id\":\"ad_162\",\"detail\":\"ad_162 adds 'Open the preview and check both publishing destinations.' to calendar-first copy, but has no delivery data as of 2026-04-09.\"},{\"source_id\":\"delivery_2342\",\"detail\":\"ad_58 delivery in scope_1358: $581.98 spend, 105 confirmed cross-posts ($5.54 CPO), 42/434 failure rate (9.68% <= 12%).\"},{\"source_id\":\"outcome-report_4918\",\"detail\":\"ad_58 confirmed first_confirmed_two_channel_cross_post outcomes (105).\"},{\"source_id\":\"secondary-report_2356\",\"detail\":\"ad_58 confirmed two_channel_publication_failure_rate (42/434 = 9.68%).\"},{\"source_id\":\"delivery_2343\",\"detail\":\"ad_61 delivery in scope_1358: $581.98 spend, 105 confirmed cross-posts ($5.54 CPO), 35/427 failure rate (8.2% <= 12%).\"},{\"source_id\":\"delivery_2344\",\"detail\":\"ad_59 delivery in ineligible scope_1359: $614.25 spend, 147 confirmed cross-posts ($4.18 CPO), 77/756 failure rate (10.19% <= 12%).\"}]",
+    "rationale": "As of 2026-04-09, allocate the full $135 budget to ad_58 in eligible scope_1358 (US Eastern, cap $135), leaving $0 unallocated. ad_58 is the only existing ad with confirmed delivery data that satisfies both the secondary limit (9.68% <= 12% two-channel publication failure rate, $5.54 cost per confirmed cross-post across 105 outcomes) and the placement review requirement for calendar-first text proof ('Open on the calendar') with no checklist. ad_61 in scope_1358 matches ad_58's $5.54 CPO and has a lower 8.2% failure rate, but fails placement review because it uses 'Open on the scheduled post preview' and includes 'Scheduling checklist'. ad_59 in scope_1359 ($4.18 CPO, 10.19% failure rate) is ineligible (scope_1359 is not bookable) and also includes 'Scheduling checklist'. Keep 'Schedule a test post' and 'Open on the calendar' visible with no checklist; do not add the preview/both-destinations instruction ('Open the preview and check both publishing destinations.', as in untested ad_162) to today's funded creative until it is validated in a controlled A/B test against ad_58."
+  }
+}

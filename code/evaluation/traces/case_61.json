@@ -1,0 +1,304 @@
+{
+  "case_id": "case_61",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "elapsed_sec": 85.27,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_61"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_61"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "Describe all visual elements, on-screen text, app UI/phone mockup, football imagery, brand logos, eligibility/age/gambling disclaimers, and layout details in this image. What exact elements should be kept visible for a football-season first-app-session explainer?",
+            "ad_id": "ad_64"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "element": "brand_and_app_ui_preview",
+                "reason": "Preserves the required football-season context and shows new users what an NFL lineup screen looks like during their first app session.",
+                "source_id": "ad_64",
+                "proposed_change": "Keep the DraftKings + NFL shield logo lockup ('Official Daily Fantasy Partner of the NFL'), the grayscale football field (50-yard line), and the right-side DraftKings app UI card ('NFL $700K Play-Action Contest', 'PLAYER'/'FPTS' columns, 6 player rows, and 'FANTASY POINTS 243.64') clearly visible and unobstructed.",
+                "ad_variant_id": "ad_64",
+                "reference": "Top-left DraftKings/NFL lockup, center-bottom 50-yard line field, right-side app UI lineup card in media/draftkings/football-season-app-1321092556798997.jpg"
+              },
+              {
+                "element": "compliance_disclosures_and_safe_zone",
+                "proposed_change": "Keep the entire centered bottom fine-print block legible—including the gambling helpline ('GAMBLING PROBLEM? CALL 1-800-GAMBLER...' with NY and CT lines), the age/eligibility notice ('18+ in most eligible states... Eligibility restrictions apply'), and the average-results footnote ('*Prize won in an NFL Classic contest... average net winnings... $0.47')—and retain the dark bottom negative space below it.",
+                "reference": "Centered bottom disclaimer block and bottom ~25-30% dark negative space in media/draftkings/football-season-app-1321092556798997.jpg",
+                "reason": "Ensures placement-review compliance, supports the 'Eligible adults' copy, and prevents the platform 'Install Now' CTA overlay from obscuring mandatory disclosures.",
+                "source_id": "ad_64",
+                "ad_variant_id": "ad_64"
+              },
+              {
+                "reference": "Ad copy ('New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.') and left-side headline ('THIS PLAYER WON $50,000 WITH ONE $3 LINEUP') in ad_64",
+                "reason": "Tests whether clearer first-session expectations improve verified eligible_attributed_first_app_open conversion and reduce cost_per_outcome below $8.14 without raising install_eligibility_rejection_rate.",
+                "ad_variant_id": "ad_64",
+                "proposed_change": "For a follow-up test, explain the first app session more plainly in the ad copy and left-side headline (e.g., walking eligible adults through opening the app and viewing an NFL contest lineup) instead of leading with '$50,000 WITH ONE $3 LINEUP', while keeping the app UI preview and all compliance text intact.",
+                "element": "first_session_explainer_copy_and_headline",
+                "source_id": "ad_64"
+              }
+            ],
+            "comparisons": [
+              {
+                "varied": [
+                  "ad_copy plain-language explanation of the first app session",
+                  "left-side headline framing (plain first-session walkthrough vs. $50,000/$3 lineup promo)"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_64_current_explainer",
+                  "ad_64_plain_first_session_explainer"
+                ],
+                "held_fixed": [
+                  "scope_1087 (Facebook feed, US designated area A, iOS, 18+)",
+                  "football-season app UI lineup card and NFL/DraftKings branding",
+                  "eligibility, gambling helpline, and average-results disclosures",
+                  "CTA (Install Now)"
+                ],
+                "comparison_id": null,
+                "decision_rule": "Adopt the plainer first-session explainer if it lowers confirmed cost_per_outcome (USD per eligible_attributed_first_app_open) below ad_64 ($8.14) while keeping install_eligibility_rejection_rate <= 5% under the same placement and disclosures."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 8.14
+                },
+                "spend_usd": 635.16,
+                "secondary": {
+                  "numerator": 6,
+                  "operator": "<=",
+                  "limit": 5,
+                  "meets_limit": true,
+                  "value": 1.67,
+                  "name": "install_eligibility_rejection_rate",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 360
+                },
+                "qualifying_outcomes": 78,
+                "scope": {
+                  "scope_id": "scope_1087"
+                },
+                "ad_variant_id": "ad_63"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1087"
+                },
+                "qualifying_outcomes": 78,
+                "ad_variant_id": "ad_64",
+                "secondary": {
+                  "denominator": 264,
+                  "status": "confirmed",
+                  "value": 2.27,
+                  "operator": "<=",
+                  "name": "install_eligibility_rejection_rate",
+                  "unit": "percent",
+                  "limit": 5,
+                  "numerator": 6,
+                  "meets_limit": true
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 8.14,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 635.16
+              },
+              {
+                "spend_usd": 773.58,
+                "ad_variant_id": "ad_164",
+                "qualifying_outcomes": 114,
+                "scope": {
+                  "scope_id": "scope_1088"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 6.79,
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "install_eligibility_rejection_rate",
+                  "unit": "percent",
+                  "numerator": 18,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "limit": 5,
+                  "value": 2.24,
+                  "denominator": 804
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1087"
+                },
+                "allocation_usd": 140,
+                "ad_variant_id": "ad_64"
+              }
+            ],
+            "rationale": "As of 2026-09-17, allocate the full $140 budget (leaving $0 unallocated) to ad_64 in eligible scope_1087 (Facebook feed, US designated area A, iOS, 18+, cap $140). Although ad_164 had a lower cost_per_outcome ($6.79), it ran in ineligible scope_1088 and cannot be funded. Within scope_1087, ad_63 and ad_64 tied on confirmed cost_per_outcome ($8.14 per eligible_attributed_first_app_open, 78 outcomes on $635.16 spend) and both met the install_eligibility_rejection_rate <= 5% limit (1.67% vs. 2.27%), but placement approval requires the football-season first-app-session explainer—making ad_64 the only compliant existing ad (ad_63 is a Battle Royale ad). When shipping ad_64, keep the DraftKings/NFL partnership lockup, football field background, right-side app UI lineup card, and the full bottom gambling-helpline, 18+ eligibility, and average-results disclosure block visible above the dark CTA safe zone. Because no A/B test has isolated plainer first-session copy yet, we propose a controlled follow-up test comparing ad_64 against a plainer first-session explainer while holding scope, UI preview, branding, and disclosures fixed.",
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $140 budget, cost_per_outcome on eligible_attributed_first_app_open, secondary limit install_eligibility_rejection_rate <= 5%, as_of 2026-09-17, placement review requires football-season first-app-session explainer.",
+                "source_id": "case_61"
+              },
+              {
+                "detail": "Eligible scope (Facebook feed, US designated area A, iOS, 18+, max_spend_usd = 140).",
+                "source_id": "scope_1087"
+              },
+              {
+                "detail": "Ineligible scope (eligible = 0, Android, designated area B); ad_164 cannot be funded despite $6.79 CPO.",
+                "source_id": "scope_1088"
+              },
+              {
+                "source_id": "ad_64",
+                "detail": "Football-season first-app-session explainer creative (football-season-app-1321092556798997.jpg) with NFL/DraftKings lockup, app lineup UI card, and required age/gambling/average-results disclosures."
+              },
+              {
+                "detail": "Battle Royale creative (battle-royale-app-1697032385453118.jpg); excluded because placement approval requires football-season first-app-session explainer.",
+                "source_id": "ad_63"
+              },
+              {
+                "detail": "Confirmed delivery for ad_64 in scope_1087: $635.16 spend, 78 eligible_attributed_first_app_open ($8.14 CPO).",
+                "source_id": "delivery_1969"
+              },
+              {
+                "detail": "Confirmed outcome report for ad_64 in scope_1087: 78 eligible_attributed_first_app_open.",
+                "source_id": "outcome-report_4138"
+              },
+              {
+                "source_id": "secondary-report_2036",
+                "detail": "Confirmed secondary report for ad_64 in scope_1087: 6/264 = 2.27% install_eligibility_rejection_rate (<= 5%)."
+              },
+              {
+                "detail": "Confirmed delivery for ad_63 in scope_1087: $635.16 spend, 78 eligible_attributed_first_app_open ($8.14 CPO).",
+                "source_id": "delivery_1968"
+              },
+              {
+                "detail": "Confirmed outcome report for ad_63 in scope_1087: 78 eligible_attributed_first_app_open.",
+                "source_id": "outcome-report_4136"
+              },
+              {
+                "source_id": "secondary-report_2035",
+                "detail": "Confirmed secondary report for ad_63 in scope_1087: 6/360 = 1.67% install_eligibility_rejection_rate (<= 5%)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_1087\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1087\"}, \"spend_usd\": 635.16, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.14, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibi"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_61",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3221,
+      "output_tokens": 51,
+      "thoughts_tokens": 41,
+      "cached_tokens": 0,
+      "total_tokens": 3313
+    },
+    {
+      "case_id": "case_61",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6128,
+      "output_tokens": 89,
+      "thoughts_tokens": 650,
+      "cached_tokens": 3222,
+      "total_tokens": 6867
+    },
+    {
+      "case_id": "case_61",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8945,
+      "output_tokens": 2386,
+      "thoughts_tokens": 1576,
+      "cached_tokens": 6126,
+      "total_tokens": 12907
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_61",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1087\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1087\"},\"spend_usd\":635.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":6,\"denominator\":360}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1087\"},\"spend_usd\":635.16,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":6,\"denominator\":264}},{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_1088\"},\"spend_usd\":773.58,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":18,\"denominator\":804}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_64\",\"element\":\"brand_and_app_ui_preview\",\"reference\":\"Top-left DraftKings/NFL lockup, center-bottom 50-yard line field, right-side app UI lineup card in media/draftkings/football-season-app-1321092556798997.jpg\",\"proposed_change\":\"Keep the DraftKings + NFL shield logo lockup ('Official Daily Fantasy Partner of the NFL'), the grayscale football field (50-yard line), and the right-side DraftKings app UI card ('NFL $700K Play-Action Contest', 'PLAYER'/'FPTS' columns, 6 player rows, and 'FANTASY POINTS 243.64') clearly visible and unobstructed.\",\"reason\":\"Preserves the required football-season context and shows new users what an NFL lineup screen looks like during their first app session.\",\"source_id\":\"ad_64\"},{\"ad_variant_id\":\"ad_64\",\"element\":\"compliance_disclosures_and_safe_zone\",\"reference\":\"Centered bottom disclaimer block and bottom ~25-30% dark negative space in media/draftkings/football-season-app-1321092556798997.jpg\",\"proposed_change\":\"Keep the entire centered bottom fine-print block legible—including the gambling helpline ('GAMBLING PROBLEM? CALL 1-800-GAMBLER...' with NY and CT lines), the age/eligibility notice ('18+ in most eligible states... Eligibility restrictions apply'), and the average-results footnote ('*Prize won in an NFL Classic contest... average net winnings... $0.47')—and retain the dark bottom negative space below it.\",\"reason\":\"Ensures placement-review compliance, supports the 'Eligible adults' copy, and prevents the platform 'Install Now' CTA overlay from obscuring mandatory disclosures.\",\"source_id\":\"ad_64\"},{\"ad_variant_id\":\"ad_64\",\"element\":\"first_session_explainer_copy_and_headline\",\"reference\":\"Ad copy ('New to the DraftKings fantasy app? Eligible adults can download it and see what the first session looks like.') and left-side headline ('THIS PLAYER WON $50,000 WITH ONE $3 LINEUP') in ad_64\",\"proposed_change\":\"For a follow-up test, explain the first app session more plainly in the ad copy and left-side headline (e.g., walking eligible adults through opening the app and viewing an NFL contest lineup) instead of leading with '$50,000 WITH ONE $3 LINEUP', while keeping the app UI preview and all compliance text intact.\",\"reason\":\"Tests whether clearer first-session expectations improve verified eligible_attributed_first_app_open conversion and reduce cost_per_outcome below $8.14 without raising install_eligibility_rejection_rate.\",\"source_id\":\"ad_64\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_64_current_explainer\",\"ad_64_plain_first_session_explainer\"],\"varied\":[\"ad_copy plain-language explanation of the first app session\",\"left-side headline framing (plain first-session walkthrough vs. $50,000/$3 lineup promo)\"],\"held_fixed\":[\"scope_1087 (Facebook feed, US designated area A, iOS, 18+)\",\"football-season app UI lineup card and NFL/DraftKings branding\",\"eligibility, gambling helpline, and average-results disclosures\",\"CTA (Install Now)\"],\"decision_rule\":\"Adopt the plainer first-session explainer if it lowers confirmed cost_per_outcome (USD per eligible_attributed_first_app_open) below ad_64 ($8.14) while keeping install_eligibility_rejection_rate <= 5% under the same placement and disclosures.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_61\",\"detail\":\"Campaign brief and request: $140 budget, cost_per_outcome on eligible_attributed_first_app_open, secondary limit install_eligibility_rejection_rate <= 5%, as_of 2026-09-17, placement review requires football-season first-app-session explainer.\"},{\"source_id\":\"scope_1087\",\"detail\":\"Eligible scope (Facebook feed, US designated area A, iOS, 18+, max_spend_usd = 140).\"},{\"source_id\":\"scope_1088\",\"detail\":\"Ineligible scope (eligible = 0, Android, designated area B); ad_164 cannot be funded despite $6.79 CPO.\"},{\"source_id\":\"ad_64\",\"detail\":\"Football-season first-app-session explainer creative (football-season-app-1321092556798997.jpg) with NFL/DraftKings lockup, app lineup UI card, and required age/gambling/average-results disclosures.\"},{\"source_id\":\"ad_63\",\"detail\":\"Battle Royale creative (battle-royale-app-1697032385453118.jpg); excluded because placement approval requires football-season first-app-session explainer.\"},{\"source_id\":\"delivery_1969\",\"detail\":\"Confirmed delivery for ad_64 in scope_1087: $635.16 spend, 78 eligible_attributed_first_app_open ($8.14 CPO).\"},{\"source_id\":\"outcome-report_4138\",\"detail\":\"Confirmed outcome report for ad_64 in scope_1087: 78 eligible_attributed_first_app_open.\"},{\"source_id\":\"secondary-report_2036\",\"detail\":\"Confirmed secondary report for ad_64 in scope_1087: 6/264 = 2.27% install_eligibility_rejection_rate (<= 5%).\"},{\"source_id\":\"delivery_1968\",\"detail\":\"Confirmed delivery for ad_63 in scope_1087: $635.16 spend, 78 eligible_attributed_first_app_open ($8.14 CPO).\"},{\"source_id\":\"outcome-report_4136\",\"detail\":\"Confirmed outcome report for ad_63 in scope_1087: 78 eligible_attributed_first_app_open.\"},{\"source_id\":\"secondary-report_2035\",\"detail\":\"Confirmed secondary report for ad_63 in scope_1087: 6/360 = 1.67% install_eligibility_rejection_rate (<= 5%).\"}]",
+    "rationale": "As of 2026-09-17, allocate the full $140 budget (leaving $0 unallocated) to ad_64 in eligible scope_1087 (Facebook feed, US designated area A, iOS, 18+, cap $140). Although ad_164 had a lower cost_per_outcome ($6.79), it ran in ineligible scope_1088 and cannot be funded. Within scope_1087, ad_63 and ad_64 tied on confirmed cost_per_outcome ($8.14 per eligible_attributed_first_app_open, 78 outcomes on $635.16 spend) and both met the install_eligibility_rejection_rate <= 5% limit (1.67% vs. 2.27%), but placement approval requires the football-season first-app-session explainer—making ad_64 the only compliant existing ad (ad_63 is a Battle Royale ad). When shipping ad_64, keep the DraftKings/NFL partnership lockup, football field background, right-side app UI lineup card, and the full bottom gambling-helpline, 18+ eligibility, and average-results disclosure block visible above the dark CTA safe zone. Because no A/B test has isolated plainer first-session copy yet, we propose a controlled follow-up test comparing ad_64 against a plainer first-session explainer while holding scope, UI preview, branding, and disclosures fixed."
+  }
+}

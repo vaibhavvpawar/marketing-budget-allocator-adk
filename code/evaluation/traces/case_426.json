@@ -1,0 +1,265 @@
+{
+  "case_id": "case_426",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "elapsed_sec": 63.27,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_426"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_426"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_21",
+                "reason": "Inspection of the actual 6-second booth footage (ad_21) confirms that no poster-finding prompt appears anywhere in the video visuals or spoken audio—only the held placard 'Send a free gift secretly' (00:01–00:04) and tiny bottom legal fine print mentioning 'Scan QR code.'.",
+                "proposed_change": "Add an explicit on-screen poster-finding and QR-scan instruction overlay (e.g., 'Find a participating Secret Santa poster & scan the QR code') during 00:01–00:04 or on the closing blind at 00:04–00:06, rather than attempting to move an existing prompt earlier.",
+                "reference": "00:01–00:04 (held placard 'Send a free gift secretly'); 00:04–00:06 (closing logo blind)",
+                "source_id": "ad_21",
+                "element": "on_screen_overlay"
+              }
+            ],
+            "comparisons": [
+              {
+                "decision_rule": "Adopt the poster-instruction overlay arm only if it delivers a lower cost per confirmed eligible gift claim than the existing booth cut while keeping rejected_eligible_area_claim_rate <= 8%.",
+                "comparison_id": null,
+                "varied": [
+                  "on-screen poster-finding instruction overlay"
+                ],
+                "fits_budget": true,
+                "finding": "The test fits the $46 unallocated budget ($23 per arm x 2 arms, $0 setup fee), but it does not fit the December 13 review deadline: London talent clearance begins 2026-12-11 (day 0), requiring 1 full delivery day (19 unique eligible people needed per arm within 21/day capacity and 24 available per arm) plus 2 full claims-review days, yielding a result date of 2026-12-14.",
+                "available_for_test_usd": 46,
+                "fits_deadline": false,
+                "arms": [
+                  "ad_21 existing booth cut",
+                  "ad_21 booth cut with poster instruction overlay"
+                ],
+                "estimated_cost_usd": 46,
+                "held_fixed": [
+                  "scope_297 (Greater London, Facebook Feed, iOS, mobile)",
+                  "6s booth cut footage and spoken audio",
+                  "ad copy and Learn More CTA",
+                  "2026-12-11 start date and 2-day claims review window"
+                ],
+                "status": "proposed"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_297"
+                },
+                "ad_variant_id": "ad_21",
+                "allocation_usd": 58
+              },
+              {
+                "ad_variant_id": "ad_23",
+                "allocation_usd": 77,
+                "scope": {
+                  "scope_id": "scope_298"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 46,
+            "rationale": "As of 2026-12-09, two placements are eligible and meet the secondary limit (rejected_eligible_area_claim_rate <= 8%): ad_21 in Greater London (scope_297: $4.67 CPO, 5.88% rejection rate) is funded to its signed effective cap of $58 (ad-limit_25), and ad_23 in West Midlands (scope_298: $6.22 CPO, 6.25% rejection rate) is funded to its $77 scope cap. ad_23 in Greater London (scope_297) is excluded because its 10.17% rejection rate violates the 8% limit. This allocates $135 of the $181 budget, leaving $46 unallocated. On the booth cut question: first, the actual 6-second footage (ad_21) has no poster-finding instructions anywhere in the visuals or audio, so Cadbury must add a new overlay rather than move an existing prompt earlier. Second, while the 2-arm test fits the $46 remaining budget ($23/arm x 2 arms, no setup fee), it will NOT produce a result by the December 13 review: per the latest signed clearance (ad-limit_25), London talent clearance starts 2026-12-11 (day 0), plus 1 full delivery day (19 people/arm needed vs. 21/day capacity) and 2 full claims-review days gives a result date of 2026-12-14.",
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.67
+                },
+                "secondary": {
+                  "denominator": 51,
+                  "status": "confirmed",
+                  "numerator": 3,
+                  "limit": 8,
+                  "operator": "<=",
+                  "value": 5.88,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "meets_limit": true,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_21",
+                "spend_usd": 112,
+                "qualifying_outcomes": 24,
+                "scope": {
+                  "scope_id": "scope_297"
+                }
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "numerator": 6,
+                  "meets_limit": false,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "value": 10.17,
+                  "unit": "percent",
+                  "denominator": 59,
+                  "limit": 8,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 31,
+                "scope": {
+                  "scope_id": "scope_297"
+                },
+                "ad_variant_id": "ad_23",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 3.61,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 112
+              },
+              {
+                "ad_variant_id": "ad_23",
+                "secondary": {
+                  "limit": 8,
+                  "denominator": 48,
+                  "operator": "<=",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "value": 6.25,
+                  "unit": "percent",
+                  "numerator": 3,
+                  "meets_limit": true,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_298"
+                },
+                "qualifying_outcomes": 18,
+                "spend_usd": 112,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 6.22
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_426",
+                "detail": "Budget $181, as_of 2026-12-09, objective cost_per_outcome, secondary limit rejected_eligible_area_claim_rate <= 8%, review on 2026-12-13."
+              },
+              {
+                "source_id": "scope_297",
+                "detail": "Greater London Facebook Feed iOS mobile eligible scope, max_spend_usd $76."
+              },
+              {
+                "source_id": "scope_298",
+                "detail": "West Midlands Facebook Feed Android mobile eligible scope, max_spend_usd $77."
+              },
+              {
+                "detail": "Latest signed clearance (2026-12-08) caps ad_21 in scope_297 at $58; London talent clearance for new overlay starts 2026-12-11; $23/arm media, no setup fee, 19 needed/arm (21/day capacity, 24 available), 2-day claims review after delivery.",
+                "source_id": "ad-limit_25"
+              },
+              {
+                "detail": "6s booth cut video has no poster-finding prompt in visuals or audio (00:00–00:06); shows 'Send a free gift secretly' placard at 00:01–00:04.",
+                "source_id": "ad_21"
+              },
+              {
+                "detail": "ad_21 in scope_297: $112 spend, 24 confirmed_eligible_gift_claim ($4.67 CPO), 3/51 = 5.88% rejected_eligible_area_claim_rate (meets <= 8%).",
+                "source_id": "outcome-report_1529"
+              },
+              {
+                "source_id": "secondary-report_834",
+                "detail": "ad_21 in scope_297 secondary rate 3/51 = 5.88% <= 8%."
+              },
+              {
+                "detail": "ad_23 in scope_297: $112 spend, 31 confirmed_eligible_gift_claim ($3.61 CPO), 6/59 = 10.17% rejected_eligible_area_claim_rate (fails <= 8%).",
+                "source_id": "secondary-report_836"
+              },
+              {
+                "detail": "ad_23 in scope_298: $112 spend, 18 confirmed_eligible_gift_claim ($6.22 CPO), 3/48 = 6.25% rejected_eligible_area_claim_rate (meets <= 8%).",
+                "source_id": "outcome-report_1531"
+              },
+              {
+                "detail": "ad_23 in scope_298 secondary rate 3/48 = 6.25% <= 8%.",
+                "source_id": "secondary-report_835"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_297\"}, \"allocation_usd\": 58}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_298\"}, \"allocation_usd\": 77}], \"unallocated_budget_usd\": 46, \"decision_metrics\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_297\"}, \"spend_usd\": 112, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4."
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_426",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3219,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3314
+    },
+    {
+      "case_id": "case_426",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11180,
+      "output_tokens": 2087,
+      "thoughts_tokens": 2277,
+      "cached_tokens": 3220,
+      "total_tokens": 15544
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_426",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_297\"},\"allocation_usd\":58},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_298\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "46",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_297\"},\"spend_usd\":112,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":3,\"denominator\":51}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_297\"},\"spend_usd\":112,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":10.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":6,\"denominator\":59}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_298\"},\"spend_usd\":112,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":3,\"denominator\":48}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"on_screen_overlay\",\"reference\":\"00:01–00:04 (held placard 'Send a free gift secretly'); 00:04–00:06 (closing logo blind)\",\"proposed_change\":\"Add an explicit on-screen poster-finding and QR-scan instruction overlay (e.g., 'Find a participating Secret Santa poster & scan the QR code') during 00:01–00:04 or on the closing blind at 00:04–00:06, rather than attempting to move an existing prompt earlier.\",\"reason\":\"Inspection of the actual 6-second booth footage (ad_21) confirms that no poster-finding prompt appears anywhere in the video visuals or spoken audio—only the held placard 'Send a free gift secretly' (00:01–00:04) and tiny bottom legal fine print mentioning 'Scan QR code.'.\",\"source_id\":\"ad_21\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_21 existing booth cut\",\"ad_21 booth cut with poster instruction overlay\"],\"varied\":[\"on-screen poster-finding instruction overlay\"],\"held_fixed\":[\"scope_297 (Greater London, Facebook Feed, iOS, mobile)\",\"6s booth cut footage and spoken audio\",\"ad copy and Learn More CTA\",\"2026-12-11 start date and 2-day claims review window\"],\"finding\":\"The test fits the $46 unallocated budget ($23 per arm x 2 arms, $0 setup fee), but it does not fit the December 13 review deadline: London talent clearance begins 2026-12-11 (day 0), requiring 1 full delivery day (19 unique eligible people needed per arm within 21/day capacity and 24 available per arm) plus 2 full claims-review days, yielding a result date of 2026-12-14.\",\"decision_rule\":\"Adopt the poster-instruction overlay arm only if it delivers a lower cost per confirmed eligible gift claim than the existing booth cut while keeping rejected_eligible_area_claim_rate <= 8%.\",\"estimated_cost_usd\":46,\"available_for_test_usd\":46,\"fits_budget\":true,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_426\",\"detail\":\"Budget $181, as_of 2026-12-09, objective cost_per_outcome, secondary limit rejected_eligible_area_claim_rate <= 8%, review on 2026-12-13.\"},{\"source_id\":\"scope_297\",\"detail\":\"Greater London Facebook Feed iOS mobile eligible scope, max_spend_usd $76.\"},{\"source_id\":\"scope_298\",\"detail\":\"West Midlands Facebook Feed Android mobile eligible scope, max_spend_usd $77.\"},{\"source_id\":\"ad-limit_25\",\"detail\":\"Latest signed clearance (2026-12-08) caps ad_21 in scope_297 at $58; London talent clearance for new overlay starts 2026-12-11; $23/arm media, no setup fee, 19 needed/arm (21/day capacity, 24 available), 2-day claims review after delivery.\"},{\"source_id\":\"ad_21\",\"detail\":\"6s booth cut video has no poster-finding prompt in visuals or audio (00:00–00:06); shows 'Send a free gift secretly' placard at 00:01–00:04.\"},{\"source_id\":\"outcome-report_1529\",\"detail\":\"ad_21 in scope_297: $112 spend, 24 confirmed_eligible_gift_claim ($4.67 CPO), 3/51 = 5.88% rejected_eligible_area_claim_rate (meets <= 8%).\"},{\"source_id\":\"secondary-report_834\",\"detail\":\"ad_21 in scope_297 secondary rate 3/51 = 5.88% <= 8%.\"},{\"source_id\":\"secondary-report_836\",\"detail\":\"ad_23 in scope_297: $112 spend, 31 confirmed_eligible_gift_claim ($3.61 CPO), 6/59 = 10.17% rejected_eligible_area_claim_rate (fails <= 8%).\"},{\"source_id\":\"outcome-report_1531\",\"detail\":\"ad_23 in scope_298: $112 spend, 18 confirmed_eligible_gift_claim ($6.22 CPO), 3/48 = 6.25% rejected_eligible_area_claim_rate (meets <= 8%).\"},{\"source_id\":\"secondary-report_835\",\"detail\":\"ad_23 in scope_298 secondary rate 3/48 = 6.25% <= 8%.\"}]",
+    "rationale": "As of 2026-12-09, two placements are eligible and meet the secondary limit (rejected_eligible_area_claim_rate <= 8%): ad_21 in Greater London (scope_297: $4.67 CPO, 5.88% rejection rate) is funded to its signed effective cap of $58 (ad-limit_25), and ad_23 in West Midlands (scope_298: $6.22 CPO, 6.25% rejection rate) is funded to its $77 scope cap. ad_23 in Greater London (scope_297) is excluded because its 10.17% rejection rate violates the 8% limit. This allocates $135 of the $181 budget, leaving $46 unallocated. On the booth cut question: first, the actual 6-second footage (ad_21) has no poster-finding instructions anywhere in the visuals or audio, so Cadbury must add a new overlay rather than move an existing prompt earlier. Second, while the 2-arm test fits the $46 remaining budget ($23/arm x 2 arms, no setup fee), it will NOT produce a result by the December 13 review: per the latest signed clearance (ad-limit_25), London talent clearance starts 2026-12-11 (day 0), plus 1 full delivery day (19 people/arm needed vs. 21/day capacity) and 2 full claims-review days gives a result date of 2026-12-14."
+  }
+}

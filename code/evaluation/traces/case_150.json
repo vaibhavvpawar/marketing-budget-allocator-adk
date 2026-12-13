@@ -1,0 +1,248 @@
+{
+  "case_id": "case_150",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "elapsed_sec": 22.32,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_150"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_150"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_723"
+                },
+                "allocation_usd": 62,
+                "ad_variant_id": "ad_50"
+              },
+              {
+                "allocation_usd": 35,
+                "ad_variant_id": "ad_51",
+                "scope": {
+                  "scope_id": "scope_724"
+                }
+              }
+            ],
+            "comparisons": [],
+            "creative_recommendations": [],
+            "rationale": "As of 2026-12-17, we have $125 to maximize net_value ($26 per retained_eligible_playset_order minus spend) while keeping late_gift_delivery_rate <= 8%. Although the planning deck credited ad_51 with 184 outcomes in scope_723 (outcome-report_2982), delivery-level results confirm ad_50 actually drove 184 retained eligible playset orders ($4,194.80 net value, $7.12 net value per dollar, 5.88% late delivery rate) versus 136 for ad_51 ($2,946.80 net value, $5.00 net value per dollar, 5.45% late delivery rate) on identical $589.20 spend. We therefore allocate the full $62 cap in scope_723 (US Northeast, Instagram feed, tablet) to ad_50. In scope_724 (US Midwest, Instagram feed, mobile), ad_51 is the supported variant with 112 confirmed retained eligible playset orders ($2,286.00 net value, $3.65 net value per dollar, 5.43% late delivery rate), so we allocate the full $35 cap in scope_724 to ad_51. Because both approved markets are funded to their maximum spend caps ($62 + $35 = $97), the remaining $28 is held unallocated.",
+            "unallocated_budget_usd": 28,
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "denominator": 544,
+                  "limit": 8,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 32,
+                  "meets_limit": true,
+                  "name": "late_gift_delivery_rate",
+                  "value": 5.88,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_723"
+                },
+                "ad_variant_id": "ad_50",
+                "primary": {
+                  "unit": "USD",
+                  "name": "net_value",
+                  "status": "confirmed",
+                  "value": 4194.8
+                },
+                "qualifying_outcomes": 184,
+                "spend_usd": 589.2
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "name": "net_value",
+                  "status": "confirmed",
+                  "value": 2946.8
+                },
+                "spend_usd": 589.2,
+                "secondary": {
+                  "numerator": 36,
+                  "name": "late_gift_delivery_rate",
+                  "denominator": 660,
+                  "unit": "percent",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "value": 5.45,
+                  "operator": "<=",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_723"
+                },
+                "ad_variant_id": "ad_51",
+                "qualifying_outcomes": 136
+              },
+              {
+                "qualifying_outcomes": 112,
+                "primary": {
+                  "name": "net_value",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 2286
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "value": 5.43,
+                  "numerator": 49,
+                  "unit": "percent",
+                  "limit": 8,
+                  "status": "confirmed",
+                  "name": "late_gift_delivery_rate",
+                  "operator": "<=",
+                  "denominator": 903
+                },
+                "ad_variant_id": "ad_51",
+                "spend_usd": 626,
+                "scope": {
+                  "scope_id": "scope_724"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_150",
+                "detail": "Budget USD 125, objective net_value ($26/retained_eligible_playset_order), secondary limit late_gift_delivery_rate <= 8%, as_of 2026-12-17."
+              },
+              {
+                "source_id": "scope_723",
+                "detail": "Approved US Northeast Instagram feed (tablet/iPadOS) scope with max_spend_usd 62."
+              },
+              {
+                "detail": "Approved US Midwest Instagram feed (mobile/Android) scope with max_spend_usd 35.",
+                "source_id": "scope_724"
+              },
+              {
+                "detail": "ad_50 in scope_723 spent $589.20 with 184 confirmed retained eligible playset orders ($4,194.80 net value) and 5.88% (32/544) late gift delivery rate.",
+                "source_id": "delivery_1414"
+              },
+              {
+                "source_id": "outcome-report_2977",
+                "detail": "Confirmed 184 retained_eligible_playset_order outcomes for ad_50 in scope_723."
+              },
+              {
+                "source_id": "secondary-report_1483",
+                "detail": "Confirmed 32/544 (5.88%) late_gift_delivery_rate for ad_50 in scope_723, meeting <= 8%."
+              },
+              {
+                "detail": "Placement approval cap of $62 for ad_50 in scope_723.",
+                "source_id": "ad-limit_184"
+              },
+              {
+                "detail": "ad_51 in scope_723 spent $589.20 with 136 confirmed retained eligible playset orders ($2,946.80 net value) and 5.45% (36/660) late gift delivery rate.",
+                "source_id": "delivery_1415"
+              },
+              {
+                "detail": "Confirmed 136 retained_eligible_playset_order outcomes for ad_51 in scope_723.",
+                "source_id": "outcome-report_2979"
+              },
+              {
+                "detail": "Performance deck credited 184 outcomes to ad_51 in scope_723, which does not match delivery-level retained eligible playset orders.",
+                "source_id": "outcome-report_2982"
+              },
+              {
+                "source_id": "secondary-report_1484",
+                "detail": "Confirmed 36/660 (5.45%) late_gift_delivery_rate for ad_51 in scope_723, meeting <= 8%."
+              },
+              {
+                "detail": "ad_51 in scope_724 spent $626.00 with 112 confirmed retained eligible playset orders ($2,286.00 net value) and 5.43% (49/903) late gift delivery rate.",
+                "source_id": "delivery_1416"
+              },
+              {
+                "detail": "Confirmed 112 retained_eligible_playset_order outcomes for ad_51 in scope_724.",
+                "source_id": "outcome-report_2981"
+              },
+              {
+                "source_id": "secondary-report_1485",
+                "detail": "Confirmed 49/903 (5.43%) late_gift_delivery_rate for ad_51 in scope_724, meeting <= 8%."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_723\"}, \"allocation_usd\": 62}, {\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_724\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 28, \"decision_metrics\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_723\"}, \"spend_usd\": 589.2, \"qualifying_outcomes\": 184, \"primary\": {\"name\": \"net_value\", \"value\": 4194.8"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_150",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3223,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3337
+    },
+    {
+      "case_id": "case_150",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11174,
+      "output_tokens": 1653,
+      "thoughts_tokens": 1390,
+      "cached_tokens": 3224,
+      "total_tokens": 14217
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_150",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_723\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_724\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "28",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_723\"},\"spend_usd\":589.2,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"net_value\",\"value\":4194.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":32,\"denominator\":544}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_723\"},\"spend_usd\":589.2,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"net_value\",\"value\":2946.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":660}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_724\"},\"spend_usd\":626,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":2286,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.43,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":903}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_150\",\"detail\":\"Budget USD 125, objective net_value ($26/retained_eligible_playset_order), secondary limit late_gift_delivery_rate <= 8%, as_of 2026-12-17.\"},{\"source_id\":\"scope_723\",\"detail\":\"Approved US Northeast Instagram feed (tablet/iPadOS) scope with max_spend_usd 62.\"},{\"source_id\":\"scope_724\",\"detail\":\"Approved US Midwest Instagram feed (mobile/Android) scope with max_spend_usd 35.\"},{\"source_id\":\"delivery_1414\",\"detail\":\"ad_50 in scope_723 spent $589.20 with 184 confirmed retained eligible playset orders ($4,194.80 net value) and 5.88% (32/544) late gift delivery rate.\"},{\"source_id\":\"outcome-report_2977\",\"detail\":\"Confirmed 184 retained_eligible_playset_order outcomes for ad_50 in scope_723.\"},{\"source_id\":\"secondary-report_1483\",\"detail\":\"Confirmed 32/544 (5.88%) late_gift_delivery_rate for ad_50 in scope_723, meeting <= 8%.\"},{\"source_id\":\"ad-limit_184\",\"detail\":\"Placement approval cap of $62 for ad_50 in scope_723.\"},{\"source_id\":\"delivery_1415\",\"detail\":\"ad_51 in scope_723 spent $589.20 with 136 confirmed retained eligible playset orders ($2,946.80 net value) and 5.45% (36/660) late gift delivery rate.\"},{\"source_id\":\"outcome-report_2979\",\"detail\":\"Confirmed 136 retained_eligible_playset_order outcomes for ad_51 in scope_723.\"},{\"source_id\":\"outcome-report_2982\",\"detail\":\"Performance deck credited 184 outcomes to ad_51 in scope_723, which does not match delivery-level retained eligible playset orders.\"},{\"source_id\":\"secondary-report_1484\",\"detail\":\"Confirmed 36/660 (5.45%) late_gift_delivery_rate for ad_51 in scope_723, meeting <= 8%.\"},{\"source_id\":\"delivery_1416\",\"detail\":\"ad_51 in scope_724 spent $626.00 with 112 confirmed retained eligible playset orders ($2,286.00 net value) and 5.43% (49/903) late gift delivery rate.\"},{\"source_id\":\"outcome-report_2981\",\"detail\":\"Confirmed 112 retained_eligible_playset_order outcomes for ad_51 in scope_724.\"},{\"source_id\":\"secondary-report_1485\",\"detail\":\"Confirmed 49/903 (5.43%) late_gift_delivery_rate for ad_51 in scope_724, meeting <= 8%.\"}]",
+    "rationale": "As of 2026-12-17, we have $125 to maximize net_value ($26 per retained_eligible_playset_order minus spend) while keeping late_gift_delivery_rate <= 8%. Although the planning deck credited ad_51 with 184 outcomes in scope_723 (outcome-report_2982), delivery-level results confirm ad_50 actually drove 184 retained eligible playset orders ($4,194.80 net value, $7.12 net value per dollar, 5.88% late delivery rate) versus 136 for ad_51 ($2,946.80 net value, $5.00 net value per dollar, 5.45% late delivery rate) on identical $589.20 spend. We therefore allocate the full $62 cap in scope_723 (US Northeast, Instagram feed, tablet) to ad_50. In scope_724 (US Midwest, Instagram feed, mobile), ad_51 is the supported variant with 112 confirmed retained eligible playset orders ($2,286.00 net value, $3.65 net value per dollar, 5.43% late delivery rate), so we allocate the full $35 cap in scope_724 to ad_51. Because both approved markets are funded to their maximum spend caps ($62 + $35 = $97), the remaining $28 is held unallocated."
+  }
+}

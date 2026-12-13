@@ -1,0 +1,331 @@
+{
+  "case_id": "case_296",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "elapsed_sec": 29.92,
+  "guardrail_retries": 1,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_296"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_296"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "rationale": "As of the 2026-06-17 cutoff, both ad_123 (Sport Open Earbuds) and ad_124 (QuietComfort Headphones 2nd Gen) in eligible scope_1402 have confirmed qualifying retained eligible orders and meet the coastal_collection_return_rate <= 8% service limit (5.13% for ad_123; 4.17% for ad_124). Applying the signed contribution terms effective 2026-06-16 ($18 per qualifying unit for ad_123 and $25 for ad_124), ad_124 generates higher net value ($3,709.92 = 192 * $25 - $1,090.08) than ad_123 ($3,229.92 = 240 * $18 - $1,090.08) on identical historical spend ($1,090.08). Therefore, ad_124 should lead and receive the full $155 block in scope_1402 (matching the $155 scope cap), leaving $0 unallocated.",
+            "allocations": [
+              {
+                "allocation_usd": 155,
+                "scope": {
+                  "scope_id": "scope_1402"
+                },
+                "ad_variant_id": "ad_124"
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "source_id": "case_296",
+                "detail": "Request brief specifying $155 budget, net_value objective, <= 8% return rate limit, 2026-06-17 cutoff, and signed contribution terms effective 2026-06-16 ($18/unit for ad_123, $25/unit for ad_124)."
+              },
+              {
+                "detail": "Eligible Instagram Stories (US, New York, iOS mobile, 18+) scope with $155 max spend cap.",
+                "source_id": "scope_1402"
+              },
+              {
+                "detail": "Bose Sport Open Earbuds Coastal Collection ad variant.",
+                "source_id": "ad_123"
+              },
+              {
+                "source_id": "ad_124",
+                "detail": "Bose QuietComfort Headphones (2nd Gen) Coastal Collection ad variant."
+              },
+              {
+                "source_id": "delivery_2402",
+                "detail": "Delivery for ad_123 in scope_1402 with $1,090.08 spend."
+              },
+              {
+                "detail": "Delivery for ad_124 in scope_1402 with $1,090.08 spend.",
+                "source_id": "delivery_2403"
+              },
+              {
+                "detail": "Confirmed 240 retained_eligible_coastal_collection_order outcomes for ad_123 in scope_1402.",
+                "source_id": "outcome-report_5040"
+              },
+              {
+                "source_id": "outcome-report_5042",
+                "detail": "Confirmed 192 retained_eligible_coastal_collection_order outcomes for ad_124 in scope_1402."
+              },
+              {
+                "source_id": "secondary-report_2413",
+                "detail": "Confirmed coastal_collection_return_rate of 5.13% (48/936) for ad_123 in scope_1402, meeting <= 8% limit."
+              },
+              {
+                "source_id": "secondary-report_2414",
+                "detail": "Confirmed coastal_collection_return_rate of 4.17% (28/672) for ad_124 in scope_1402, meeting <= 8% limit."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 240,
+                "ad_variant_id": "ad_123",
+                "primary": {
+                  "value": 3229.92,
+                  "unit": "USD",
+                  "name": "net_value",
+                  "status": "confirmed"
+                },
+                "spend_usd": 1090.08,
+                "secondary": {
+                  "value": 5.13,
+                  "name": "coastal_collection_return_rate",
+                  "limit": 8,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 48,
+                  "denominator": 936,
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_1402"
+                }
+              },
+              {
+                "qualifying_outcomes": 192,
+                "scope": {
+                  "scope_id": "scope_1402"
+                },
+                "ad_variant_id": "ad_124",
+                "primary": {
+                  "value": 3709.92,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "net_value"
+                },
+                "secondary": {
+                  "value": 4.17,
+                  "name": "coastal_collection_return_rate",
+                  "limit": 8,
+                  "numerator": 28,
+                  "denominator": 672,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed"
+                },
+                "spend_usd": 1090.08
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_1402\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1402\"}, \"spend_usd\": 1090.08, \"qualifying_outcomes\": 240, \"primary\": {\"name\": \"net_value\", \"value\": 3229.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collect"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1402"
+                },
+                "ad_variant_id": "ad_123",
+                "primary": {
+                  "name": "net_value",
+                  "value": null,
+                  "status": "unavailable",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 240,
+                "secondary": {
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 5.13,
+                  "numerator": 48,
+                  "denominator": 936,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "limit": 8,
+                  "name": "coastal_collection_return_rate"
+                },
+                "spend_usd": 1090.08
+              },
+              {
+                "qualifying_outcomes": 192,
+                "secondary": {
+                  "value": 4.17,
+                  "unit": "percent",
+                  "numerator": 28,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "denominator": 672,
+                  "name": "coastal_collection_return_rate",
+                  "limit": 8
+                },
+                "primary": {
+                  "value": null,
+                  "status": "unavailable",
+                  "name": "net_value",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_1402"
+                },
+                "ad_variant_id": "ad_124",
+                "spend_usd": 1090.08
+              }
+            ],
+            "unallocated_budget_usd": 155,
+            "allocations": [],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_296",
+                "detail": "Request brief specifying $155 budget, net_value objective, <= 8% return rate limit, 2026-06-17 cutoff, and signed contribution terms effective 2026-06-16 ($18/unit for ad_123, $25/unit for ad_124)."
+              },
+              {
+                "detail": "Eligible Instagram Stories (US, New York, iOS mobile, 18+) scope with $155 max spend cap.",
+                "source_id": "scope_1402"
+              },
+              {
+                "source_id": "ad_123",
+                "detail": "Bose Sport Open Earbuds Coastal Collection ad variant."
+              },
+              {
+                "detail": "Bose QuietComfort Headphones (2nd Gen) Coastal Collection ad variant.",
+                "source_id": "ad_124"
+              },
+              {
+                "source_id": "delivery_2402",
+                "detail": "Delivery for ad_123 in scope_1402 with $1,090.08 spend."
+              },
+              {
+                "source_id": "delivery_2403",
+                "detail": "Delivery for ad_124 in scope_1402 with $1,090.08 spend."
+              },
+              {
+                "source_id": "outcome-report_5040",
+                "detail": "Confirmed 240 retained_eligible_coastal_collection_order outcomes for ad_123 in scope_1402."
+              },
+              {
+                "detail": "Confirmed 192 retained_eligible_coastal_collection_order outcomes for ad_124 in scope_1402.",
+                "source_id": "outcome-report_5042"
+              },
+              {
+                "detail": "Confirmed coastal_collection_return_rate of 5.13% (48/936) for ad_123 in scope_1402, meeting <= 8% limit.",
+                "source_id": "secondary-report_2413"
+              },
+              {
+                "detail": "Confirmed coastal_collection_return_rate of 4.17% (28/672) for ad_124 in scope_1402, meeting <= 8% limit.",
+                "source_id": "secondary-report_2414"
+              }
+            ],
+            "rationale": "As of the 2026-06-17 cutoff, the structured net_value primary metric is unavailable for both ad_123 and ad_124 in scope_1402 because no outcome_value_usd is recorded in the campaign metrics table, so neither placement is bookable under the strict guardrail and the full $155 budget remains unallocated. Both placements meet the coastal_collection_return_rate <= 8% service limit (5.13% for ad_123; 4.17% for ad_124). For reference, applying the signed contribution terms from the request ($18/unit for ad_123, $25/unit for ad_124) yields $3,709.92 net contribution for ad_124 (192 * $25 - $1,090.08) versus $3,229.92 for ad_123 (240 * $18 - $1,090.08).",
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [], \"unallocated_budget_usd\": 155, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1402\"}, \"spend_usd\": 1090.08, \"qualifying_outcomes\": 240, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"value\": 5.13, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \"<=\", \"limit\":"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_296",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3273,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 927,
+      "total_tokens": 3387
+    },
+    {
+      "case_id": "case_296",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 5574,
+      "output_tokens": 1148,
+      "thoughts_tokens": 1611,
+      "cached_tokens": 3274,
+      "total_tokens": 8333
+    },
+    {
+      "case_id": "case_296",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10805,
+      "output_tokens": 1064,
+      "thoughts_tokens": 142,
+      "cached_tokens": 5572,
+      "total_tokens": 12011
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_296",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "155",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":1090.08,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":936}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1402\"},\"spend_usd\":1090.08,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":672}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_296\",\"detail\":\"Request brief specifying $155 budget, net_value objective, <= 8% return rate limit, 2026-06-17 cutoff, and signed contribution terms effective 2026-06-16 ($18/unit for ad_123, $25/unit for ad_124).\"},{\"source_id\":\"scope_1402\",\"detail\":\"Eligible Instagram Stories (US, New York, iOS mobile, 18+) scope with $155 max spend cap.\"},{\"source_id\":\"ad_123\",\"detail\":\"Bose Sport Open Earbuds Coastal Collection ad variant.\"},{\"source_id\":\"ad_124\",\"detail\":\"Bose QuietComfort Headphones (2nd Gen) Coastal Collection ad variant.\"},{\"source_id\":\"delivery_2402\",\"detail\":\"Delivery for ad_123 in scope_1402 with $1,090.08 spend.\"},{\"source_id\":\"delivery_2403\",\"detail\":\"Delivery for ad_124 in scope_1402 with $1,090.08 spend.\"},{\"source_id\":\"outcome-report_5040\",\"detail\":\"Confirmed 240 retained_eligible_coastal_collection_order outcomes for ad_123 in scope_1402.\"},{\"source_id\":\"outcome-report_5042\",\"detail\":\"Confirmed 192 retained_eligible_coastal_collection_order outcomes for ad_124 in scope_1402.\"},{\"source_id\":\"secondary-report_2413\",\"detail\":\"Confirmed coastal_collection_return_rate of 5.13% (48/936) for ad_123 in scope_1402, meeting <= 8% limit.\"},{\"source_id\":\"secondary-report_2414\",\"detail\":\"Confirmed coastal_collection_return_rate of 4.17% (28/672) for ad_124 in scope_1402, meeting <= 8% limit.\"}]",
+    "rationale": "As of the 2026-06-17 cutoff, the structured net_value primary metric is unavailable for both ad_123 and ad_124 in scope_1402 because no outcome_value_usd is recorded in the campaign metrics table, so neither placement is bookable under the strict guardrail and the full $155 budget remains unallocated. Both placements meet the coastal_collection_return_rate <= 8% service limit (5.13% for ad_123; 4.17% for ad_124). For reference, applying the signed contribution terms from the request ($18/unit for ad_123, $25/unit for ad_124) yields $3,709.92 net contribution for ad_124 (192 * $25 - $1,090.08) versus $3,229.92 for ad_123 (240 * $18 - $1,090.08)."
+  }
+}

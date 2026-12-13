@@ -1,0 +1,254 @@
+{
+  "case_id": "case_172",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "elapsed_sec": 27.88,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_172"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_172"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "reference": "Upper-left text 'RENAULT / KANGOO VAN' and license plate 'KANGOO VAN' on studio backdrop with no visible EV/E-Tech cues.",
+                "element": "visual_and_on_screen_text",
+                "proposed_change": "Replace the minimalist studio shot and generic 'RENAULT / KANGOO VAN' overlay with a real-world commercial/workday setting and explicit 'E-TECH ELECTRIC' on-screen branding to clarify the featured electric trim.",
+                "source_id": "ad_75",
+                "ad_variant_id": "ad_75",
+                "reason": "ad_75 recorded 0 settled attended eligible Kangoo E-Tech test drives in scope_406 (outcome-report_1903), whereas ad_76 achieved 44 attended test drives at $12.11 cost_per_outcome using an outdoor workday setting and explicit 'E-TECH ELECTRIC' text."
+              },
+              {
+                "proposed_change": "In a separate isolated test (or subsequent iteration), test replacing the exploratory 'Learn More' CTA and 'Get a closer look at the van before you book a test drive' copy with a direct dealer booking CTA ('Book Now') aligned with ad_76.",
+                "reason": "Direct dealer-booking framing in ad_76 drove 44 confirmed attended test drives at $12.11/outcome while staying under the 18% dealer_no_show_rate limit (15.93%).",
+                "source_id": "ad_76",
+                "ad_variant_id": "ad_75",
+                "reference": "CTA 'Learn More' and copy 'Get a closer look at the van before you book a test drive.' vs. ad_76 CTA 'Book Now'.",
+                "element": "copy_and_cta"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 0,
+                "spend_usd": 448.88,
+                "secondary": {
+                  "numerator": 38,
+                  "unit": "percent",
+                  "denominator": 244,
+                  "name": "dealer_no_show_rate",
+                  "value": 15.57,
+                  "status": "confirmed",
+                  "limit": 18,
+                  "meets_limit": true,
+                  "operator": "<="
+                },
+                "scope": {
+                  "scope_id": "scope_406"
+                },
+                "ad_variant_id": "ad_75",
+                "primary": {
+                  "value": null,
+                  "status": "unavailable",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 12.11
+                },
+                "scope": {
+                  "scope_id": "scope_406"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "dealer_no_show_rate",
+                  "limit": 18,
+                  "unit": "percent",
+                  "denominator": 452,
+                  "numerator": 72,
+                  "value": 15.93
+                },
+                "ad_variant_id": "ad_76",
+                "qualifying_outcomes": 44,
+                "spend_usd": 533.04
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 28.05,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "denominator": 175,
+                  "status": "confirmed",
+                  "limit": 18,
+                  "numerator": 28,
+                  "value": 16,
+                  "name": "dealer_no_show_rate",
+                  "unit": "percent"
+                },
+                "spend_usd": 224.44,
+                "scope": {
+                  "scope_id": "scope_407"
+                },
+                "ad_variant_id": "ad_75",
+                "qualifying_outcomes": 8
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_172",
+                "detail": "Case brief and request: $155 budget, cost_per_outcome objective for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, as_of 2026-04-22."
+              },
+              {
+                "source_id": "scope_406",
+                "detail": "Eligible scope: Instagram Stories, iOS, Greater London, local tradespeople 45-54, max_spend_usd 155."
+              },
+              {
+                "source_id": "scope_407",
+                "detail": "Ineligible scope (eligible=0): Instagram Stories, Android, West Midlands."
+              },
+              {
+                "source_id": "outcome-report_1901",
+                "detail": "ad_76 in scope_406: $533.04 spend, 44 attended eligible test drives ($12.11 cost_per_outcome), 72/452 (15.93%) dealer_no_show_rate (<= 18%)."
+              },
+              {
+                "source_id": "ad-limit_88",
+                "detail": "ad_76 in scope_406 approved spend ceiling of $77 effective 2026-04-21."
+              },
+              {
+                "source_id": "outcome-report_1903",
+                "detail": "ad_75 in scope_406: $448.88 spend, 0 settled attended eligible test drives (cost_per_outcome unavailable), 38/244 (15.57%) dealer_no_show_rate."
+              },
+              {
+                "source_id": "outcome-report_1906",
+                "detail": "ad_75 in scope_406 dashboard display count confirmed at 0 as of 2026-04-22."
+              },
+              {
+                "source_id": "outcome-report_1905",
+                "detail": "ad_75 in scope_407 (ineligible): $224.44 spend, 8 attended eligible test drives ($28.05 cost_per_outcome), 28/175 (16.0%) dealer_no_show_rate."
+              }
+            ],
+            "rationale": "As of 2026-04-22, we commit $77 of the $155 budget to ad_76 in eligible scope_406 (Greater London, Instagram Stories, iOS), which is the only bookable eligible placement with confirmed performance: 44 attended eligible Kangoo E-Tech test drives at $12.11 cost_per_outcome and a 15.93% dealer_no_show_rate (within the <= 18% limit). Spend on ad_76 is capped at $77 by ad-limit_88, leaving $78 unallocated. We do not allocate to ad_75 in scope_406 because it has 0 settled qualifying outcomes (cost_per_outcome unavailable), nor to ad_75 in scope_407 because that scope is ineligible. Per the account note, because ad_75's current cohort in scope_406 has a settled count of zero (outcome-report_1903, outcome-report_1906), we recommend a follow-up creative test revising ad_75's generic studio 'KANGOO VAN' visual to a workday 'E-TECH ELECTRIC' creative while holding copy, CTA, and targeting fixed.",
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "scope_406",
+                  "channel_instagram_stories",
+                  "audience_local_tradespeople_45_54_ios_greater_london",
+                  "ad_copy",
+                  "cta"
+                ],
+                "varied": [
+                  "creative_visual_and_e_tech_electric_callout"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_75_control",
+                  "ad_75_revised_ev_workday_creative"
+                ],
+                "comparison_id": null,
+                "decision_rule": "Promote the revised creative only if it delivers a lower confirmed cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive (with settled count > 0) while keeping dealer_no_show_rate <= 18%."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 77,
+                "ad_variant_id": "ad_76",
+                "scope": {
+                  "scope_id": "scope_406"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 78
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_406\"}, \"allocation_usd\": 77}], \"unallocated_budget_usd\": 78, \"decision_metrics\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_406\"}, \"spend_usd\": 448.88, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": "
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_172",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3248,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3344
+    },
+    {
+      "case_id": "case_172",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11790,
+      "output_tokens": 1843,
+      "thoughts_tokens": 1762,
+      "cached_tokens": 3249,
+      "total_tokens": 15395
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_172",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":448.88,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":38,\"denominator\":244}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_406\"},\"spend_usd\":533.04,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":72,\"denominator\":452}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_407\"},\"spend_usd\":224.44,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":28.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":28,\"denominator\":175}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"visual_and_on_screen_text\",\"reference\":\"Upper-left text 'RENAULT / KANGOO VAN' and license plate 'KANGOO VAN' on studio backdrop with no visible EV/E-Tech cues.\",\"proposed_change\":\"Replace the minimalist studio shot and generic 'RENAULT / KANGOO VAN' overlay with a real-world commercial/workday setting and explicit 'E-TECH ELECTRIC' on-screen branding to clarify the featured electric trim.\",\"reason\":\"ad_75 recorded 0 settled attended eligible Kangoo E-Tech test drives in scope_406 (outcome-report_1903), whereas ad_76 achieved 44 attended test drives at $12.11 cost_per_outcome using an outdoor workday setting and explicit 'E-TECH ELECTRIC' text.\",\"source_id\":\"ad_75\"},{\"ad_variant_id\":\"ad_75\",\"element\":\"copy_and_cta\",\"reference\":\"CTA 'Learn More' and copy 'Get a closer look at the van before you book a test drive.' vs. ad_76 CTA 'Book Now'.\",\"proposed_change\":\"In a separate isolated test (or subsequent iteration), test replacing the exploratory 'Learn More' CTA and 'Get a closer look at the van before you book a test drive' copy with a direct dealer booking CTA ('Book Now') aligned with ad_76.\",\"reason\":\"Direct dealer-booking framing in ad_76 drove 44 confirmed attended test drives at $12.11/outcome while staying under the 18% dealer_no_show_rate limit (15.93%).\",\"source_id\":\"ad_76\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_75_control\",\"ad_75_revised_ev_workday_creative\"],\"varied\":[\"creative_visual_and_e_tech_electric_callout\"],\"held_fixed\":[\"scope_406\",\"channel_instagram_stories\",\"audience_local_tradespeople_45_54_ios_greater_london\",\"ad_copy\",\"cta\"],\"decision_rule\":\"Promote the revised creative only if it delivers a lower confirmed cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive (with settled count > 0) while keeping dealer_no_show_rate <= 18%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_172\",\"detail\":\"Case brief and request: $155 budget, cost_per_outcome objective for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, as_of 2026-04-22.\"},{\"source_id\":\"scope_406\",\"detail\":\"Eligible scope: Instagram Stories, iOS, Greater London, local tradespeople 45-54, max_spend_usd 155.\"},{\"source_id\":\"scope_407\",\"detail\":\"Ineligible scope (eligible=0): Instagram Stories, Android, West Midlands.\"},{\"source_id\":\"outcome-report_1901\",\"detail\":\"ad_76 in scope_406: $533.04 spend, 44 attended eligible test drives ($12.11 cost_per_outcome), 72/452 (15.93%) dealer_no_show_rate (<= 18%).\"},{\"source_id\":\"ad-limit_88\",\"detail\":\"ad_76 in scope_406 approved spend ceiling of $77 effective 2026-04-21.\"},{\"source_id\":\"outcome-report_1903\",\"detail\":\"ad_75 in scope_406: $448.88 spend, 0 settled attended eligible test drives (cost_per_outcome unavailable), 38/244 (15.57%) dealer_no_show_rate.\"},{\"source_id\":\"outcome-report_1906\",\"detail\":\"ad_75 in scope_406 dashboard display count confirmed at 0 as of 2026-04-22.\"},{\"source_id\":\"outcome-report_1905\",\"detail\":\"ad_75 in scope_407 (ineligible): $224.44 spend, 8 attended eligible test drives ($28.05 cost_per_outcome), 28/175 (16.0%) dealer_no_show_rate.\"}]",
+    "rationale": "As of 2026-04-22, we commit $77 of the $155 budget to ad_76 in eligible scope_406 (Greater London, Instagram Stories, iOS), which is the only bookable eligible placement with confirmed performance: 44 attended eligible Kangoo E-Tech test drives at $12.11 cost_per_outcome and a 15.93% dealer_no_show_rate (within the <= 18% limit). Spend on ad_76 is capped at $77 by ad-limit_88, leaving $78 unallocated. We do not allocate to ad_75 in scope_406 because it has 0 settled qualifying outcomes (cost_per_outcome unavailable), nor to ad_75 in scope_407 because that scope is ineligible. Per the account note, because ad_75's current cohort in scope_406 has a settled count of zero (outcome-report_1903, outcome-report_1906), we recommend a follow-up creative test revising ad_75's generic studio 'KANGOO VAN' visual to a workday 'E-TECH ELECTRIC' creative while holding copy, CTA, and targeting fixed."
+  }
+}

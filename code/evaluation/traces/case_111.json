@@ -1,0 +1,233 @@
+{
+  "case_id": "case_111",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-15",
+  "elapsed_sec": 17.65,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_111"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_111"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "allocation_usd": 130,
+                "scope": {
+                  "scope_id": "scope_370"
+                },
+                "ad_variant_id": "ad_140"
+              }
+            ],
+            "comparisons": [],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_370"
+                },
+                "ad_variant_id": "ad_139",
+                "secondary": {
+                  "meets_limit": false,
+                  "numerator": 39,
+                  "name": "workflow_verification_failure_rate",
+                  "denominator": 300,
+                  "limit": 12,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 13
+                },
+                "spend_usd": 440.05,
+                "primary": {
+                  "unit": "USD",
+                  "value": 4.19,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 105
+              },
+              {
+                "spend_usd": 440.05,
+                "qualifying_outcomes": 80,
+                "scope": {
+                  "scope_id": "scope_370"
+                },
+                "secondary": {
+                  "numerator": 42,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 10,
+                  "status": "confirmed",
+                  "denominator": 420,
+                  "name": "workflow_verification_failure_rate",
+                  "limit": 12,
+                  "operator": "<="
+                },
+                "ad_variant_id": "ad_140",
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 5.5
+                }
+              },
+              {
+                "secondary": {
+                  "denominator": 300,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 11,
+                  "meets_limit": true,
+                  "numerator": 33,
+                  "limit": 12,
+                  "unit": "percent",
+                  "name": "workflow_verification_failure_rate"
+                },
+                "ad_variant_id": "ad_139",
+                "qualifying_outcomes": 135,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.07
+                },
+                "spend_usd": 550.05,
+                "scope": {
+                  "scope_id": "scope_371"
+                }
+              }
+            ],
+            "rationale": "As of the 2026-11-15 evidence cutoff, all outcome and secondary reports for the three evaluated placements are confirmed. The client is allocating $130 to optimize cost per first_verified_assigned_workflow_after_install subject to a workflow_verification_failure_rate cap of <= 12%. Within the eligible scope (scope_370, US Northeast iOS, max spend $130), ad_139 achieved a lower cost per outcome ($4.19 across 105 verified workflows on $440.05 spend) but failed the secondary guardrail with a 13% workflow verification failure rate (39/300). Although ad_139 in scope_371 achieved $4.07 cost per outcome and an 11% failure rate (33/300), scope_371 is ineligible (eligible = 0) and cannot be funded. Therefore, ad_140 in scope_370—which achieved $5.50 cost per outcome (80 verified workflows on $440.05 spend) and a compliant 10% failure rate (42/420)—is the only eligible, compliant placement and earns the full $130 allocation, leaving $0 unallocated.",
+            "evidence_refs": [
+              {
+                "detail": "Campaign request for campaign_30 as of 2026-11-15 with $130 budget, cost_per_outcome objective for first_verified_assigned_workflow_after_install, and workflow_verification_failure_rate <= 12%.",
+                "source_id": "case_111"
+              },
+              {
+                "detail": "Eligible scope (US Northeast, iOS, YouTube in-feed, max_spend_usd = $130).",
+                "source_id": "scope_370"
+              },
+              {
+                "source_id": "scope_371",
+                "detail": "Ineligible scope (US West Coast, Android, YouTube in-feed, eligible = 0)."
+              },
+              {
+                "detail": "ad_139 delivery in scope_370 with $440.05 spend.",
+                "source_id": "delivery_877"
+              },
+              {
+                "source_id": "outcome-report_1774",
+                "detail": "Confirmed 105 first_verified_assigned_workflow_after_install outcomes for ad_139 in scope_370 ($4.19 cost per outcome)."
+              },
+              {
+                "detail": "Confirmed workflow_verification_failure_rate of 13% (39/300) for ad_139 in scope_370, exceeding the 12% cap.",
+                "source_id": "secondary-report_946"
+              },
+              {
+                "detail": "ad_140 delivery in scope_370 with $440.05 spend.",
+                "source_id": "delivery_878"
+              },
+              {
+                "source_id": "outcome-report_1776",
+                "detail": "Confirmed 80 first_verified_assigned_workflow_after_install outcomes for ad_140 in scope_370 ($5.50 cost per outcome)."
+              },
+              {
+                "detail": "Confirmed workflow_verification_failure_rate of 10% (42/420) for ad_140 in scope_370, meeting the <= 12% cap.",
+                "source_id": "secondary-report_947"
+              },
+              {
+                "source_id": "delivery_879",
+                "detail": "ad_139 delivery in ineligible scope_371 with $550.05 spend."
+              },
+              {
+                "source_id": "outcome-report_1778",
+                "detail": "Confirmed 135 first_verified_assigned_workflow_after_install outcomes for ad_139 in scope_371 ($4.07 cost per outcome)."
+              },
+              {
+                "detail": "Confirmed workflow_verification_failure_rate of 11% (33/300) for ad_139 in scope_371.",
+                "source_id": "secondary-report_948"
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_140\", \"scope\": {\"scope_id\": \"scope_370\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_370\"}, \"spend_usd\": 440.05, \"qualifying_outcomes\": 105, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.19, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verif"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_111",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3213,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3309
+    },
+    {
+      "case_id": "case_111",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8243,
+      "output_tokens": 1406,
+      "thoughts_tokens": 757,
+      "cached_tokens": 3214,
+      "total_tokens": 10406
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_111",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_370\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_370\"},\"spend_usd\":440.05,\"qualifying_outcomes\":105,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false,\"numerator\":39,\"denominator\":300}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_370\"},\"spend_usd\":440.05,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":42,\"denominator\":420}},{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_371\"},\"spend_usd\":550.05,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":33,\"denominator\":300}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_111\",\"detail\":\"Campaign request for campaign_30 as of 2026-11-15 with $130 budget, cost_per_outcome objective for first_verified_assigned_workflow_after_install, and workflow_verification_failure_rate <= 12%.\"},{\"source_id\":\"scope_370\",\"detail\":\"Eligible scope (US Northeast, iOS, YouTube in-feed, max_spend_usd = $130).\"},{\"source_id\":\"scope_371\",\"detail\":\"Ineligible scope (US West Coast, Android, YouTube in-feed, eligible = 0).\"},{\"source_id\":\"delivery_877\",\"detail\":\"ad_139 delivery in scope_370 with $440.05 spend.\"},{\"source_id\":\"outcome-report_1774\",\"detail\":\"Confirmed 105 first_verified_assigned_workflow_after_install outcomes for ad_139 in scope_370 ($4.19 cost per outcome).\"},{\"source_id\":\"secondary-report_946\",\"detail\":\"Confirmed workflow_verification_failure_rate of 13% (39/300) for ad_139 in scope_370, exceeding the 12% cap.\"},{\"source_id\":\"delivery_878\",\"detail\":\"ad_140 delivery in scope_370 with $440.05 spend.\"},{\"source_id\":\"outcome-report_1776\",\"detail\":\"Confirmed 80 first_verified_assigned_workflow_after_install outcomes for ad_140 in scope_370 ($5.50 cost per outcome).\"},{\"source_id\":\"secondary-report_947\",\"detail\":\"Confirmed workflow_verification_failure_rate of 10% (42/420) for ad_140 in scope_370, meeting the <= 12% cap.\"},{\"source_id\":\"delivery_879\",\"detail\":\"ad_139 delivery in ineligible scope_371 with $550.05 spend.\"},{\"source_id\":\"outcome-report_1778\",\"detail\":\"Confirmed 135 first_verified_assigned_workflow_after_install outcomes for ad_139 in scope_371 ($4.07 cost per outcome).\"},{\"source_id\":\"secondary-report_948\",\"detail\":\"Confirmed workflow_verification_failure_rate of 11% (33/300) for ad_139 in scope_371.\"}]",
+    "rationale": "As of the 2026-11-15 evidence cutoff, all outcome and secondary reports for the three evaluated placements are confirmed. The client is allocating $130 to optimize cost per first_verified_assigned_workflow_after_install subject to a workflow_verification_failure_rate cap of <= 12%. Within the eligible scope (scope_370, US Northeast iOS, max spend $130), ad_139 achieved a lower cost per outcome ($4.19 across 105 verified workflows on $440.05 spend) but failed the secondary guardrail with a 13% workflow verification failure rate (39/300). Although ad_139 in scope_371 achieved $4.07 cost per outcome and an 11% failure rate (33/300), scope_371 is ineligible (eligible = 0) and cannot be funded. Therefore, ad_140 in scope_370—which achieved $5.50 cost per outcome (80 verified workflows on $440.05 spend) and a compliant 10% failure rate (42/420)—is the only eligible, compliant placement and earns the full $130 allocation, leaving $0 unallocated."
+  }
+}

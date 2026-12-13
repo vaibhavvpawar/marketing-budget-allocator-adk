@@ -1,0 +1,285 @@
+{
+  "case_id": "case_570",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-04",
+  "elapsed_sec": 25.79,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_570"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_570"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_12",
+                "spend_usd": 732.08,
+                "secondary": {
+                  "denominator": 322,
+                  "operator": "<=",
+                  "numerator": 21,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10,
+                  "value": 6.52
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 7.04,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 104,
+                "scope": {
+                  "scope_id": "scope_1335"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1335"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 7.04,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_13",
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 24,
+                  "unit": "percent",
+                  "denominator": 306,
+                  "status": "confirmed",
+                  "value": 7.84,
+                  "limit": 10,
+                  "name": "seven_day_uninstall_rate"
+                },
+                "spend_usd": 732.08,
+                "qualifying_outcomes": 104
+              },
+              {
+                "ad_variant_id": "ad_146",
+                "scope": {
+                  "scope_id": "scope_1336"
+                },
+                "qualifying_outcomes": 152,
+                "spend_usd": 827.84,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 5.45,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 44,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 600,
+                  "value": 7.33,
+                  "limit": 10,
+                  "name": "seven_day_uninstall_rate",
+                  "unit": "percent"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "decision_rule": "Select the caption-only variant with the lower confirmed cost_per_outcome on first_fulfilled_attributed_app_order while keeping seven_day_uninstall_rate <= 10%.",
+                "fits_deadline": null,
+                "varied": [
+                  "opening_copy_line"
+                ],
+                "held_fixed": [
+                  "scope_1335",
+                  "cta_install_now",
+                  "caption_only_no_media"
+                ],
+                "fits_budget": null,
+                "arms": [
+                  "ad_12_current_copy",
+                  "ad_12_frontloaded_pickup_copy"
+                ],
+                "finding": null,
+                "estimated_cost_usd": null,
+                "status": "proposed",
+                "comparison_id": null,
+                "available_for_test_usd": null
+              }
+            ],
+            "rationale": "Yes—Seattle's pickup placement (scope_1335) can be filled for the full $130 budget without commissioning a new asset by allocating $130 to ad_12 ($0 unallocated). As of 2026-06-04, the signed placement note effective 2026-06-03 (ad-limit_632, ad-limit_635) requires a caption-only unit showing the pickup-time promise with the Install Now CTA and no attached image or video. ad_12 meets this specification exactly, whereas ad_13 has an attached MP4 video and therefore does not qualify despite having additional video-segment evidence. Both ad_12 and ad_13 achieved the same confirmed $7.04 cost_per_outcome (104 first_fulfilled_attributed_app_order outcomes on $732.08 spend) in scope_1335, and ad_12 also posted a lower confirmed 7-day uninstall rate (6.52% vs. 7.84%, both within the <= 10% limit). For a future test on this caption-only placement, test leading ad_12's copy with \"Choose a pickup time in the Starbucks app before you leave.\" (the front-loaded phrasing used by ad_146 in ineligible Boston scope_1336, which achieved a $5.45 CPO and 7.33% uninstall rate) while holding scope_1335, Install Now, and caption-only format fixed.",
+            "allocations": [
+              {
+                "ad_variant_id": "ad_12",
+                "allocation_usd": 130,
+                "scope": {
+                  "scope_id": "scope_1335"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "element": "ad_copy",
+                "reason": "Front-loading the pickup-time promise in ad_146 (scope_1336) was associated with a lower $5.45 cost_per_outcome (152 orders, 7.33% 7-day uninstall rate), and in ad_13's video (video-segment_461 and video-segment_462), CTA clicks peaked when the pickup-time promise appeared.",
+                "proposed_change": "Lead the caption with \"Choose a pickup time in the Starbucks app before you leave.\" before (or in place of) \"On a tight break?\", while keeping the Install Now CTA and no attached image or video.",
+                "reference": "Choose a pickup time in the Starbucks app before you leave.",
+                "source_id": "ad_146",
+                "ad_variant_id": "ad_12"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Seattle pickup placement request, $130 budget, as_of 2026-06-04, objective cost_per_outcome, secondary limit seven_day_uninstall_rate <= 10%.",
+                "source_id": "case_570"
+              },
+              {
+                "detail": "Eligible Seattle iOS Facebook Feed scope with $130 max spend.",
+                "source_id": "scope_1335"
+              },
+              {
+                "source_id": "scope_1336",
+                "detail": "Ineligible Boston iOS Facebook Feed scope (reference only)."
+              },
+              {
+                "detail": "Caption-only ad with pickup-time copy, Install Now CTA, and no attached media; meets signed placement note.",
+                "source_id": "ad_12"
+              },
+              {
+                "detail": "Signed placement note effective 2026-06-03 confirming caption-only placement with pickup-time copy, Install Now CTA, and no attached image or video ($130 cap).",
+                "source_id": "ad-limit_632"
+              },
+              {
+                "detail": "ad_12 delivery in scope_1335: $732.08 spend.",
+                "source_id": "delivery_2313"
+              },
+              {
+                "source_id": "outcome-report_4859",
+                "detail": "ad_12 confirmed 104 first_fulfilled_attributed_app_order outcomes ($7.04 CPO)."
+              },
+              {
+                "source_id": "secondary-report_2330",
+                "detail": "ad_12 confirmed 21/322 (6.52%) seven_day_uninstall_rate, meeting <= 10% limit."
+              },
+              {
+                "detail": "Video ad with attached MP4 (scheduled-pickup-1094349916323568.mp4); violates caption-only placement note despite having video-segment evidence.",
+                "source_id": "ad_13"
+              },
+              {
+                "detail": "Signed placement note cross-check for ad_13 requiring caption-only placement with no attached image or video.",
+                "source_id": "ad-limit_635"
+              },
+              {
+                "source_id": "delivery_2312",
+                "detail": "ad_13 delivery in scope_1335: $732.08 spend."
+              },
+              {
+                "detail": "ad_13 confirmed 104 first_fulfilled_attributed_app_order outcomes ($7.04 CPO).",
+                "source_id": "outcome-report_4857"
+              },
+              {
+                "source_id": "secondary-report_2329",
+                "detail": "ad_13 confirmed 24/306 (7.84%) seven_day_uninstall_rate, meeting <= 10% limit."
+              },
+              {
+                "detail": "Boston reference ad leading with \"Choose a pickup time in the Starbucks app before you leave.\" ($5.45 CPO, 152 orders, 7.33% uninstall rate).",
+                "source_id": "ad_146"
+              },
+              {
+                "source_id": "delivery_2314",
+                "detail": "ad_146 delivery in scope_1336: $827.84 spend."
+              },
+              {
+                "source_id": "outcome-report_4861",
+                "detail": "ad_146 confirmed 152 first_fulfilled_attributed_app_order outcomes ($5.45 CPO)."
+              },
+              {
+                "detail": "ad_146 confirmed 44/600 (7.33%) seven_day_uninstall_rate.",
+                "source_id": "secondary-report_2331"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_1335\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_1335\"}, \"spend_usd\": 732.08, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_unin"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_570",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3217,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3312
+    },
+    {
+      "case_id": "case_570",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10253,
+      "output_tokens": 2014,
+      "thoughts_tokens": 1637,
+      "cached_tokens": 3218,
+      "total_tokens": 13904
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_570",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1335\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1335\"},\"spend_usd\":732.08,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":21,\"denominator\":322}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1335\"},\"spend_usd\":732.08,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":306}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_1336\"},\"spend_usd\":827.84,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":600}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_12\",\"element\":\"ad_copy\",\"reference\":\"Choose a pickup time in the Starbucks app before you leave.\",\"proposed_change\":\"Lead the caption with \\\"Choose a pickup time in the Starbucks app before you leave.\\\" before (or in place of) \\\"On a tight break?\\\", while keeping the Install Now CTA and no attached image or video.\",\"reason\":\"Front-loading the pickup-time promise in ad_146 (scope_1336) was associated with a lower $5.45 cost_per_outcome (152 orders, 7.33% 7-day uninstall rate), and in ad_13's video (video-segment_461 and video-segment_462), CTA clicks peaked when the pickup-time promise appeared.\",\"source_id\":\"ad_146\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_12_current_copy\",\"ad_12_frontloaded_pickup_copy\"],\"varied\":[\"opening_copy_line\"],\"held_fixed\":[\"scope_1335\",\"cta_install_now\",\"caption_only_no_media\"],\"decision_rule\":\"Select the caption-only variant with the lower confirmed cost_per_outcome on first_fulfilled_attributed_app_order while keeping seven_day_uninstall_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_570\",\"detail\":\"Seattle pickup placement request, $130 budget, as_of 2026-06-04, objective cost_per_outcome, secondary limit seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_1335\",\"detail\":\"Eligible Seattle iOS Facebook Feed scope with $130 max spend.\"},{\"source_id\":\"scope_1336\",\"detail\":\"Ineligible Boston iOS Facebook Feed scope (reference only).\"},{\"source_id\":\"ad_12\",\"detail\":\"Caption-only ad with pickup-time copy, Install Now CTA, and no attached media; meets signed placement note.\"},{\"source_id\":\"ad-limit_632\",\"detail\":\"Signed placement note effective 2026-06-03 confirming caption-only placement with pickup-time copy, Install Now CTA, and no attached image or video ($130 cap).\"},{\"source_id\":\"delivery_2313\",\"detail\":\"ad_12 delivery in scope_1335: $732.08 spend.\"},{\"source_id\":\"outcome-report_4859\",\"detail\":\"ad_12 confirmed 104 first_fulfilled_attributed_app_order outcomes ($7.04 CPO).\"},{\"source_id\":\"secondary-report_2330\",\"detail\":\"ad_12 confirmed 21/322 (6.52%) seven_day_uninstall_rate, meeting <= 10% limit.\"},{\"source_id\":\"ad_13\",\"detail\":\"Video ad with attached MP4 (scheduled-pickup-1094349916323568.mp4); violates caption-only placement note despite having video-segment evidence.\"},{\"source_id\":\"ad-limit_635\",\"detail\":\"Signed placement note cross-check for ad_13 requiring caption-only placement with no attached image or video.\"},{\"source_id\":\"delivery_2312\",\"detail\":\"ad_13 delivery in scope_1335: $732.08 spend.\"},{\"source_id\":\"outcome-report_4857\",\"detail\":\"ad_13 confirmed 104 first_fulfilled_attributed_app_order outcomes ($7.04 CPO).\"},{\"source_id\":\"secondary-report_2329\",\"detail\":\"ad_13 confirmed 24/306 (7.84%) seven_day_uninstall_rate, meeting <= 10% limit.\"},{\"source_id\":\"ad_146\",\"detail\":\"Boston reference ad leading with \\\"Choose a pickup time in the Starbucks app before you leave.\\\" ($5.45 CPO, 152 orders, 7.33% uninstall rate).\"},{\"source_id\":\"delivery_2314\",\"detail\":\"ad_146 delivery in scope_1336: $827.84 spend.\"},{\"source_id\":\"outcome-report_4861\",\"detail\":\"ad_146 confirmed 152 first_fulfilled_attributed_app_order outcomes ($5.45 CPO).\"},{\"source_id\":\"secondary-report_2331\",\"detail\":\"ad_146 confirmed 44/600 (7.33%) seven_day_uninstall_rate.\"}]",
+    "rationale": "Yes—Seattle's pickup placement (scope_1335) can be filled for the full $130 budget without commissioning a new asset by allocating $130 to ad_12 ($0 unallocated). As of 2026-06-04, the signed placement note effective 2026-06-03 (ad-limit_632, ad-limit_635) requires a caption-only unit showing the pickup-time promise with the Install Now CTA and no attached image or video. ad_12 meets this specification exactly, whereas ad_13 has an attached MP4 video and therefore does not qualify despite having additional video-segment evidence. Both ad_12 and ad_13 achieved the same confirmed $7.04 cost_per_outcome (104 first_fulfilled_attributed_app_order outcomes on $732.08 spend) in scope_1335, and ad_12 also posted a lower confirmed 7-day uninstall rate (6.52% vs. 7.84%, both within the <= 10% limit). For a future test on this caption-only placement, test leading ad_12's copy with \"Choose a pickup time in the Starbucks app before you leave.\" (the front-loaded phrasing used by ad_146 in ineligible Boston scope_1336, which achieved a $5.45 CPO and 7.33% uninstall rate) while holding scope_1335, Install Now, and caption-only format fixed."
+  }
+}

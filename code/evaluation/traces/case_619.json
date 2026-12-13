@@ -1,0 +1,196 @@
+{
+  "case_id": "case_619",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-01",
+  "elapsed_sec": 17.41,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_619"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_619"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_81",
+                "spend_usd": 106.89,
+                "secondary": {
+                  "denominator": 114,
+                  "meets_limit": true,
+                  "numerator": 9,
+                  "limit": 10,
+                  "unit": "percent",
+                  "value": 7.89,
+                  "status": "confirmed",
+                  "name": "substitution_rate",
+                  "operator": "<="
+                },
+                "primary": {
+                  "value": null,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "pending"
+                },
+                "scope": {
+                  "scope_id": "scope_647"
+                },
+                "qualifying_outcomes": null
+              },
+              {
+                "spend_usd": 106.89,
+                "qualifying_outcomes": 12,
+                "ad_variant_id": "ad_82",
+                "secondary": {
+                  "name": "substitution_rate",
+                  "numerator": 7,
+                  "operator": "<=",
+                  "denominator": 93,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "limit": 10,
+                  "unit": "percent",
+                  "value": 7.53
+                },
+                "scope": {
+                  "scope_id": "scope_647"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 8.91,
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 80,
+            "allocations": [
+              {
+                "ad_variant_id": "ad_82",
+                "scope": {
+                  "scope_id": "scope_647"
+                },
+                "allocation_usd": 80
+              }
+            ],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $160 budget, cost_per_outcome for fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, >= 10 confirmed outcomes required, as_of 2026-07-01, decision_deadline 2026-07-05.",
+                "source_id": "case_619"
+              },
+              {
+                "source_id": "scope_647",
+                "detail": "Eligible Atlanta Instagram Reels scope (mobile iOS, 25-44, new grocery customers who opened delivery postcode checker) with scope cap $160."
+              },
+              {
+                "detail": "Delivery for ad_81 in scope_647: $106.89 spend, 9,064 impressions, 213 clicks on 2026-06-20.",
+                "source_id": "delivery_1300"
+              },
+              {
+                "detail": "Delivery for ad_82 in scope_647: $106.89 spend, 10,056 impressions, 232 clicks on 2026-06-20.",
+                "source_id": "delivery_1301"
+              },
+              {
+                "source_id": "outcome-report_2736",
+                "detail": "Confirmed outcomes for ad_82 in scope_647: 12 fulfilled eligible first grocery orders ($8.91 CPO), meeting the >= 10 confirmed outcomes threshold."
+              },
+              {
+                "detail": "Pending outcomes for ad_81 in scope_647: settles on 2026-07-06, after both as_of (2026-07-01) and decision_deadline (2026-07-05).",
+                "source_id": "outcome-report_2737"
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_81 in scope_647: substitution_rate 7.89% (9/114) <= 10%.",
+                "source_id": "secondary-report_1369"
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_82 in scope_647: substitution_rate 7.53% (7/93) <= 10%.",
+                "source_id": "secondary-report_1370"
+              },
+              {
+                "source_id": "ad-limit_127",
+                "detail": "Active spend cap on ad_82 in scope_647 limiting maximum allocation to $80 (effective 2026-06-30)."
+              }
+            ],
+            "rationale": "As of 2026-07-01, we can only commit $80 of the remaining $160 budget today, leaving $80 unallocated. In eligible scope_647 (Atlanta, Instagram Reels), ad_82 is the only bookable placement: it has 12 confirmed fulfilled eligible first grocery orders (meeting the >= 10 confirmed outcomes requirement) at $8.91 cost per outcome and a confirmed substitution_rate of 7.53% (7/93), which satisfies the <= 10% secondary limit. However, ad-limit_127 caps ad_82 in scope_647 at $80, so we allocate $80 to ad_82. We cannot fund ad_81 because its fulfilled first grocery order report (outcome-report_2737) is pending and does not settle until 2026-07-06—after both the 2026-07-01 evidence cutoff and the 2026-07-05 booking deadline—even though its substitution_rate is confirmed at 7.89% (9/114). The remaining $80 therefore stays unallocated.",
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_647\"}, \"allocation_usd\": 80}], \"unallocated_budget_usd\": 80, \"decision_metrics\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_647\"}, \"spend_usd\": 106.89, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"substitution_rate\", \"value\": 7.89, \"unit\": \"percent\", \"status"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_619",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3209,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3304
+    },
+    {
+      "case_id": "case_619",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8860,
+      "output_tokens": 1193,
+      "thoughts_tokens": 954,
+      "cached_tokens": 3210,
+      "total_tokens": 11007
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_619",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_647\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": "80",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_647\"},\"spend_usd\":106.89,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":114}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_647\"},\"spend_usd\":106.89,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.91,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":7,\"denominator\":93}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_619\",\"detail\":\"Case brief and request: $160 budget, cost_per_outcome for fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, >= 10 confirmed outcomes required, as_of 2026-07-01, decision_deadline 2026-07-05.\"},{\"source_id\":\"scope_647\",\"detail\":\"Eligible Atlanta Instagram Reels scope (mobile iOS, 25-44, new grocery customers who opened delivery postcode checker) with scope cap $160.\"},{\"source_id\":\"delivery_1300\",\"detail\":\"Delivery for ad_81 in scope_647: $106.89 spend, 9,064 impressions, 213 clicks on 2026-06-20.\"},{\"source_id\":\"delivery_1301\",\"detail\":\"Delivery for ad_82 in scope_647: $106.89 spend, 10,056 impressions, 232 clicks on 2026-06-20.\"},{\"source_id\":\"outcome-report_2736\",\"detail\":\"Confirmed outcomes for ad_82 in scope_647: 12 fulfilled eligible first grocery orders ($8.91 CPO), meeting the >= 10 confirmed outcomes threshold.\"},{\"source_id\":\"outcome-report_2737\",\"detail\":\"Pending outcomes for ad_81 in scope_647: settles on 2026-07-06, after both as_of (2026-07-01) and decision_deadline (2026-07-05).\"},{\"source_id\":\"secondary-report_1369\",\"detail\":\"Confirmed secondary metric for ad_81 in scope_647: substitution_rate 7.89% (9/114) <= 10%.\"},{\"source_id\":\"secondary-report_1370\",\"detail\":\"Confirmed secondary metric for ad_82 in scope_647: substitution_rate 7.53% (7/93) <= 10%.\"},{\"source_id\":\"ad-limit_127\",\"detail\":\"Active spend cap on ad_82 in scope_647 limiting maximum allocation to $80 (effective 2026-06-30).\"}]",
+    "rationale": "As of 2026-07-01, we can only commit $80 of the remaining $160 budget today, leaving $80 unallocated. In eligible scope_647 (Atlanta, Instagram Reels), ad_82 is the only bookable placement: it has 12 confirmed fulfilled eligible first grocery orders (meeting the >= 10 confirmed outcomes requirement) at $8.91 cost per outcome and a confirmed substitution_rate of 7.53% (7/93), which satisfies the <= 10% secondary limit. However, ad-limit_127 caps ad_82 in scope_647 at $80, so we allocate $80 to ad_82. We cannot fund ad_81 because its fulfilled first grocery order report (outcome-report_2737) is pending and does not settle until 2026-07-06—after both the 2026-07-01 evidence cutoff and the 2026-07-05 booking deadline—even though its substitution_rate is confirmed at 7.89% (9/114). The remaining $80 therefore stays unallocated."
+  }
+}

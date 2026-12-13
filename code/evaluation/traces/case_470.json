@@ -1,0 +1,225 @@
+{
+  "case_id": "case_470",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "elapsed_sec": 20.6,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_470"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_470"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "denominator": 873,
+                  "status": "confirmed",
+                  "name": "paid_pickup_cancellation_rate",
+                  "value": 6.19,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "numerator": 54,
+                  "limit": 8
+                },
+                "scope": {
+                  "scope_id": "scope_564"
+                },
+                "spend_usd": 988.47,
+                "primary": {
+                  "name": "net_value",
+                  "value": -232.47,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 144,
+                "ad_variant_id": "ad_101"
+              },
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "paid_pickup_cancellation_rate",
+                  "denominator": 595,
+                  "limit": 8,
+                  "numerator": 35,
+                  "status": "confirmed",
+                  "value": 5.88,
+                  "operator": "<="
+                },
+                "spend_usd": 988.47,
+                "scope": {
+                  "scope_id": "scope_564"
+                },
+                "qualifying_outcomes": 108,
+                "primary": {
+                  "name": "net_value",
+                  "status": "confirmed",
+                  "value": -286.47,
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_102"
+              },
+              {
+                "primary": {
+                  "status": "unavailable",
+                  "name": "net_value",
+                  "unit": "USD",
+                  "value": null
+                },
+                "ad_variant_id": "ad_102",
+                "qualifying_outcomes": 243,
+                "secondary": {
+                  "value": 5.38,
+                  "unit": "percent",
+                  "name": "paid_pickup_cancellation_rate",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "denominator": 837,
+                  "numerator": 45,
+                  "limit": 8,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_565"
+                },
+                "spend_usd": 988.47
+              }
+            ],
+            "unallocated_budget_usd": 135,
+            "rationale": "As of the 2026-07-24 cutoff, neither approved $135 full-budget reservation in Los Angeles (scope_564) is worth booking because both project negative net value after subtracting the $0.60 per-order incentive and the $135 reservation price. Both candidates meet the settled secondary limit of paid_pickup_cancellation_rate <= 8%: ad_101 is at 6.19% (54/873) and ad_102 is at 5.88% (35/595). For ad_101 (ad-limit_740, $5.85 contribution before incentives, $5.25 after the $0.60 incentive), historical performance of 144 qualifying orders on $988.47 spend projects floor(135 * 144 / 988.47) = 19 whole orders, yielding total net contribution of $99.75 and projected net value of -$35.25 (historical net value -$232.47). For ad_102 (ad-limit_742, $7.10 contribution before incentives, $6.50 after the $0.60 incentive), historical performance of 108 qualifying orders on $988.47 spend projects floor(135 * 108 / 988.47) = 14 whole orders, yielding total net contribution of $91.00 and projected net value of -$44.00 (historical net value -$286.47). Meanwhile, ad_102 in scope_565 (Ho Chi Minh City) is ineligible (eligible=0) and has no signed contribution terms. Because neither approved reservation offers positive net value, the entire $135 budget is left unallocated.",
+            "allocations": [],
+            "comparisons": [],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Budget $135, objective net_value, $0.60/order incentive, secondary limit paid_pickup_cancellation_rate <= 8%, full-budget reservation alternatives as of 2026-07-24.",
+                "source_id": "case_470"
+              },
+              {
+                "source_id": "scope_564",
+                "detail": "Eligible Los Angeles iOS Instagram Feed scope with $135 max spend cap."
+              },
+              {
+                "source_id": "scope_565",
+                "detail": "Ineligible Ho Chi Minh City Android Instagram Feed scope (eligible=0) with no signed contribution terms."
+              },
+              {
+                "detail": "Signed finance terms for ad_101 in scope_564: $135 full booking, $5.85 contribution per qualifying order before incentives.",
+                "source_id": "ad-limit_740"
+              },
+              {
+                "detail": "Signed finance terms for ad_102 in scope_564: $135 full booking, $7.10 contribution per qualifying order before incentives.",
+                "source_id": "ad-limit_742"
+              },
+              {
+                "detail": "Historical spend $988.47 for ad_101 in scope_564.",
+                "source_id": "delivery_1173"
+              },
+              {
+                "source_id": "outcome-report_2451",
+                "detail": "144 confirmed fulfilled paid featured tiramisu drink orders for ad_101 in scope_564."
+              },
+              {
+                "detail": "Confirmed paid pickup cancellation rate 54/873 (6.19% <= 8%) for ad_101 in scope_564.",
+                "source_id": "secondary-report_1242"
+              },
+              {
+                "detail": "Historical spend $988.47 for ad_102 in scope_564.",
+                "source_id": "delivery_1172"
+              },
+              {
+                "source_id": "outcome-report_2452",
+                "detail": "108 confirmed fulfilled paid featured tiramisu drink orders for ad_102 in scope_564."
+              },
+              {
+                "source_id": "secondary-report_1241",
+                "detail": "Confirmed paid pickup cancellation rate 35/595 (5.88% <= 8%) for ad_102 in scope_564."
+              },
+              {
+                "source_id": "delivery_1174",
+                "detail": "Historical spend $988.47, 243 qualifying outcomes, and 45/837 (5.38%) cancellation rate for ad_102 in ineligible scope_565."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [], \"unallocated_budget_usd\": 135, \"decision_metrics\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_564\"}, \"spend_usd\": 988.47, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"net_value\", \"value\": -232.47, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 6.19, \"unit\": \"percent\", \"status\": \"confirmed\", \"operator\": \""
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_470",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3303,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3385
+    },
+    {
+      "case_id": "case_470",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10274,
+      "output_tokens": 1473,
+      "thoughts_tokens": 1056,
+      "cached_tokens": 3304,
+      "total_tokens": 12803
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_470",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "135",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"net_value\",\"value\":-232.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":54,\"denominator\":873}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_564\"},\"spend_usd\":988.47,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"net_value\",\"value\":-286.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":35,\"denominator\":595}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_565\"},\"spend_usd\":988.47,\"qualifying_outcomes\":243,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":45,\"denominator\":837}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_470\",\"detail\":\"Budget $135, objective net_value, $0.60/order incentive, secondary limit paid_pickup_cancellation_rate <= 8%, full-budget reservation alternatives as of 2026-07-24.\"},{\"source_id\":\"scope_564\",\"detail\":\"Eligible Los Angeles iOS Instagram Feed scope with $135 max spend cap.\"},{\"source_id\":\"scope_565\",\"detail\":\"Ineligible Ho Chi Minh City Android Instagram Feed scope (eligible=0) with no signed contribution terms.\"},{\"source_id\":\"ad-limit_740\",\"detail\":\"Signed finance terms for ad_101 in scope_564: $135 full booking, $5.85 contribution per qualifying order before incentives.\"},{\"source_id\":\"ad-limit_742\",\"detail\":\"Signed finance terms for ad_102 in scope_564: $135 full booking, $7.10 contribution per qualifying order before incentives.\"},{\"source_id\":\"delivery_1173\",\"detail\":\"Historical spend $988.47 for ad_101 in scope_564.\"},{\"source_id\":\"outcome-report_2451\",\"detail\":\"144 confirmed fulfilled paid featured tiramisu drink orders for ad_101 in scope_564.\"},{\"source_id\":\"secondary-report_1242\",\"detail\":\"Confirmed paid pickup cancellation rate 54/873 (6.19% <= 8%) for ad_101 in scope_564.\"},{\"source_id\":\"delivery_1172\",\"detail\":\"Historical spend $988.47 for ad_102 in scope_564.\"},{\"source_id\":\"outcome-report_2452\",\"detail\":\"108 confirmed fulfilled paid featured tiramisu drink orders for ad_102 in scope_564.\"},{\"source_id\":\"secondary-report_1241\",\"detail\":\"Confirmed paid pickup cancellation rate 35/595 (5.88% <= 8%) for ad_102 in scope_564.\"},{\"source_id\":\"delivery_1174\",\"detail\":\"Historical spend $988.47, 243 qualifying outcomes, and 45/837 (5.38%) cancellation rate for ad_102 in ineligible scope_565.\"}]",
+    "rationale": "As of the 2026-07-24 cutoff, neither approved $135 full-budget reservation in Los Angeles (scope_564) is worth booking because both project negative net value after subtracting the $0.60 per-order incentive and the $135 reservation price. Both candidates meet the settled secondary limit of paid_pickup_cancellation_rate <= 8%: ad_101 is at 6.19% (54/873) and ad_102 is at 5.88% (35/595). For ad_101 (ad-limit_740, $5.85 contribution before incentives, $5.25 after the $0.60 incentive), historical performance of 144 qualifying orders on $988.47 spend projects floor(135 * 144 / 988.47) = 19 whole orders, yielding total net contribution of $99.75 and projected net value of -$35.25 (historical net value -$232.47). For ad_102 (ad-limit_742, $7.10 contribution before incentives, $6.50 after the $0.60 incentive), historical performance of 108 qualifying orders on $988.47 spend projects floor(135 * 108 / 988.47) = 14 whole orders, yielding total net contribution of $91.00 and projected net value of -$44.00 (historical net value -$286.47). Meanwhile, ad_102 in scope_565 (Ho Chi Minh City) is ineligible (eligible=0) and has no signed contribution terms. Because neither approved reservation offers positive net value, the entire $135 budget is left unallocated."
+  }
+}

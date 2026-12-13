@@ -1,0 +1,258 @@
+{
+  "case_id": "case_46",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "elapsed_sec": 21.54,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_46"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_46"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "meets_limit": null,
+                  "denominator": null,
+                  "numerator": null,
+                  "status": "unavailable",
+                  "operator": "<=",
+                  "name": "two_channel_publication_failure_rate",
+                  "limit": 12,
+                  "value": null,
+                  "unit": "percent"
+                },
+                "spend_usd": 292.9,
+                "ad_variant_id": "ad_58",
+                "primary": {
+                  "status": "unavailable",
+                  "name": "cost_per_outcome",
+                  "value": null,
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": null,
+                "scope": {
+                  "scope_id": "scope_1081"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1082"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.14,
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_58",
+                "qualifying_outcomes": 75,
+                "secondary": {
+                  "unit": "percent",
+                  "name": "two_channel_publication_failure_rate",
+                  "denominator": 240,
+                  "operator": "<=",
+                  "limit": 12,
+                  "value": 10.42,
+                  "numerator": 25,
+                  "meets_limit": true,
+                  "status": "confirmed"
+                },
+                "spend_usd": 310.15
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.64,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 55,
+                "scope": {
+                  "scope_id": "scope_1082"
+                },
+                "secondary": {
+                  "denominator": 255,
+                  "meets_limit": true,
+                  "limit": 12,
+                  "value": 9.8,
+                  "operator": "<=",
+                  "name": "two_channel_publication_failure_rate",
+                  "unit": "percent",
+                  "numerator": 25,
+                  "status": "confirmed"
+                },
+                "spend_usd": 310.15,
+                "ad_variant_id": "ad_61"
+              },
+              {
+                "ad_variant_id": "ad_61",
+                "secondary": {
+                  "meets_limit": true,
+                  "value": 9.45,
+                  "limit": 12,
+                  "numerator": 24,
+                  "denominator": 254,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "two_channel_publication_failure_rate",
+                  "status": "confirmed"
+                },
+                "spend_usd": 365.25,
+                "scope": {
+                  "scope_id": "scope_1083"
+                },
+                "qualifying_outcomes": 125,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 2.92,
+                  "name": "cost_per_outcome"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "ad_variant_id": "ad_58",
+                "scope": {
+                  "scope_id": "scope_1082"
+                },
+                "allocation_usd": 135
+              }
+            ],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_46",
+                "detail": "Case request: $135 budget, cost_per_outcome objective for first_confirmed_two_channel_cross_post, secondary limit two_channel_publication_failure_rate <= 12%, as_of 2026-04-11, deadline 2026-04-14."
+              },
+              {
+                "source_id": "delivery_1963",
+                "detail": "Reference extract delivery_1963 (ad_58, scope_1081, US Eastern, ineligible) spent $292.90 and only reported outbound_click (1,415), with no confirmed cross-post outcomes or failure rate data."
+              },
+              {
+                "source_id": "outcome-report_4126",
+                "detail": "Outbound click funnel report (1,415 clicks) for delivery_1963; does not measure first_confirmed_two_channel_cross_post."
+              },
+              {
+                "detail": "Eligible bookable US Eastern scope with max_spend_usd = $135.",
+                "source_id": "scope_1082"
+              },
+              {
+                "detail": "ad_58 in scope_1082: $310.15 spend, 75 confirmed cross-posts ($4.14 cost per outcome).",
+                "source_id": "delivery_1960"
+              },
+              {
+                "source_id": "outcome-report_4120",
+                "detail": "Confirmed qualifying outcomes (75) for ad_58 in scope_1082."
+              },
+              {
+                "detail": "Confirmed two_channel_publication_failure_rate of 10.42% (25/240 <= 12%) for ad_58 in scope_1082.",
+                "source_id": "secondary-report_2029"
+              },
+              {
+                "detail": "ad_61 in scope_1082: $310.15 spend, 55 confirmed cross-posts ($5.64 cost per outcome).",
+                "source_id": "delivery_1961"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes (55) for ad_61 in scope_1082.",
+                "source_id": "outcome-report_4122"
+              },
+              {
+                "source_id": "secondary-report_2030",
+                "detail": "Confirmed two_channel_publication_failure_rate of 9.8% (25/255 <= 12%) for ad_61 in scope_1082."
+              },
+              {
+                "detail": "Ineligible US Pacific scope (eligible=0) for delivery_1962.",
+                "source_id": "scope_1083"
+              },
+              {
+                "source_id": "delivery_1962",
+                "detail": "ad_61 in scope_1083 (US Pacific, ineligible): $365.25 spend, 125 confirmed cross-posts ($2.92 cost per outcome) and 9.45% failure rate (24/254)."
+              }
+            ],
+            "rationale": "As of 2026-04-11, the reference past campaign extract delivery_1963 (ad_58 in ineligible scope_1081) does not provide a usable benchmark because it only tracks outbound clicks (1,415 clicks on $292.90 spend) and lacks both confirmed first_confirmed_two_channel_cross_post outcomes and two_channel_publication_failure_rate measurements. Similarly, delivery_1962 (ad_61 in scope_1083, US Pacific) shows a lower $2.92 cost per outcome with a 9.45% failure rate, but scope_1083 is ineligible and outside the bookable US Eastern scope. Among eligible, bookable placements in scope_1082 (max spend $135), both ad_58 and ad_61 meet the <= 12% two-channel publication failure rate limit, but ad_58 achieves a significantly lower cost per confirmed cross-post ($4.14 across 75 outcomes, 10.42% failure rate) than ad_61 ($5.64 across 55 outcomes, 9.8% failure rate). Therefore, the full $135 budget is allocated to ad_58 in scope_1082 with $0 unallocated.",
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1082\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1081\"}, \"spend_usd\": 292.9, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"unit\": \"percent\""
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_46",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3226,
+      "output_tokens": 51,
+      "thoughts_tokens": 64,
+      "cached_tokens": 0,
+      "total_tokens": 3341
+    },
+    {
+      "case_id": "case_46",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6482,
+      "output_tokens": 1619,
+      "thoughts_tokens": 1286,
+      "cached_tokens": 3227,
+      "total_tokens": 9387
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_46",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1082\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1081\"},\"spend_usd\":292.9,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1082\"},\"spend_usd\":310.15,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.42,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":25,\"denominator\":240}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1082\"},\"spend_usd\":310.15,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":25,\"denominator\":255}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1083\"},\"spend_usd\":365.25,\"qualifying_outcomes\":125,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":254}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_46\",\"detail\":\"Case request: $135 budget, cost_per_outcome objective for first_confirmed_two_channel_cross_post, secondary limit two_channel_publication_failure_rate <= 12%, as_of 2026-04-11, deadline 2026-04-14.\"},{\"source_id\":\"delivery_1963\",\"detail\":\"Reference extract delivery_1963 (ad_58, scope_1081, US Eastern, ineligible) spent $292.90 and only reported outbound_click (1,415), with no confirmed cross-post outcomes or failure rate data.\"},{\"source_id\":\"outcome-report_4126\",\"detail\":\"Outbound click funnel report (1,415 clicks) for delivery_1963; does not measure first_confirmed_two_channel_cross_post.\"},{\"source_id\":\"scope_1082\",\"detail\":\"Eligible bookable US Eastern scope with max_spend_usd = $135.\"},{\"source_id\":\"delivery_1960\",\"detail\":\"ad_58 in scope_1082: $310.15 spend, 75 confirmed cross-posts ($4.14 cost per outcome).\"},{\"source_id\":\"outcome-report_4120\",\"detail\":\"Confirmed qualifying outcomes (75) for ad_58 in scope_1082.\"},{\"source_id\":\"secondary-report_2029\",\"detail\":\"Confirmed two_channel_publication_failure_rate of 10.42% (25/240 <= 12%) for ad_58 in scope_1082.\"},{\"source_id\":\"delivery_1961\",\"detail\":\"ad_61 in scope_1082: $310.15 spend, 55 confirmed cross-posts ($5.64 cost per outcome).\"},{\"source_id\":\"outcome-report_4122\",\"detail\":\"Confirmed qualifying outcomes (55) for ad_61 in scope_1082.\"},{\"source_id\":\"secondary-report_2030\",\"detail\":\"Confirmed two_channel_publication_failure_rate of 9.8% (25/255 <= 12%) for ad_61 in scope_1082.\"},{\"source_id\":\"scope_1083\",\"detail\":\"Ineligible US Pacific scope (eligible=0) for delivery_1962.\"},{\"source_id\":\"delivery_1962\",\"detail\":\"ad_61 in scope_1083 (US Pacific, ineligible): $365.25 spend, 125 confirmed cross-posts ($2.92 cost per outcome) and 9.45% failure rate (24/254).\"}]",
+    "rationale": "As of 2026-04-11, the reference past campaign extract delivery_1963 (ad_58 in ineligible scope_1081) does not provide a usable benchmark because it only tracks outbound clicks (1,415 clicks on $292.90 spend) and lacks both confirmed first_confirmed_two_channel_cross_post outcomes and two_channel_publication_failure_rate measurements. Similarly, delivery_1962 (ad_61 in scope_1083, US Pacific) shows a lower $2.92 cost per outcome with a 9.45% failure rate, but scope_1083 is ineligible and outside the bookable US Eastern scope. Among eligible, bookable placements in scope_1082 (max spend $135), both ad_58 and ad_61 meet the <= 12% two-channel publication failure rate limit, but ad_58 achieves a significantly lower cost per confirmed cross-post ($4.14 across 75 outcomes, 10.42% failure rate) than ad_61 ($5.64 across 55 outcomes, 9.8% failure rate). Therefore, the full $135 budget is allocated to ad_58 in scope_1082 with $0 unallocated."
+  }
+}

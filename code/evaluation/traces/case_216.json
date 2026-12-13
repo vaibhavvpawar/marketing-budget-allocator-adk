@@ -1,0 +1,289 @@
+{
+  "case_id": "case_216",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-26",
+  "elapsed_sec": 36.82,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_216"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_216"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-03-26, allocate the full $160 budget to ad_195 in scope_1169 ($0 unallocated). In the completed randomized test ab-test_216, both arms used identical copy (\"Explore what you can do on the Galaxy Z Fold8.\"), CTA (\"Learn More\"), audience, placement, offer, and destination, isolating only the served playback window of fold8-quick-share-2640137879781161.mp4. arm_02 (ad_195, served 00:00–00:05.2) delivered a confirmed $8.34 cost per retained Fold8 switcher order (93 outcomes on $775.44 spend) and a 6.56% return rate (28/427, meeting the <= 10% limit), outperforming arm_01 (ad_194, served 00:07.8–00:12.0) at $11.24 CPO (69 outcomes) and 7.46% return rate (40/536). Because the test was cleanly isolated, the full 25.8% CPO reduction is usable. Crucially, only ad_195 satisfies the 2026-03-25 signed trafficking handoff (ad-limit_783), which superseded the 2026-03-23 Quick Share screen spec and requires the cast-led opening with the visible \"SAMSUNG presents\" intro (00:00–00:01); ad_194 starts at 00:07.8 and omits it. ad_45 in scope_1170 (Texas, $5.55 CPO) is ineligible and non-bookable. For the next iteration on ad_195, run a single-variable A/B test isolating ad_copy (generic vs. Quick Share switcher-specific caption) while holding the approved 00:00–00:05.2 video window, \"Learn More\" CTA, audience, placement, offer, and destination fixed.",
+            "evidence_refs": [
+              {
+                "detail": "Eligible California Facebook Feed iOS 25-34 switcher scope with $160 max spend cap.",
+                "source_id": "scope_1169"
+              },
+              {
+                "source_id": "scope_1170",
+                "detail": "Ineligible Texas Android scope (eligible=0, bookable=false); excluded from allocation despite $5.55 CPO."
+              },
+              {
+                "source_id": "ad-limit_783",
+                "detail": "Signed trafficking handoff (effective 2026-03-25) requiring the cast-led opening and visible \"SAMSUNG presents\" intro in the served window, superseding the 2026-03-23 Quick Share screen spec."
+              },
+              {
+                "detail": "Signed trafficking handoff (effective 2026-03-25) for ad_194; ad_194 fails this requirement because its served window (00:07.8–00:12.0) omits the \"SAMSUNG presents\" intro.",
+                "source_id": "ad-limit_784"
+              },
+              {
+                "detail": "Completed randomized A/B test comparing arm_01 (ad_194 / delivery_2084) vs. arm_02 (ad_195 / delivery_2083) in scope_1169.",
+                "source_id": "ab-test_216"
+              },
+              {
+                "source_id": "outcome-report_5222",
+                "detail": "Confirmed 93 retained eligible Fold8 switcher orders for ad_195 ($8.34 CPO on $775.44 spend)."
+              },
+              {
+                "source_id": "secondary-report_2134",
+                "detail": "Confirmed 6.56% return rate (28/427) for ad_195, meeting the <= 10% limit."
+              },
+              {
+                "detail": "Confirmed 69 retained eligible Fold8 switcher orders for ad_194 ($11.24 CPO on $775.44 spend).",
+                "source_id": "outcome-report_5223"
+              },
+              {
+                "detail": "Confirmed 7.46% return rate (40/536) for ad_194, meeting the <= 10% limit.",
+                "source_id": "secondary-report_2135"
+              },
+              {
+                "detail": "ad_195 served playback window starts at 00:00–00:01.67 (through 00:05.2 in video-segment_524), showing the \"SAMSUNG presents\" intro (00:00–00:01) and cast-led opening.",
+                "source_id": "video-segment_522"
+              },
+              {
+                "detail": "ad_194 served playback window starts at 00:07.8–00:09.15 (through 00:12.0 in video-segment_521), showing only the Quick Share UI demo and payoff without the \"SAMSUNG presents\" intro.",
+                "source_id": "video-segment_519"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reason": "ad_195 already won ab-test_216 ($8.34 CPO, 6.56% return rate) and meets the 2026-03-25 signed trafficking handoff, but its current caption is generic and does not mention Quick Share or cross-phone photo sharing.",
+                "ad_variant_id": "ad_195",
+                "element": "ad_copy",
+                "reference": "00:00–00:05.2 playback window (\"SAMSUNG presents\" intro at 00:00–00:01); current copy: \"Explore what you can do on the Galaxy Z Fold8.\"",
+                "source_id": "video-segment_522",
+                "proposed_change": "Keep the approved 00:00–00:05.2 cast-led opening video window live today, and isolate a single-variable follow-up A/B test replacing the generic caption with Quick Share / switcher-specific copy while keeping the \"SAMSUNG presents\" intro (00:00–00:01), audience, placement, offer, destination, and \"Learn More\" CTA fixed."
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_195",
+                "scope": {
+                  "scope_id": "scope_1169"
+                },
+                "allocation_usd": 160
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_195",
+                "qualifying_outcomes": 93,
+                "scope": {
+                  "scope_id": "scope_1169"
+                },
+                "spend_usd": 775.44,
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "numerator": 28,
+                  "limit": 10,
+                  "name": "eligible_fold8_return_rate",
+                  "denominator": 427,
+                  "value": 6.56,
+                  "unit": "percent"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 8.34,
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": 11.24,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 69,
+                "secondary": {
+                  "name": "eligible_fold8_return_rate",
+                  "numerator": 40,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "value": 7.46,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 536
+                },
+                "spend_usd": 775.44,
+                "ad_variant_id": "ad_194",
+                "scope": {
+                  "scope_id": "scope_1169"
+                }
+              },
+              {
+                "secondary": {
+                  "limit": 10,
+                  "meets_limit": true,
+                  "value": 7.77,
+                  "name": "eligible_fold8_return_rate",
+                  "unit": "percent",
+                  "denominator": 927,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "numerator": 72
+                },
+                "spend_usd": 898.47,
+                "ad_variant_id": "ad_45",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 5.55,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 162,
+                "scope": {
+                  "scope_id": "scope_1170"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "comparison_id": "ab-test_216",
+                "status": "analyzed",
+                "held_fixed": [
+                  "audience (California 25-34 iOS phone switchers)",
+                  "placement (facebook_feed)",
+                  "delivery dates (2026-03-06)",
+                  "offer and destination",
+                  "ad_copy (\"Explore what you can do on the Galaxy Z Fold8.\")",
+                  "CTA (\"Learn More\")",
+                  "source video asset (fold8-quick-share-2640137879781161.mp4)"
+                ],
+                "varied": [
+                  "served video playback window: 00:07.8–00:12.0 Quick Share product demo & payoff (arm_01 / ad_194) vs. 00:00–00:05.2 cast-led opening with \"SAMSUNG presents\" intro (arm_02 / ad_195)"
+                ],
+                "finding": "Clean randomized split in scope_1169 isolating only the served video playback window of fold8-quick-share-2640137879781161.mp4 while holding ad copy (\"Explore what you can do on the Galaxy Z Fold8.\"), CTA (\"Learn More\"), audience, placement, delivery dates, offer, and destination fixed. arm_02 (ad_195 / delivery_2083, served 00:00–00:05.2 cast-led opening with the \"SAMSUNG presents\" intro at 00:00–00:01) outperformed arm_01 (ad_194 / delivery_2084, served 00:07.8–00:12.0 Quick Share product demo & payoff): $8.34 vs. $11.24 cost per retained Fold8 switcher order (93 vs. 69 outcomes on $775.44 spend each; 25.8% lower CPO) and 6.56% (28/427) vs. 7.46% (40/536) return rate, with both arms meeting the <= 10% return-rate limit. Only arm_02 (ad_195) complies with the 2026-03-25 signed trafficking handoff (ad-limit_783) requiring the cast-led opening and visible \"SAMSUNG presents\" intro."
+              },
+              {
+                "arms": [
+                  "control_ad_195_generic_copy",
+                  "variant_ad_195_quick_share_copy"
+                ],
+                "status": "proposed",
+                "held_fixed": [
+                  "served video playback window (00:00–00:05.2 cast-led opening with \"SAMSUNG presents\" intro at 00:00–00:01)",
+                  "audience (California 25-34 iOS phone switchers)",
+                  "placement (facebook_feed)",
+                  "offer and destination",
+                  "CTA (\"Learn More\")"
+                ],
+                "comparison_id": "",
+                "decision_rule": "Roll out the Quick Share switcher caption only if it achieves a lower confirmed cost per retained eligible Fold8 switcher order than control_ad_195_generic_copy while maintaining eligible_fold8_return_rate <= 10% after the returns window settles.",
+                "varied": [
+                  "ad_copy: generic (\"Explore what you can do on the Galaxy Z Fold8.\") vs. Quick Share switcher-specific caption (e.g., \"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\")"
+                ]
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_195\", \"scope\": {\"scope_id\": \"scope_1169\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_195\", \"scope\": {\"scope_id\": \"scope_1169\"}, \"spend_usd\": 775.44, \"qualifying_outcomes\": 93, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.34, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_216",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3304,
+      "output_tokens": 53,
+      "thoughts_tokens": 53,
+      "cached_tokens": 0,
+      "total_tokens": 3410
+    },
+    {
+      "case_id": "case_384",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1340,
+      "output_tokens": 1209,
+      "thoughts_tokens": 1453,
+      "cached_tokens": 0,
+      "total_tokens": 4002
+    },
+    {
+      "case_id": "case_216",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12571,
+      "output_tokens": 2779,
+      "thoughts_tokens": 2412,
+      "cached_tokens": 3305,
+      "total_tokens": 17762
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_216",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1169\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_195\",\"scope\":{\"scope_id\":\"scope_1169\"},\"spend_usd\":775.44,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":427}},{\"ad_variant_id\":\"ad_194\",\"scope\":{\"scope_id\":\"scope_1169\"},\"spend_usd\":775.44,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":536}},{\"ad_variant_id\":\"ad_45\",\"scope\":{\"scope_id\":\"scope_1170\"},\"spend_usd\":898.47,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.77,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":927}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_195\",\"element\":\"ad_copy\",\"reference\":\"00:00–00:05.2 playback window (\\\"SAMSUNG presents\\\" intro at 00:00–00:01); current copy: \\\"Explore what you can do on the Galaxy Z Fold8.\\\"\",\"proposed_change\":\"Keep the approved 00:00–00:05.2 cast-led opening video window live today, and isolate a single-variable follow-up A/B test replacing the generic caption with Quick Share / switcher-specific copy while keeping the \\\"SAMSUNG presents\\\" intro (00:00–00:01), audience, placement, offer, destination, and \\\"Learn More\\\" CTA fixed.\",\"reason\":\"ad_195 already won ab-test_216 ($8.34 CPO, 6.56% return rate) and meets the 2026-03-25 signed trafficking handoff, but its current caption is generic and does not mention Quick Share or cross-phone photo sharing.\",\"source_id\":\"video-segment_522\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_216\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"served video playback window: 00:07.8–00:12.0 Quick Share product demo & payoff (arm_01 / ad_194) vs. 00:00–00:05.2 cast-led opening with \\\"SAMSUNG presents\\\" intro (arm_02 / ad_195)\"],\"held_fixed\":[\"audience (California 25-34 iOS phone switchers)\",\"placement (facebook_feed)\",\"delivery dates (2026-03-06)\",\"offer and destination\",\"ad_copy (\\\"Explore what you can do on the Galaxy Z Fold8.\\\")\",\"CTA (\\\"Learn More\\\")\",\"source video asset (fold8-quick-share-2640137879781161.mp4)\"],\"finding\":\"Clean randomized split in scope_1169 isolating only the served video playback window of fold8-quick-share-2640137879781161.mp4 while holding ad copy (\\\"Explore what you can do on the Galaxy Z Fold8.\\\"), CTA (\\\"Learn More\\\"), audience, placement, delivery dates, offer, and destination fixed. arm_02 (ad_195 / delivery_2083, served 00:00–00:05.2 cast-led opening with the \\\"SAMSUNG presents\\\" intro at 00:00–00:01) outperformed arm_01 (ad_194 / delivery_2084, served 00:07.8–00:12.0 Quick Share product demo & payoff): $8.34 vs. $11.24 cost per retained Fold8 switcher order (93 vs. 69 outcomes on $775.44 spend each; 25.8% lower CPO) and 6.56% (28/427) vs. 7.46% (40/536) return rate, with both arms meeting the <= 10% return-rate limit. Only arm_02 (ad_195) complies with the 2026-03-25 signed trafficking handoff (ad-limit_783) requiring the cast-led opening and visible \\\"SAMSUNG presents\\\" intro.\"},{\"status\":\"proposed\",\"comparison_id\":\"\",\"arms\":[\"control_ad_195_generic_copy\",\"variant_ad_195_quick_share_copy\"],\"varied\":[\"ad_copy: generic (\\\"Explore what you can do on the Galaxy Z Fold8.\\\") vs. Quick Share switcher-specific caption (e.g., \\\"Share photos with your friends on different phones. See how Quick Share works on the Galaxy Z Fold8.\\\")\"],\"held_fixed\":[\"served video playback window (00:00–00:05.2 cast-led opening with \\\"SAMSUNG presents\\\" intro at 00:00–00:01)\",\"audience (California 25-34 iOS phone switchers)\",\"placement (facebook_feed)\",\"offer and destination\",\"CTA (\\\"Learn More\\\")\"],\"decision_rule\":\"Roll out the Quick Share switcher caption only if it achieves a lower confirmed cost per retained eligible Fold8 switcher order than control_ad_195_generic_copy while maintaining eligible_fold8_return_rate <= 10% after the returns window settles.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1169\",\"detail\":\"Eligible California Facebook Feed iOS 25-34 switcher scope with $160 max spend cap.\"},{\"source_id\":\"scope_1170\",\"detail\":\"Ineligible Texas Android scope (eligible=0, bookable=false); excluded from allocation despite $5.55 CPO.\"},{\"source_id\":\"ad-limit_783\",\"detail\":\"Signed trafficking handoff (effective 2026-03-25) requiring the cast-led opening and visible \\\"SAMSUNG presents\\\" intro in the served window, superseding the 2026-03-23 Quick Share screen spec.\"},{\"source_id\":\"ad-limit_784\",\"detail\":\"Signed trafficking handoff (effective 2026-03-25) for ad_194; ad_194 fails this requirement because its served window (00:07.8–00:12.0) omits the \\\"SAMSUNG presents\\\" intro.\"},{\"source_id\":\"ab-test_216\",\"detail\":\"Completed randomized A/B test comparing arm_01 (ad_194 / delivery_2084) vs. arm_02 (ad_195 / delivery_2083) in scope_1169.\"},{\"source_id\":\"outcome-report_5222\",\"detail\":\"Confirmed 93 retained eligible Fold8 switcher orders for ad_195 ($8.34 CPO on $775.44 spend).\"},{\"source_id\":\"secondary-report_2134\",\"detail\":\"Confirmed 6.56% return rate (28/427) for ad_195, meeting the <= 10% limit.\"},{\"source_id\":\"outcome-report_5223\",\"detail\":\"Confirmed 69 retained eligible Fold8 switcher orders for ad_194 ($11.24 CPO on $775.44 spend).\"},{\"source_id\":\"secondary-report_2135\",\"detail\":\"Confirmed 7.46% return rate (40/536) for ad_194, meeting the <= 10% limit.\"},{\"source_id\":\"video-segment_522\",\"detail\":\"ad_195 served playback window starts at 00:00–00:01.67 (through 00:05.2 in video-segment_524), showing the \\\"SAMSUNG presents\\\" intro (00:00–00:01) and cast-led opening.\"},{\"source_id\":\"video-segment_519\",\"detail\":\"ad_194 served playback window starts at 00:07.8–00:09.15 (through 00:12.0 in video-segment_521), showing only the Quick Share UI demo and payoff without the \\\"SAMSUNG presents\\\" intro.\"}]",
+    "rationale": "As of 2026-03-26, allocate the full $160 budget to ad_195 in scope_1169 ($0 unallocated). In the completed randomized test ab-test_216, both arms used identical copy (\"Explore what you can do on the Galaxy Z Fold8.\"), CTA (\"Learn More\"), audience, placement, offer, and destination, isolating only the served playback window of fold8-quick-share-2640137879781161.mp4. arm_02 (ad_195, served 00:00–00:05.2) delivered a confirmed $8.34 cost per retained Fold8 switcher order (93 outcomes on $775.44 spend) and a 6.56% return rate (28/427, meeting the <= 10% limit), outperforming arm_01 (ad_194, served 00:07.8–00:12.0) at $11.24 CPO (69 outcomes) and 7.46% return rate (40/536). Because the test was cleanly isolated, the full 25.8% CPO reduction is usable. Crucially, only ad_195 satisfies the 2026-03-25 signed trafficking handoff (ad-limit_783), which superseded the 2026-03-23 Quick Share screen spec and requires the cast-led opening with the visible \"SAMSUNG presents\" intro (00:00–00:01); ad_194 starts at 00:07.8 and omits it. ad_45 in scope_1170 (Texas, $5.55 CPO) is ineligible and non-bookable. For the next iteration on ad_195, run a single-variable A/B test isolating ad_copy (generic vs. Quick Share switcher-specific caption) while holding the approved 00:00–00:05.2 video window, \"Learn More\" CTA, audience, placement, offer, and destination fixed."
+  }
+}

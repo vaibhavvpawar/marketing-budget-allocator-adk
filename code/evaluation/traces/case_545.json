@@ -1,0 +1,196 @@
+{
+  "case_id": "case_545",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-14",
+  "elapsed_sec": 19.79,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_545"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_545"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 65,
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_545",
+                "detail": "Campaign brief and request: $130 remaining budget, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, minimum 9 confirmed outcomes, as_of 2026-10-14, decision deadline 2026-10-18."
+              },
+              {
+                "source_id": "scope_608",
+                "detail": "Eligible Google Ads display scope in Colorado (mobile, iOS, age 35-44) with $130 scope max spend."
+              },
+              {
+                "detail": "Delivery for ad_98 in scope_608: $118.68 spend, 12,172 impressions, 419 clicks.",
+                "source_id": "delivery_1241"
+              },
+              {
+                "source_id": "outcome-report_2600",
+                "detail": "Confirmed primary outcome for ad_98 in scope_608: 11 fulfilled first app orders ($10.79 cost per outcome), meeting the >= 9 confirmed outcomes threshold."
+              },
+              {
+                "source_id": "secondary-report_1310",
+                "detail": "Confirmed secondary metric for ad_98 in scope_608: 7.95% seven-day uninstall rate (7/88), meeting the <= 10% limit."
+              },
+              {
+                "source_id": "ad-limit_119",
+                "detail": "Approved spend cap of $65 for ad_98 in scope_608 effective 2026-10-13."
+              },
+              {
+                "source_id": "delivery_1240",
+                "detail": "Delivery for ad_97 in scope_608: $118.68 spend, 9,848 impressions, 207 clicks."
+              },
+              {
+                "source_id": "outcome-report_2601",
+                "detail": "Pending primary outcome report for ad_97 in scope_608; settles on 2026-10-19 (after both the 2026-10-14 cutoff and the 2026-10-18 decision deadline)."
+              },
+              {
+                "source_id": "secondary-report_1309",
+                "detail": "Confirmed secondary metric for ad_97 in scope_608: 7.25% seven-day uninstall rate (5/69), meeting the <= 10% limit."
+              }
+            ],
+            "comparisons": [],
+            "rationale": "We can commit $65 of the remaining $130 budget today (as of 2026-10-14) and must leave $65 unallocated. In scope_608, ad_98 is the only bookable placement with confirmed primary outcomes: it delivered 11 confirmed fulfilled first app orders (meeting the minimum 9-outcome requirement) at $10.79 cost per outcome and a 7.95% seven-day uninstall rate (7/88, within the <= 10% limit). However, ad_98 is capped at $65 by ad-limit_119. Meanwhile, ad_97 cannot be funded because its primary outcome report (outcome-report_2601) is still pending and does not settle until 2026-10-19—after both the 2026-10-14 cutoff and the 2026-10-18 booking deadline—leaving it unproven despite a compliant 7.25% uninstall rate (5/69).",
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_608"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 10.79,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_98",
+                "spend_usd": 118.68,
+                "secondary": {
+                  "unit": "percent",
+                  "denominator": 88,
+                  "numerator": 7,
+                  "value": 7.95,
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 11
+              },
+              {
+                "secondary": {
+                  "value": 7.25,
+                  "numerator": 5,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "denominator": 69,
+                  "limit": 10,
+                  "operator": "<=",
+                  "name": "seven_day_uninstall_rate",
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_608"
+                },
+                "primary": {
+                  "status": "pending",
+                  "value": null,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": null,
+                "ad_variant_id": "ad_97",
+                "spend_usd": 118.68
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_98",
+                "allocation_usd": 65,
+                "scope": {
+                  "scope_id": "scope_608"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_608\"}, \"allocation_usd\": 65}], \"unallocated_budget_usd\": 65, \"decision_metrics\": [{\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_608\"}, \"spend_usd\": 118.68, \"qualifying_outcomes\": 11, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.79, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninst"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_545",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3224,
+      "output_tokens": 53,
+      "thoughts_tokens": 50,
+      "cached_tokens": 0,
+      "total_tokens": 3327
+    },
+    {
+      "case_id": "case_545",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6723,
+      "output_tokens": 1157,
+      "thoughts_tokens": 973,
+      "cached_tokens": 3225,
+      "total_tokens": 8853
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_545",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.95,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":7,\"denominator\":88}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_608\"},\"spend_usd\":118.68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":5,\"denominator\":69}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_545\",\"detail\":\"Campaign brief and request: $130 remaining budget, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, minimum 9 confirmed outcomes, as_of 2026-10-14, decision deadline 2026-10-18.\"},{\"source_id\":\"scope_608\",\"detail\":\"Eligible Google Ads display scope in Colorado (mobile, iOS, age 35-44) with $130 scope max spend.\"},{\"source_id\":\"delivery_1241\",\"detail\":\"Delivery for ad_98 in scope_608: $118.68 spend, 12,172 impressions, 419 clicks.\"},{\"source_id\":\"outcome-report_2600\",\"detail\":\"Confirmed primary outcome for ad_98 in scope_608: 11 fulfilled first app orders ($10.79 cost per outcome), meeting the >= 9 confirmed outcomes threshold.\"},{\"source_id\":\"secondary-report_1310\",\"detail\":\"Confirmed secondary metric for ad_98 in scope_608: 7.95% seven-day uninstall rate (7/88), meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_119\",\"detail\":\"Approved spend cap of $65 for ad_98 in scope_608 effective 2026-10-13.\"},{\"source_id\":\"delivery_1240\",\"detail\":\"Delivery for ad_97 in scope_608: $118.68 spend, 9,848 impressions, 207 clicks.\"},{\"source_id\":\"outcome-report_2601\",\"detail\":\"Pending primary outcome report for ad_97 in scope_608; settles on 2026-10-19 (after both the 2026-10-14 cutoff and the 2026-10-18 decision deadline).\"},{\"source_id\":\"secondary-report_1309\",\"detail\":\"Confirmed secondary metric for ad_97 in scope_608: 7.25% seven-day uninstall rate (5/69), meeting the <= 10% limit.\"}]",
+    "rationale": "We can commit $65 of the remaining $130 budget today (as of 2026-10-14) and must leave $65 unallocated. In scope_608, ad_98 is the only bookable placement with confirmed primary outcomes: it delivered 11 confirmed fulfilled first app orders (meeting the minimum 9-outcome requirement) at $10.79 cost per outcome and a 7.95% seven-day uninstall rate (7/88, within the <= 10% limit). However, ad_98 is capped at $65 by ad-limit_119. Meanwhile, ad_97 cannot be funded because its primary outcome report (outcome-report_2601) is still pending and does not settle until 2026-10-19—after both the 2026-10-14 cutoff and the 2026-10-18 booking deadline—leaving it unproven despite a compliant 7.25% uninstall rate (5/69)."
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "case_id": "case_427",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "elapsed_sec": 28.79,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_427"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_427"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "In A/B test ab-test_427 on scope_244 (LinkedIn feed, US Northeast), prepending 'Run the starter tests before submitting your first agent-change review.' to the ad copy (ad_185) significantly improved performance, reducing cost per outcome from $5.90 to $2.72 (78 qualifying outcomes vs 36) while maintaining compliance with the secondary limit of first_exercise_test_failure_rate <= 12% (10.87%). All $125 of the available budget is allocated to ad_185 on scope_244. Scope_245 is ineligible for funding.",
+            "evidence_refs": [
+              {
+                "detail": "Case context, objective cost_per_outcome, budget $125.",
+                "source_id": "case_427"
+              },
+              {
+                "detail": "Eligible campaign scope for US Northeast on LinkedIn feed.",
+                "source_id": "scope_244"
+              },
+              {
+                "source_id": "scope_245",
+                "detail": "Ineligible scope for West Coast."
+              },
+              {
+                "detail": "Control variant ad copy without testing prompt line.",
+                "source_id": "ad_135"
+              },
+              {
+                "detail": "Treatment variant ad copy with opening prompt line.",
+                "source_id": "ad_185"
+              },
+              {
+                "source_id": "ab-test_427",
+                "detail": "A/B test comparing arm_01 (ad_135) and arm_02 (ad_185)."
+              },
+              {
+                "source_id": "outcome-report_1458",
+                "detail": "Outcome report for ad_135 in scope_244."
+              },
+              {
+                "source_id": "outcome-report_1460",
+                "detail": "Outcome report for ad_185 in scope_244."
+              },
+              {
+                "source_id": "secondary-report_799",
+                "detail": "Secondary limit report for ad_135 (10.68%)."
+              },
+              {
+                "detail": "Secondary limit report for ad_185 (10.87%).",
+                "source_id": "secondary-report_800"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_135",
+                "scope": {
+                  "scope_id": "scope_244"
+                },
+                "primary": {
+                  "value": 5.9,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 36,
+                "spend_usd": 212.49,
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "numerator": 33,
+                  "meets_limit": true,
+                  "value": 10.68,
+                  "name": "first_exercise_test_failure_rate",
+                  "limit": 12,
+                  "denominator": 309,
+                  "operator": "<="
+                }
+              },
+              {
+                "ad_variant_id": "ad_185",
+                "qualifying_outcomes": 78,
+                "scope": {
+                  "scope_id": "scope_244"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "numerator": 30,
+                  "denominator": 276,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "first_exercise_test_failure_rate",
+                  "meets_limit": true,
+                  "limit": 12,
+                  "value": 10.87
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 2.72
+                },
+                "spend_usd": 212.49
+              },
+              {
+                "ad_variant_id": "ad_136",
+                "scope": {
+                  "scope_id": "scope_245"
+                },
+                "qualifying_outcomes": 93,
+                "secondary": {
+                  "name": "first_exercise_test_failure_rate",
+                  "numerator": 42,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 11.2,
+                  "limit": 12,
+                  "status": "confirmed",
+                  "denominator": 375
+                },
+                "primary": {
+                  "value": 1.94,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 180.63
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reference": "Run the starter tests before submitting your first agent-change review.",
+                "ad_variant_id": "ad_185",
+                "reason": "Adding this explicit instruction improved primary cost per outcome from $5.90 to $2.72 while maintaining compliance with the 12% first exercise test failure rate limit.",
+                "proposed_change": "Prepend 'Run the starter tests before submitting your first agent-change review.' to ad copy across relevant placements.",
+                "element": "Ad Copy",
+                "source_id": "ad_185"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 125,
+                "ad_variant_id": "ad_185",
+                "scope": {
+                  "scope_id": "scope_244"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "varied": [
+                  "Added opening line to ad copy"
+                ],
+                "comparison_id": "ab-test_427",
+                "decision_rule": null,
+                "available_for_test_usd": null,
+                "fits_deadline": null,
+                "finding": "Adding the opening copy line 'Run the starter tests before submitting your first agent-change review.' (Arm B / ad_185) reduced the cost per outcome from $5.90 to $2.72 (78 qualifying outcomes vs 36 in Arm A / ad_135) while maintaining an acceptable test failure rate (10.87% vs 10.68%, both <= 12%). All other ad elements, visual assets, targeting (scope_244), spend ($212.49), and CTA were held fixed, isolating the copy addition as the driver of performance improvement.",
+                "estimated_cost_usd": null,
+                "held_fixed": [
+                  "Audience eligibility",
+                  "Platform and placement",
+                  "Delivery dates",
+                  "Media asset",
+                  "Offer",
+                  "Original body copy",
+                  "CTA label",
+                  "Total arm spend"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed",
+                "fits_budget": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_185\", \"scope\": {\"scope_id\": \"scope_244\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_244\"}, \"spend_usd\": 212.49, \"qualifying_outcomes\": 36, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_t"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_427",
+      "source": "adk_llm_agent",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 3189,
+      "output_tokens": 48,
+      "thoughts_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 3237
+    },
+    {
+      "case_id": "case_427",
+      "source": "adk_llm_agent",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 7114,
+      "output_tokens": 1380,
+      "thoughts_tokens": 0,
+      "cached_tokens": 1137,
+      "total_tokens": 8494
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_427",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_185\",\"scope\":{\"scope_id\":\"scope_244\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_244\"},\"spend_usd\":212.49,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":33,\"denominator\":309}},{\"ad_variant_id\":\"ad_185\",\"scope\":{\"scope_id\":\"scope_244\"},\"spend_usd\":212.49,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":30,\"denominator\":276}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_245\"},\"spend_usd\":180.63,\"qualifying_outcomes\":93,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":1.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":11.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":42,\"denominator\":375}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_185\",\"element\":\"Ad Copy\",\"reference\":\"Run the starter tests before submitting your first agent-change review.\",\"proposed_change\":\"Prepend 'Run the starter tests before submitting your first agent-change review.' to ad copy across relevant placements.\",\"reason\":\"Adding this explicit instruction improved primary cost per outcome from $5.90 to $2.72 while maintaining compliance with the 12% first exercise test failure rate limit.\",\"source_id\":\"ad_185\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_427\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to ad copy\"],\"held_fixed\":[\"Audience eligibility\",\"Platform and placement\",\"Delivery dates\",\"Media asset\",\"Offer\",\"Original body copy\",\"CTA label\",\"Total arm spend\"],\"finding\":\"Adding the opening copy line 'Run the starter tests before submitting your first agent-change review.' (Arm B / ad_185) reduced the cost per outcome from $5.90 to $2.72 (78 qualifying outcomes vs 36 in Arm A / ad_135) while maintaining an acceptable test failure rate (10.87% vs 10.68%, both <= 12%). All other ad elements, visual assets, targeting (scope_244), spend ($212.49), and CTA were held fixed, isolating the copy addition as the driver of performance improvement.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_427\",\"detail\":\"Case context, objective cost_per_outcome, budget $125.\"},{\"source_id\":\"scope_244\",\"detail\":\"Eligible campaign scope for US Northeast on LinkedIn feed.\"},{\"source_id\":\"scope_245\",\"detail\":\"Ineligible scope for West Coast.\"},{\"source_id\":\"ad_135\",\"detail\":\"Control variant ad copy without testing prompt line.\"},{\"source_id\":\"ad_185\",\"detail\":\"Treatment variant ad copy with opening prompt line.\"},{\"source_id\":\"ab-test_427\",\"detail\":\"A/B test comparing arm_01 (ad_135) and arm_02 (ad_185).\"},{\"source_id\":\"outcome-report_1458\",\"detail\":\"Outcome report for ad_135 in scope_244.\"},{\"source_id\":\"outcome-report_1460\",\"detail\":\"Outcome report for ad_185 in scope_244.\"},{\"source_id\":\"secondary-report_799\",\"detail\":\"Secondary limit report for ad_135 (10.68%).\"},{\"source_id\":\"secondary-report_800\",\"detail\":\"Secondary limit report for ad_185 (10.87%).\"}]",
+    "rationale": "In A/B test ab-test_427 on scope_244 (LinkedIn feed, US Northeast), prepending 'Run the starter tests before submitting your first agent-change review.' to the ad copy (ad_185) significantly improved performance, reducing cost per outcome from $5.90 to $2.72 (78 qualifying outcomes vs 36) while maintaining compliance with the secondary limit of first_exercise_test_failure_rate <= 12% (10.87%). All $125 of the available budget is allocated to ad_185 on scope_244. Scope_245 is ineligible for funding."
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "case_id": "case_492",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "elapsed_sec": 19.04,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_492"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_492"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 276,
+                "scope": {
+                  "scope_id": "scope_966"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "net_value",
+                  "value": 10648.68
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "coastal_collection_return_rate",
+                  "numerator": 24,
+                  "status": "confirmed",
+                  "limit": 8,
+                  "operator": "<=",
+                  "value": 4.76,
+                  "denominator": 504
+                },
+                "ad_variant_id": "ad_123",
+                "spend_usd": 943.32
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 7624.68,
+                  "name": "net_value",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_124",
+                "scope": {
+                  "scope_id": "scope_967"
+                },
+                "qualifying_outcomes": 204,
+                "spend_usd": 943.32,
+                "secondary": {
+                  "denominator": 276,
+                  "limit": 8,
+                  "value": 4.35,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "coastal_collection_return_rate",
+                  "numerator": 12
+                }
+              }
+            ],
+            "rationale": "Of the USD 155 budget as of 2026-06-18 (decision deadline 2026-06-21), only USD 77 can be deployed to ad_124 in scope_967 (Massachusetts, Instagram Stories, Android), leaving USD 78 unallocated. Both placements have confirmed positive net contribution from retained eligible Coastal Collection orders ($42/order) and meet the <= 8% return-rate limit: ad_123 in scope_966 generated USD 10,648.68 net value (276 retained orders; 4.76% return rate, 24/504) and ad_124 in scope_967 generated USD 7,624.68 net value (204 retained orders; 4.35% return rate, 12/276). However, ad_123 in scope_966 is non-bookable before the 2026-06-21 cutoff because ad-limit_387 reduced its local stock capacity to USD 0 effective 2026-06-17, and the next USD 155 release (ad-limit_388) does not take effect until 2026-06-22. Meanwhile, ad_124 in scope_967 is capped at USD 77 of approved local backup capacity (ad-limit_389). Therefore, allocate USD 77 to ad_124 (scope_967) and hold USD 78 unallocated.",
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: USD 155 budget, net_value objective ($42/retained order), coastal_collection_return_rate <= 8%, as_of 2026-06-18, decision deadline 2026-06-21.",
+                "source_id": "case_492"
+              },
+              {
+                "source_id": "scope_966",
+                "detail": "New York Instagram Stories (iOS) scope, eligible, scope max spend USD 155."
+              },
+              {
+                "source_id": "scope_967",
+                "detail": "Massachusetts Instagram Stories (Android) scope, eligible, scope max spend USD 125."
+              },
+              {
+                "detail": "ad_123 in scope_966 spent USD 943.32.",
+                "source_id": "delivery_1787"
+              },
+              {
+                "detail": "ad_123 in scope_966 delivered 276 confirmed retained eligible Coastal Collection orders (net value USD 10,648.68).",
+                "source_id": "outcome-report_3754"
+              },
+              {
+                "source_id": "secondary-report_1856",
+                "detail": "ad_123 in scope_966 had a confirmed return rate of 4.76% (24/504), meeting <= 8%."
+              },
+              {
+                "source_id": "ad-limit_387",
+                "detail": "Effective 2026-06-17, ad_123 in scope_966 has max_spend_usd = 0 (remaining_capacity = 0); local stock cannot be transferred."
+              },
+              {
+                "source_id": "ad-limit_388",
+                "detail": "Next stock release of USD 155 for ad_123 in scope_966 is effective 2026-06-22, after the 2026-06-21 decision deadline."
+              },
+              {
+                "detail": "ad_124 in scope_967 spent USD 943.32.",
+                "source_id": "delivery_1788"
+              },
+              {
+                "detail": "ad_124 in scope_967 delivered 204 confirmed retained eligible Coastal Collection orders (net value USD 7,624.68).",
+                "source_id": "outcome-report_3756"
+              },
+              {
+                "source_id": "secondary-report_1857",
+                "detail": "ad_124 in scope_967 had a confirmed return rate of 4.35% (12/276), meeting <= 8%."
+              },
+              {
+                "detail": "Effective 2026-06-17, ad_124 in scope_967 has approved local backup capacity capped at USD 77.",
+                "source_id": "ad-limit_389"
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 78,
+            "comparisons": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_124",
+                "allocation_usd": 77,
+                "scope": {
+                  "scope_id": "scope_967"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_967\"}, \"allocation_usd\": 77}], \"unallocated_budget_usd\": 78, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_966\"}, \"spend_usd\": 943.32, \"qualifying_outcomes\": 276, \"primary\": {\"name\": \"net_value\", \"value\": 10648.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collectio"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_492",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3196,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3292
+    },
+    {
+      "case_id": "case_492",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8872,
+      "output_tokens": 1377,
+      "thoughts_tokens": 1052,
+      "cached_tokens": 3197,
+      "total_tokens": 11301
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_492",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_967\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_966\"},\"spend_usd\":943.32,\"qualifying_outcomes\":276,\"primary\":{\"name\":\"net_value\",\"value\":10648.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":504}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_967\"},\"spend_usd\":943.32,\"qualifying_outcomes\":204,\"primary\":{\"name\":\"net_value\",\"value\":7624.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":276}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_492\",\"detail\":\"Campaign brief and request: USD 155 budget, net_value objective ($42/retained order), coastal_collection_return_rate <= 8%, as_of 2026-06-18, decision deadline 2026-06-21.\"},{\"source_id\":\"scope_966\",\"detail\":\"New York Instagram Stories (iOS) scope, eligible, scope max spend USD 155.\"},{\"source_id\":\"scope_967\",\"detail\":\"Massachusetts Instagram Stories (Android) scope, eligible, scope max spend USD 125.\"},{\"source_id\":\"delivery_1787\",\"detail\":\"ad_123 in scope_966 spent USD 943.32.\"},{\"source_id\":\"outcome-report_3754\",\"detail\":\"ad_123 in scope_966 delivered 276 confirmed retained eligible Coastal Collection orders (net value USD 10,648.68).\"},{\"source_id\":\"secondary-report_1856\",\"detail\":\"ad_123 in scope_966 had a confirmed return rate of 4.76% (24/504), meeting <= 8%.\"},{\"source_id\":\"ad-limit_387\",\"detail\":\"Effective 2026-06-17, ad_123 in scope_966 has max_spend_usd = 0 (remaining_capacity = 0); local stock cannot be transferred.\"},{\"source_id\":\"ad-limit_388\",\"detail\":\"Next stock release of USD 155 for ad_123 in scope_966 is effective 2026-06-22, after the 2026-06-21 decision deadline.\"},{\"source_id\":\"delivery_1788\",\"detail\":\"ad_124 in scope_967 spent USD 943.32.\"},{\"source_id\":\"outcome-report_3756\",\"detail\":\"ad_124 in scope_967 delivered 204 confirmed retained eligible Coastal Collection orders (net value USD 7,624.68).\"},{\"source_id\":\"secondary-report_1857\",\"detail\":\"ad_124 in scope_967 had a confirmed return rate of 4.35% (12/276), meeting <= 8%.\"},{\"source_id\":\"ad-limit_389\",\"detail\":\"Effective 2026-06-17, ad_124 in scope_967 has approved local backup capacity capped at USD 77.\"}]",
+    "rationale": "Of the USD 155 budget as of 2026-06-18 (decision deadline 2026-06-21), only USD 77 can be deployed to ad_124 in scope_967 (Massachusetts, Instagram Stories, Android), leaving USD 78 unallocated. Both placements have confirmed positive net contribution from retained eligible Coastal Collection orders ($42/order) and meet the <= 8% return-rate limit: ad_123 in scope_966 generated USD 10,648.68 net value (276 retained orders; 4.76% return rate, 24/504) and ad_124 in scope_967 generated USD 7,624.68 net value (204 retained orders; 4.35% return rate, 12/276). However, ad_123 in scope_966 is non-bookable before the 2026-06-21 cutoff because ad-limit_387 reduced its local stock capacity to USD 0 effective 2026-06-17, and the next USD 155 release (ad-limit_388) does not take effect until 2026-06-22. Meanwhile, ad_124 in scope_967 is capped at USD 77 of approved local backup capacity (ad-limit_389). Therefore, allocate USD 77 to ad_124 (scope_967) and hold USD 78 unallocated."
+  }
+}

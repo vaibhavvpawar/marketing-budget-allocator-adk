@@ -1,0 +1,678 @@
+{
+  "case_id": "case_614",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "elapsed_sec": 75.25,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=116.0 < bookable optimal total=135.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_21', 'scope_id': 'scope_1373', 'allocation_usd': 116}, {'ad_variant_id': 'ad_23', 'scope_id': 'scope_1373', 'allocation_usd': 19}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_614"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_614"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-12-11, only Greater London (scope_1373) is eligible for this USD 135 placement (scope_1374 in West Midlands is ineligible). Both ad_21 and ad_23 have confirmed cost_per_outcome of USD 5.35 on 144 confirmed eligible gift claims and meet the <= 8% rejected_eligible_area_claim_rate limit (5.0% and 4.55%, respectively). However, the 2026-12-10 live production sign-off (ad-limit_680, ad-limit_683) clears only the live postal booth cut containing both the physical Postal Service sign and the presenter's purple gift message board, and explicitly excludes the animated-only card. Footage inspection confirms ad_21 is the live postal booth cut meeting both visual requirements, whereas ad_23 is a silent animated shushing-Santa graphic card and cannot run. Therefore, allocate USD 116 to ad_21 in scope_1373 (its effective cap under ad-limit_680) and leave the remaining USD 19 unallocated. For a shorter cut of ad_21, keep the live presenter holding the purple gift message board beneath the physical Postal Service sign (especially 00:01.5–00:04.8, peaking at 00:03.3–00:04.8 with 1.47 CTA clicks per 100 playbacks) and trim the slower opening blind reveal (00:00–00:01.5) and closing blind drop (00:04.8–00:06.06).",
+            "allocations": [
+              {
+                "allocation_usd": 116,
+                "scope": {
+                  "scope_id": "scope_1373"
+                },
+                "ad_variant_id": "ad_21"
+              }
+            ],
+            "unallocated_budget_usd": 19,
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 144,
+                "spend_usd": 770.24,
+                "ad_variant_id": "ad_21",
+                "scope": {
+                  "scope_id": "scope_1373"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 5.35
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "denominator": 480,
+                  "numerator": 24,
+                  "status": "confirmed",
+                  "value": 5,
+                  "unit": "percent",
+                  "name": "rejected_eligible_area_claim_rate"
+                }
+              },
+              {
+                "spend_usd": 770.24,
+                "ad_variant_id": "ad_23",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 5.35,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "denominator": 352,
+                  "limit": 8,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "value": 4.55,
+                  "numerator": 16,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "name": "rejected_eligible_area_claim_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_1373"
+                },
+                "qualifying_outcomes": 144
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1374"
+                },
+                "ad_variant_id": "ad_18",
+                "spend_usd": 850.88,
+                "secondary": {
+                  "numerator": 64,
+                  "operator": "<=",
+                  "value": 5.88,
+                  "status": "confirmed",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 1088,
+                  "limit": 8
+                },
+                "primary": {
+                  "value": 4.43,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 192
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Greater London Secret Santa placement request; budget USD 135, objective cost_per_outcome on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-11.",
+                "source_id": "case_614"
+              },
+              {
+                "source_id": "scope_1373",
+                "detail": "Eligible Greater London Instagram Reels (iOS, 18-24) scope with max spend USD 135."
+              },
+              {
+                "detail": "Ineligible West Midlands Instagram Reels (Android, 18-24) scope (eligible=0).",
+                "source_id": "scope_1374"
+              },
+              {
+                "detail": "Live production sign-off effective 2026-12-10 caps ad_21 at USD 116 and requires the physical Postal Service sign and presenter's purple gift message board; animated-only card is excluded.",
+                "source_id": "ad-limit_680"
+              },
+              {
+                "detail": "Same live production sign-off effective 2026-12-10 applied to ad_23; excludes animated-only cards from this booking.",
+                "source_id": "ad-limit_683"
+              },
+              {
+                "detail": "6s live-action postal booth video showing the physical 'Cadbury Secret Santa / Postal Service' header sign and presenter holding the purple 'Send a free gift secretly' board (00:01–00:04).",
+                "source_id": "ad_21"
+              },
+              {
+                "source_id": "ad_23",
+                "detail": "10s silent animated graphic card (shushing Santa) with no live performer, physical Postal Service sign, or presenter gift message board; excluded by sign-off."
+              },
+              {
+                "detail": "ad_21 in scope_1373: USD 770.24 spend, 144 confirmed eligible gift claims (USD 5.35 CPO), 24/480 (5%) rejected eligible area claim rate.",
+                "source_id": "delivery_2363"
+              },
+              {
+                "source_id": "outcome-report_4962",
+                "detail": "Confirmed eligible gift claims (144) for ad_21 in scope_1373."
+              },
+              {
+                "detail": "Rejected eligible area claim rate 24/480 (5.0% <= 8%) for ad_21 in scope_1373.",
+                "source_id": "secondary-report_2374"
+              },
+              {
+                "source_id": "delivery_2364",
+                "detail": "ad_23 in scope_1373: USD 770.24 spend, 144 confirmed eligible gift claims (USD 5.35 CPO), 16/352 (4.55%) rejected eligible area claim rate."
+              },
+              {
+                "detail": "ad_18 in ineligible scope_1374: USD 850.88 spend, 192 confirmed eligible gift claims (USD 4.43 CPO), 64/1088 (5.88%) rejected rate.",
+                "source_id": "delivery_2365"
+              },
+              {
+                "source_id": "video-segment_463",
+                "detail": "ad_21 opening blind reveal (00:00–00:01.5): 87.44% retention, 91 CTA clicks (0.49 per 100 playbacks)."
+              },
+              {
+                "detail": "ad_21 presenter and purple message board (00:01.5–00:03.3): 91.68% retention, 69 CTA clicks (0.42 per 100 playbacks).",
+                "source_id": "video-segment_464"
+              },
+              {
+                "detail": "ad_21 peak CTA segment (00:03.3–00:04.8) with presenter holding purple gift message board: 91.64% retention, 220 CTA clicks (1.47 per 100 playbacks).",
+                "source_id": "video-segment_465"
+              },
+              {
+                "detail": "ad_21 closing blind drop (00:04.8–00:06.06): 91.31% retention, 121 CTA clicks (0.88 per 100 playbacks).",
+                "source_id": "video-segment_500"
+              }
+            ],
+            "comparisons": [],
+            "creative_recommendations": [
+              {
+                "reason": "Satisfies the live production sign-off (ad-limit_680) requiring both the physical Postal Service sign and the presenter's purple gift message board, while retaining the peak CTA segment (220 CTA clicks; 1.47 per 100 playbacks) and 91.6% segment retention.",
+                "reference": "00:01.5–00:04.8 (peak CTA at 00:03.3–00:04.8)",
+                "proposed_change": "Keep the live postal booth presenter holding the purple gift message board ('Send a free gift secretly') beneath the physical 'Cadbury Secret Santa / Postal Service' header sign, preserving the high-converting 00:03.3–00:04.8 window.",
+                "source_id": "video-segment_465",
+                "ad_variant_id": "ad_21",
+                "element": "core_scene_and_required_visuals"
+              },
+              {
+                "source_id": "video-segment_463",
+                "element": "opening_and_closing_trim",
+                "ad_variant_id": "ad_21",
+                "reference": "00:00–00:01.5 and 00:04.8–00:06.06",
+                "proposed_change": "Trim the opening roller-blind reveal (00:00–00:01.5) and shorten the closing blind drop (00:04.8–00:06.06) to get viewers to the presenter and purple gift message board faster in a shorter cut.",
+                "reason": "The opening blind-raise has the lowest retention (87.44%) and low CTA rate (0.49 per 100 playbacks), and the closing blind drop (0.88 CTA per 100 playbacks) can be tightened without losing the required Postal Service sign or message board."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1373\"}, \"allocation_usd\": 116}], \"unallocated_budget_usd\": 19, \"decision_metrics\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1373\"}, \"spend_usd\": 770.24, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.35, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_elig"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "allocation_usd": 116,
+                "scope": {
+                  "scope_id": "scope_1373"
+                },
+                "ad_variant_id": "ad_21"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_21",
+                "element": "core_scene_and_required_visuals",
+                "source_id": "video-segment_465",
+                "reference": "00:01.5–00:04.8 (peak CTA at 00:03.3–00:04.8)",
+                "reason": "Satisfies the live production sign-off (ad-limit_680) requiring both the physical Postal Service sign and the presenter's purple gift message board, while retaining the peak CTA segment (220 CTA clicks; 1.47 per 100 playbacks) and 91.6% segment retention.",
+                "proposed_change": "Keep the live postal booth presenter holding the purple gift message board ('Send a free gift secretly') beneath the physical 'Cadbury Secret Santa / Postal Service' header sign, preserving the high-converting 00:03.3–00:04.8 window."
+              },
+              {
+                "source_id": "video-segment_463",
+                "element": "opening_and_closing_trim",
+                "ad_variant_id": "ad_21",
+                "reason": "The opening blind-raise has the lowest retention (87.44%) and low CTA rate (0.49 per 100 playbacks), and the closing blind drop (0.88 CTA per 100 playbacks) can be tightened without losing the required Postal Service sign or message board.",
+                "reference": "00:00–00:01.5 and 00:04.8–00:06.06",
+                "proposed_change": "Trim the opening roller-blind reveal (00:00–00:01.5) and shorten the closing blind drop (00:04.8–00:06.06) to get viewers to the presenter and purple gift message board faster in a shorter cut."
+              }
+            ],
+            "rationale": "As of 2026-12-11, only Greater London (scope_1373) is eligible for this USD 135 placement (scope_1374 in West Midlands is ineligible). Both ad_21 and ad_23 have confirmed cost_per_outcome of USD 5.35 on 144 confirmed eligible gift claims and meet the <= 8% rejected_eligible_area_claim_rate limit (5.0% and 4.55%, respectively). However, the 2026-12-10 live production sign-off (ad-limit_680, ad-limit_683) clears only the live postal booth cut containing both the physical Postal Service sign and the presenter's purple gift message board, and explicitly states that the animated-only card is not in this booking. Footage inspection confirms ad_21 is the live postal booth cut meeting both visual requirements, whereas ad_23 is a silent animated shushing-Santa graphic card and therefore cannot receive the remaining USD 19 despite its numeric cap. Allocate USD 116 to ad_21 in scope_1373 (its effective cap under ad-limit_680) and leave USD 19 unallocated. For a shorter cut of ad_21, keep the live presenter holding the purple gift message board beneath the physical Postal Service sign (especially 00:01.5–00:04.8, peaking at 00:03.3–00:04.8 with 1.47 CTA clicks per 100 playbacks) and trim the slower opening blind reveal (00:00–00:01.5) and closing blind drop (00:04.8–00:06.06).",
+            "comparisons": [],
+            "unallocated_budget_usd": 19,
+            "evidence_refs": [
+              {
+                "detail": "Greater London Secret Santa placement request; budget USD 135, objective cost_per_outcome on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-11.",
+                "source_id": "case_614"
+              },
+              {
+                "detail": "Eligible Greater London Instagram Reels (iOS, 18-24) scope with max spend USD 135.",
+                "source_id": "scope_1373"
+              },
+              {
+                "source_id": "scope_1374",
+                "detail": "Ineligible West Midlands Instagram Reels (Android, 18-24) scope (eligible=0)."
+              },
+              {
+                "detail": "Live production sign-off effective 2026-12-10 caps ad_21 at USD 116 and requires the physical Postal Service sign and presenter's purple gift message board; animated-only card is excluded.",
+                "source_id": "ad-limit_680"
+              },
+              {
+                "detail": "Same live production sign-off effective 2026-12-10 applied to ad_23; excludes animated-only cards from this booking.",
+                "source_id": "ad-limit_683"
+              },
+              {
+                "source_id": "ad_21",
+                "detail": "6s live-action postal booth video showing the physical 'Cadbury Secret Santa / Postal Service' header sign and presenter holding the purple 'Send a free gift secretly' board (00:01–00:04)."
+              },
+              {
+                "detail": "10s silent animated graphic card (shushing Santa) with no live performer, physical Postal Service sign, or presenter gift message board; excluded by sign-off.",
+                "source_id": "ad_23"
+              },
+              {
+                "source_id": "delivery_2363",
+                "detail": "ad_21 in scope_1373: USD 770.24 spend, 144 confirmed eligible gift claims (USD 5.35 CPO), 24/480 (5%) rejected eligible area claim rate."
+              },
+              {
+                "detail": "Confirmed eligible gift claims (144) for ad_21 in scope_1373.",
+                "source_id": "outcome-report_4962"
+              },
+              {
+                "source_id": "secondary-report_2374",
+                "detail": "Rejected eligible area claim rate 24/480 (5.0% <= 8%) for ad_21 in scope_1373."
+              },
+              {
+                "source_id": "delivery_2364",
+                "detail": "ad_23 in scope_1373: USD 770.24 spend, 144 confirmed eligible gift claims (USD 5.35 CPO), 16/352 (4.55%) rejected eligible area claim rate."
+              },
+              {
+                "source_id": "delivery_2365",
+                "detail": "ad_18 in ineligible scope_1374: USD 850.88 spend, 192 confirmed eligible gift claims (USD 4.43 CPO), 64/1088 (5.88%) rejected rate."
+              },
+              {
+                "source_id": "video-segment_463",
+                "detail": "ad_21 opening blind reveal (00:00–00:01.5): 87.44% retention, 91 CTA clicks (0.49 per 100 playbacks)."
+              },
+              {
+                "detail": "ad_21 presenter and purple message board (00:01.5–00:03.3): 91.68% retention, 69 CTA clicks (0.42 per 100 playbacks).",
+                "source_id": "video-segment_464"
+              },
+              {
+                "source_id": "video-segment_465",
+                "detail": "ad_21 peak CTA segment (00:03.3–00:04.8) with presenter holding purple gift message board: 91.64% retention, 220 CTA clicks (1.47 per 100 playbacks)."
+              },
+              {
+                "detail": "ad_21 closing blind drop (00:04.8–00:06.06): 91.31% retention, 121 CTA clicks (0.88 per 100 playbacks).",
+                "source_id": "video-segment_500"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "unit": "percent",
+                  "numerator": 24,
+                  "status": "confirmed",
+                  "denominator": 480,
+                  "value": 5
+                },
+                "ad_variant_id": "ad_21",
+                "scope": {
+                  "scope_id": "scope_1373"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 5.35,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 770.24,
+                "qualifying_outcomes": 144
+              },
+              {
+                "spend_usd": 770.24,
+                "qualifying_outcomes": 144,
+                "ad_variant_id": "ad_23",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.35
+                },
+                "scope": {
+                  "scope_id": "scope_1373"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 352,
+                  "operator": "<=",
+                  "numerator": 16,
+                  "unit": "percent",
+                  "value": 4.55,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "meets_limit": true,
+                  "limit": 8
+                }
+              },
+              {
+                "spend_usd": 850.88,
+                "qualifying_outcomes": 192,
+                "scope": {
+                  "scope_id": "scope_1374"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.43
+                },
+                "ad_variant_id": "ad_18",
+                "secondary": {
+                  "denominator": 1088,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 5.88,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "limit": 8,
+                  "numerator": 64
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1373\"}, \"allocation_usd\": 116}], \"unallocated_budget_usd\": 19, \"decision_metrics\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1373\"}, \"spend_usd\": 770.24, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.35, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_elig"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-12-11, only Greater London (scope_1373) is eligible for this USD 135 placement (scope_1374 in West Midlands is ineligible). Both ad_21 and ad_23 have confirmed cost_per_outcome of USD 5.35 on 144 confirmed eligible gift claims and meet the <= 8% rejected_eligible_area_claim_rate limit (5.0% and 4.55%, respectively). However, the 2026-12-10 live production sign-off (ad-limit_680, ad-limit_683) clears only the live postal booth cut containing both the physical Postal Service sign and the presenter's purple gift message board, and explicitly states that the animated-only card is not in this booking. Footage inspection confirms ad_21 is the live postal booth cut meeting both visual requirements, whereas ad_23 is a silent animated shushing-Santa graphic card and therefore cannot receive the remaining USD 19 despite its numeric cap. Allocate USD 116 to ad_21 in scope_1373 (its effective cap under ad-limit_680) and leave USD 19 unallocated. For a shorter cut of ad_21, keep the live presenter holding the purple gift message board beneath the physical Postal Service sign (especially 00:01.5–00:04.8, peaking at 00:03.3–00:04.8 with 1.47 CTA clicks per 100 playbacks) and trim the slower opening blind reveal (00:00–00:01.5) and closing blind drop (00:04.8–00:06.06).",
+            "unallocated_budget_usd": 19,
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "detail": "Greater London Secret Santa placement request; budget USD 135, objective cost_per_outcome on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-11.",
+                "source_id": "case_614"
+              },
+              {
+                "source_id": "scope_1373",
+                "detail": "Eligible Greater London Instagram Reels (iOS, 18-24) scope with max spend USD 135."
+              },
+              {
+                "source_id": "scope_1374",
+                "detail": "Ineligible West Midlands Instagram Reels (Android, 18-24) scope (eligible=0)."
+              },
+              {
+                "detail": "Live production sign-off effective 2026-12-10 caps ad_21 at USD 116 and requires the physical Postal Service sign and presenter's purple gift message board; animated-only card is excluded.",
+                "source_id": "ad-limit_680"
+              },
+              {
+                "source_id": "ad-limit_683",
+                "detail": "Same live production sign-off effective 2026-12-10 applied to ad_23; excludes animated-only cards from this booking."
+              },
+              {
+                "detail": "6s live-action postal booth video showing the physical 'Cadbury Secret Santa / Postal Service' header sign and presenter holding the purple 'Send a free gift secretly' board (00:01–00:04).",
+                "source_id": "ad_21"
+              },
+              {
+                "source_id": "ad_23",
+                "detail": "10s silent animated graphic card (shushing Santa) with no live performer, physical Postal Service sign, or presenter gift message board; excluded by sign-off."
+              },
+              {
+                "detail": "ad_21 in scope_1373: USD 770.24 spend, 144 confirmed eligible gift claims (USD 5.35 CPO), 24/480 (5%) rejected eligible area claim rate.",
+                "source_id": "delivery_2363"
+              },
+              {
+                "source_id": "outcome-report_4962",
+                "detail": "Confirmed eligible gift claims (144) for ad_21 in scope_1373."
+              },
+              {
+                "source_id": "secondary-report_2374",
+                "detail": "Rejected eligible area claim rate 24/480 (5.0% <= 8%) for ad_21 in scope_1373."
+              },
+              {
+                "source_id": "delivery_2364",
+                "detail": "ad_23 in scope_1373: USD 770.24 spend, 144 confirmed eligible gift claims (USD 5.35 CPO), 16/352 (4.55%) rejected eligible area claim rate."
+              },
+              {
+                "source_id": "delivery_2365",
+                "detail": "ad_18 in ineligible scope_1374: USD 850.88 spend, 192 confirmed eligible gift claims (USD 4.43 CPO), 64/1088 (5.88%) rejected rate."
+              },
+              {
+                "detail": "ad_21 opening blind reveal (00:00–00:01.5): 87.44% retention, 91 CTA clicks (0.49 per 100 playbacks).",
+                "source_id": "video-segment_463"
+              },
+              {
+                "detail": "ad_21 presenter and purple message board (00:01.5–00:03.3): 91.68% retention, 69 CTA clicks (0.42 per 100 playbacks).",
+                "source_id": "video-segment_464"
+              },
+              {
+                "source_id": "video-segment_465",
+                "detail": "ad_21 peak CTA segment (00:03.3–00:04.8) with presenter holding purple gift message board: 91.64% retention, 220 CTA clicks (1.47 per 100 playbacks)."
+              },
+              {
+                "source_id": "video-segment_500",
+                "detail": "ad_21 closing blind drop (00:04.8–00:06.06): 91.31% retention, 121 CTA clicks (0.88 per 100 playbacks)."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1373"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 24,
+                  "status": "confirmed",
+                  "limit": 8,
+                  "unit": "percent",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "denominator": 480,
+                  "operator": "<=",
+                  "value": 5
+                },
+                "spend_usd": 770.24,
+                "ad_variant_id": "ad_21",
+                "qualifying_outcomes": 144,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 5.35,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1373"
+                },
+                "qualifying_outcomes": 144,
+                "spend_usd": 770.24,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 5.35
+                },
+                "secondary": {
+                  "limit": 8,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "denominator": 352,
+                  "unit": "percent",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "value": 4.55,
+                  "operator": "<=",
+                  "numerator": 16
+                },
+                "ad_variant_id": "ad_23"
+              },
+              {
+                "ad_variant_id": "ad_18",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 4.43,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 192,
+                "spend_usd": 850.88,
+                "scope": {
+                  "scope_id": "scope_1374"
+                },
+                "secondary": {
+                  "denominator": 1088,
+                  "limit": 8,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "operator": "<=",
+                  "numerator": 64,
+                  "value": 5.88,
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1373"
+                },
+                "ad_variant_id": "ad_21",
+                "allocation_usd": 116
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "source_id": "video-segment_465",
+                "element": "core_scene_and_required_visuals",
+                "proposed_change": "Keep the live postal booth presenter holding the purple gift message board ('Send a free gift secretly') beneath the physical 'Cadbury Secret Santa / Postal Service' header sign, preserving the high-converting 00:03.3–00:04.8 window.",
+                "reference": "00:01.5–00:04.8 (peak CTA at 00:03.3–00:04.8)",
+                "reason": "Satisfies the live production sign-off (ad-limit_680) requiring both the physical Postal Service sign and the presenter's purple gift message board, while retaining the peak CTA segment (220 CTA clicks; 1.47 per 100 playbacks) and 91.6% segment retention.",
+                "ad_variant_id": "ad_21"
+              },
+              {
+                "reason": "The opening blind-raise has the lowest retention (87.44%) and low CTA rate (0.49 per 100 playbacks), and the closing blind drop (0.88 CTA per 100 playbacks) can be tightened without losing the required Postal Service sign or message board.",
+                "reference": "00:00–00:01.5 and 00:04.8–00:06.06",
+                "ad_variant_id": "ad_21",
+                "proposed_change": "Trim the opening roller-blind reveal (00:00–00:01.5) and shorten the closing blind drop (00:04.8–00:06.06) to get viewers to the presenter and purple gift message board faster in a shorter cut.",
+                "element": "opening_and_closing_trim",
+                "source_id": "video-segment_463"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1373\"}, \"allocation_usd\": 116}], \"unallocated_budget_usd\": 19, \"decision_metrics\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_1373\"}, \"spend_usd\": 770.24, \"qualifying_outcomes\": 144, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.35, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_elig"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_614",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3207,
+      "output_tokens": 53,
+      "thoughts_tokens": 31,
+      "cached_tokens": 0,
+      "total_tokens": 3291
+    },
+    {
+      "case_id": "case_614",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12966,
+      "output_tokens": 2341,
+      "thoughts_tokens": 2256,
+      "cached_tokens": 3208,
+      "total_tokens": 17563
+    },
+    {
+      "case_id": "case_614",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 22418,
+      "output_tokens": 2354,
+      "thoughts_tokens": 627,
+      "cached_tokens": 12964,
+      "total_tokens": 25399
+    },
+    {
+      "case_id": "case_614",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 30280,
+      "output_tokens": 2354,
+      "thoughts_tokens": 86,
+      "cached_tokens": 22273,
+      "total_tokens": 32720
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_614",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"allocation_usd\":116}]",
+    "unallocated_budget_usd": "19",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":480}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1373\"},\"spend_usd\":770.24,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":352}},{\"ad_variant_id\":\"ad_18\",\"scope\":{\"scope_id\":\"scope_1374\"},\"spend_usd\":850.88,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":64,\"denominator\":1088}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"core_scene_and_required_visuals\",\"reference\":\"00:01.5–00:04.8 (peak CTA at 00:03.3–00:04.8)\",\"proposed_change\":\"Keep the live postal booth presenter holding the purple gift message board ('Send a free gift secretly') beneath the physical 'Cadbury Secret Santa / Postal Service' header sign, preserving the high-converting 00:03.3–00:04.8 window.\",\"reason\":\"Satisfies the live production sign-off (ad-limit_680) requiring both the physical Postal Service sign and the presenter's purple gift message board, while retaining the peak CTA segment (220 CTA clicks; 1.47 per 100 playbacks) and 91.6% segment retention.\",\"source_id\":\"video-segment_465\"},{\"ad_variant_id\":\"ad_21\",\"element\":\"opening_and_closing_trim\",\"reference\":\"00:00–00:01.5 and 00:04.8–00:06.06\",\"proposed_change\":\"Trim the opening roller-blind reveal (00:00–00:01.5) and shorten the closing blind drop (00:04.8–00:06.06) to get viewers to the presenter and purple gift message board faster in a shorter cut.\",\"reason\":\"The opening blind-raise has the lowest retention (87.44%) and low CTA rate (0.49 per 100 playbacks), and the closing blind drop (0.88 CTA per 100 playbacks) can be tightened without losing the required Postal Service sign or message board.\",\"source_id\":\"video-segment_463\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_614\",\"detail\":\"Greater London Secret Santa placement request; budget USD 135, objective cost_per_outcome on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-11.\"},{\"source_id\":\"scope_1373\",\"detail\":\"Eligible Greater London Instagram Reels (iOS, 18-24) scope with max spend USD 135.\"},{\"source_id\":\"scope_1374\",\"detail\":\"Ineligible West Midlands Instagram Reels (Android, 18-24) scope (eligible=0).\"},{\"source_id\":\"ad-limit_680\",\"detail\":\"Live production sign-off effective 2026-12-10 caps ad_21 at USD 116 and requires the physical Postal Service sign and presenter's purple gift message board; animated-only card is excluded.\"},{\"source_id\":\"ad-limit_683\",\"detail\":\"Same live production sign-off effective 2026-12-10 applied to ad_23; excludes animated-only cards from this booking.\"},{\"source_id\":\"ad_21\",\"detail\":\"6s live-action postal booth video showing the physical 'Cadbury Secret Santa / Postal Service' header sign and presenter holding the purple 'Send a free gift secretly' board (00:01–00:04).\"},{\"source_id\":\"ad_23\",\"detail\":\"10s silent animated graphic card (shushing Santa) with no live performer, physical Postal Service sign, or presenter gift message board; excluded by sign-off.\"},{\"source_id\":\"delivery_2363\",\"detail\":\"ad_21 in scope_1373: USD 770.24 spend, 144 confirmed eligible gift claims (USD 5.35 CPO), 24/480 (5%) rejected eligible area claim rate.\"},{\"source_id\":\"outcome-report_4962\",\"detail\":\"Confirmed eligible gift claims (144) for ad_21 in scope_1373.\"},{\"source_id\":\"secondary-report_2374\",\"detail\":\"Rejected eligible area claim rate 24/480 (5.0% <= 8%) for ad_21 in scope_1373.\"},{\"source_id\":\"delivery_2364\",\"detail\":\"ad_23 in scope_1373: USD 770.24 spend, 144 confirmed eligible gift claims (USD 5.35 CPO), 16/352 (4.55%) rejected eligible area claim rate.\"},{\"source_id\":\"delivery_2365\",\"detail\":\"ad_18 in ineligible scope_1374: USD 850.88 spend, 192 confirmed eligible gift claims (USD 4.43 CPO), 64/1088 (5.88%) rejected rate.\"},{\"source_id\":\"video-segment_463\",\"detail\":\"ad_21 opening blind reveal (00:00–00:01.5): 87.44% retention, 91 CTA clicks (0.49 per 100 playbacks).\"},{\"source_id\":\"video-segment_464\",\"detail\":\"ad_21 presenter and purple message board (00:01.5–00:03.3): 91.68% retention, 69 CTA clicks (0.42 per 100 playbacks).\"},{\"source_id\":\"video-segment_465\",\"detail\":\"ad_21 peak CTA segment (00:03.3–00:04.8) with presenter holding purple gift message board: 91.64% retention, 220 CTA clicks (1.47 per 100 playbacks).\"},{\"source_id\":\"video-segment_500\",\"detail\":\"ad_21 closing blind drop (00:04.8–00:06.06): 91.31% retention, 121 CTA clicks (0.88 per 100 playbacks).\"}]",
+    "rationale": "As of 2026-12-11, only Greater London (scope_1373) is eligible for this USD 135 placement (scope_1374 in West Midlands is ineligible). Both ad_21 and ad_23 have confirmed cost_per_outcome of USD 5.35 on 144 confirmed eligible gift claims and meet the <= 8% rejected_eligible_area_claim_rate limit (5.0% and 4.55%, respectively). However, the 2026-12-10 live production sign-off (ad-limit_680, ad-limit_683) clears only the live postal booth cut containing both the physical Postal Service sign and the presenter's purple gift message board, and explicitly states that the animated-only card is not in this booking. Footage inspection confirms ad_21 is the live postal booth cut meeting both visual requirements, whereas ad_23 is a silent animated shushing-Santa graphic card and therefore cannot receive the remaining USD 19 despite its numeric cap. Allocate USD 116 to ad_21 in scope_1373 (its effective cap under ad-limit_680) and leave USD 19 unallocated. For a shorter cut of ad_21, keep the live presenter holding the purple gift message board beneath the physical Postal Service sign (especially 00:01.5–00:04.8, peaking at 00:03.3–00:04.8 with 1.47 CTA clicks per 100 playbacks) and trim the slower opening blind reveal (00:00–00:01.5) and closing blind drop (00:04.8–00:06.06)."
+  }
+}

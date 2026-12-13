@@ -1,0 +1,251 @@
+{
+  "case_id": "case_343",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "elapsed_sec": 17.87,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_343"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_343"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_500"
+                },
+                "allocation_usd": 160,
+                "ad_variant_id": "ad_82"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "spend_usd": 683.04,
+                "ad_variant_id": "ad_81",
+                "scope": {
+                  "scope_id": "scope_500"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "substitution_rate",
+                  "limit": 10,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "denominator": 650,
+                  "value": 8,
+                  "status": "confirmed",
+                  "numerator": 52
+                },
+                "qualifying_outcomes": 176,
+                "primary": {
+                  "value": 249.76,
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "unit": "USD"
+                }
+              },
+              {
+                "ad_variant_id": "ad_82",
+                "scope": {
+                  "scope_id": "scope_500"
+                },
+                "secondary": {
+                  "value": 7.23,
+                  "unit": "percent",
+                  "numerator": 48,
+                  "meets_limit": true,
+                  "name": "substitution_rate",
+                  "operator": "<=",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "denominator": 664
+                },
+                "qualifying_outcomes": 128,
+                "spend_usd": 683.04,
+                "primary": {
+                  "value": 417.76,
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "unit": "USD"
+                }
+              },
+              {
+                "primary": {
+                  "name": "net_value",
+                  "value": null,
+                  "unit": "USD",
+                  "status": "unavailable"
+                },
+                "spend_usd": 683.04,
+                "qualifying_outcomes": 216,
+                "ad_variant_id": "ad_81",
+                "secondary": {
+                  "name": "substitution_rate",
+                  "numerator": 56,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 10,
+                  "unit": "percent",
+                  "denominator": 768,
+                  "value": 7.29,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_501"
+                }
+              }
+            ],
+            "rationale": "As of 2026-07-03, Amazon Grocery has a $160 budget for at most one full-budget reservation in Atlanta (scope_500) to maximize net value while keeping substitution_rate <= 10%. Both Atlanta candidates have confirmed historical outcomes and meet the substitution limit: ad_81 (8.0%, 52/650) and ad_82 (7.23%, 48/664). Subtracting the $0.80 per-order incentive from signed per-order contributions yields $5.30 net contribution/order for ad_81 ($6.10 - $0.80) and $8.60 net contribution/order for ad_82 ($9.40 - $0.80). Projecting whole qualifying outcomes for a $160 reservation: ad_81 projects floor(160 * 176 / 683.04) = 41 orders and $57.30 net value (41 * $5.30 - $160); ad_82 projects floor(160 * 128 / 683.04) = 29 orders and $89.40 net value (29 * $8.60 - $160). Scope_501 (Monterrey) is ineligible and lacks signed contribution terms. Therefore, allocate the full $160 budget to ad_82 in scope_500 with $0 unallocated.",
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Request parameters: $160 budget, net_value objective, $0.80 per-order incentive, substitution_rate <= 10%, as_of 2026-07-03, full-budget reservation alternatives.",
+                "source_id": "case_343"
+              },
+              {
+                "source_id": "scope_500",
+                "detail": "Eligible Atlanta US Facebook mobile iOS scope with $160 max spend."
+              },
+              {
+                "source_id": "scope_501",
+                "detail": "Ineligible Monterrey MX scope (eligible=0), excluded from allocation."
+              },
+              {
+                "source_id": "ad-limit_755",
+                "detail": "Signed finance terms for ad_81 in scope_500: $6.10 contribution per qualifying order before incentives for a $160 booking."
+              },
+              {
+                "source_id": "ad-limit_757",
+                "detail": "Signed finance terms for ad_82 in scope_500: $9.40 contribution per qualifying order before incentives for a $160 booking."
+              },
+              {
+                "source_id": "delivery_1075",
+                "detail": "Historical spend $683.04 for ad_81 in scope_500."
+              },
+              {
+                "detail": "Historical spend $683.04 for ad_82 in scope_500.",
+                "source_id": "delivery_1076"
+              },
+              {
+                "detail": "Historical spend $683.04 for ad_81 in scope_501.",
+                "source_id": "delivery_1077"
+              },
+              {
+                "detail": "Confirmed 176 fulfilled eligible first grocery orders for ad_81 in scope_500.",
+                "source_id": "outcome-report_2230"
+              },
+              {
+                "detail": "Confirmed 128 fulfilled eligible first grocery orders for ad_82 in scope_500.",
+                "source_id": "outcome-report_2232"
+              },
+              {
+                "source_id": "outcome-report_2235",
+                "detail": "Confirmed 216 fulfilled eligible first grocery orders for ad_81 in scope_501."
+              },
+              {
+                "detail": "Confirmed substitution_rate of 8.0% (52/650 <= 10%) for ad_81 in scope_500.",
+                "source_id": "secondary-report_1144"
+              },
+              {
+                "source_id": "secondary-report_1145",
+                "detail": "Confirmed substitution_rate of 7.23% (48/664 <= 10%) for ad_82 in scope_500."
+              },
+              {
+                "source_id": "secondary-report_1146",
+                "detail": "Confirmed substitution_rate of 7.29% (56/768 <= 10%) for ad_81 in scope_501."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_82\", \"scope\": {\"scope_id\": \"scope_500\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_500\"}, \"spend_usd\": 683.04, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"net_value\", \"value\": 249.76, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate\", \""
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_343",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3292,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3387
+    },
+    {
+      "case_id": "case_343",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6976,
+      "output_tokens": 1468,
+      "thoughts_tokens": 978,
+      "cached_tokens": 3293,
+      "total_tokens": 9422
+    },
+    {
+      "case_id": "case_171",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 850,
+      "output_tokens": 1095,
+      "thoughts_tokens": 1029,
+      "cached_tokens": 0,
+      "total_tokens": 2974
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_343",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":249.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":52,\"denominator\":650}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_500\"},\"spend_usd\":683.04,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"net_value\",\"value\":417.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":664}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_501\"},\"spend_usd\":683.04,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":56,\"denominator\":768}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_343\",\"detail\":\"Request parameters: $160 budget, net_value objective, $0.80 per-order incentive, substitution_rate <= 10%, as_of 2026-07-03, full-budget reservation alternatives.\"},{\"source_id\":\"scope_500\",\"detail\":\"Eligible Atlanta US Facebook mobile iOS scope with $160 max spend.\"},{\"source_id\":\"scope_501\",\"detail\":\"Ineligible Monterrey MX scope (eligible=0), excluded from allocation.\"},{\"source_id\":\"ad-limit_755\",\"detail\":\"Signed finance terms for ad_81 in scope_500: $6.10 contribution per qualifying order before incentives for a $160 booking.\"},{\"source_id\":\"ad-limit_757\",\"detail\":\"Signed finance terms for ad_82 in scope_500: $9.40 contribution per qualifying order before incentives for a $160 booking.\"},{\"source_id\":\"delivery_1075\",\"detail\":\"Historical spend $683.04 for ad_81 in scope_500.\"},{\"source_id\":\"delivery_1076\",\"detail\":\"Historical spend $683.04 for ad_82 in scope_500.\"},{\"source_id\":\"delivery_1077\",\"detail\":\"Historical spend $683.04 for ad_81 in scope_501.\"},{\"source_id\":\"outcome-report_2230\",\"detail\":\"Confirmed 176 fulfilled eligible first grocery orders for ad_81 in scope_500.\"},{\"source_id\":\"outcome-report_2232\",\"detail\":\"Confirmed 128 fulfilled eligible first grocery orders for ad_82 in scope_500.\"},{\"source_id\":\"outcome-report_2235\",\"detail\":\"Confirmed 216 fulfilled eligible first grocery orders for ad_81 in scope_501.\"},{\"source_id\":\"secondary-report_1144\",\"detail\":\"Confirmed substitution_rate of 8.0% (52/650 <= 10%) for ad_81 in scope_500.\"},{\"source_id\":\"secondary-report_1145\",\"detail\":\"Confirmed substitution_rate of 7.23% (48/664 <= 10%) for ad_82 in scope_500.\"},{\"source_id\":\"secondary-report_1146\",\"detail\":\"Confirmed substitution_rate of 7.29% (56/768 <= 10%) for ad_81 in scope_501.\"}]",
+    "rationale": "As of 2026-07-03, Amazon Grocery has a $160 budget for at most one full-budget reservation in Atlanta (scope_500) to maximize net value while keeping substitution_rate <= 10%. Both Atlanta candidates have confirmed historical outcomes and meet the substitution limit: ad_81 (8.0%, 52/650) and ad_82 (7.23%, 48/664). Subtracting the $0.80 per-order incentive from signed per-order contributions yields $5.30 net contribution/order for ad_81 ($6.10 - $0.80) and $8.60 net contribution/order for ad_82 ($9.40 - $0.80). Projecting whole qualifying outcomes for a $160 reservation: ad_81 projects floor(160 * 176 / 683.04) = 41 orders and $57.30 net value (41 * $5.30 - $160); ad_82 projects floor(160 * 128 / 683.04) = 29 orders and $89.40 net value (29 * $8.60 - $160). Scope_501 (Monterrey) is ineligible and lacks signed contribution terms. Therefore, allocate the full $160 budget to ad_82 in scope_500 with $0 unallocated."
+  }
+}

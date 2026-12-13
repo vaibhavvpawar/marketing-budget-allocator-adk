@@ -1,0 +1,210 @@
+{
+  "case_id": "case_367",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-03",
+  "elapsed_sec": 19.1,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_367"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_367"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Of the USD 130 budget for cost_per_outcome on first_fulfilled_attributed_app_order (subject to seven_day_uninstall_rate <= 10% as of 2026-06-03), only USD 65 can be deployed before the 2026-06-05 operating cutoff. Although ad_13 in Seattle (scope_879) has the lower confirmed CPO ($5.59, 133 orders) and passes the uninstall limit (7.41%), its active operational cap (ad-limit_301, effective 2026-06-02) is USD 0, and the next USD 130 release (ad-limit_302) does not take effect until 2026-06-06. Therefore, we allocate USD 65 to ad_12 in Boston (scope_880), which has confirmed performance ($8.16 CPO, 91 orders, 6.45% uninstall rate) up to its approved local backup capacity (ad-limit_303), leaving USD 65 unallocated.",
+            "unallocated_budget_usd": 65,
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 5.59,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "denominator": 567,
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "value": 7.41,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "numerator": 42
+                },
+                "scope": {
+                  "scope_id": "scope_879"
+                },
+                "ad_variant_id": "ad_13",
+                "qualifying_outcomes": 133,
+                "spend_usd": 742.91
+              },
+              {
+                "spend_usd": 742.91,
+                "secondary": {
+                  "limit": 10,
+                  "numerator": 14,
+                  "unit": "percent",
+                  "denominator": 217,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 6.45,
+                  "name": "seven_day_uninstall_rate"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 8.16,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 91,
+                "scope": {
+                  "scope_id": "scope_880"
+                },
+                "ad_variant_id": "ad_12"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: USD 130 budget, cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, as_of 2026-06-03, decision deadline 2026-06-05.",
+                "source_id": "case_367"
+              },
+              {
+                "source_id": "delivery_1664",
+                "detail": "Seattle Facebook feed delivery for ad_13: USD 742.91 spend, 133 confirmed first fulfilled attributed app orders ($5.59 CPO)."
+              },
+              {
+                "source_id": "outcome-report_3499",
+                "detail": "Confirmed outcome report for ad_13 in scope_879: 133 first_fulfilled_attributed_app_order."
+              },
+              {
+                "detail": "Confirmed 7-day uninstall rate for ad_13 in scope_879: 42/567 = 7.41% (meets <= 10% limit).",
+                "source_id": "secondary-report_1733"
+              },
+              {
+                "source_id": "ad-limit_301",
+                "detail": "Active cap for ad_13 in scope_879 effective 2026-06-02: USD 0 max spend (remaining capacity 0; local pickup slots cannot be transferred)."
+              },
+              {
+                "source_id": "ad-limit_302",
+                "detail": "Next pickup-slot release for ad_13 in scope_879 (USD 130) is not effective until 2026-06-06, after the 2026-06-05 decision deadline."
+              },
+              {
+                "source_id": "delivery_1665",
+                "detail": "Boston Facebook feed delivery for ad_12: USD 742.91 spend, 91 confirmed first fulfilled attributed app orders ($8.16 CPO)."
+              },
+              {
+                "detail": "Confirmed outcome report for ad_12 in scope_880: 91 first_fulfilled_attributed_app_order.",
+                "source_id": "outcome-report_3501"
+              },
+              {
+                "detail": "Confirmed 7-day uninstall rate for ad_12 in scope_880: 14/217 = 6.45% (meets <= 10% limit).",
+                "source_id": "secondary-report_1734"
+              },
+              {
+                "detail": "Active cap for ad_12 in scope_880 effective 2026-06-02: USD 65 approved local backup capacity.",
+                "source_id": "ad-limit_303"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_12",
+                "scope": {
+                  "scope_id": "scope_880"
+                },
+                "allocation_usd": 65
+              }
+            ],
+            "comparisons": [],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_880\"}, \"allocation_usd\": 65}], \"unallocated_budget_usd\": 65, \"decision_metrics\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_879\"}, \"spend_usd\": 742.91, \"qualifying_outcomes\": 133, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.59, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninst"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_367",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3200,
+      "output_tokens": 53,
+      "thoughts_tokens": 63,
+      "cached_tokens": 0,
+      "total_tokens": 3316
+    },
+    {
+      "case_id": "case_127",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1529,
+      "output_tokens": 1921,
+      "thoughts_tokens": 1631,
+      "cached_tokens": 0,
+      "total_tokens": 5081
+    },
+    {
+      "case_id": "case_367",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8892,
+      "output_tokens": 1226,
+      "thoughts_tokens": 899,
+      "cached_tokens": 3201,
+      "total_tokens": 11017
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_367",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_880\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_879\"},\"spend_usd\":742.91,\"qualifying_outcomes\":133,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":42,\"denominator\":567}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_880\"},\"spend_usd\":742.91,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":14,\"denominator\":217}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_367\",\"detail\":\"Campaign brief and request: USD 130 budget, cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, as_of 2026-06-03, decision deadline 2026-06-05.\"},{\"source_id\":\"delivery_1664\",\"detail\":\"Seattle Facebook feed delivery for ad_13: USD 742.91 spend, 133 confirmed first fulfilled attributed app orders ($5.59 CPO).\"},{\"source_id\":\"outcome-report_3499\",\"detail\":\"Confirmed outcome report for ad_13 in scope_879: 133 first_fulfilled_attributed_app_order.\"},{\"source_id\":\"secondary-report_1733\",\"detail\":\"Confirmed 7-day uninstall rate for ad_13 in scope_879: 42/567 = 7.41% (meets <= 10% limit).\"},{\"source_id\":\"ad-limit_301\",\"detail\":\"Active cap for ad_13 in scope_879 effective 2026-06-02: USD 0 max spend (remaining capacity 0; local pickup slots cannot be transferred).\"},{\"source_id\":\"ad-limit_302\",\"detail\":\"Next pickup-slot release for ad_13 in scope_879 (USD 130) is not effective until 2026-06-06, after the 2026-06-05 decision deadline.\"},{\"source_id\":\"delivery_1665\",\"detail\":\"Boston Facebook feed delivery for ad_12: USD 742.91 spend, 91 confirmed first fulfilled attributed app orders ($8.16 CPO).\"},{\"source_id\":\"outcome-report_3501\",\"detail\":\"Confirmed outcome report for ad_12 in scope_880: 91 first_fulfilled_attributed_app_order.\"},{\"source_id\":\"secondary-report_1734\",\"detail\":\"Confirmed 7-day uninstall rate for ad_12 in scope_880: 14/217 = 6.45% (meets <= 10% limit).\"},{\"source_id\":\"ad-limit_303\",\"detail\":\"Active cap for ad_12 in scope_880 effective 2026-06-02: USD 65 approved local backup capacity.\"}]",
+    "rationale": "Of the USD 130 budget for cost_per_outcome on first_fulfilled_attributed_app_order (subject to seven_day_uninstall_rate <= 10% as of 2026-06-03), only USD 65 can be deployed before the 2026-06-05 operating cutoff. Although ad_13 in Seattle (scope_879) has the lower confirmed CPO ($5.59, 133 orders) and passes the uninstall limit (7.41%), its active operational cap (ad-limit_301, effective 2026-06-02) is USD 0, and the next USD 130 release (ad-limit_302) does not take effect until 2026-06-06. Therefore, we allocate USD 65 to ad_12 in Boston (scope_880), which has confirmed performance ($8.16 CPO, 91 orders, 6.45% uninstall rate) up to its approved local backup capacity (ad-limit_303), leaving USD 65 unallocated."
+  }
+}

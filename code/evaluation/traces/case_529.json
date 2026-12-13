@@ -1,0 +1,240 @@
+{
+  "case_id": "case_529",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-24",
+  "elapsed_sec": 18.64,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_529"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_529"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-09-24, delivery-level results support funding ad_93 rather than ad_92. Although the planning deck credited ad_92 with 200 outcomes in scope_994 (outcome-report_3842), actual confirmed retained eligible Air Monarch IV orders for ad_92 were 140 on $637 spend ($4.55 cost per outcome; 6.67% return rate). By contrast, ad_93 delivered 200 confirmed retained orders on $637 spend in scope_994 ($3.19 cost per outcome; 7.5% return rate <= 10%) and 110 confirmed retained orders on $676.80 spend in scope_995 ($6.15 cost per outcome; 4.76% return rate <= 10%). Using the full approved room in each market, we allocate $62 to ad_93 in scope_994 (California) and $35 to ad_93 in scope_995 (New York), for $97 total allocated and $28 left unallocated out of the $125 budget.",
+            "unallocated_budget_usd": 28,
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 140,
+                "scope": {
+                  "scope_id": "scope_994"
+                },
+                "spend_usd": 637,
+                "ad_variant_id": "ad_92",
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "numerator": 30,
+                  "limit": 10,
+                  "operator": "<=",
+                  "value": 6.67,
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "status": "confirmed",
+                  "denominator": 450
+                },
+                "primary": {
+                  "value": 4.55,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "qualifying_outcomes": 200,
+                "spend_usd": 637,
+                "secondary": {
+                  "unit": "percent",
+                  "value": 7.5,
+                  "limit": 10,
+                  "denominator": 920,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "meets_limit": true,
+                  "numerator": 69
+                },
+                "scope": {
+                  "scope_id": "scope_994"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 3.19,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_93"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_995"
+                },
+                "qualifying_outcomes": 110,
+                "primary": {
+                  "unit": "USD",
+                  "value": 6.15,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 676.8,
+                "secondary": {
+                  "numerator": 10,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "limit": 10,
+                  "value": 4.76,
+                  "denominator": 210,
+                  "operator": "<=",
+                  "name": "eligible_air_monarch_iv_return_rate"
+                },
+                "ad_variant_id": "ad_93"
+              }
+            ],
+            "comparisons": [],
+            "allocations": [
+              {
+                "allocation_usd": 62,
+                "ad_variant_id": "ad_93",
+                "scope": {
+                  "scope_id": "scope_994"
+                }
+              },
+              {
+                "allocation_usd": 35,
+                "scope": {
+                  "scope_id": "scope_995"
+                },
+                "ad_variant_id": "ad_93"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_529",
+                "detail": "Budget USD 125, objective cost_per_outcome for retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, as_of 2026-09-24."
+              },
+              {
+                "source_id": "scope_994",
+                "detail": "Approved California Facebook Feed mobile iOS 55+ scope with max_spend_usd = 62."
+              },
+              {
+                "detail": "Approved New York Facebook Feed tablet Android 55+ scope with max_spend_usd = 35.",
+                "source_id": "scope_995"
+              },
+              {
+                "source_id": "ad-limit_413",
+                "detail": "Placement approval for ad_93 in scope_994 with max_spend_usd = 62."
+              },
+              {
+                "source_id": "ad-limit_412",
+                "detail": "Placement approval for ad_92 in scope_994 with max_spend_usd = 62."
+              },
+              {
+                "source_id": "outcome-report_3837",
+                "detail": "ad_92 in scope_994 spent $637; delivery-level retained orders = 140 ($4.55 CPO), while planning_deck_credited_outcomes (outcome-report_3842) credited 200."
+              },
+              {
+                "detail": "Planning deck credited 200 outcomes to ad_92 in scope_994, contradicting delivery-level retained orders of 140.",
+                "source_id": "outcome-report_3842"
+              },
+              {
+                "detail": "ad_92 in scope_994 return rate = 6.67% (30/450), within <= 10% limit.",
+                "source_id": "secondary-report_1895"
+              },
+              {
+                "source_id": "outcome-report_3839",
+                "detail": "ad_93 in scope_994 spent $637 with 200 confirmed retained orders ($3.19 CPO)."
+              },
+              {
+                "source_id": "secondary-report_1896",
+                "detail": "ad_93 in scope_994 return rate = 7.5% (69/920), within <= 10% limit."
+              },
+              {
+                "source_id": "outcome-report_3841",
+                "detail": "ad_93 in scope_995 spent $676.80 with 110 confirmed retained orders ($6.15 CPO)."
+              },
+              {
+                "detail": "ad_93 in scope_995 return rate = 4.76% (10/210), within <= 10% limit.",
+                "source_id": "secondary-report_1897"
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_994\"}, \"allocation_usd\": 62}, {\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_995\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 28, \"decision_metrics\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_994\"}, \"spend_usd\": 637, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_529",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3236,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3318
+    },
+    {
+      "case_id": "case_529",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10063,
+      "output_tokens": 1451,
+      "thoughts_tokens": 968,
+      "cached_tokens": 3237,
+      "total_tokens": 12482
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_529",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_994\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_995\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "28",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_994\"},\"spend_usd\":637,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":450}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_994\"},\"spend_usd\":637,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":69,\"denominator\":920}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_995\"},\"spend_usd\":676.8,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":10,\"denominator\":210}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_529\",\"detail\":\"Budget USD 125, objective cost_per_outcome for retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, as_of 2026-09-24.\"},{\"source_id\":\"scope_994\",\"detail\":\"Approved California Facebook Feed mobile iOS 55+ scope with max_spend_usd = 62.\"},{\"source_id\":\"scope_995\",\"detail\":\"Approved New York Facebook Feed tablet Android 55+ scope with max_spend_usd = 35.\"},{\"source_id\":\"ad-limit_413\",\"detail\":\"Placement approval for ad_93 in scope_994 with max_spend_usd = 62.\"},{\"source_id\":\"ad-limit_412\",\"detail\":\"Placement approval for ad_92 in scope_994 with max_spend_usd = 62.\"},{\"source_id\":\"outcome-report_3837\",\"detail\":\"ad_92 in scope_994 spent $637; delivery-level retained orders = 140 ($4.55 CPO), while planning_deck_credited_outcomes (outcome-report_3842) credited 200.\"},{\"source_id\":\"outcome-report_3842\",\"detail\":\"Planning deck credited 200 outcomes to ad_92 in scope_994, contradicting delivery-level retained orders of 140.\"},{\"source_id\":\"secondary-report_1895\",\"detail\":\"ad_92 in scope_994 return rate = 6.67% (30/450), within <= 10% limit.\"},{\"source_id\":\"outcome-report_3839\",\"detail\":\"ad_93 in scope_994 spent $637 with 200 confirmed retained orders ($3.19 CPO).\"},{\"source_id\":\"secondary-report_1896\",\"detail\":\"ad_93 in scope_994 return rate = 7.5% (69/920), within <= 10% limit.\"},{\"source_id\":\"outcome-report_3841\",\"detail\":\"ad_93 in scope_995 spent $676.80 with 110 confirmed retained orders ($6.15 CPO).\"},{\"source_id\":\"secondary-report_1897\",\"detail\":\"ad_93 in scope_995 return rate = 4.76% (10/210), within <= 10% limit.\"}]",
+    "rationale": "As of 2026-09-24, delivery-level results support funding ad_93 rather than ad_92. Although the planning deck credited ad_92 with 200 outcomes in scope_994 (outcome-report_3842), actual confirmed retained eligible Air Monarch IV orders for ad_92 were 140 on $637 spend ($4.55 cost per outcome; 6.67% return rate). By contrast, ad_93 delivered 200 confirmed retained orders on $637 spend in scope_994 ($3.19 cost per outcome; 7.5% return rate <= 10%) and 110 confirmed retained orders on $676.80 spend in scope_995 ($6.15 cost per outcome; 4.76% return rate <= 10%). Using the full approved room in each market, we allocate $62 to ad_93 in scope_994 (California) and $35 to ad_93 in scope_995 (New York), for $97 total allocated and $28 left unallocated out of the $125 budget."
+  }
+}

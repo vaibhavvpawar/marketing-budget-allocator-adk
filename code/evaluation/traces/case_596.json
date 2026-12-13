@@ -1,0 +1,296 @@
+{
+  "case_id": "case_596",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-27",
+  "elapsed_sec": 47.18,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_596"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_596"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_596",
+                "detail": "Budget $160, objective cost_per_outcome for retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%, as_of 2026-03-27, decision_deadline 2026-03-30."
+              },
+              {
+                "detail": "Eligible California iOS facebook_feed cohort (max_spend_usd $160); only bookable scope.",
+                "source_id": "scope_162"
+              },
+              {
+                "source_id": "scope_164",
+                "detail": "Ineligible California open-prospecting refill cohort (eligible=0); excluded from booking."
+              },
+              {
+                "source_id": "scope_163",
+                "detail": "Ineligible Texas Android cohort (eligible=0); excluded from booking."
+              },
+              {
+                "source_id": "delivery_577",
+                "detail": "Incumbent ad_41 in scope_162: $582.48 spend, 80 retained eligible switcher orders, $7.28 CPO, 8.7% return rate (48/552, meets <=10%)."
+              },
+              {
+                "source_id": "delivery_578",
+                "detail": "Challenger ad_156 in scope_162 (opt-in reminder responders only): $349.44 spend, 40 retained eligible switcher orders, $8.74 CPO, 8.0% return rate (48/600, meets <=10%)."
+              },
+              {
+                "detail": "Challenger ad_156 refill in ineligible scope_164 (legacy CRM mapping with unresolved household overlap): $233.04 spend, 128 outcomes, $1.82 CPO, 9.52% return rate (32/336).",
+                "source_id": "delivery_579"
+              },
+              {
+                "source_id": "ab-test_596",
+                "detail": "Experiment audit showing pooled arm_02 ($3.47 CPO) is confounded by scope_164 refill, opt-in reminder selection, and legacy CRM household overlap."
+              },
+              {
+                "detail": "Confirmed retained_eligible_fold8_switcher_order count (80) for ad_41 in scope_162.",
+                "source_id": "outcome-report_1210"
+              },
+              {
+                "detail": "Confirmed eligible_fold8_return_rate (8.7%, 48/552) for ad_41 in scope_162.",
+                "source_id": "secondary-report_668"
+              },
+              {
+                "detail": "Confirmed retained_eligible_fold8_switcher_order count (40) for ad_156 in scope_162.",
+                "source_id": "outcome-report_1212"
+              },
+              {
+                "detail": "Confirmed eligible_fold8_return_rate (8.0%, 48/600) for ad_156 in scope_162.",
+                "source_id": "secondary-report_669"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 7.28,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 582.48,
+                "qualifying_outcomes": 80,
+                "secondary": {
+                  "unit": "percent",
+                  "value": 8.7,
+                  "name": "eligible_fold8_return_rate",
+                  "denominator": 552,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "numerator": 48,
+                  "limit": 10,
+                  "operator": "<="
+                },
+                "ad_variant_id": "ad_41",
+                "scope": {
+                  "scope_id": "scope_162"
+                }
+              },
+              {
+                "ad_variant_id": "ad_156",
+                "qualifying_outcomes": 40,
+                "scope": {
+                  "scope_id": "scope_162"
+                },
+                "spend_usd": 349.44,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 8.74
+                },
+                "secondary": {
+                  "denominator": 600,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "eligible_fold8_return_rate",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "value": 8,
+                  "numerator": 48
+                }
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "denominator": 336,
+                  "numerator": 32,
+                  "value": 9.52,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "operator": "<=",
+                  "name": "eligible_fold8_return_rate"
+                },
+                "qualifying_outcomes": 128,
+                "ad_variant_id": "ad_156",
+                "spend_usd": 233.04,
+                "scope": {
+                  "scope_id": "scope_164"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 1.82,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_163"
+                },
+                "ad_variant_id": "ad_42",
+                "qualifying_outcomes": 208,
+                "spend_usd": 495.12,
+                "primary": {
+                  "value": 2.38,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "numerator": 64,
+                  "value": 8.6,
+                  "operator": "<=",
+                  "limit": 10,
+                  "name": "eligible_fold8_return_rate",
+                  "status": "confirmed",
+                  "denominator": 744,
+                  "unit": "percent",
+                  "meets_limit": true
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 160,
+                "ad_variant_id": "ad_41",
+                "scope": {
+                  "scope_id": "scope_162"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "Allocate the full $160 California budget to incumbent ad_41 in eligible scope_162 ($0 unallocated) as of 2026-03-27 (ahead of the 2026-03-30 deadline). Although pooled ab-test_596 shows challenger ad_156 at $3.47 CPO vs. ad_41 at $7.28 CPO, none of that apparent gain can be carried forward: arm_02 pooled eligible scope_162 (delivery_578: $8.74 CPO, 8.0% return rate—worse than ad_41) with an ineligible open-prospecting refill in scope_164 (delivery_579: $1.82 CPO, 9.52% return rate), while also suffering from opt-in reminder pre-selection in delivery_578 and legacy CRM household overlap in delivery_579. Within eligible scope_162, ad_41 has the better confirmed cost per retained_eligible_fold8_switcher_order ($7.28 vs. $8.74) and meets the eligible_fold8_return_rate <= 10% limit (8.7%, 48/552). Any future test of ad_156's added opening sentence must be rerun strictly inside scope_162 with unified household-level randomization, cross-device deduplication, and no opt-in reminder pre-selection.",
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed",
+                "varied": [
+                  "Opening caption sentence ('See what happens to your group chats when you switch to the Fold8.')",
+                  "Confounded: audience eligibility scope (scope_164 open-prospecting refill pooled into arm_02)",
+                  "Confounded: opt-in reminder pre-selection in delivery_578 and legacy CRM household overlap in delivery_579"
+                ],
+                "held_fixed": [
+                  "offer and CTA",
+                  "same media and original body copy",
+                  "same market, channel, and delivery dates"
+                ],
+                "comparison_id": "ab-test_596",
+                "finding": "Pooled arm_02 (ad_156: $3.47 CPO, 168 outcomes, 8.55% return rate, meets <=10%) appears to beat arm_01 (ad_41: $7.28 CPO, 80 outcomes, 8.7% return rate, meets <=10%), but the gain is confounded and cannot be carried forward. Arm_02 pools eligible cohort delivery_578 (scope_162: $8.74 CPO, 40 outcomes, 8.0% return rate—worse than ad_41's $7.28 CPO in scope_162) with an ineligible open-prospecting refill delivery_579 (scope_164: $1.82 CPO, 128 outcomes, 9.52% return rate). Additionally, delivery_578 was restricted to opt-in reminder responders and delivery_579 used legacy CRM household mapping with unresolved cross-device household overlap."
+              },
+              {
+                "varied": [
+                  "Opening caption sentence ('See what happens to your group chats when you switch to the Fold8.')"
+                ],
+                "decision_rule": "Adopt ad_156 over ad_41 only if, on a clean deduplicated split within eligible California households (scope_162), ad_156 delivers a lower confirmed cost per retained_eligible_fold8_switcher_order (counted once per eligible household after the return window) than ad_41 while maintaining eligible_fold8_return_rate <= 10%.",
+                "comparison_id": "null",
+                "arms": [
+                  "ad_41 (incumbent caption)",
+                  "ad_156 (challenger opening line)"
+                ],
+                "held_fixed": [
+                  "Eligible California cohort (scope_162) only—exclude open-prospecting refills (scope_164)",
+                  "Unified household-level randomization with strict cross-device deduplication (no legacy CRM mapping overlap)",
+                  "No opt-in reminder pre-selection on either arm",
+                  "Same video media, offer, CTA, original body copy, channel (facebook_feed), OS (iOS), and delivery dates"
+                ],
+                "status": "proposed"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_162\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_162\"}, \"spend_usd\": 582.48, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8_re"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_596",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3223,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3318
+    },
+    {
+      "case_id": "case_596",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10899,
+      "output_tokens": 2292,
+      "thoughts_tokens": 1621,
+      "cached_tokens": 3224,
+      "total_tokens": 14812
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_596",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_162\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_162\"},\"spend_usd\":582.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":552}},{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_162\"},\"spend_usd\":349.44,\"qualifying_outcomes\":40,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":600}},{\"ad_variant_id\":\"ad_156\",\"scope\":{\"scope_id\":\"scope_164\"},\"spend_usd\":233.04,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":1.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":9.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":336}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_163\"},\"spend_usd\":495.12,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.38,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":8.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":744}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_596\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening caption sentence ('See what happens to your group chats when you switch to the Fold8.')\",\"Confounded: audience eligibility scope (scope_164 open-prospecting refill pooled into arm_02)\",\"Confounded: opt-in reminder pre-selection in delivery_578 and legacy CRM household overlap in delivery_579\"],\"held_fixed\":[\"offer and CTA\",\"same media and original body copy\",\"same market, channel, and delivery dates\"],\"finding\":\"Pooled arm_02 (ad_156: $3.47 CPO, 168 outcomes, 8.55% return rate, meets <=10%) appears to beat arm_01 (ad_41: $7.28 CPO, 80 outcomes, 8.7% return rate, meets <=10%), but the gain is confounded and cannot be carried forward. Arm_02 pools eligible cohort delivery_578 (scope_162: $8.74 CPO, 40 outcomes, 8.0% return rate—worse than ad_41's $7.28 CPO in scope_162) with an ineligible open-prospecting refill delivery_579 (scope_164: $1.82 CPO, 128 outcomes, 9.52% return rate). Additionally, delivery_578 was restricted to opt-in reminder responders and delivery_579 used legacy CRM household mapping with unresolved cross-device household overlap.\"},{\"status\":\"proposed\",\"comparison_id\":\"null\",\"arms\":[\"ad_41 (incumbent caption)\",\"ad_156 (challenger opening line)\"],\"varied\":[\"Opening caption sentence ('See what happens to your group chats when you switch to the Fold8.')\"],\"held_fixed\":[\"Eligible California cohort (scope_162) only—exclude open-prospecting refills (scope_164)\",\"Unified household-level randomization with strict cross-device deduplication (no legacy CRM mapping overlap)\",\"No opt-in reminder pre-selection on either arm\",\"Same video media, offer, CTA, original body copy, channel (facebook_feed), OS (iOS), and delivery dates\"],\"decision_rule\":\"Adopt ad_156 over ad_41 only if, on a clean deduplicated split within eligible California households (scope_162), ad_156 delivers a lower confirmed cost per retained_eligible_fold8_switcher_order (counted once per eligible household after the return window) than ad_41 while maintaining eligible_fold8_return_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_596\",\"detail\":\"Budget $160, objective cost_per_outcome for retained_eligible_fold8_switcher_order, secondary limit eligible_fold8_return_rate <= 10%, as_of 2026-03-27, decision_deadline 2026-03-30.\"},{\"source_id\":\"scope_162\",\"detail\":\"Eligible California iOS facebook_feed cohort (max_spend_usd $160); only bookable scope.\"},{\"source_id\":\"scope_164\",\"detail\":\"Ineligible California open-prospecting refill cohort (eligible=0); excluded from booking.\"},{\"source_id\":\"scope_163\",\"detail\":\"Ineligible Texas Android cohort (eligible=0); excluded from booking.\"},{\"source_id\":\"delivery_577\",\"detail\":\"Incumbent ad_41 in scope_162: $582.48 spend, 80 retained eligible switcher orders, $7.28 CPO, 8.7% return rate (48/552, meets <=10%).\"},{\"source_id\":\"delivery_578\",\"detail\":\"Challenger ad_156 in scope_162 (opt-in reminder responders only): $349.44 spend, 40 retained eligible switcher orders, $8.74 CPO, 8.0% return rate (48/600, meets <=10%).\"},{\"source_id\":\"delivery_579\",\"detail\":\"Challenger ad_156 refill in ineligible scope_164 (legacy CRM mapping with unresolved household overlap): $233.04 spend, 128 outcomes, $1.82 CPO, 9.52% return rate (32/336).\"},{\"source_id\":\"ab-test_596\",\"detail\":\"Experiment audit showing pooled arm_02 ($3.47 CPO) is confounded by scope_164 refill, opt-in reminder selection, and legacy CRM household overlap.\"},{\"source_id\":\"outcome-report_1210\",\"detail\":\"Confirmed retained_eligible_fold8_switcher_order count (80) for ad_41 in scope_162.\"},{\"source_id\":\"secondary-report_668\",\"detail\":\"Confirmed eligible_fold8_return_rate (8.7%, 48/552) for ad_41 in scope_162.\"},{\"source_id\":\"outcome-report_1212\",\"detail\":\"Confirmed retained_eligible_fold8_switcher_order count (40) for ad_156 in scope_162.\"},{\"source_id\":\"secondary-report_669\",\"detail\":\"Confirmed eligible_fold8_return_rate (8.0%, 48/600) for ad_156 in scope_162.\"}]",
+    "rationale": "Allocate the full $160 California budget to incumbent ad_41 in eligible scope_162 ($0 unallocated) as of 2026-03-27 (ahead of the 2026-03-30 deadline). Although pooled ab-test_596 shows challenger ad_156 at $3.47 CPO vs. ad_41 at $7.28 CPO, none of that apparent gain can be carried forward: arm_02 pooled eligible scope_162 (delivery_578: $8.74 CPO, 8.0% return rate—worse than ad_41) with an ineligible open-prospecting refill in scope_164 (delivery_579: $1.82 CPO, 9.52% return rate), while also suffering from opt-in reminder pre-selection in delivery_578 and legacy CRM household overlap in delivery_579. Within eligible scope_162, ad_41 has the better confirmed cost per retained_eligible_fold8_switcher_order ($7.28 vs. $8.74) and meets the eligible_fold8_return_rate <= 10% limit (8.7%, 48/552). Any future test of ad_156's added opening sentence must be rerun strictly inside scope_162 with unified household-level randomization, cross-device deduplication, and no opt-in reminder pre-selection."
+  }
+}

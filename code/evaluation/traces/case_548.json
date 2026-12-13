@@ -1,0 +1,213 @@
+{
+  "case_id": "case_548",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "elapsed_sec": 36.67,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_548"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_548"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "ad_variant_id": "ad_113",
+                "scope": {
+                  "scope_id": "scope_609"
+                },
+                "allocation_usd": 145
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Scope scope_609 is eligible for US Northeast, whereas scope_610 (Singapore) is ineligible.",
+                "source_id": "scope_609"
+              },
+              {
+                "source_id": "outcome-report_2603",
+                "detail": "Funnel report for ad_113 in scope_609 shows 480 starter projects created."
+              },
+              {
+                "source_id": "outcome-report_2604",
+                "detail": "Outcome report confirms 180 verified first published projects for ad_113 in scope_609, resulting in a cost per outcome of $3.55."
+              },
+              {
+                "source_id": "outcome-report_2605",
+                "detail": "Funnel report for ad_114 in scope_609 shows 1,000 starter projects created."
+              },
+              {
+                "source_id": "outcome-report_2606",
+                "detail": "Outcome report confirms 120 verified first published projects for ad_114 in scope_609, resulting in a cost per outcome of $5.32."
+              },
+              {
+                "source_id": "secondary-report_1311",
+                "detail": "Secondary metric report shows a post-publish verification failure rate of 7.29% (35 failures out of 480) for ad_113 in scope_609, meeting the <= 10% limit."
+              },
+              {
+                "source_id": "secondary-report_1312",
+                "detail": "Secondary metric report shows a post-publish verification failure rate of 7.00% (70 failures out of 1000) for ad_114 in scope_609, meeting the <= 10% limit."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_113",
+                "primary": {
+                  "unit": "USD",
+                  "value": 3.55,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_609"
+                },
+                "qualifying_outcomes": 180,
+                "spend_usd": 638.8,
+                "secondary": {
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "numerator": 35,
+                  "value": 7.29,
+                  "name": "post_publish_verification_failure_rate",
+                  "denominator": 480,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "limit": 10
+                }
+              },
+              {
+                "qualifying_outcomes": 120,
+                "ad_variant_id": "ad_114",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.32
+                },
+                "spend_usd": 638.8,
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "limit": 10,
+                  "operator": "<=",
+                  "denominator": 1000,
+                  "unit": "percent",
+                  "value": 7,
+                  "name": "post_publish_verification_failure_rate",
+                  "numerator": 70
+                },
+                "scope": {
+                  "scope_id": "scope_609"
+                }
+              },
+              {
+                "ad_variant_id": "ad_113",
+                "scope": {
+                  "scope_id": "scope_610"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 2.78,
+                  "unit": "USD"
+                },
+                "spend_usd": 638.8,
+                "secondary": {
+                  "denominator": 1188,
+                  "numerator": 90,
+                  "limit": 10,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 7.58,
+                  "name": "post_publish_verification_failure_rate"
+                },
+                "qualifying_outcomes": 230
+              }
+            ],
+            "comparisons": [],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "rationale": "Starter projects created represent top-of-funnel draft creation (e.g., 480 for ad_113 and 1,000 for ad_114 in scope_609), whereas the qualifying outcome counts only verified first published projects per builder after URL and prescribed workflow verification (180 for ad_113 and 120 for ad_114). Among eligible scopes (scope_609 in the US Northeast; scope_610 is ineligible), ad_113 achieves a lower cost per verified outcome ($3.55 vs. $5.32 for ad_114) while satisfying the secondary limit (7.29% <= 10%). Therefore, the full $145 budget is allocated to ad_113 in scope_609."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_609\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_609\"}, \"spend_usd\": 638.8, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.55, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_ve"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_548",
+      "source": "adk_llm_agent",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 3174,
+      "output_tokens": 48,
+      "thoughts_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 3222
+    },
+    {
+      "case_id": "case_548",
+      "source": "adk_llm_agent",
+      "model": "gemini-3.6-flash",
+      "prompt_tokens": 6141,
+      "output_tokens": 1081,
+      "thoughts_tokens": 0,
+      "cached_tokens": 1138,
+      "total_tokens": 7222
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_548",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_609\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_609\"},\"spend_usd\":638.8,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":480}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_609\"},\"spend_usd\":638.8,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":1000}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_610\"},\"spend_usd\":638.8,\"qualifying_outcomes\":230,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.58,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":90,\"denominator\":1188}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_609\",\"detail\":\"Scope scope_609 is eligible for US Northeast, whereas scope_610 (Singapore) is ineligible.\"},{\"source_id\":\"outcome-report_2603\",\"detail\":\"Funnel report for ad_113 in scope_609 shows 480 starter projects created.\"},{\"source_id\":\"outcome-report_2604\",\"detail\":\"Outcome report confirms 180 verified first published projects for ad_113 in scope_609, resulting in a cost per outcome of $3.55.\"},{\"source_id\":\"outcome-report_2605\",\"detail\":\"Funnel report for ad_114 in scope_609 shows 1,000 starter projects created.\"},{\"source_id\":\"outcome-report_2606\",\"detail\":\"Outcome report confirms 120 verified first published projects for ad_114 in scope_609, resulting in a cost per outcome of $5.32.\"},{\"source_id\":\"secondary-report_1311\",\"detail\":\"Secondary metric report shows a post-publish verification failure rate of 7.29% (35 failures out of 480) for ad_113 in scope_609, meeting the <= 10% limit.\"},{\"source_id\":\"secondary-report_1312\",\"detail\":\"Secondary metric report shows a post-publish verification failure rate of 7.00% (70 failures out of 1000) for ad_114 in scope_609, meeting the <= 10% limit.\"}]",
+    "rationale": "Starter projects created represent top-of-funnel draft creation (e.g., 480 for ad_113 and 1,000 for ad_114 in scope_609), whereas the qualifying outcome counts only verified first published projects per builder after URL and prescribed workflow verification (180 for ad_113 and 120 for ad_114). Among eligible scopes (scope_609 in the US Northeast; scope_610 is ineligible), ad_113 achieves a lower cost per verified outcome ($3.55 vs. $5.32 for ad_114) while satisfying the secondary limit (7.29% <= 10%). Therefore, the full $145 budget is allocated to ad_113 in scope_609."
+  }
+}

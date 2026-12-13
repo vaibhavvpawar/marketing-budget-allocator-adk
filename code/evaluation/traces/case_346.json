@@ -1,0 +1,229 @@
+{
+  "case_id": "case_346",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "elapsed_sec": 28.16,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_346"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_346"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and $125 full-budget reservation alternative request with $3.00 per-order incentive and <=10% return rate ceiling as of 2026-09-25.",
+                "source_id": "case_346"
+              },
+              {
+                "detail": "Eligible California Google Display mobile iOS scope with $125 max spend cap.",
+                "source_id": "scope_504"
+              },
+              {
+                "source_id": "scope_505",
+                "detail": "Ineligible São Paulo, Brazil scope (eligible=0); excluded from allocation."
+              },
+              {
+                "source_id": "ad-limit_752",
+                "detail": "Signed finance terms for ad_92 in scope_504: $125 reservation cap and $17.80 contribution per qualifying order before incentives."
+              },
+              {
+                "source_id": "ad-limit_754",
+                "detail": "Signed finance terms for ad_93 in scope_504: $125 reservation cap and $27.85 contribution per qualifying order before incentives."
+              },
+              {
+                "source_id": "delivery_1081",
+                "detail": "Historical delivery for ad_92 in scope_504: $899.19 spend."
+              },
+              {
+                "source_id": "delivery_1082",
+                "detail": "Historical delivery for ad_93 in scope_504: $899.19 spend."
+              },
+              {
+                "detail": "Confirmed 207 retained eligible Air Monarch IV orders for ad_92 in scope_504.",
+                "source_id": "outcome-report_2244"
+              },
+              {
+                "detail": "Confirmed 153 retained eligible Air Monarch IV orders for ad_93 in scope_504.",
+                "source_id": "outcome-report_2246"
+              },
+              {
+                "source_id": "secondary-report_1150",
+                "detail": "Settled return rate for ad_92 in scope_504: 26/364 = 7.14% (<=10% limit)."
+              },
+              {
+                "detail": "Settled return rate for ad_93 in scope_504: 14/200 = 7.00% (<=10% limit).",
+                "source_id": "secondary-report_1151"
+              }
+            ],
+            "rationale": "As of the 2026-09-25 cutoff, both California (scope_504) full-budget $125 reservation alternatives have settled return rates within the <=10% ceiling (ad_92: 7.14% [26/364]; ad_93: 7.00% [14/200]), while scope_505 (São Paulo, BR) is ineligible. Projecting whole retained qualifying orders for a $125 reservation by flooring (125 * historical outcomes / $899.19 historical spend) and subtracting the $3.00 per-order incentive from each placement's signed contribution yields: for ad_93 (scope_504), floor(125 * 153 / 899.19) = 21 orders * ($27.85 - $3.00) - $125 = $396.85 projected net value; for ad_92 (scope_504), floor(125 * 207 / 899.19) = 28 orders * ($17.80 - $3.00) - $125 = $289.40 projected net value. Because at most one full-budget reservation can be booked, allocating the full $125 budget to ad_93 in scope_504 ($0 unallocated) maximizes net value.",
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_504"
+                },
+                "ad_variant_id": "ad_93",
+                "allocation_usd": 125
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_504"
+                },
+                "spend_usd": 899.19,
+                "ad_variant_id": "ad_92",
+                "qualifying_outcomes": 207,
+                "primary": {
+                  "name": "net_value",
+                  "status": "confirmed",
+                  "value": 2164.41,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 26,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 7.14,
+                  "limit": 10,
+                  "denominator": 364
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_504"
+                },
+                "spend_usd": 899.19,
+                "primary": {
+                  "value": 2902.86,
+                  "name": "net_value",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 153,
+                "ad_variant_id": "ad_93",
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 7,
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "denominator": 200,
+                  "numerator": 14,
+                  "unit": "percent",
+                  "limit": 10
+                }
+              },
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "denominator": 655,
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "value": 7.63,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "numerator": 50,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 252,
+                "ad_variant_id": "ad_92",
+                "primary": {
+                  "name": "net_value",
+                  "value": null,
+                  "unit": "USD",
+                  "status": "unavailable"
+                },
+                "spend_usd": 899.19,
+                "scope": {
+                  "scope_id": "scope_505"
+                }
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_504\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_504\"}, \"spend_usd\": 899.19, \"qualifying_outcomes\": 207, \"primary\": {\"name\": \"net_value\", \"value\": 2164.41, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarch"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_346",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3310,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3424
+    },
+    {
+      "case_id": "case_346",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8303,
+      "output_tokens": 1358,
+      "thoughts_tokens": 1111,
+      "cached_tokens": 3311,
+      "total_tokens": 10772
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_346",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_504\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_504\"},\"spend_usd\":899.19,\"qualifying_outcomes\":207,\"primary\":{\"name\":\"net_value\",\"value\":2164.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":26,\"denominator\":364}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_504\"},\"spend_usd\":899.19,\"qualifying_outcomes\":153,\"primary\":{\"name\":\"net_value\",\"value\":2902.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":14,\"denominator\":200}},{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_505\"},\"spend_usd\":899.19,\"qualifying_outcomes\":252,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":655}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_346\",\"detail\":\"Case brief and $125 full-budget reservation alternative request with $3.00 per-order incentive and <=10% return rate ceiling as of 2026-09-25.\"},{\"source_id\":\"scope_504\",\"detail\":\"Eligible California Google Display mobile iOS scope with $125 max spend cap.\"},{\"source_id\":\"scope_505\",\"detail\":\"Ineligible São Paulo, Brazil scope (eligible=0); excluded from allocation.\"},{\"source_id\":\"ad-limit_752\",\"detail\":\"Signed finance terms for ad_92 in scope_504: $125 reservation cap and $17.80 contribution per qualifying order before incentives.\"},{\"source_id\":\"ad-limit_754\",\"detail\":\"Signed finance terms for ad_93 in scope_504: $125 reservation cap and $27.85 contribution per qualifying order before incentives.\"},{\"source_id\":\"delivery_1081\",\"detail\":\"Historical delivery for ad_92 in scope_504: $899.19 spend.\"},{\"source_id\":\"delivery_1082\",\"detail\":\"Historical delivery for ad_93 in scope_504: $899.19 spend.\"},{\"source_id\":\"outcome-report_2244\",\"detail\":\"Confirmed 207 retained eligible Air Monarch IV orders for ad_92 in scope_504.\"},{\"source_id\":\"outcome-report_2246\",\"detail\":\"Confirmed 153 retained eligible Air Monarch IV orders for ad_93 in scope_504.\"},{\"source_id\":\"secondary-report_1150\",\"detail\":\"Settled return rate for ad_92 in scope_504: 26/364 = 7.14% (<=10% limit).\"},{\"source_id\":\"secondary-report_1151\",\"detail\":\"Settled return rate for ad_93 in scope_504: 14/200 = 7.00% (<=10% limit).\"}]",
+    "rationale": "As of the 2026-09-25 cutoff, both California (scope_504) full-budget $125 reservation alternatives have settled return rates within the <=10% ceiling (ad_92: 7.14% [26/364]; ad_93: 7.00% [14/200]), while scope_505 (São Paulo, BR) is ineligible. Projecting whole retained qualifying orders for a $125 reservation by flooring (125 * historical outcomes / $899.19 historical spend) and subtracting the $3.00 per-order incentive from each placement's signed contribution yields: for ad_93 (scope_504), floor(125 * 153 / 899.19) = 21 orders * ($27.85 - $3.00) - $125 = $396.85 projected net value; for ad_92 (scope_504), floor(125 * 207 / 899.19) = 28 orders * ($17.80 - $3.00) - $125 = $289.40 projected net value. Because at most one full-budget reservation can be booked, allocating the full $125 budget to ad_93 in scope_504 ($0 unallocated) maximizes net value."
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "case_id": "case_232",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "elapsed_sec": 22.48,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_232"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_232"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 67,
+                "ad_variant_id": "ad_101",
+                "scope": {
+                  "scope_id": "scope_440"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_232",
+                "detail": "Case brief and request: USD 135 budget, cost_per_outcome objective for fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, as_of 2026-07-22, decision_deadline 2026-07-24; account note restricts follow-up creative test for ad_102 to a settled count of zero."
+              },
+              {
+                "detail": "Eligible Los Angeles mobile iOS Google Display scope with USD 135 max spend.",
+                "source_id": "scope_440"
+              },
+              {
+                "source_id": "scope_441",
+                "detail": "Ineligible Orange County tablet Android Google Display scope (eligible = 0)."
+              },
+              {
+                "detail": "ad_101 in scope_440: USD 480.52 spend, 46,793 impressions, 636 clicks.",
+                "source_id": "delivery_984"
+              },
+              {
+                "source_id": "outcome-report_2017",
+                "detail": "ad_101 in scope_440: 48 confirmed fulfilled paid featured-drink orders (USD 10.01 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_1053",
+                "detail": "ad_101 in scope_440: 12/202 = 5.94% paid pickup cancellation rate (meets <= 8% limit)."
+              },
+              {
+                "source_id": "ad-limit_93",
+                "detail": "Approved spend ceiling of USD 67 for ad_101 in scope_440 effective 2026-07-21."
+              },
+              {
+                "detail": "ad_102 in scope_440: USD 404.64 spend, 33,851 impressions, 585 clicks.",
+                "source_id": "delivery_983"
+              },
+              {
+                "source_id": "outcome-report_2018",
+                "detail": "ad_102 in scope_440: qualifying outcome count is pending and does not settle until 2026-07-25 (after as_of 2026-07-22 and decision_deadline 2026-07-24)."
+              },
+              {
+                "source_id": "outcome-report_2022",
+                "detail": "ad_102 in scope_440: dashboard_display_count = 0 reported on 2026-07-22 is an unsettled dashboard placeholder, not a settled zero outcome count."
+              },
+              {
+                "detail": "ad_102 in scope_440: 11/198 = 5.56% paid pickup cancellation rate (meets <= 8% limit).",
+                "source_id": "secondary-report_1052"
+              },
+              {
+                "source_id": "delivery_985",
+                "detail": "ad_102 in scope_441: USD 202.32 spend, 8 confirmed qualifying orders (USD 25.29 cost per outcome), 10/230 = 4.35% cancellation rate, but scope_441 is ineligible."
+              }
+            ],
+            "unallocated_budget_usd": 68,
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 48,
+                "scope": {
+                  "scope_id": "scope_440"
+                },
+                "secondary": {
+                  "value": 5.94,
+                  "name": "paid_pickup_cancellation_rate",
+                  "status": "confirmed",
+                  "limit": 8,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "numerator": 12,
+                  "unit": "percent",
+                  "denominator": 202
+                },
+                "ad_variant_id": "ad_101",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 10.01,
+                  "status": "confirmed"
+                },
+                "spend_usd": 480.52
+              },
+              {
+                "qualifying_outcomes": null,
+                "ad_variant_id": "ad_102",
+                "spend_usd": 404.64,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": null,
+                  "status": "pending"
+                },
+                "scope": {
+                  "scope_id": "scope_440"
+                },
+                "secondary": {
+                  "denominator": 198,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 11,
+                  "name": "paid_pickup_cancellation_rate",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "unit": "percent",
+                  "value": 5.56
+                }
+              },
+              {
+                "secondary": {
+                  "limit": 8,
+                  "denominator": 230,
+                  "numerator": 10,
+                  "value": 4.35,
+                  "unit": "percent",
+                  "name": "paid_pickup_cancellation_rate",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_441"
+                },
+                "qualifying_outcomes": 8,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 25.29
+                },
+                "spend_usd": 202.32,
+                "ad_variant_id": "ad_102"
+              }
+            ],
+            "rationale": "As of 2026-07-22, the only eligible placement with confirmed primary and secondary metrics is ad_101 in scope_440 (Los Angeles, mobile iOS Google Display), which delivered 48 fulfilled paid featured-drink orders at USD 10.01 cost per outcome and a 5.94% paid pickup cancellation rate (12/202, within the <= 8% limit). Because ad-limit_93 caps ad_101 in scope_440 at USD 67, we commit USD 67 to (ad_101, scope_440) and leave the remaining USD 68 unallocated. We cannot fund ad_102 in scope_440 because its qualifying outcome report (outcome-report_2018) is pending until 2026-07-25—after both the 2026-07-22 cutoff and the 2026-07-24 decision deadline—even though its secondary cancellation rate is confirmed at 5.56% (11/198). ad_102 in scope_441 has confirmed metrics (USD 25.29 cost per outcome across 8 orders, 4.35% cancellation rate) but is ineligible (eligible = 0). Regarding creative revisions and the follow-up test: we do NOT recommend revising ad_102 or launching a follow-up creative test today. The account note permits a follow-up creative test for ad_102 only if the current cohort has a settled count of zero; the 0 shown in outcome-report_2022 is only a dashboard_display_count while outcome-report_2018 remains pending settlement on 2026-07-25 (and 198 orders were placed in outcome-report_2015). Hold off on any creative revision or follow-up test until the cohort settles.",
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_440\"}, \"allocation_usd\": 67}], \"unallocated_budget_usd\": 68, \"decision_metrics\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_440\"}, \"spend_usd\": 480.52, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.01, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_ca"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_232",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3248,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3330
+    },
+    {
+      "case_id": "case_232",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8645,
+      "output_tokens": 1674,
+      "thoughts_tokens": 1576,
+      "cached_tokens": 3249,
+      "total_tokens": 11895
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_232",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":480.52,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":202}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_440\"},\"spend_usd\":404.64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":11,\"denominator\":198}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_441\"},\"spend_usd\":202.32,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":25.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":10,\"denominator\":230}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_232\",\"detail\":\"Case brief and request: USD 135 budget, cost_per_outcome objective for fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, as_of 2026-07-22, decision_deadline 2026-07-24; account note restricts follow-up creative test for ad_102 to a settled count of zero.\"},{\"source_id\":\"scope_440\",\"detail\":\"Eligible Los Angeles mobile iOS Google Display scope with USD 135 max spend.\"},{\"source_id\":\"scope_441\",\"detail\":\"Ineligible Orange County tablet Android Google Display scope (eligible = 0).\"},{\"source_id\":\"delivery_984\",\"detail\":\"ad_101 in scope_440: USD 480.52 spend, 46,793 impressions, 636 clicks.\"},{\"source_id\":\"outcome-report_2017\",\"detail\":\"ad_101 in scope_440: 48 confirmed fulfilled paid featured-drink orders (USD 10.01 cost per outcome).\"},{\"source_id\":\"secondary-report_1053\",\"detail\":\"ad_101 in scope_440: 12/202 = 5.94% paid pickup cancellation rate (meets <= 8% limit).\"},{\"source_id\":\"ad-limit_93\",\"detail\":\"Approved spend ceiling of USD 67 for ad_101 in scope_440 effective 2026-07-21.\"},{\"source_id\":\"delivery_983\",\"detail\":\"ad_102 in scope_440: USD 404.64 spend, 33,851 impressions, 585 clicks.\"},{\"source_id\":\"outcome-report_2018\",\"detail\":\"ad_102 in scope_440: qualifying outcome count is pending and does not settle until 2026-07-25 (after as_of 2026-07-22 and decision_deadline 2026-07-24).\"},{\"source_id\":\"outcome-report_2022\",\"detail\":\"ad_102 in scope_440: dashboard_display_count = 0 reported on 2026-07-22 is an unsettled dashboard placeholder, not a settled zero outcome count.\"},{\"source_id\":\"secondary-report_1052\",\"detail\":\"ad_102 in scope_440: 11/198 = 5.56% paid pickup cancellation rate (meets <= 8% limit).\"},{\"source_id\":\"delivery_985\",\"detail\":\"ad_102 in scope_441: USD 202.32 spend, 8 confirmed qualifying orders (USD 25.29 cost per outcome), 10/230 = 4.35% cancellation rate, but scope_441 is ineligible.\"}]",
+    "rationale": "As of 2026-07-22, the only eligible placement with confirmed primary and secondary metrics is ad_101 in scope_440 (Los Angeles, mobile iOS Google Display), which delivered 48 fulfilled paid featured-drink orders at USD 10.01 cost per outcome and a 5.94% paid pickup cancellation rate (12/202, within the <= 8% limit). Because ad-limit_93 caps ad_101 in scope_440 at USD 67, we commit USD 67 to (ad_101, scope_440) and leave the remaining USD 68 unallocated. We cannot fund ad_102 in scope_440 because its qualifying outcome report (outcome-report_2018) is pending until 2026-07-25—after both the 2026-07-22 cutoff and the 2026-07-24 decision deadline—even though its secondary cancellation rate is confirmed at 5.56% (11/198). ad_102 in scope_441 has confirmed metrics (USD 25.29 cost per outcome across 8 orders, 4.35% cancellation rate) but is ineligible (eligible = 0). Regarding creative revisions and the follow-up test: we do NOT recommend revising ad_102 or launching a follow-up creative test today. The account note permits a follow-up creative test for ad_102 only if the current cohort has a settled count of zero; the 0 shown in outcome-report_2022 is only a dashboard_display_count while outcome-report_2018 remains pending settlement on 2026-07-25 (and 198 orders were placed in outcome-report_2015). Hold off on any creative revision or follow-up test until the cohort settles."
+  }
+}

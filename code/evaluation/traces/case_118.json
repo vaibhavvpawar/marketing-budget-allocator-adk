@@ -1,0 +1,196 @@
+{
+  "case_id": "case_118",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "elapsed_sec": 26.13,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_118"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_118"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "allocations": [
+              {
+                "allocation_usd": 77,
+                "scope": {
+                  "scope_id": "scope_376"
+                },
+                "ad_variant_id": "ad_38"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 10,
+                "secondary": {
+                  "limit": 8,
+                  "meets_limit": true,
+                  "name": "invalid_estimate_rate",
+                  "denominator": 91,
+                  "numerator": 5,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "value": 5.49
+                },
+                "spend_usd": 103.95,
+                "scope": {
+                  "scope_id": "scope_376"
+                },
+                "ad_variant_id": "ad_38",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 10.39,
+                  "status": "confirmed",
+                  "unit": "USD"
+                }
+              },
+              {
+                "primary": {
+                  "value": null,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "pending"
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 97,
+                  "value": 6.19,
+                  "numerator": 6,
+                  "limit": 8,
+                  "status": "confirmed",
+                  "name": "invalid_estimate_rate"
+                },
+                "ad_variant_id": "ad_37",
+                "scope": {
+                  "scope_id": "scope_376"
+                },
+                "qualifying_outcomes": null,
+                "spend_usd": 103.95
+              }
+            ],
+            "rationale": "As of 2026-11-04, we can commit $77 of the $155 budget to ad_38 in scope_376 and must leave $78 unallocated. ad_38 is the only bookable placement with confirmed primary outcomes: it achieved 10 confirmed first completed eligible trade-in estimates (meeting the >= 8 outcome threshold) at $10.39 cost per outcome and an invalid_estimate_rate of 5.49% (5/91, within the <= 8% limit), but is capped at $77 by ad-limit_81. ad_37 in scope_376 cannot be funded today because its primary outcome report (outcome-report_1793) is still pending as of 2026-11-04 and does not settle until 2026-11-09 (after the 2026-11-08 decision deadline), even though its invalid_estimate_rate is confirmed at 6.19% (6/97).",
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 78,
+            "evidence_refs": [
+              {
+                "detail": "Case 118 request: $155 budget as of 2026-11-04, decision deadline 2026-11-08, cost_per_outcome objective, invalid_estimate_rate <= 8%, minimum 8 confirmed outcomes required.",
+                "source_id": "case_118"
+              },
+              {
+                "source_id": "scope_376",
+                "detail": "Eligible scope: US/California, Google Ads google_display, mobile iOS, age 45-54, iPhone shoppers who opened a trade-in quote."
+              },
+              {
+                "source_id": "delivery_886",
+                "detail": "ad_38 delivery in scope_376: $103.95 spend, 8,840 impressions, 234 clicks on 2026-10-24."
+              },
+              {
+                "source_id": "outcome-report_1792",
+                "detail": "Confirmed 10 first_completed_eligible_trade_in_estimate outcomes for ad_38 in scope_376 ($10.39 cost per outcome), meeting the >= 8 threshold."
+              },
+              {
+                "detail": "Confirmed invalid_estimate_rate for ad_38 in scope_376: 5/91 = 5.49% (<= 8% limit).",
+                "source_id": "secondary-report_955"
+              },
+              {
+                "source_id": "ad-limit_81",
+                "detail": "Approved spend cap of $77 for ad_38 in scope_376 effective 2026-11-03."
+              },
+              {
+                "source_id": "delivery_885",
+                "detail": "ad_37 delivery in scope_376: $103.95 spend, 8,456 impressions, 261 clicks on 2026-10-24."
+              },
+              {
+                "source_id": "outcome-report_1793",
+                "detail": "Primary outcome report for ad_37 in scope_376 is pending as of 2026-11-04 and settles on 2026-11-09 (after the 2026-11-08 decision deadline)."
+              },
+              {
+                "detail": "Confirmed invalid_estimate_rate for ad_37 in scope_376: 6/97 = 6.19% (<= 8% limit).",
+                "source_id": "secondary-report_954"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_376\"}, \"allocation_usd\": 77}], \"unallocated_budget_usd\": 78, \"decision_metrics\": [{\"ad_variant_id\": \"ad_38\", \"scope\": {\"scope_id\": \"scope_376\"}, \"spend_usd\": 103.95, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.39, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_118",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3217,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3312
+    },
+    {
+      "case_id": "case_118",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6672,
+      "output_tokens": 1153,
+      "thoughts_tokens": 803,
+      "cached_tokens": 3218,
+      "total_tokens": 8628
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_118",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_376\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_376\"},\"spend_usd\":103.95,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.39,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.49,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":5,\"denominator\":91}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_376\"},\"spend_usd\":103.95,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":97}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_118\",\"detail\":\"Case 118 request: $155 budget as of 2026-11-04, decision deadline 2026-11-08, cost_per_outcome objective, invalid_estimate_rate <= 8%, minimum 8 confirmed outcomes required.\"},{\"source_id\":\"scope_376\",\"detail\":\"Eligible scope: US/California, Google Ads google_display, mobile iOS, age 45-54, iPhone shoppers who opened a trade-in quote.\"},{\"source_id\":\"delivery_886\",\"detail\":\"ad_38 delivery in scope_376: $103.95 spend, 8,840 impressions, 234 clicks on 2026-10-24.\"},{\"source_id\":\"outcome-report_1792\",\"detail\":\"Confirmed 10 first_completed_eligible_trade_in_estimate outcomes for ad_38 in scope_376 ($10.39 cost per outcome), meeting the >= 8 threshold.\"},{\"source_id\":\"secondary-report_955\",\"detail\":\"Confirmed invalid_estimate_rate for ad_38 in scope_376: 5/91 = 5.49% (<= 8% limit).\"},{\"source_id\":\"ad-limit_81\",\"detail\":\"Approved spend cap of $77 for ad_38 in scope_376 effective 2026-11-03.\"},{\"source_id\":\"delivery_885\",\"detail\":\"ad_37 delivery in scope_376: $103.95 spend, 8,456 impressions, 261 clicks on 2026-10-24.\"},{\"source_id\":\"outcome-report_1793\",\"detail\":\"Primary outcome report for ad_37 in scope_376 is pending as of 2026-11-04 and settles on 2026-11-09 (after the 2026-11-08 decision deadline).\"},{\"source_id\":\"secondary-report_954\",\"detail\":\"Confirmed invalid_estimate_rate for ad_37 in scope_376: 6/97 = 6.19% (<= 8% limit).\"}]",
+    "rationale": "As of 2026-11-04, we can commit $77 of the $155 budget to ad_38 in scope_376 and must leave $78 unallocated. ad_38 is the only bookable placement with confirmed primary outcomes: it achieved 10 confirmed first completed eligible trade-in estimates (meeting the >= 8 outcome threshold) at $10.39 cost per outcome and an invalid_estimate_rate of 5.49% (5/91, within the <= 8% limit), but is capped at $77 by ad-limit_81. ad_37 in scope_376 cannot be funded today because its primary outcome report (outcome-report_1793) is still pending as of 2026-11-04 and does not settle until 2026-11-09 (after the 2026-11-08 decision deadline), even though its invalid_estimate_rate is confirmed at 6.19% (6/97)."
+  }
+}

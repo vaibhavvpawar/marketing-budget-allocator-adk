@@ -1,0 +1,308 @@
+{
+  "case_id": "case_297",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "elapsed_sec": 24.46,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_297"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_297"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Allocate the full USD 160 budget to ad_127 in scope_831 (Northeast, Facebook Feed, mobile iOS), leaving USD 0 unallocated. All six campaign deliveries have confirmed retained-order and substitution-rate data as of 2026-05-08 and meet the featured_bar_substitution_rate <= 10% limit. The breakdown that matters is by bookable, eligible scope (region and device/OS) rather than pooled ad totals: while ad_128 appears more efficient when aggregated across all scopes or within Northeast desktop (scope_832, USD 5.08/order) and Midwest mobile Android (scope_833, USD 6.95/order), scope_832 has a USD 0 spend cap and scope_833 is ineligible (eligible=0). Within the only eligible, bookable scope (scope_831, cap USD 160), ad_127 delivers retained orders with a featured Creme Bar at USD 6.28 per order (238 retained orders on USD 1,494.22 spend; 8.21% substitution rate), outperforming ad_128 at USD 11.86 per order (126 retained orders; 7.14% substitution rate).",
+            "evidence_refs": [
+              {
+                "detail": "Budget USD 160, cost_per_outcome objective on retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%, as_of 2026-05-08.",
+                "source_id": "case_297"
+              },
+              {
+                "source_id": "scope_831",
+                "detail": "Northeast Facebook Feed mobile iOS; eligible=1, max_spend_usd=160 (only bookable scope)."
+              },
+              {
+                "detail": "Northeast Facebook Feed desktop web; eligible=1, max_spend_usd=0 (not bookable).",
+                "source_id": "scope_832"
+              },
+              {
+                "detail": "Midwest Facebook Feed mobile Android; eligible=0, max_spend_usd=160 (ineligible).",
+                "source_id": "scope_833"
+              },
+              {
+                "source_id": "delivery_1592",
+                "detail": "ad_127 in scope_831: USD 1,494.22 spend, 238 retained orders (USD 6.28/order), 154/1,876 = 8.21% substitution rate (meets <=10%)."
+              },
+              {
+                "detail": "238 confirmed retained_order_with_featured_creme_bar for delivery_1592.",
+                "source_id": "outcome-report_3349"
+              },
+              {
+                "source_id": "secondary-report_1661",
+                "detail": "154/1,876 (8.21%) featured_bar_substitution_rate for delivery_1592."
+              },
+              {
+                "detail": "ad_128 in scope_831: USD 1,494.22 spend, 126 retained orders (USD 11.86/order), 84/1,176 = 7.14% substitution rate (meets <=10%).",
+                "source_id": "delivery_1593"
+              },
+              {
+                "detail": "126 confirmed retained_order_with_featured_creme_bar for delivery_1593.",
+                "source_id": "outcome-report_3351"
+              },
+              {
+                "source_id": "secondary-report_1662",
+                "detail": "84/1,176 (7.14%) featured_bar_substitution_rate for delivery_1593."
+              },
+              {
+                "detail": "ad_128 in scope_832: USD 5.08/order (294 retained orders, 8.33% substitution), but scope_832 has max_spend_usd=0.",
+                "source_id": "delivery_1595"
+              },
+              {
+                "source_id": "delivery_1597",
+                "detail": "ad_128 in scope_833: USD 6.95/order (406 retained orders, 5.41% substitution), but scope_833 is ineligible (eligible=0)."
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 160,
+                "scope": {
+                  "scope_id": "scope_831"
+                },
+                "ad_variant_id": "ad_127"
+              }
+            ],
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "spend_usd": 1494.22,
+                "ad_variant_id": "ad_127",
+                "scope": {
+                  "scope_id": "scope_831"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 6.28,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 238,
+                "secondary": {
+                  "numerator": 154,
+                  "status": "confirmed",
+                  "denominator": 1876,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "name": "featured_bar_substitution_rate",
+                  "limit": 10,
+                  "value": 8.21
+                }
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 84,
+                  "limit": 10,
+                  "unit": "percent",
+                  "name": "featured_bar_substitution_rate",
+                  "meets_limit": true,
+                  "denominator": 1176,
+                  "value": 7.14
+                },
+                "ad_variant_id": "ad_128",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 11.86,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 126,
+                "spend_usd": 1494.22,
+                "scope": {
+                  "scope_id": "scope_831"
+                }
+              },
+              {
+                "secondary": {
+                  "denominator": 1008,
+                  "meets_limit": true,
+                  "value": 6.94,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "limit": 10,
+                  "name": "featured_bar_substitution_rate",
+                  "operator": "<=",
+                  "numerator": 70
+                },
+                "scope": {
+                  "scope_id": "scope_832"
+                },
+                "qualifying_outcomes": 112,
+                "ad_variant_id": "ad_127",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 13.34,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 1494.22
+              },
+              {
+                "qualifying_outcomes": 294,
+                "spend_usd": 1494.22,
+                "scope": {
+                  "scope_id": "scope_832"
+                },
+                "ad_variant_id": "ad_128",
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "name": "featured_bar_substitution_rate",
+                  "denominator": 1176,
+                  "unit": "percent",
+                  "numerator": 98,
+                  "meets_limit": true,
+                  "value": 8.33,
+                  "limit": 10
+                },
+                "primary": {
+                  "value": 5.08,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "secondary": {
+                  "limit": 10,
+                  "status": "confirmed",
+                  "numerator": 98,
+                  "denominator": 1316,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "value": 7.45,
+                  "unit": "percent",
+                  "name": "featured_bar_substitution_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_833"
+                },
+                "spend_usd": 3984.82,
+                "qualifying_outcomes": 280,
+                "ad_variant_id": "ad_127",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 14.23
+                }
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "name": "featured_bar_substitution_rate",
+                  "unit": "percent",
+                  "limit": 10,
+                  "numerator": 28,
+                  "meets_limit": true,
+                  "value": 5.41,
+                  "denominator": 518
+                },
+                "ad_variant_id": "ad_128",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 6.95
+                },
+                "scope": {
+                  "scope_id": "scope_833"
+                },
+                "qualifying_outcomes": 406,
+                "spend_usd": 2822.68
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_831\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_831\"}, \"spend_usd\": 1494.22, \"qualifying_outcomes\": 238, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_297",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3209,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3291
+    },
+    {
+      "case_id": "case_297",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10231,
+      "output_tokens": 1915,
+      "thoughts_tokens": 1389,
+      "cached_tokens": 3210,
+      "total_tokens": 13535
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_297",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_831\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_831\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":238,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":154,\"denominator\":1876}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_831\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":84,\"denominator\":1176}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_832\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":1008}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_832\"},\"spend_usd\":1494.22,\"qualifying_outcomes\":294,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":98,\"denominator\":1176}},{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_833\"},\"spend_usd\":3984.82,\"qualifying_outcomes\":280,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":98,\"denominator\":1316}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_833\"},\"spend_usd\":2822.68,\"qualifying_outcomes\":406,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":5.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":518}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_297\",\"detail\":\"Budget USD 160, cost_per_outcome objective on retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%, as_of 2026-05-08.\"},{\"source_id\":\"scope_831\",\"detail\":\"Northeast Facebook Feed mobile iOS; eligible=1, max_spend_usd=160 (only bookable scope).\"},{\"source_id\":\"scope_832\",\"detail\":\"Northeast Facebook Feed desktop web; eligible=1, max_spend_usd=0 (not bookable).\"},{\"source_id\":\"scope_833\",\"detail\":\"Midwest Facebook Feed mobile Android; eligible=0, max_spend_usd=160 (ineligible).\"},{\"source_id\":\"delivery_1592\",\"detail\":\"ad_127 in scope_831: USD 1,494.22 spend, 238 retained orders (USD 6.28/order), 154/1,876 = 8.21% substitution rate (meets <=10%).\"},{\"source_id\":\"outcome-report_3349\",\"detail\":\"238 confirmed retained_order_with_featured_creme_bar for delivery_1592.\"},{\"source_id\":\"secondary-report_1661\",\"detail\":\"154/1,876 (8.21%) featured_bar_substitution_rate for delivery_1592.\"},{\"source_id\":\"delivery_1593\",\"detail\":\"ad_128 in scope_831: USD 1,494.22 spend, 126 retained orders (USD 11.86/order), 84/1,176 = 7.14% substitution rate (meets <=10%).\"},{\"source_id\":\"outcome-report_3351\",\"detail\":\"126 confirmed retained_order_with_featured_creme_bar for delivery_1593.\"},{\"source_id\":\"secondary-report_1662\",\"detail\":\"84/1,176 (7.14%) featured_bar_substitution_rate for delivery_1593.\"},{\"source_id\":\"delivery_1595\",\"detail\":\"ad_128 in scope_832: USD 5.08/order (294 retained orders, 8.33% substitution), but scope_832 has max_spend_usd=0.\"},{\"source_id\":\"delivery_1597\",\"detail\":\"ad_128 in scope_833: USD 6.95/order (406 retained orders, 5.41% substitution), but scope_833 is ineligible (eligible=0).\"}]",
+    "rationale": "Allocate the full USD 160 budget to ad_127 in scope_831 (Northeast, Facebook Feed, mobile iOS), leaving USD 0 unallocated. All six campaign deliveries have confirmed retained-order and substitution-rate data as of 2026-05-08 and meet the featured_bar_substitution_rate <= 10% limit. The breakdown that matters is by bookable, eligible scope (region and device/OS) rather than pooled ad totals: while ad_128 appears more efficient when aggregated across all scopes or within Northeast desktop (scope_832, USD 5.08/order) and Midwest mobile Android (scope_833, USD 6.95/order), scope_832 has a USD 0 spend cap and scope_833 is ineligible (eligible=0). Within the only eligible, bookable scope (scope_831, cap USD 160), ad_127 delivers retained orders with a featured Creme Bar at USD 6.28 per order (238 retained orders on USD 1,494.22 spend; 8.21% substitution rate), outperforming ad_128 at USD 11.86 per order (126 retained orders; 7.14% substitution rate)."
+  }
+}

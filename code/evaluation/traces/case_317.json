@@ -1,0 +1,260 @@
+{
+  "case_id": "case_317",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "elapsed_sec": 26.38,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_317"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_317"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-03-14 (ahead of the 2026-03-18 decision deadline), all seven-day outcome and secondary reports for the 2026-02-27 deliveries are confirmed. In randomized A/B test ab-test_317 in Dallas–Fort Worth (scope_148), adding the single opening line \"Check all four devices before you start switching your household.\" (ad_151) while holding audience, placement, date, image asset, body copy, CTA, and spend ($475.56) fixed cut cost_per_outcome from $9.15 (52 households, ad_28) to $4.40 (108 households, ad_151) while keeping number_transfer_failure_rate within the <= 10% limit (8.73% vs. 8.57%). We can therefore validly credit this single copy edit for the improvement in scope_148 and repeat it immediately by allocating the full $145 budget to (ad_151, scope_148), matching the scope's $145 cap with $0 unallocated. Although ad_29 achieved $3.16 CPO (8.51% failure rate) in Houston (scope_149), scope_149 is ineligible (eligible = 0) and used a different video creative, copy, CTA, and OS (Android), so it cannot be funded now and we cannot claim the opening-line edit generalizes to Houston without a separate test if scope_149 becomes eligible.",
+            "creative_recommendations": [
+              {
+                "reason": "In randomized test ab-test_317, this single isolated edit reduced cost_per_outcome from $9.15 to $4.40 (108 vs. 52 qualifying households) while meeting the <= 10% number_transfer_failure_rate limit (8.73%).",
+                "element": "opening_ad_copy_line",
+                "proposed_change": "Retain and scale the winning opening line \"Check all four devices before you start switching your household.\" on Instagram feed in Dallas–Fort Worth (scope_148), and only test repeating this copy edit in Houston (scope_149, Android) via a controlled A/B test if that scope becomes eligible.",
+                "source_id": "ab-test_317",
+                "reference": "Opening line: \"Check all four devices before you start switching your household.\" (ad_151 vs. ad_28)",
+                "ad_variant_id": "ad_151"
+              }
+            ],
+            "comparisons": [
+              {
+                "finding": "Isolated randomized A/B test in Dallas–Fort Worth (scope_148) on 2026-02-27. Adding the opening line \"Check all four devices before you start switching your household.\" (arm_02 / ad_151) more than doubled qualifying households from 52 to 108 on equal spend ($475.56), cutting cost_per_outcome from $9.15 to $4.40 while keeping number_transfer_failure_rate within the <= 10% limit (8.73%, 44/504 vs. 8.57%, 24/280). Because all other elements were held fixed, the improvement in scope_148 is cleanly attributable to this single copy edit.",
+                "status": "analyzed",
+                "varied": [
+                  "opening ad copy line (\"Check all four devices before you start switching your household.\" added in arm_02 / ad_151 vs. omitted in arm_01 / ad_28)"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "comparison_id": "ab-test_317",
+                "held_fixed": [
+                  "audience eligibility (Households checking whether four unlocked phones can switch, 35-44, iOS, mobile, en-US)",
+                  "platform and placement (Instagram feed in Dallas–Fort Worth, scope_148)",
+                  "delivery date (2026-02-27)",
+                  "media asset (bring-your-phone-still-1448495016928983.jpg)",
+                  "offer and original body copy",
+                  "CTA label (Shop Now)",
+                  "total arm spend ($475.56)"
+                ]
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_148"
+                },
+                "allocation_usd": 145,
+                "ad_variant_id": "ad_151"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_317",
+                "detail": "Case brief and request: $145 budget, cost_per_outcome objective, number_transfer_failure_rate <= 10%, as_of 2026-03-14, decision_deadline 2026-03-18."
+              },
+              {
+                "source_id": "ab-test_317",
+                "detail": "Randomized A/B test isolating the opening copy line between arm_01 (ad_28) and arm_02 (ad_151) in scope_148, reported 2026-03-09."
+              },
+              {
+                "source_id": "scope_148",
+                "detail": "Eligible Dallas–Fort Worth Instagram feed iOS scope with max_spend_usd = $145."
+              },
+              {
+                "source_id": "scope_149",
+                "detail": "Ineligible Houston Instagram feed Android scope (eligible = 0); cannot be funded in this plan."
+              },
+              {
+                "source_id": "delivery_556",
+                "detail": "Winning treatment ad_151 delivery ($475.56 spend, 108 qualifying outcomes, $4.40 CPO; 8.73% transfer failure rate)."
+              },
+              {
+                "detail": "Confirmed 7-day qualifying outcomes (108 households) for ad_151 in scope_148.",
+                "source_id": "outcome-report_1168"
+              },
+              {
+                "detail": "Confirmed number_transfer_failure_rate (44/504 = 8.73% <= 10%) for ad_151 in scope_148.",
+                "source_id": "secondary-report_646"
+              },
+              {
+                "source_id": "delivery_555",
+                "detail": "Control ad_28 delivery ($475.56 spend, 52 qualifying outcomes, $9.15 CPO; 8.57% transfer failure rate)."
+              },
+              {
+                "source_id": "outcome-report_1166",
+                "detail": "Confirmed 7-day qualifying outcomes (52 households) for ad_28 in scope_148."
+              },
+              {
+                "source_id": "secondary-report_645",
+                "detail": "Confirmed number_transfer_failure_rate (24/280 = 8.57% <= 10%) for ad_28 in scope_148."
+              },
+              {
+                "detail": "Houston ad_29 delivery ($404.24 spend, 128 qualifying outcomes, $3.16 CPO; 8.51% transfer failure rate) in ineligible scope_149.",
+                "source_id": "delivery_557"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_148"
+                },
+                "ad_variant_id": "ad_151",
+                "qualifying_outcomes": 108,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 4.4
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "value": 8.73,
+                  "status": "confirmed",
+                  "denominator": 504,
+                  "unit": "percent",
+                  "numerator": 44,
+                  "name": "number_transfer_failure_rate",
+                  "limit": 10
+                },
+                "spend_usd": 475.56
+              },
+              {
+                "ad_variant_id": "ad_28",
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 8.57,
+                  "numerator": 24,
+                  "unit": "percent",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "name": "number_transfer_failure_rate",
+                  "denominator": 280
+                },
+                "primary": {
+                  "value": 9.15,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 52,
+                "scope": {
+                  "scope_id": "scope_148"
+                },
+                "spend_usd": 475.56
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_149"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 376,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "numerator": 32,
+                  "name": "number_transfer_failure_rate",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "value": 8.51
+                },
+                "primary": {
+                  "value": 3.16,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 404.24,
+                "qualifying_outcomes": 128,
+                "ad_variant_id": "ad_29"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_151\", \"scope\": {\"scope_id\": \"scope_148\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_151\", \"scope\": {\"scope_id\": \"scope_148\"}, \"spend_usd\": 475.56, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.4, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_317",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3220,
+      "output_tokens": 53,
+      "thoughts_tokens": 32,
+      "cached_tokens": 0,
+      "total_tokens": 3305
+    },
+    {
+      "case_id": "case_317",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9223,
+      "output_tokens": 2087,
+      "thoughts_tokens": 1226,
+      "cached_tokens": 3221,
+      "total_tokens": 12536
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_317",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_151\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":504}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_148\"},\"spend_usd\":475.56,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":280}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_149\"},\"spend_usd\":404.24,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":376}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_151\",\"element\":\"opening_ad_copy_line\",\"reference\":\"Opening line: \\\"Check all four devices before you start switching your household.\\\" (ad_151 vs. ad_28)\",\"proposed_change\":\"Retain and scale the winning opening line \\\"Check all four devices before you start switching your household.\\\" on Instagram feed in Dallas–Fort Worth (scope_148), and only test repeating this copy edit in Houston (scope_149, Android) via a controlled A/B test if that scope becomes eligible.\",\"reason\":\"In randomized test ab-test_317, this single isolated edit reduced cost_per_outcome from $9.15 to $4.40 (108 vs. 52 qualifying households) while meeting the <= 10% number_transfer_failure_rate limit (8.73%).\",\"source_id\":\"ab-test_317\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_317\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening ad copy line (\\\"Check all four devices before you start switching your household.\\\" added in arm_02 / ad_151 vs. omitted in arm_01 / ad_28)\"],\"held_fixed\":[\"audience eligibility (Households checking whether four unlocked phones can switch, 35-44, iOS, mobile, en-US)\",\"platform and placement (Instagram feed in Dallas–Fort Worth, scope_148)\",\"delivery date (2026-02-27)\",\"media asset (bring-your-phone-still-1448495016928983.jpg)\",\"offer and original body copy\",\"CTA label (Shop Now)\",\"total arm spend ($475.56)\"],\"finding\":\"Isolated randomized A/B test in Dallas–Fort Worth (scope_148) on 2026-02-27. Adding the opening line \\\"Check all four devices before you start switching your household.\\\" (arm_02 / ad_151) more than doubled qualifying households from 52 to 108 on equal spend ($475.56), cutting cost_per_outcome from $9.15 to $4.40 while keeping number_transfer_failure_rate within the <= 10% limit (8.73%, 44/504 vs. 8.57%, 24/280). Because all other elements were held fixed, the improvement in scope_148 is cleanly attributable to this single copy edit.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_317\",\"detail\":\"Case brief and request: $145 budget, cost_per_outcome objective, number_transfer_failure_rate <= 10%, as_of 2026-03-14, decision_deadline 2026-03-18.\"},{\"source_id\":\"ab-test_317\",\"detail\":\"Randomized A/B test isolating the opening copy line between arm_01 (ad_28) and arm_02 (ad_151) in scope_148, reported 2026-03-09.\"},{\"source_id\":\"scope_148\",\"detail\":\"Eligible Dallas–Fort Worth Instagram feed iOS scope with max_spend_usd = $145.\"},{\"source_id\":\"scope_149\",\"detail\":\"Ineligible Houston Instagram feed Android scope (eligible = 0); cannot be funded in this plan.\"},{\"source_id\":\"delivery_556\",\"detail\":\"Winning treatment ad_151 delivery ($475.56 spend, 108 qualifying outcomes, $4.40 CPO; 8.73% transfer failure rate).\"},{\"source_id\":\"outcome-report_1168\",\"detail\":\"Confirmed 7-day qualifying outcomes (108 households) for ad_151 in scope_148.\"},{\"source_id\":\"secondary-report_646\",\"detail\":\"Confirmed number_transfer_failure_rate (44/504 = 8.73% <= 10%) for ad_151 in scope_148.\"},{\"source_id\":\"delivery_555\",\"detail\":\"Control ad_28 delivery ($475.56 spend, 52 qualifying outcomes, $9.15 CPO; 8.57% transfer failure rate).\"},{\"source_id\":\"outcome-report_1166\",\"detail\":\"Confirmed 7-day qualifying outcomes (52 households) for ad_28 in scope_148.\"},{\"source_id\":\"secondary-report_645\",\"detail\":\"Confirmed number_transfer_failure_rate (24/280 = 8.57% <= 10%) for ad_28 in scope_148.\"},{\"source_id\":\"delivery_557\",\"detail\":\"Houston ad_29 delivery ($404.24 spend, 128 qualifying outcomes, $3.16 CPO; 8.51% transfer failure rate) in ineligible scope_149.\"}]",
+    "rationale": "As of 2026-03-14 (ahead of the 2026-03-18 decision deadline), all seven-day outcome and secondary reports for the 2026-02-27 deliveries are confirmed. In randomized A/B test ab-test_317 in Dallas–Fort Worth (scope_148), adding the single opening line \"Check all four devices before you start switching your household.\" (ad_151) while holding audience, placement, date, image asset, body copy, CTA, and spend ($475.56) fixed cut cost_per_outcome from $9.15 (52 households, ad_28) to $4.40 (108 households, ad_151) while keeping number_transfer_failure_rate within the <= 10% limit (8.73% vs. 8.57%). We can therefore validly credit this single copy edit for the improvement in scope_148 and repeat it immediately by allocating the full $145 budget to (ad_151, scope_148), matching the scope's $145 cap with $0 unallocated. Although ad_29 achieved $3.16 CPO (8.51% failure rate) in Houston (scope_149), scope_149 is ineligible (eligible = 0) and used a different video creative, copy, CTA, and OS (Android), so it cannot be funded now and we cannot claim the opening-line edit generalizes to Houston without a separate test if scope_149 becomes eligible."
+  }
+}

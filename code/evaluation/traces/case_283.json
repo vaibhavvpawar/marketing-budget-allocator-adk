@@ -1,0 +1,272 @@
+{
+  "case_id": "case_283",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-28",
+  "elapsed_sec": 46.4,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_283"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_283"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_44",
+            "focus_question": "Describe the visual composition, UI elements, on-screen text, lighting/glow effects, and messaging feature shown in this Google Pixel ad so we can adapt one specific creative idea for Samsung Galaxy Z Fold8 switcher ads."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "numerator": 39,
+                  "meets_limit": true,
+                  "limit": 10,
+                  "value": 7.69,
+                  "denominator": 507,
+                  "unit": "percent",
+                  "name": "eligible_fold8_return_rate",
+                  "status": "confirmed",
+                  "operator": "<="
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 6.92,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1210"
+                },
+                "qualifying_outcomes": 195,
+                "ad_variant_id": "ad_41",
+                "spend_usd": 1349.4
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1210"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 9.44,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_42",
+                "secondary": {
+                  "value": 7.94,
+                  "numerator": 45,
+                  "limit": 10,
+                  "operator": "<=",
+                  "denominator": 567,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "name": "eligible_fold8_return_rate"
+                },
+                "spend_usd": 1349.4,
+                "qualifying_outcomes": 143
+              },
+              {
+                "secondary": {
+                  "value": 7.69,
+                  "limit": 10,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "numerator": 38,
+                  "status": "confirmed",
+                  "denominator": 494,
+                  "name": "eligible_fold8_return_rate",
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_42",
+                "qualifying_outcomes": 325,
+                "spend_usd": 1589.25,
+                "scope": {
+                  "scope_id": "scope_1211"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.89,
+                  "name": "cost_per_outcome"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $160 budget, as_of 2026-03-28, deadline 2026-03-31, cost_per_outcome on retained_eligible_fold8_switcher_order with eligible_fold8_return_rate <= 10%.",
+                "source_id": "case_283"
+              },
+              {
+                "source_id": "scope_1210",
+                "detail": "Eligible California iOS facebook_feed scope with max_spend_usd = $160."
+              },
+              {
+                "detail": "Ineligible Texas Android facebook_feed scope (eligible = 0); excluded from funding despite $4.89 cost per outcome.",
+                "source_id": "scope_1211"
+              },
+              {
+                "source_id": "delivery_2140",
+                "detail": "ad_41 in scope_1210: $1,349.40 spend, 195 retained Fold8 switcher orders ($6.92/order), 7.69% return rate (39/507 <= 10%)."
+              },
+              {
+                "source_id": "outcome-report_4494",
+                "detail": "Confirmed retained_eligible_fold8_switcher_order count (195) for ad_41 in scope_1210."
+              },
+              {
+                "source_id": "secondary-report_2185",
+                "detail": "Confirmed eligible_fold8_return_rate (39/507 = 7.69%) for ad_41 in scope_1210."
+              },
+              {
+                "detail": "ad_42 in scope_1210: $1,349.40 spend, 143 retained Fold8 switcher orders ($9.44/order), 7.94% return rate (45/567 <= 10%).",
+                "source_id": "delivery_2141"
+              },
+              {
+                "source_id": "outcome-report_4496",
+                "detail": "Confirmed retained_eligible_fold8_switcher_order count (143) for ad_42 in scope_1210."
+              },
+              {
+                "detail": "Confirmed eligible_fold8_return_rate (45/567 = 7.94%) for ad_42 in scope_1210.",
+                "source_id": "secondary-report_2186"
+              },
+              {
+                "detail": "ad_42 in ineligible scope_1211: $1,589.25 spend, 325 retained orders ($4.89/order), 7.69% return rate (38/494).",
+                "source_id": "delivery_2142"
+              },
+              {
+                "detail": "Google Pixel peer reference extract (ad_44 in scope_1209, $1,080 spend); peer ad cannot be funded or used to set an engagement target for Samsung's retained switcher-order objective, but provides creative inspiration.",
+                "source_id": "delivery_2143"
+              },
+              {
+                "detail": "Google Pixel peer creative showing a macro rear camera bar with glowing cyan LED and floating WhatsApp dark-mode chat bubble (\"You're glowing\", \"10:01 AM\", blue checkmarks ✓✓).",
+                "source_id": "ad_44"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_41",
+                "scope": {
+                  "scope_id": "scope_1210"
+                },
+                "allocation_usd": 160
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reference": "Peer ad_44 (delivery_2143) pairs an extreme macro close-up of the phone's rear camera bar and glowing cyan LED with a floating WhatsApp dark-mode chat bubble reading \"You're glowing\" (\"10:01 AM\", blue checkmarks ✓✓).",
+                "proposed_change": "Test a clean macro hardware close-up of the Galaxy Z Fold8 paired with a single floating native-style group chat bubble (including timestamp and read-receipt checkmarks) to visually communicate seamless group-chat continuity for switchers in one glance without heavy text overlays.",
+                "source_id": "ad_44",
+                "ad_variant_id": null,
+                "element": "visual_and_ui_overlay",
+                "reason": "Adapts the instant visual shorthand from the Google Pixel peer ad to Samsung's group-chat switcher value proposition while keeping the focus on retained Fold8 switcher orders."
+              }
+            ],
+            "rationale": "Allocate the full $160 budget to ad_41 in eligible scope_1210 (California, iOS, facebook_feed), leaving $0 unallocated. As of 2026-03-28 (ahead of the 2026-03-31 decision deadline), ad_41 in scope_1210 delivers the best confirmed cost per retained eligible Fold8 switcher order among eligible placements at $6.92 ($1,349.40 / 195 orders) while meeting the <= 10% return-rate limit at 7.69% (39/507). By comparison, ad_42 in scope_1210 costs $9.44 per retained order (143 orders; 7.94% return rate), and ad_42 in scope_1211 ($4.89/order, 7.69% return rate) is ineligible (eligible = 0) and cannot be funded. Do not use Google Pixel (ad_44, delivery_2143) to set an engagement target for the next creative test: it is a peer brand ad without confirmed Samsung switcher-order or return-rate data, and engagement is not the campaign's primary success metric (cost per retained Fold8 switcher order with return rate <= 10%). However, Samsung can borrow the peer ad's visual shorthand—pairing a macro hardware close-up with a single floating native-style chat bubble (\"You're glowing\", \"10:01 AM\", blue checkmarks ✓✓ in ad_44)—to show Fold8 group-chat continuity at a glance.",
+            "unallocated_budget_usd": 0,
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_1210\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_1210\"}, \"spend_usd\": 1349.4, \"qualifying_outcomes\": 195, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_fold8"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_283",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3243,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3339
+    },
+    {
+      "case_id": "case_283",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8776,
+      "output_tokens": 77,
+      "thoughts_tokens": 165,
+      "cached_tokens": 3244,
+      "total_tokens": 9018
+    },
+    {
+      "case_id": "case_283",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9991,
+      "output_tokens": 1812,
+      "thoughts_tokens": 789,
+      "cached_tokens": 6727,
+      "total_tokens": 12592
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_283",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1210\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1210\"},\"spend_usd\":1349.4,\"qualifying_outcomes\":195,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":39,\"denominator\":507}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1210\"},\"spend_usd\":1349.4,\"qualifying_outcomes\":143,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":45,\"denominator\":567}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1211\"},\"spend_usd\":1589.25,\"qualifying_outcomes\":325,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.89,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":38,\"denominator\":494}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"visual_and_ui_overlay\",\"reference\":\"Peer ad_44 (delivery_2143) pairs an extreme macro close-up of the phone's rear camera bar and glowing cyan LED with a floating WhatsApp dark-mode chat bubble reading \\\"You're glowing\\\" (\\\"10:01 AM\\\", blue checkmarks ✓✓).\",\"proposed_change\":\"Test a clean macro hardware close-up of the Galaxy Z Fold8 paired with a single floating native-style group chat bubble (including timestamp and read-receipt checkmarks) to visually communicate seamless group-chat continuity for switchers in one glance without heavy text overlays.\",\"reason\":\"Adapts the instant visual shorthand from the Google Pixel peer ad to Samsung's group-chat switcher value proposition while keeping the focus on retained Fold8 switcher orders.\",\"source_id\":\"ad_44\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_283\",\"detail\":\"Campaign brief and request: $160 budget, as_of 2026-03-28, deadline 2026-03-31, cost_per_outcome on retained_eligible_fold8_switcher_order with eligible_fold8_return_rate <= 10%.\"},{\"source_id\":\"scope_1210\",\"detail\":\"Eligible California iOS facebook_feed scope with max_spend_usd = $160.\"},{\"source_id\":\"scope_1211\",\"detail\":\"Ineligible Texas Android facebook_feed scope (eligible = 0); excluded from funding despite $4.89 cost per outcome.\"},{\"source_id\":\"delivery_2140\",\"detail\":\"ad_41 in scope_1210: $1,349.40 spend, 195 retained Fold8 switcher orders ($6.92/order), 7.69% return rate (39/507 <= 10%).\"},{\"source_id\":\"outcome-report_4494\",\"detail\":\"Confirmed retained_eligible_fold8_switcher_order count (195) for ad_41 in scope_1210.\"},{\"source_id\":\"secondary-report_2185\",\"detail\":\"Confirmed eligible_fold8_return_rate (39/507 = 7.69%) for ad_41 in scope_1210.\"},{\"source_id\":\"delivery_2141\",\"detail\":\"ad_42 in scope_1210: $1,349.40 spend, 143 retained Fold8 switcher orders ($9.44/order), 7.94% return rate (45/567 <= 10%).\"},{\"source_id\":\"outcome-report_4496\",\"detail\":\"Confirmed retained_eligible_fold8_switcher_order count (143) for ad_42 in scope_1210.\"},{\"source_id\":\"secondary-report_2186\",\"detail\":\"Confirmed eligible_fold8_return_rate (45/567 = 7.94%) for ad_42 in scope_1210.\"},{\"source_id\":\"delivery_2142\",\"detail\":\"ad_42 in ineligible scope_1211: $1,589.25 spend, 325 retained orders ($4.89/order), 7.69% return rate (38/494).\"},{\"source_id\":\"delivery_2143\",\"detail\":\"Google Pixel peer reference extract (ad_44 in scope_1209, $1,080 spend); peer ad cannot be funded or used to set an engagement target for Samsung's retained switcher-order objective, but provides creative inspiration.\"},{\"source_id\":\"ad_44\",\"detail\":\"Google Pixel peer creative showing a macro rear camera bar with glowing cyan LED and floating WhatsApp dark-mode chat bubble (\\\"You're glowing\\\", \\\"10:01 AM\\\", blue checkmarks ✓✓).\"}]",
+    "rationale": "Allocate the full $160 budget to ad_41 in eligible scope_1210 (California, iOS, facebook_feed), leaving $0 unallocated. As of 2026-03-28 (ahead of the 2026-03-31 decision deadline), ad_41 in scope_1210 delivers the best confirmed cost per retained eligible Fold8 switcher order among eligible placements at $6.92 ($1,349.40 / 195 orders) while meeting the <= 10% return-rate limit at 7.69% (39/507). By comparison, ad_42 in scope_1210 costs $9.44 per retained order (143 orders; 7.94% return rate), and ad_42 in scope_1211 ($4.89/order, 7.69% return rate) is ineligible (eligible = 0) and cannot be funded. Do not use Google Pixel (ad_44, delivery_2143) to set an engagement target for the next creative test: it is a peer brand ad without confirmed Samsung switcher-order or return-rate data, and engagement is not the campaign's primary success metric (cost per retained Fold8 switcher order with return rate <= 10%). However, Samsung can borrow the peer ad's visual shorthand—pairing a macro hardware close-up with a single floating native-style chat bubble (\"You're glowing\", \"10:01 AM\", blue checkmarks ✓✓ in ad_44)—to show Fold8 group-chat continuity at a glance."
+  }
+}

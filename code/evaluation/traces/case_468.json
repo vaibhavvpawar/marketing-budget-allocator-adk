@@ -1,0 +1,204 @@
+{
+  "case_id": "case_468",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-18",
+  "elapsed_sec": 21.4,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_468"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_468"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_468",
+                "detail": "Request brief: USD 155 budget, net_value objective at USD 42.0 per retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, as_of 2026-06-18, decision deadline 2026-06-21."
+              },
+              {
+                "source_id": "scope_947",
+                "detail": "Eligible New York iOS Instagram Stories scope with max_spend_usd 155."
+              },
+              {
+                "source_id": "scope_948",
+                "detail": "Eligible Massachusetts Android Instagram Stories scope with max_spend_usd 125."
+              },
+              {
+                "source_id": "delivery_1764",
+                "detail": "Delivery for ad_123 in scope_947: USD 804.10 spend, 53,763 impressions, 1,540 clicks."
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_123 in scope_947: 253 retained eligible Coastal Collection orders (net value USD 9,821.90).",
+                "source_id": "outcome-report_3707"
+              },
+              {
+                "source_id": "secondary-report_1833",
+                "detail": "Confirmed return rate for ad_123 in scope_947: 16/336 = 4.76% (<= 8% limit)."
+              },
+              {
+                "source_id": "ad-limit_365",
+                "detail": "Active operations cap for ad_123 in scope_947 effective 2026-06-17: max_spend_usd 155."
+              },
+              {
+                "source_id": "delivery_1765",
+                "detail": "Delivery for ad_124 in scope_948: USD 804.10 spend, 53,715 impressions, 1,540 clicks."
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_124 in scope_948: 187 retained eligible Coastal Collection orders (net value USD 7,049.90).",
+                "source_id": "outcome-report_3709"
+              },
+              {
+                "source_id": "secondary-report_1834",
+                "detail": "Confirmed return rate for ad_124 in scope_948: 11/253 = 4.35% (<= 8% limit)."
+              },
+              {
+                "detail": "Active operations cap for ad_124 in scope_948 effective 2026-06-17: max_spend_usd 77.",
+                "source_id": "ad-limit_367"
+              }
+            ],
+            "rationale": "As of 2026-06-18 (ahead of the 2026-06-21 decision deadline), both evaluated placements have confirmed retained order counts and meet the <= 8% coastal_collection_return_rate limit. ad_123 in scope_947 (New York, iOS Instagram Stories) generated USD 9,821.90 in net value (253 retained orders at USD 42.00 each minus USD 804.10 spend; USD 12.21 net value per dollar) with a 4.76% return rate (16/336), outperforming ad_124 in scope_948 (Massachusetts, Android Instagram Stories) at USD 7,049.90 net value (187 retained orders on USD 804.10 spend; USD 8.77 net value per dollar) and a 4.35% return rate (11/253). Because ad_123 in scope_947 has an active effective cap of USD 155 under ad-limit_365 (effective 2026-06-17), the full USD 155 budget is allocated to (ad_123, scope_947), leaving USD 0 unallocated.",
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_947"
+                },
+                "ad_variant_id": "ad_123",
+                "allocation_usd": 155
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_947"
+                },
+                "primary": {
+                  "name": "net_value",
+                  "value": 9821.9,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "spend_usd": 804.1,
+                "ad_variant_id": "ad_123",
+                "secondary": {
+                  "meets_limit": true,
+                  "limit": 8,
+                  "numerator": 16,
+                  "value": 4.76,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "coastal_collection_return_rate",
+                  "status": "confirmed",
+                  "denominator": 336
+                },
+                "qualifying_outcomes": 253
+              },
+              {
+                "ad_variant_id": "ad_124",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "value": 7049.9,
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_948"
+                },
+                "spend_usd": 804.1,
+                "qualifying_outcomes": 187,
+                "secondary": {
+                  "denominator": 253,
+                  "operator": "<=",
+                  "numerator": 11,
+                  "value": 4.35,
+                  "unit": "percent",
+                  "limit": 8,
+                  "name": "coastal_collection_return_rate",
+                  "status": "confirmed",
+                  "meets_limit": true
+                }
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_947\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_947\"}, \"spend_usd\": 804.1, \"qualifying_outcomes\": 253, \"primary\": {\"name\": \"net_value\", \"value\": 9821.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_r"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_468",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3196,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3291
+    },
+    {
+      "case_id": "case_468",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8858,
+      "output_tokens": 1285,
+      "thoughts_tokens": 866,
+      "cached_tokens": 3197,
+      "total_tokens": 11009
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_468",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_947\"},\"spend_usd\":804.1,\"qualifying_outcomes\":253,\"primary\":{\"name\":\"net_value\",\"value\":9821.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":16,\"denominator\":336}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_948\"},\"spend_usd\":804.1,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"net_value\",\"value\":7049.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":11,\"denominator\":253}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_468\",\"detail\":\"Request brief: USD 155 budget, net_value objective at USD 42.0 per retained_eligible_coastal_collection_order, coastal_collection_return_rate <= 8%, as_of 2026-06-18, decision deadline 2026-06-21.\"},{\"source_id\":\"scope_947\",\"detail\":\"Eligible New York iOS Instagram Stories scope with max_spend_usd 155.\"},{\"source_id\":\"scope_948\",\"detail\":\"Eligible Massachusetts Android Instagram Stories scope with max_spend_usd 125.\"},{\"source_id\":\"delivery_1764\",\"detail\":\"Delivery for ad_123 in scope_947: USD 804.10 spend, 53,763 impressions, 1,540 clicks.\"},{\"source_id\":\"outcome-report_3707\",\"detail\":\"Confirmed qualifying outcomes for ad_123 in scope_947: 253 retained eligible Coastal Collection orders (net value USD 9,821.90).\"},{\"source_id\":\"secondary-report_1833\",\"detail\":\"Confirmed return rate for ad_123 in scope_947: 16/336 = 4.76% (<= 8% limit).\"},{\"source_id\":\"ad-limit_365\",\"detail\":\"Active operations cap for ad_123 in scope_947 effective 2026-06-17: max_spend_usd 155.\"},{\"source_id\":\"delivery_1765\",\"detail\":\"Delivery for ad_124 in scope_948: USD 804.10 spend, 53,715 impressions, 1,540 clicks.\"},{\"source_id\":\"outcome-report_3709\",\"detail\":\"Confirmed qualifying outcomes for ad_124 in scope_948: 187 retained eligible Coastal Collection orders (net value USD 7,049.90).\"},{\"source_id\":\"secondary-report_1834\",\"detail\":\"Confirmed return rate for ad_124 in scope_948: 11/253 = 4.35% (<= 8% limit).\"},{\"source_id\":\"ad-limit_367\",\"detail\":\"Active operations cap for ad_124 in scope_948 effective 2026-06-17: max_spend_usd 77.\"}]",
+    "rationale": "As of 2026-06-18 (ahead of the 2026-06-21 decision deadline), both evaluated placements have confirmed retained order counts and meet the <= 8% coastal_collection_return_rate limit. ad_123 in scope_947 (New York, iOS Instagram Stories) generated USD 9,821.90 in net value (253 retained orders at USD 42.00 each minus USD 804.10 spend; USD 12.21 net value per dollar) with a 4.76% return rate (16/336), outperforming ad_124 in scope_948 (Massachusetts, Android Instagram Stories) at USD 7,049.90 net value (187 retained orders on USD 804.10 spend; USD 8.77 net value per dollar) and a 4.35% return rate (11/253). Because ad_123 in scope_947 has an active effective cap of USD 155 under ad-limit_365 (effective 2026-06-17), the full USD 155 budget is allocated to (ad_123, scope_947), leaving USD 0 unallocated."
+  }
+}

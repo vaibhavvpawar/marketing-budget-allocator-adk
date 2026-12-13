@@ -1,0 +1,76 @@
+{
+  "case_id": "case_332",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "elapsed_sec": 42.46,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_332"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_332"
+          }
+        }
+      ],
+      "text_preview": "We need to retrieve campaign context and metric summary for case_332. Then we need to produce CampaignPlanOutput. So first call both functions in parallel."
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "We have context and metric summary. Need to produce CampaignPlanOutput.\n\nFirst, understand the ask: \"Produce a CampaignPlanOutput for case_id case_332.\" We have budget $120 total, objective cost_per_outcome, secondary limit failed_guide_delivery_rate <=8%. Shared cap covers ad_46 and ad_47 together. The shared cap published and effective on 2026-08-12 was $128, on 2026-08-18 is $105. The client ha"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_332",
+      "source": "adk_llm_agent",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "prompt_tokens": 3508,
+      "output_tokens": 96,
+      "thoughts_tokens": 33,
+      "cached_tokens": 0,
+      "total_tokens": 3604
+    },
+    {
+      "case_id": "case_332",
+      "source": "adk_llm_agent",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "prompt_tokens": 8396,
+      "output_tokens": 4222,
+      "thoughts_tokens": 2609,
+      "cached_tokens": 0,
+      "total_tokens": 12618
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_332",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1411\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1412\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "15",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1411\"},\"spend_usd\":464.12,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":3.03,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":4,\"denominator\":132}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1412\"},\"spend_usd\":464.12,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":20,\"denominator\":380}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"copy\",\"proposed_change\":\"Add explicit audience phrase \\\"for data center planners\\\" to the guide description.\",\"reason\":\"Client question: should the sizing guide show its audience more explicitly?\",\"source_id\":\"ad_47\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Current creative\",\"Audience‑explicit creative\"],\"varied\":[\"Creative variant (audience explicit)\"],\"held_fixed\":[\"Budget allocation\",\"Targeting\"],\"decision_rule\":\"Test for statistically significant improvement in cost_per_outcome at 95% confidence.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_332\",\"detail\":\"Campaign brief with objective cost_per_outcome, secondary limit failed_guide_delivery_rate <= 8%, budget $120, as_of 2026-08-19\"},{\"source_id\":\"scope_1411\",\"detail\":\"Northeast US scope, platform Facebook, eligible, effective_cap_usd 70, ad_limit_546\"},{\"source_id\":\"scope_1412\",\"detail\":\"West Coast US scope, platform Facebook, eligible, effective_cap_usd 50, ad_limit_547\"},{\"source_id\":\"ad_46\",\"detail\":\"Ad copy: \\\"Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.\\\" CTA Learn more; delivery_2416\"},{\"source_id\":\"ad_47\",\"detail\":\"Ad copy: \\\"Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.\\\" CTA Download; delivery_2417\"},{\"source_id\":\"delivery_2416\",\"detail\":\"Impressions 24978, clicks 496, spend $464.12, qualifying_outcomes 96 for ad_46 scope_1411\"},{\"source_id\":\"delivery_2417\",\"detail\":\"Impressions 37797, clicks 1050, spend $464.12, qualifying_outcomes 72 for ad_47 scope_1412\"},{\"source_id\":\"outcome-report_5068\",\"detail\":\"Qualifying outcomes count 96, first confirmed delivery of assigned AI factory guide after eligible ad click\"},{\"source_id\":\"outcome-report_5070\",\"detail\":\"Qualifying outcomes count 72, first confirmed delivery of assigned AI factory guide after eligible ad click\"},{\"source_id\":\"secondary-report_2427\",\"detail\":\"failed_guide_delivery_rate 3.03% (4/132) meets limit <=8%\"},{\"source_id\":\"secondary-report_2428\",\"detail\":\"failed_guide_delivery_rate 5.26% (20/380) meets limit <=8%\"},{\"source_id\":\"ad-limit_546\",\"detail\":\"Effective 2026-08-18, max_spend_usd 70 for ad_46 scope_1411\"},{\"source_id\":\"ad-limit_547\",\"detail\":\"Effective 2026-08-18, max_spend_usd 50 for ad_47 scope_1412\"}]",
+    "rationale": "Objective: drive unique confirmed AI factory guide downloads at minimum cost per outcome. Budget: $120 total, shared cap $105 across ad_46 and ad_47 effective 2026-08-18; allocation of $70 to ad_46 and $35 to ad_47 respects the cap, leaving $15 unallocated. Secondary limit: both placements meet failed_guide_delivery_rate <= 8%. Cutoff as_of 2026-08-19 ensures allocations use only confirmed metrics; decision deadline 2026-08-22 allows rollout before deadline. Creative recommendation addresses client question by adding explicit audience phrasing."
+  }
+}

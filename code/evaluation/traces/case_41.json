@@ -1,0 +1,274 @@
+{
+  "case_id": "case_41",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-12",
+  "elapsed_sec": 35.21,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_41"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_41"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "estimated_cost_usd": null,
+                "decision_rule": null,
+                "finding": "Isolated randomized test in Greater London Facebook feed (iOS, scope_140) on 2026-11-23. Adding the opening line \"Find a participating Secret Santa poster to start your gift claim.\" in arm_02 (ad_147) increased confirmed_eligible_gift_claim from 77 to 175 on identical $665.35 spend, lowering cost_per_outcome from $8.64 to $3.80 (-56.0%). Both arms met the <= 8% rejected_eligible_area_claim_rate limit (6.86% [49/714] in arm_02 vs. 7.27% [56/770] in arm_01). Because only the opening copy line varied and all other elements were held fixed, the improvement can be causally attributed to this single creative edit in Greater London Facebook feed (iOS).",
+                "available_for_test_usd": null,
+                "comparison_id": "ab-test_41",
+                "fits_deadline": null,
+                "varied": [
+                  "Opening ad copy line (added \"Find a participating Secret Santa poster to start your gift claim.\" in arm_02 / ad_147)"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "fits_budget": null,
+                "status": "analyzed",
+                "held_fixed": [
+                  "Audience eligibility (Adults near participating Secret Santa posters in Greater London)",
+                  "Platform and placement (Facebook feed, mobile iOS)",
+                  "Delivery date (2026-11-23)",
+                  "Media asset (secret-santa-jeff-6s-1654608049659933.mp4)",
+                  "Offer",
+                  "Original body copy",
+                  "CTA label (Learn More)",
+                  "Total arm spend ($665.35 per arm)"
+                ]
+              }
+            ],
+            "rationale": "As of 2026-12-12, the randomized A/B test (ab-test_41) in Greater London Facebook feed (iOS, scope_140) cleanly isolated a single creative edit: adding the opening line \"Find a participating Secret Santa poster to start your gift claim.\" to ad_21 to create ad_147 while holding the 6-second video, CTA (\"Learn More\"), audience, placement, date, and spend ($665.35/arm) fixed. We can causally claim that this single edit reduced cost per confirmed_eligible_gift_claim from $8.64 (77 claims) to $3.80 (175 claims) while meeting the <= 8% rejected_eligible_area_claim_rate limit (6.86% vs. 7.27%). We repeat it immediately by allocating the full $135 budget ($0 unallocated) to ad_147 in eligible scope_140 (effective cap $135). Although ad_23 achieved $2.69 CPO in West Midlands (scope_141), scope_141 is ineligible for booking (eligible = 0), and repeating the copy edit in other regions, operating systems, or video formats should be validated with a new test rather than assumed.",
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request parameters: $135 budget, cost_per_outcome objective on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-12, decision deadline 2026-12-14.",
+                "source_id": "case_41"
+              },
+              {
+                "source_id": "scope_140",
+                "detail": "Eligible Greater London Facebook feed (iOS) scope with max_spend_usd = $135."
+              },
+              {
+                "source_id": "scope_141",
+                "detail": "Ineligible West Midlands Facebook feed (Android) scope (eligible = 0); cannot receive budget allocation."
+              },
+              {
+                "source_id": "ab-test_41",
+                "detail": "Randomized A/B test isolating the added opening copy line in arm_02 (ad_147) vs. control arm_01 (ad_21) in scope_140 on 2026-11-23."
+              },
+              {
+                "detail": "Treatment ad_147 delivery in scope_140: $665.35 spend, 175 confirmed_eligible_gift_claim ($3.80 CPO), 49/714 (6.86%) rejected_eligible_area_claim_rate.",
+                "source_id": "delivery_544"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_147 in scope_140 (175 confirmed claims).",
+                "source_id": "outcome-report_1144"
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_147 in scope_140 (49/714 = 6.86% <= 8%).",
+                "source_id": "secondary-report_634"
+              },
+              {
+                "detail": "Control ad_21 delivery in scope_140: $665.35 spend, 77 confirmed_eligible_gift_claim ($8.64 CPO), 56/770 (7.27%) rejected_eligible_area_claim_rate.",
+                "source_id": "delivery_543"
+              },
+              {
+                "source_id": "outcome-report_1142",
+                "detail": "Confirmed qualifying outcomes for ad_21 in scope_140 (77 confirmed claims)."
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_21 in scope_140 (56/770 = 7.27% <= 8%).",
+                "source_id": "secondary-report_633"
+              },
+              {
+                "detail": "ad_23 delivery in ineligible scope_141: $565.53 spend, 210 confirmed_eligible_gift_claim ($2.69 CPO), 42/581 (7.23%) rejected_eligible_area_claim_rate.",
+                "source_id": "delivery_545"
+              },
+              {
+                "source_id": "outcome-report_1146",
+                "detail": "Confirmed qualifying outcomes for ad_23 in scope_141 (210 confirmed claims)."
+              },
+              {
+                "source_id": "secondary-report_635",
+                "detail": "Confirmed secondary metric for ad_23 in scope_141 (42/581 = 7.23% <= 8%)."
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reason": "ab-test_41 isolated this opening line as the sole varied element and confirmed a 56.0% reduction in cost per confirmed eligible gift claim ($3.80 vs. $8.64) while maintaining compliance with the <= 8% rejected claim rate limit (6.86%).",
+                "ad_variant_id": "ad_147",
+                "proposed_change": "Retain and scale the winning opening line (\"Find a participating Secret Santa poster to start your gift claim.\") in Greater London Facebook feed (scope_140), and only repeat it in other regions/placements (such as West Midlands / scope_141 if it becomes eligible) or on other video formats (such as ad_23) via a controlled test.",
+                "element": "Opening ad copy line",
+                "reference": "Opening caption line: \"Find a participating Secret Santa poster to start your gift claim.\"",
+                "source_id": "ab-test_41"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_140"
+                },
+                "ad_variant_id": "ad_147",
+                "allocation_usd": 135
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_140"
+                },
+                "spend_usd": 665.35,
+                "ad_variant_id": "ad_147",
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 714,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 49,
+                  "value": 6.86,
+                  "limit": 8,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 175,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 3.8,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "ad_variant_id": "ad_21",
+                "scope": {
+                  "scope_id": "scope_140"
+                },
+                "qualifying_outcomes": 77,
+                "secondary": {
+                  "name": "rejected_eligible_area_claim_rate",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 7.27,
+                  "unit": "percent",
+                  "numerator": 56,
+                  "denominator": 770,
+                  "limit": 8,
+                  "operator": "<="
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 8.64,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 665.35
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_141"
+                },
+                "qualifying_outcomes": 210,
+                "ad_variant_id": "ad_23",
+                "spend_usd": 565.53,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 2.69
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 42,
+                  "limit": 8,
+                  "unit": "percent",
+                  "value": 7.23,
+                  "denominator": 581,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "operator": "<=",
+                  "status": "confirmed"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_147\", \"scope\": {\"scope_id\": \"scope_140\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_147\", \"scope\": {\"scope_id\": \"scope_140\"}, \"spend_usd\": 665.35, \"qualifying_outcomes\": 175, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.8, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligib"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_41",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3204,
+      "output_tokens": 51,
+      "thoughts_tokens": 60,
+      "cached_tokens": 927,
+      "total_tokens": 3315
+    },
+    {
+      "case_id": "case_41",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11491,
+      "output_tokens": 2202,
+      "thoughts_tokens": 1669,
+      "cached_tokens": 3205,
+      "total_tokens": 15362
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_41",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_147\",\"scope\":{\"scope_id\":\"scope_140\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_147\",\"scope\":{\"scope_id\":\"scope_140\"},\"spend_usd\":665.35,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.86,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":714}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_140\"},\"spend_usd\":665.35,\"qualifying_outcomes\":77,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":56,\"denominator\":770}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_141\"},\"spend_usd\":565.53,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.69,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":581}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_147\",\"element\":\"Opening ad copy line\",\"reference\":\"Opening caption line: \\\"Find a participating Secret Santa poster to start your gift claim.\\\"\",\"proposed_change\":\"Retain and scale the winning opening line (\\\"Find a participating Secret Santa poster to start your gift claim.\\\") in Greater London Facebook feed (scope_140), and only repeat it in other regions/placements (such as West Midlands / scope_141 if it becomes eligible) or on other video formats (such as ad_23) via a controlled test.\",\"reason\":\"ab-test_41 isolated this opening line as the sole varied element and confirmed a 56.0% reduction in cost per confirmed eligible gift claim ($3.80 vs. $8.64) while maintaining compliance with the <= 8% rejected claim rate limit (6.86%).\",\"source_id\":\"ab-test_41\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_41\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening ad copy line (added \\\"Find a participating Secret Santa poster to start your gift claim.\\\" in arm_02 / ad_147)\"],\"held_fixed\":[\"Audience eligibility (Adults near participating Secret Santa posters in Greater London)\",\"Platform and placement (Facebook feed, mobile iOS)\",\"Delivery date (2026-11-23)\",\"Media asset (secret-santa-jeff-6s-1654608049659933.mp4)\",\"Offer\",\"Original body copy\",\"CTA label (Learn More)\",\"Total arm spend ($665.35 per arm)\"],\"finding\":\"Isolated randomized test in Greater London Facebook feed (iOS, scope_140) on 2026-11-23. Adding the opening line \\\"Find a participating Secret Santa poster to start your gift claim.\\\" in arm_02 (ad_147) increased confirmed_eligible_gift_claim from 77 to 175 on identical $665.35 spend, lowering cost_per_outcome from $8.64 to $3.80 (-56.0%). Both arms met the <= 8% rejected_eligible_area_claim_rate limit (6.86% [49/714] in arm_02 vs. 7.27% [56/770] in arm_01). Because only the opening copy line varied and all other elements were held fixed, the improvement can be causally attributed to this single creative edit in Greater London Facebook feed (iOS).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_41\",\"detail\":\"Case brief and request parameters: $135 budget, cost_per_outcome objective on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-12, decision deadline 2026-12-14.\"},{\"source_id\":\"scope_140\",\"detail\":\"Eligible Greater London Facebook feed (iOS) scope with max_spend_usd = $135.\"},{\"source_id\":\"scope_141\",\"detail\":\"Ineligible West Midlands Facebook feed (Android) scope (eligible = 0); cannot receive budget allocation.\"},{\"source_id\":\"ab-test_41\",\"detail\":\"Randomized A/B test isolating the added opening copy line in arm_02 (ad_147) vs. control arm_01 (ad_21) in scope_140 on 2026-11-23.\"},{\"source_id\":\"delivery_544\",\"detail\":\"Treatment ad_147 delivery in scope_140: $665.35 spend, 175 confirmed_eligible_gift_claim ($3.80 CPO), 49/714 (6.86%) rejected_eligible_area_claim_rate.\"},{\"source_id\":\"outcome-report_1144\",\"detail\":\"Confirmed qualifying outcomes for ad_147 in scope_140 (175 confirmed claims).\"},{\"source_id\":\"secondary-report_634\",\"detail\":\"Confirmed secondary metric for ad_147 in scope_140 (49/714 = 6.86% <= 8%).\"},{\"source_id\":\"delivery_543\",\"detail\":\"Control ad_21 delivery in scope_140: $665.35 spend, 77 confirmed_eligible_gift_claim ($8.64 CPO), 56/770 (7.27%) rejected_eligible_area_claim_rate.\"},{\"source_id\":\"outcome-report_1142\",\"detail\":\"Confirmed qualifying outcomes for ad_21 in scope_140 (77 confirmed claims).\"},{\"source_id\":\"secondary-report_633\",\"detail\":\"Confirmed secondary metric for ad_21 in scope_140 (56/770 = 7.27% <= 8%).\"},{\"source_id\":\"delivery_545\",\"detail\":\"ad_23 delivery in ineligible scope_141: $565.53 spend, 210 confirmed_eligible_gift_claim ($2.69 CPO), 42/581 (7.23%) rejected_eligible_area_claim_rate.\"},{\"source_id\":\"outcome-report_1146\",\"detail\":\"Confirmed qualifying outcomes for ad_23 in scope_141 (210 confirmed claims).\"},{\"source_id\":\"secondary-report_635\",\"detail\":\"Confirmed secondary metric for ad_23 in scope_141 (42/581 = 7.23% <= 8%).\"}]",
+    "rationale": "As of 2026-12-12, the randomized A/B test (ab-test_41) in Greater London Facebook feed (iOS, scope_140) cleanly isolated a single creative edit: adding the opening line \"Find a participating Secret Santa poster to start your gift claim.\" to ad_21 to create ad_147 while holding the 6-second video, CTA (\"Learn More\"), audience, placement, date, and spend ($665.35/arm) fixed. We can causally claim that this single edit reduced cost per confirmed_eligible_gift_claim from $8.64 (77 claims) to $3.80 (175 claims) while meeting the <= 8% rejected_eligible_area_claim_rate limit (6.86% vs. 7.27%). We repeat it immediately by allocating the full $135 budget ($0 unallocated) to ad_147 in eligible scope_140 (effective cap $135). Although ad_23 achieved $2.69 CPO in West Midlands (scope_141), scope_141 is ineligible for booking (eligible = 0), and repeating the copy edit in other regions, operating systems, or video formats should be validated with a new test rather than assumed."
+  }
+}

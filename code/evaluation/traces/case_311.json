@@ -1,0 +1,196 @@
+{
+  "case_id": "case_311",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "elapsed_sec": 15.48,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_311"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_311"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_131",
+                "qualifying_outcomes": null,
+                "scope": {
+                  "scope_id": "scope_486"
+                },
+                "primary": {
+                  "value": null,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "pending"
+                },
+                "spend_usd": 104.7,
+                "secondary": {
+                  "numerator": 11,
+                  "denominator": 151,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "value": 7.28,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 10
+                }
+              },
+              {
+                "primary": {
+                  "value": 10.47,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_486"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "denominator": 86,
+                  "numerator": 7,
+                  "value": 8.14,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "name": "first_sandbox_publish_failure_rate"
+                },
+                "qualifying_outcomes": 10,
+                "spend_usd": 104.7,
+                "ad_variant_id": "ad_132"
+              }
+            ],
+            "rationale": "As of 2026-08-25, we can commit $60 of the $120 budget today and must leave $60 unallocated. In eligible scope_486, ad_132 has 10 confirmed verified_first_sandbox_campaign_published outcomes ($10.47 cost_per_outcome on $104.70 spend), meeting the minimum 8-outcome threshold, and satisfies the secondary limit with an 8.14% (7/86) first_sandbox_publish_failure_rate (<= 10%). However, ad-limit_102 caps ad_132 at $60 in scope_486. The only other candidate, ad_131, meets the secondary limit at 7.28% (11/151) but its primary outcome report (outcome-report_2183) is pending and does not settle until 2026-08-29, after both the 2026-08-25 cutoff and the 2026-08-28 decision deadline; therefore it cannot be funded.",
+            "evidence_refs": [
+              {
+                "source_id": "case_311",
+                "detail": "Campaign request: $120 budget, as_of 2026-08-25, decision deadline 2026-08-28, cost_per_outcome objective, <= 10% failure rate limit, minimum 8 confirmed outcomes required."
+              },
+              {
+                "detail": "Eligible US/Texas desktop LinkedIn feed scope with $120 scope max spend.",
+                "source_id": "scope_486"
+              },
+              {
+                "detail": "ad_131 delivery in scope_486: $104.70 spend, 6,677 impressions, 187 clicks.",
+                "source_id": "delivery_1054"
+              },
+              {
+                "source_id": "outcome-report_2183",
+                "detail": "ad_131 primary outcome report is pending as of 2026-08-25 and settles on 2026-08-29 (after the 2026-08-28 decision deadline)."
+              },
+              {
+                "detail": "ad_131 confirmed secondary metric: 11/151 (7.28%) first_sandbox_publish_failure_rate <= 10%.",
+                "source_id": "secondary-report_1123"
+              },
+              {
+                "source_id": "delivery_1055",
+                "detail": "ad_132 delivery in scope_486: $104.70 spend, 8,023 impressions, 293 clicks."
+              },
+              {
+                "detail": "ad_132 confirmed primary outcomes: 10 verified_first_sandbox_campaign_published ($10.47 cost_per_outcome), meeting the >= 8 outcomes requirement.",
+                "source_id": "outcome-report_2182"
+              },
+              {
+                "detail": "ad_132 confirmed secondary metric: 7/86 (8.14%) first_sandbox_publish_failure_rate <= 10%.",
+                "source_id": "secondary-report_1124"
+              },
+              {
+                "detail": "Approved spend ceiling of $60 for ad_132 in scope_486, effective 2026-08-24.",
+                "source_id": "ad-limit_102"
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 60,
+                "scope": {
+                  "scope_id": "scope_486"
+                },
+                "ad_variant_id": "ad_132"
+              }
+            ],
+            "unallocated_budget_usd": 60,
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_486\"}, \"allocation_usd\": 60}], \"unallocated_budget_usd\": 60, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_486\"}, \"spend_usd\": 104.7, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"value\": 7.28, \"unit\": "
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_311",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3220,
+      "output_tokens": 52,
+      "thoughts_tokens": 31,
+      "cached_tokens": 0,
+      "total_tokens": 3303
+    },
+    {
+      "case_id": "case_311",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7502,
+      "output_tokens": 1136,
+      "thoughts_tokens": 702,
+      "cached_tokens": 3221,
+      "total_tokens": 9340
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_311",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_486\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_486\"},\"spend_usd\":104.7,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":11,\"denominator\":151}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_486\"},\"spend_usd\":104.7,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":7,\"denominator\":86}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_311\",\"detail\":\"Campaign request: $120 budget, as_of 2026-08-25, decision deadline 2026-08-28, cost_per_outcome objective, <= 10% failure rate limit, minimum 8 confirmed outcomes required.\"},{\"source_id\":\"scope_486\",\"detail\":\"Eligible US/Texas desktop LinkedIn feed scope with $120 scope max spend.\"},{\"source_id\":\"delivery_1054\",\"detail\":\"ad_131 delivery in scope_486: $104.70 spend, 6,677 impressions, 187 clicks.\"},{\"source_id\":\"outcome-report_2183\",\"detail\":\"ad_131 primary outcome report is pending as of 2026-08-25 and settles on 2026-08-29 (after the 2026-08-28 decision deadline).\"},{\"source_id\":\"secondary-report_1123\",\"detail\":\"ad_131 confirmed secondary metric: 11/151 (7.28%) first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"delivery_1055\",\"detail\":\"ad_132 delivery in scope_486: $104.70 spend, 8,023 impressions, 293 clicks.\"},{\"source_id\":\"outcome-report_2182\",\"detail\":\"ad_132 confirmed primary outcomes: 10 verified_first_sandbox_campaign_published ($10.47 cost_per_outcome), meeting the >= 8 outcomes requirement.\"},{\"source_id\":\"secondary-report_1124\",\"detail\":\"ad_132 confirmed secondary metric: 7/86 (8.14%) first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"ad-limit_102\",\"detail\":\"Approved spend ceiling of $60 for ad_132 in scope_486, effective 2026-08-24.\"}]",
+    "rationale": "As of 2026-08-25, we can commit $60 of the $120 budget today and must leave $60 unallocated. In eligible scope_486, ad_132 has 10 confirmed verified_first_sandbox_campaign_published outcomes ($10.47 cost_per_outcome on $104.70 spend), meeting the minimum 8-outcome threshold, and satisfies the secondary limit with an 8.14% (7/86) first_sandbox_publish_failure_rate (<= 10%). However, ad-limit_102 caps ad_132 at $60 in scope_486. The only other candidate, ad_131, meets the secondary limit at 7.28% (11/151) but its primary outcome report (outcome-report_2183) is pending and does not settle until 2026-08-29, after both the 2026-08-25 cutoff and the 2026-08-28 decision deadline; therefore it cannot be funded."
+  }
+}

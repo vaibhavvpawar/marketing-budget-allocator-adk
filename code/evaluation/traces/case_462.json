@@ -1,0 +1,200 @@
+{
+  "case_id": "case_462",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "elapsed_sec": 16.47,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_462"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_462"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "spend_usd": 994.18,
+                "scope": {
+                  "scope_id": "scope_938"
+                },
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "value": 176,
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "denominator": 561,
+                  "unit": "percent",
+                  "name": "late_gift_fulfillment_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 11,
+                  "limit": 6,
+                  "value": 1.96,
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 176,
+                "ad_variant_id": "ad_09"
+              },
+              {
+                "qualifying_outcomes": 110,
+                "spend_usd": 994.18,
+                "ad_variant_id": "ad_11",
+                "scope": {
+                  "scope_id": "scope_939"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "name": "late_gift_fulfillment_rate",
+                  "operator": "<=",
+                  "limit": 6,
+                  "numerator": 18,
+                  "denominator": 711,
+                  "value": 2.53,
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "value": 110,
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 62,
+                "ad_variant_id": "ad_11",
+                "scope": {
+                  "scope_id": "scope_939"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 63,
+            "comparisons": [],
+            "rationale": "As of 2026-12-17, the objective is to maximize confirmed net fulfilled featured Apple units within the $125 budget while keeping late_gift_fulfillment_rate <= 6% before the 2026-12-20 operating cutoff. Although ad_09 in scope_938 (Twin Cities) has higher confirmed outcomes (176 vs. 110) and meets the secondary limit (1.96% <= 6%), its current operational cap is $0 (ad-limit_355, effective 2026-12-16) and its next $125 release does not take effect until 2026-12-21 (ad-limit_356), after the 2026-12-20 cutoff. Therefore, ad_09 in scope_938 is not bookable. The only bookable placement is ad_11 in scope_939 (Chicago), which has 110 confirmed net fulfilled units, meets the secondary limit (2.53% <= 6%), and has an approved local backup capacity cap of $62 (ad-limit_357). We allocate $62 to ad_11 in scope_939 and leave the remaining $63 unallocated.",
+            "evidence_refs": [
+              {
+                "source_id": "case_462",
+                "detail": "Request parameters: budget $125, as_of 2026-12-17, decision deadline 2026-12-20, objective max_confirmed_outcomes, secondary limit late_gift_fulfillment_rate <= 6%."
+              },
+              {
+                "source_id": "delivery_1751",
+                "detail": "ad_09 in scope_938 delivered $994.18 spend on 2026-12-06."
+              },
+              {
+                "source_id": "outcome-report_3680",
+                "detail": "Confirmed 176 net fulfilled featured Apple units for ad_09 in scope_938."
+              },
+              {
+                "source_id": "secondary-report_1820",
+                "detail": "Confirmed late_gift_fulfillment_rate of 1.96% (11/561), meeting the <= 6% limit for ad_09 in scope_938."
+              },
+              {
+                "detail": "Effective 2026-12-16, sets max_spend_usd = $0 (remaining_capacity = 0) for ad_09 in scope_938; local availability cannot be transferred.",
+                "source_id": "ad-limit_355"
+              },
+              {
+                "source_id": "ad-limit_356",
+                "detail": "Next $125 release for ad_09 in scope_938 is effective 2026-12-21, after the 2026-12-20 decision deadline."
+              },
+              {
+                "detail": "ad_11 in scope_939 delivered $994.18 spend on 2026-12-06.",
+                "source_id": "delivery_1752"
+              },
+              {
+                "source_id": "outcome-report_3682",
+                "detail": "Confirmed 110 net fulfilled featured Apple units for ad_11 in scope_939."
+              },
+              {
+                "source_id": "secondary-report_1821",
+                "detail": "Confirmed late_gift_fulfillment_rate of 2.53% (18/711), meeting the <= 6% limit for ad_11 in scope_939."
+              },
+              {
+                "detail": "Effective 2026-12-16, approves $62 local backup capacity for ad_11 in scope_939.",
+                "source_id": "ad-limit_357"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_939\"}, \"allocation_usd\": 62}], \"unallocated_budget_usd\": 63, \"decision_metrics\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_938\"}, \"spend_usd\": 994.18, \"qualifying_outcomes\": 176, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 176, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_462",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3198,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3293
+    },
+    {
+      "case_id": "case_462",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8729,
+      "output_tokens": 1224,
+      "thoughts_tokens": 863,
+      "cached_tokens": 3199,
+      "total_tokens": 10816
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_462",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_939\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_938\"},\"spend_usd\":994.18,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":176,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":1.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":11,\"denominator\":561}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_939\"},\"spend_usd\":994.18,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":110,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":18,\"denominator\":711}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_462\",\"detail\":\"Request parameters: budget $125, as_of 2026-12-17, decision deadline 2026-12-20, objective max_confirmed_outcomes, secondary limit late_gift_fulfillment_rate <= 6%.\"},{\"source_id\":\"delivery_1751\",\"detail\":\"ad_09 in scope_938 delivered $994.18 spend on 2026-12-06.\"},{\"source_id\":\"outcome-report_3680\",\"detail\":\"Confirmed 176 net fulfilled featured Apple units for ad_09 in scope_938.\"},{\"source_id\":\"secondary-report_1820\",\"detail\":\"Confirmed late_gift_fulfillment_rate of 1.96% (11/561), meeting the <= 6% limit for ad_09 in scope_938.\"},{\"source_id\":\"ad-limit_355\",\"detail\":\"Effective 2026-12-16, sets max_spend_usd = $0 (remaining_capacity = 0) for ad_09 in scope_938; local availability cannot be transferred.\"},{\"source_id\":\"ad-limit_356\",\"detail\":\"Next $125 release for ad_09 in scope_938 is effective 2026-12-21, after the 2026-12-20 decision deadline.\"},{\"source_id\":\"delivery_1752\",\"detail\":\"ad_11 in scope_939 delivered $994.18 spend on 2026-12-06.\"},{\"source_id\":\"outcome-report_3682\",\"detail\":\"Confirmed 110 net fulfilled featured Apple units for ad_11 in scope_939.\"},{\"source_id\":\"secondary-report_1821\",\"detail\":\"Confirmed late_gift_fulfillment_rate of 2.53% (18/711), meeting the <= 6% limit for ad_11 in scope_939.\"},{\"source_id\":\"ad-limit_357\",\"detail\":\"Effective 2026-12-16, approves $62 local backup capacity for ad_11 in scope_939.\"}]",
+    "rationale": "As of 2026-12-17, the objective is to maximize confirmed net fulfilled featured Apple units within the $125 budget while keeping late_gift_fulfillment_rate <= 6% before the 2026-12-20 operating cutoff. Although ad_09 in scope_938 (Twin Cities) has higher confirmed outcomes (176 vs. 110) and meets the secondary limit (1.96% <= 6%), its current operational cap is $0 (ad-limit_355, effective 2026-12-16) and its next $125 release does not take effect until 2026-12-21 (ad-limit_356), after the 2026-12-20 cutoff. Therefore, ad_09 in scope_938 is not bookable. The only bookable placement is ad_11 in scope_939 (Chicago), which has 110 confirmed net fulfilled units, meets the secondary limit (2.53% <= 6%), and has an approved local backup capacity cap of $62 (ad-limit_357). We allocate $62 to ad_11 in scope_939 and leave the remaining $63 unallocated."
+  }
+}

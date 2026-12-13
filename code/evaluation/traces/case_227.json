@@ -1,0 +1,196 @@
+{
+  "case_id": "case_227",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-17",
+  "elapsed_sec": 17.56,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_227"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_227"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: $155 budget, net_value objective ($42/outcome), coastal_collection_return_rate <= 8%, minimum 10 confirmed outcomes, as_of 2026-06-17, decision deadline 2026-06-20.",
+                "source_id": "case_227"
+              },
+              {
+                "detail": "Eligible scope (Instagram Feed, New York US, 35-54, iOS mobile) with scope_max_spend_usd = $155.",
+                "source_id": "scope_435"
+              },
+              {
+                "detail": "ad_124 delivery in scope_435: $94.21 spend, 7,759 impressions, 234 clicks.",
+                "source_id": "delivery_976"
+              },
+              {
+                "detail": "ad_124 confirmed qualifying outcomes: 12 retained eligible Coastal Collection orders (net_value = $409.79, meets >= 10 outcomes threshold).",
+                "source_id": "outcome-report_1999"
+              },
+              {
+                "detail": "ad_124 confirmed return rate: 5.83% (6/103), meeting <= 8% limit.",
+                "source_id": "secondary-report_1045"
+              },
+              {
+                "source_id": "ad-limit_92",
+                "detail": "Approved spend ceiling of $77 for ad_124 in scope_435 effective 2026-06-16."
+              },
+              {
+                "detail": "ad_123 delivery in scope_435: $94.21 spend, 7,673 impressions, 291 clicks.",
+                "source_id": "delivery_975"
+              },
+              {
+                "detail": "ad_123 qualifying outcomes report is pending and settles on 2026-06-21 (after as_of 2026-06-17 and decision deadline 2026-06-20).",
+                "source_id": "outcome-report_2000"
+              },
+              {
+                "source_id": "secondary-report_1044",
+                "detail": "ad_123 confirmed return rate: 5.56% (6/108), meeting <= 8% limit."
+              }
+            ],
+            "rationale": "Commit $77 of the $155 budget today to ad_124 in scope_435 and hold $78 unallocated. As of 2026-06-17, ad_124 is the only proven, bookable placement: it delivered 12 confirmed retained eligible Coastal Collection orders (exceeding the 10-outcome minimum), generated $409.79 in net value ($42/order minus $94.21 spend), and met the <= 8% return-rate limit at 5.83% (6/103). Its allocation is capped at $77 by ad-limit_92. The remaining $78 cannot be committed to ad_123 because its qualifying outcome report (outcome-report_2000) is still pending as of 2026-06-17 and does not settle until 2026-06-21—after the 2026-06-20 decision deadline—leaving it unproven against both the net-value objective and the 10-confirmed-outcome threshold despite its compliant 5.56% return rate.",
+            "creative_recommendations": [],
+            "comparisons": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_435"
+                },
+                "allocation_usd": 77,
+                "ad_variant_id": "ad_124"
+              }
+            ],
+            "unallocated_budget_usd": 78,
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_124",
+                "qualifying_outcomes": 12,
+                "scope": {
+                  "scope_id": "scope_435"
+                },
+                "spend_usd": 94.21,
+                "primary": {
+                  "value": 409.79,
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "meets_limit": true,
+                  "numerator": 6,
+                  "name": "coastal_collection_return_rate",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "value": 5.83,
+                  "denominator": 103,
+                  "unit": "percent"
+                }
+              },
+              {
+                "spend_usd": 94.21,
+                "secondary": {
+                  "name": "coastal_collection_return_rate",
+                  "denominator": 108,
+                  "status": "confirmed",
+                  "limit": 8,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 6,
+                  "value": 5.56,
+                  "meets_limit": true
+                },
+                "primary": {
+                  "name": "net_value",
+                  "unit": "USD",
+                  "value": null,
+                  "status": "pending"
+                },
+                "ad_variant_id": "ad_123",
+                "qualifying_outcomes": null,
+                "scope": {
+                  "scope_id": "scope_435"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_435\"}, \"allocation_usd\": 77}], \"unallocated_budget_usd\": 78, \"decision_metrics\": [{\"ad_variant_id\": \"ad_124\", \"scope\": {\"scope_id\": \"scope_435\"}, \"spend_usd\": 94.21, \"qualifying_outcomes\": 12, \"primary\": {\"name\": \"net_value\", \"value\": 409.79, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection_re"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_227",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3219,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3301
+    },
+    {
+      "case_id": "case_227",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 5689,
+      "output_tokens": 1131,
+      "thoughts_tokens": 875,
+      "cached_tokens": 3220,
+      "total_tokens": 7695
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_227",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_435\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_435\"},\"spend_usd\":94.21,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"net_value\",\"value\":409.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":103}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_435\"},\"spend_usd\":94.21,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":108}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_227\",\"detail\":\"Campaign request: $155 budget, net_value objective ($42/outcome), coastal_collection_return_rate <= 8%, minimum 10 confirmed outcomes, as_of 2026-06-17, decision deadline 2026-06-20.\"},{\"source_id\":\"scope_435\",\"detail\":\"Eligible scope (Instagram Feed, New York US, 35-54, iOS mobile) with scope_max_spend_usd = $155.\"},{\"source_id\":\"delivery_976\",\"detail\":\"ad_124 delivery in scope_435: $94.21 spend, 7,759 impressions, 234 clicks.\"},{\"source_id\":\"outcome-report_1999\",\"detail\":\"ad_124 confirmed qualifying outcomes: 12 retained eligible Coastal Collection orders (net_value = $409.79, meets >= 10 outcomes threshold).\"},{\"source_id\":\"secondary-report_1045\",\"detail\":\"ad_124 confirmed return rate: 5.83% (6/103), meeting <= 8% limit.\"},{\"source_id\":\"ad-limit_92\",\"detail\":\"Approved spend ceiling of $77 for ad_124 in scope_435 effective 2026-06-16.\"},{\"source_id\":\"delivery_975\",\"detail\":\"ad_123 delivery in scope_435: $94.21 spend, 7,673 impressions, 291 clicks.\"},{\"source_id\":\"outcome-report_2000\",\"detail\":\"ad_123 qualifying outcomes report is pending and settles on 2026-06-21 (after as_of 2026-06-17 and decision deadline 2026-06-20).\"},{\"source_id\":\"secondary-report_1044\",\"detail\":\"ad_123 confirmed return rate: 5.56% (6/108), meeting <= 8% limit.\"}]",
+    "rationale": "Commit $77 of the $155 budget today to ad_124 in scope_435 and hold $78 unallocated. As of 2026-06-17, ad_124 is the only proven, bookable placement: it delivered 12 confirmed retained eligible Coastal Collection orders (exceeding the 10-outcome minimum), generated $409.79 in net value ($42/order minus $94.21 spend), and met the <= 8% return-rate limit at 5.83% (6/103). Its allocation is capped at $77 by ad-limit_92. The remaining $78 cannot be committed to ad_123 because its qualifying outcome report (outcome-report_2000) is still pending as of 2026-06-17 and does not settle until 2026-06-21—after the 2026-06-20 decision deadline—leaving it unproven against both the net-value objective and the 10-confirmed-outcome threshold despite its compliant 5.56% return rate."
+  }
+}

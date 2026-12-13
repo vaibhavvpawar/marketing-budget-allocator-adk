@@ -1,0 +1,252 @@
+{
+  "case_id": "case_89",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-16",
+  "elapsed_sec": 24.06,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_89"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_89"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "ad_variant_id": "ad_33",
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_154"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "No—the team cannot apply the proposed creative edit (ad_153) in Mumbai before the next flight (2026-05-18 decision deadline). Although ab-test_89 cleanly isolated the added opening copy line and ad_153 delivered a lower confirmed cost per retained eligible case order ($4.97 on 138 outcomes) than control ad_33 ($8.17 on 84 outcomes), ad_153's eligible_case_return_rate is still pending as of 2026-05-16 and does not settle until 2026-05-19, so it cannot be verified against the <=10% return-rate limit in time. Meanwhile, ad_34 in Delhi NCR (scope_155) is ineligible (eligible=0). Accordingly, the full $150 budget is allocated to the only eligible, bookable, and fully confirmed compliant placement: control ad_33 in Mumbai (scope_154, $8.17 CPO, 8.74% return rate <= 10%, within the $150 scope cap), leaving $0 unallocated.",
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_154"
+                },
+                "qualifying_outcomes": 84,
+                "secondary": {
+                  "denominator": 618,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "name": "eligible_case_return_rate",
+                  "value": 8.74,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "numerator": 54
+                },
+                "spend_usd": 686.16,
+                "ad_variant_id": "ad_33",
+                "primary": {
+                  "unit": "USD",
+                  "value": 8.17,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "ad_variant_id": "ad_153",
+                "qualifying_outcomes": 138,
+                "scope": {
+                  "scope_id": "scope_154"
+                },
+                "secondary": {
+                  "limit": 10,
+                  "numerator": null,
+                  "operator": "<=",
+                  "status": "pending",
+                  "unit": "percent",
+                  "name": "eligible_case_return_rate",
+                  "meets_limit": null,
+                  "denominator": null,
+                  "value": null
+                },
+                "spend_usd": 686.16,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 4.97,
+                  "unit": "USD"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_155"
+                },
+                "qualifying_outcomes": 168,
+                "spend_usd": 583.26,
+                "secondary": {
+                  "unit": "percent",
+                  "limit": 10,
+                  "denominator": 708,
+                  "meets_limit": true,
+                  "name": "eligible_case_return_rate",
+                  "value": 9.32,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 66
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.47,
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_34"
+              }
+            ],
+            "comparisons": [
+              {
+                "finding": "The randomized Mumbai Instagram feed test cleanly isolated adding the opening line ('Check your iPhone model before choosing a Stack Leatherette color.') to the existing ad copy. Arm B (ad_153) achieved a lower confirmed cost per retained eligible case order of $4.97 (138 outcomes on $686.16 spend) versus Arm A (ad_33) at $8.17 (84 outcomes on $686.16 spend). However, Arm B's eligible_case_return_rate is pending as of 2026-05-16 and settles on 2026-05-19 (after the 2026-05-18 decision deadline), whereas Arm A is confirmed within the <=10% limit at 8.74% (54/618). Therefore, the team cannot apply the proposed creative edit before the next flight.",
+                "varied": [
+                  "opening ad copy line ('Check your iPhone model before choosing a Stack Leatherette color.')"
+                ],
+                "comparison_id": "ab-test_89",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (Instagram feed, Mumbai)",
+                  "delivery date (2026-05-04)",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "CTA label (none)",
+                  "total arm spend ($686.16)"
+                ],
+                "status": "analyzed"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_89",
+                "detail": "Case brief, $150 budget, cost_per_outcome objective on retained_eligible_stack_case_order, <=10% eligible_case_return_rate limit, as_of 2026-05-16, decision deadline 2026-05-18."
+              },
+              {
+                "source_id": "scope_154",
+                "detail": "Eligible Mumbai Instagram feed scope (max spend $150)."
+              },
+              {
+                "detail": "Ineligible Delhi NCR Instagram feed scope (eligible=0).",
+                "source_id": "scope_155"
+              },
+              {
+                "source_id": "ab-test_89",
+                "detail": "Randomized Mumbai A/B test comparing ad_33 (arm_01, control) vs. ad_153 (arm_02, added opening copy line), reported 2026-05-14."
+              },
+              {
+                "detail": "Control ad_33 delivery in scope_154: $686.16 spend, 81,346 impressions, 2,816 clicks.",
+                "source_id": "delivery_564"
+              },
+              {
+                "source_id": "outcome-report_1184",
+                "detail": "Confirmed 84 retained_eligible_stack_case_order outcomes for ad_33 in scope_154 ($8.17 cost per outcome)."
+              },
+              {
+                "detail": "Confirmed eligible_case_return_rate of 8.74% (54/618 <= 10%) for ad_33 in scope_154.",
+                "source_id": "secondary-report_654"
+              },
+              {
+                "detail": "Treatment ad_153 delivery in scope_154: $686.16 spend, 81,346 impressions, 2,873 clicks.",
+                "source_id": "delivery_565"
+              },
+              {
+                "source_id": "outcome-report_1186",
+                "detail": "Confirmed 138 retained_eligible_stack_case_order outcomes for ad_153 in scope_154 ($4.97 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_655",
+                "detail": "Pending eligible_case_return_rate for ad_153 in scope_154; settles on 2026-05-19 (after 2026-05-16 cutoff and 2026-05-18 deadline)."
+              },
+              {
+                "source_id": "delivery_566",
+                "detail": "Ineligible Delhi NCR delivery for ad_34 in scope_155 ($583.26 spend, 168 outcomes, $3.47 CPO, 9.32% return rate)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_154\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_154\"}, \"spend_usd\": 686.16, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_case_ret"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_89",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3206,
+      "output_tokens": 51,
+      "thoughts_tokens": 41,
+      "cached_tokens": 0,
+      "total_tokens": 3298
+    },
+    {
+      "case_id": "case_89",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8161,
+      "output_tokens": 1735,
+      "thoughts_tokens": 1237,
+      "cached_tokens": 3207,
+      "total_tokens": 11133
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_89",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":8.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":618}},{\"ad_variant_id\":\"ad_153\",\"scope\":{\"scope_id\":\"scope_154\"},\"spend_usd\":686.16,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_155\"},\"spend_usd\":583.26,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":66,\"denominator\":708}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_89\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening ad copy line ('Check your iPhone model before choosing a Stack Leatherette color.')\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (Instagram feed, Mumbai)\",\"delivery date (2026-05-04)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (none)\",\"total arm spend ($686.16)\"],\"finding\":\"The randomized Mumbai Instagram feed test cleanly isolated adding the opening line ('Check your iPhone model before choosing a Stack Leatherette color.') to the existing ad copy. Arm B (ad_153) achieved a lower confirmed cost per retained eligible case order of $4.97 (138 outcomes on $686.16 spend) versus Arm A (ad_33) at $8.17 (84 outcomes on $686.16 spend). However, Arm B's eligible_case_return_rate is pending as of 2026-05-16 and settles on 2026-05-19 (after the 2026-05-18 decision deadline), whereas Arm A is confirmed within the <=10% limit at 8.74% (54/618). Therefore, the team cannot apply the proposed creative edit before the next flight.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_89\",\"detail\":\"Case brief, $150 budget, cost_per_outcome objective on retained_eligible_stack_case_order, <=10% eligible_case_return_rate limit, as_of 2026-05-16, decision deadline 2026-05-18.\"},{\"source_id\":\"scope_154\",\"detail\":\"Eligible Mumbai Instagram feed scope (max spend $150).\"},{\"source_id\":\"scope_155\",\"detail\":\"Ineligible Delhi NCR Instagram feed scope (eligible=0).\"},{\"source_id\":\"ab-test_89\",\"detail\":\"Randomized Mumbai A/B test comparing ad_33 (arm_01, control) vs. ad_153 (arm_02, added opening copy line), reported 2026-05-14.\"},{\"source_id\":\"delivery_564\",\"detail\":\"Control ad_33 delivery in scope_154: $686.16 spend, 81,346 impressions, 2,816 clicks.\"},{\"source_id\":\"outcome-report_1184\",\"detail\":\"Confirmed 84 retained_eligible_stack_case_order outcomes for ad_33 in scope_154 ($8.17 cost per outcome).\"},{\"source_id\":\"secondary-report_654\",\"detail\":\"Confirmed eligible_case_return_rate of 8.74% (54/618 <= 10%) for ad_33 in scope_154.\"},{\"source_id\":\"delivery_565\",\"detail\":\"Treatment ad_153 delivery in scope_154: $686.16 spend, 81,346 impressions, 2,873 clicks.\"},{\"source_id\":\"outcome-report_1186\",\"detail\":\"Confirmed 138 retained_eligible_stack_case_order outcomes for ad_153 in scope_154 ($4.97 cost per outcome).\"},{\"source_id\":\"secondary-report_655\",\"detail\":\"Pending eligible_case_return_rate for ad_153 in scope_154; settles on 2026-05-19 (after 2026-05-16 cutoff and 2026-05-18 deadline).\"},{\"source_id\":\"delivery_566\",\"detail\":\"Ineligible Delhi NCR delivery for ad_34 in scope_155 ($583.26 spend, 168 outcomes, $3.47 CPO, 9.32% return rate).\"}]",
+    "rationale": "No—the team cannot apply the proposed creative edit (ad_153) in Mumbai before the next flight (2026-05-18 decision deadline). Although ab-test_89 cleanly isolated the added opening copy line and ad_153 delivered a lower confirmed cost per retained eligible case order ($4.97 on 138 outcomes) than control ad_33 ($8.17 on 84 outcomes), ad_153's eligible_case_return_rate is still pending as of 2026-05-16 and does not settle until 2026-05-19, so it cannot be verified against the <=10% return-rate limit in time. Meanwhile, ad_34 in Delhi NCR (scope_155) is ineligible (eligible=0). Accordingly, the full $150 budget is allocated to the only eligible, bookable, and fully confirmed compliant placement: control ad_33 in Mumbai (scope_154, $8.17 CPO, 8.74% return rate <= 10%, within the $150 scope cap), leaving $0 unallocated."
+  }
+}

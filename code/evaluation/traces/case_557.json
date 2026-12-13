@@ -1,0 +1,200 @@
+{
+  "case_id": "case_557",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-17",
+  "elapsed_sec": 21.65,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_557"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_557"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "value": 6260.93,
+                  "unit": "USD"
+                },
+                "spend_usd": 1175.07,
+                "scope": {
+                  "scope_id": "scope_1017"
+                },
+                "ad_variant_id": "ad_50",
+                "secondary": {
+                  "numerator": 35,
+                  "value": 5.19,
+                  "limit": 8,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "late_gift_delivery_rate",
+                  "status": "confirmed",
+                  "denominator": 675
+                },
+                "qualifying_outcomes": 286
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1018"
+                },
+                "qualifying_outcomes": 208,
+                "primary": {
+                  "value": 4232.93,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "net_value"
+                },
+                "spend_usd": 1175.07,
+                "secondary": {
+                  "name": "late_gift_delivery_rate",
+                  "denominator": 558,
+                  "status": "confirmed",
+                  "numerator": 31,
+                  "meets_limit": true,
+                  "value": 5.56,
+                  "operator": "<=",
+                  "limit": 8,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_51"
+              }
+            ],
+            "unallocated_budget_usd": 63,
+            "creative_recommendations": [],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $125 budget, net_value objective ($26/retained eligible playset order), late_gift_delivery_rate <= 8%, as_of 2026-12-17, decision deadline 2026-12-20.",
+                "source_id": "case_557"
+              },
+              {
+                "source_id": "delivery_1864",
+                "detail": "ad_50 in scope_1017 delivery: $1,175.07 spend, 110,043 impressions, 3,375 clicks."
+              },
+              {
+                "source_id": "outcome-report_3919",
+                "detail": "ad_50 in scope_1017 confirmed 286 retained_eligible_playset_order outcomes ($6,260.93 net value)."
+              },
+              {
+                "source_id": "secondary-report_1933",
+                "detail": "ad_50 in scope_1017 late_gift_delivery_rate 5.19% (35/675), meeting <= 8% limit."
+              },
+              {
+                "source_id": "ad-limit_429",
+                "detail": "ad_50 in scope_1017 cap reduced to $0 effective 2026-12-16 due to local SKU stock exhaustion before gift-delivery promise."
+              },
+              {
+                "detail": "ad_50 in scope_1017 next $125 stock release is effective 2026-12-21, after the 2026-12-20 operating cutoff.",
+                "source_id": "ad-limit_430"
+              },
+              {
+                "detail": "ad_51 in scope_1018 delivery: $1,175.07 spend, 90,127 impressions, 2,388 clicks.",
+                "source_id": "delivery_1865"
+              },
+              {
+                "source_id": "outcome-report_3921",
+                "detail": "ad_51 in scope_1018 confirmed 208 retained_eligible_playset_order outcomes ($4,232.93 net value)."
+              },
+              {
+                "detail": "ad_51 in scope_1018 late_gift_delivery_rate 5.56% (31/558), meeting <= 8% limit.",
+                "source_id": "secondary-report_1934"
+              },
+              {
+                "detail": "ad_51 in scope_1018 approved local backup capacity capped at $62 effective 2026-12-16.",
+                "source_id": "ad-limit_431"
+              }
+            ],
+            "rationale": "Allocate $62 of the $125 budget to ad_51 in scope_1018 (Midwest, Instagram Feed) and leave $63 unallocated. Both placements deliver strong confirmed net value ($26 per retained eligible playset order minus spend) and meet the late_gift_delivery_rate <= 8% limit (ad_50 at 5.19%; ad_51 at 5.56%). However, as of 2026-12-17, ad_50 in scope_1017 has $0 available capacity under ad-limit_429 (effective 2026-12-16) due to local SKU stock constraints, and its next $125 release (ad-limit_430) does not take effect until 2026-12-21, after the 2026-12-20 decision deadline. ad_51 in scope_1018 is bookable up to its approved local backup capacity of $62 (ad-limit_431), leaving the remaining $63 unallocated.",
+            "allocations": [
+              {
+                "allocation_usd": 62,
+                "ad_variant_id": "ad_51",
+                "scope": {
+                  "scope_id": "scope_1018"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_1018\"}, \"allocation_usd\": 62}], \"unallocated_budget_usd\": 63, \"decision_metrics\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1017\"}, \"spend_usd\": 1175.07, \"qualifying_outcomes\": 286, \"primary\": {\"name\": \"net_value\", \"value\": 6260.93, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_deliver"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_557",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3196,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3291
+    },
+    {
+      "case_id": "case_557",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6340,
+      "output_tokens": 1229,
+      "thoughts_tokens": 818,
+      "cached_tokens": 3197,
+      "total_tokens": 8387
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_557",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1018\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1017\"},\"spend_usd\":1175.07,\"qualifying_outcomes\":286,\"primary\":{\"name\":\"net_value\",\"value\":6260.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":35,\"denominator\":675}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1018\"},\"spend_usd\":1175.07,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"net_value\",\"value\":4232.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":31,\"denominator\":558}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_557\",\"detail\":\"Campaign brief and request: $125 budget, net_value objective ($26/retained eligible playset order), late_gift_delivery_rate <= 8%, as_of 2026-12-17, decision deadline 2026-12-20.\"},{\"source_id\":\"delivery_1864\",\"detail\":\"ad_50 in scope_1017 delivery: $1,175.07 spend, 110,043 impressions, 3,375 clicks.\"},{\"source_id\":\"outcome-report_3919\",\"detail\":\"ad_50 in scope_1017 confirmed 286 retained_eligible_playset_order outcomes ($6,260.93 net value).\"},{\"source_id\":\"secondary-report_1933\",\"detail\":\"ad_50 in scope_1017 late_gift_delivery_rate 5.19% (35/675), meeting <= 8% limit.\"},{\"source_id\":\"ad-limit_429\",\"detail\":\"ad_50 in scope_1017 cap reduced to $0 effective 2026-12-16 due to local SKU stock exhaustion before gift-delivery promise.\"},{\"source_id\":\"ad-limit_430\",\"detail\":\"ad_50 in scope_1017 next $125 stock release is effective 2026-12-21, after the 2026-12-20 operating cutoff.\"},{\"source_id\":\"delivery_1865\",\"detail\":\"ad_51 in scope_1018 delivery: $1,175.07 spend, 90,127 impressions, 2,388 clicks.\"},{\"source_id\":\"outcome-report_3921\",\"detail\":\"ad_51 in scope_1018 confirmed 208 retained_eligible_playset_order outcomes ($4,232.93 net value).\"},{\"source_id\":\"secondary-report_1934\",\"detail\":\"ad_51 in scope_1018 late_gift_delivery_rate 5.56% (31/558), meeting <= 8% limit.\"},{\"source_id\":\"ad-limit_431\",\"detail\":\"ad_51 in scope_1018 approved local backup capacity capped at $62 effective 2026-12-16.\"}]",
+    "rationale": "Allocate $62 of the $125 budget to ad_51 in scope_1018 (Midwest, Instagram Feed) and leave $63 unallocated. Both placements deliver strong confirmed net value ($26 per retained eligible playset order minus spend) and meet the late_gift_delivery_rate <= 8% limit (ad_50 at 5.19%; ad_51 at 5.56%). However, as of 2026-12-17, ad_50 in scope_1017 has $0 available capacity under ad-limit_429 (effective 2026-12-16) due to local SKU stock constraints, and its next $125 release (ad-limit_430) does not take effect until 2026-12-21, after the 2026-12-20 decision deadline. ad_51 in scope_1018 is bookable up to its approved local backup capacity of $62 (ad-limit_431), leaving the remaining $63 unallocated."
+  }
+}

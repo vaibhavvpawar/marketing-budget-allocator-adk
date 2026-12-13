@@ -1,0 +1,265 @@
+{
+  "case_id": "case_641",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "elapsed_sec": 27.31,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_641"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_641"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "spend_usd": 723.84,
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 80,
+                  "status": "confirmed",
+                  "limit": 10,
+                  "unit": "percent",
+                  "name": "first_order_delivery_failure_rate",
+                  "value": 8.85,
+                  "denominator": 904,
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 224,
+                "primary": {
+                  "unit": "USD",
+                  "value": 3.23,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_190",
+                "scope": {
+                  "scope_id": "scope_1460"
+                }
+              },
+              {
+                "secondary": {
+                  "value": 9.09,
+                  "operator": "<=",
+                  "denominator": 792,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "first_order_delivery_failure_rate",
+                  "numerator": 72,
+                  "limit": 10
+                },
+                "spend_usd": 723.84,
+                "scope": {
+                  "scope_id": "scope_1460"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 6.46
+                },
+                "ad_variant_id": "ad_85",
+                "qualifying_outcomes": 112
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1461"
+                },
+                "spend_usd": 615.2,
+                "secondary": {
+                  "status": "confirmed",
+                  "name": "first_order_delivery_failure_rate",
+                  "numerator": 72,
+                  "denominator": 776,
+                  "value": 9.28,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_86",
+                "qualifying_outcomes": 264,
+                "primary": {
+                  "value": 2.33,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "Allocate the full $120 budget to ad_190 in scope_1460 (Hyderabad, Instagram feed, Telugu-preferred), leaving $0 unallocated. As of the 2026-11-20 cutoff, ad_190 delivered the best confirmed cost per qualifying first app order among eligible placements at $3.23 (224 orders on $723.84 spend) versus $6.46 for ad_85 (112 orders on $723.84 spend), while both met the <=10% first-order delivery failure rate limit (8.85% vs. 9.09%) and ad_190 fits within the $120 scope cap. Although ad_86 in Pune (scope_1461) achieved a lower $2.33 CPO, scope_1461 is ineligible (eligible=0) and cannot be funded. In ab-test_641, the Telugu ad variant (ad_190) earned better first-order results, but because both the copy language (English to Telugu) and the CTA ('Shop Now' to 'Learn More') changed at the same time, the team cannot attribute the lift solely to the Telugu translation without a follow-up test that isolates one variable at a time.",
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed",
+                "held_fixed": [
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "media_asset",
+                  "offer",
+                  "destination",
+                  "total_arm_spend"
+                ],
+                "finding": "In Hyderabad (scope_1460), Arm B (arm_02, ad_190, Telugu copy + 'Learn More' CTA) outperformed Arm A (arm_01, ad_85, English copy + 'Shop Now' CTA) with 224 vs. 112 qualifying first orders and $3.23 vs. $6.46 cost per outcome on equal $723.84 spend. Both arms met the <=10% first-order delivery failure rate limit (8.85% [80/904] vs. 9.09% [72/792]). However, because both primary copy language and CTA changed simultaneously, the test is confounded and the team cannot credit the gain solely to the Telugu translation.",
+                "varied": [
+                  "primary_ad_copy_language (English to Telugu)",
+                  "cta (Shop Now to Learn More)"
+                ],
+                "comparison_id": "ab-test_641"
+              },
+              {
+                "held_fixed": [
+                  "primary_ad_copy_language (Telugu)",
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "media_asset",
+                  "offer",
+                  "destination",
+                  "total_arm_spend"
+                ],
+                "arms": [
+                  "Telugu + Shop Now (ad_189)",
+                  "Telugu + Learn More (ad_190)"
+                ],
+                "status": "proposed",
+                "decision_rule": "Keep the variant with lower confirmed cost per first_paid_delivered_eligible_app_order while maintaining first_order_delivery_failure_rate <= 10% to isolate the CTA effect from the Telugu translation.",
+                "varied": [
+                  "cta (Shop Now vs Learn More)"
+                ],
+                "comparison_id": null
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_641",
+                "detail": "Campaign request with $120 budget, cost_per_outcome objective on first_paid_delivered_eligible_app_order, <=10% delivery failure rate limit, and 2026-11-20 cutoff."
+              },
+              {
+                "source_id": "scope_1460",
+                "detail": "Eligible Hyderabad Instagram feed scope (Telugu preferred) with $120 max spend cap."
+              },
+              {
+                "source_id": "scope_1461",
+                "detail": "Ineligible Pune Instagram feed scope (eligible=0), excluded from budget allocation."
+              },
+              {
+                "detail": "Randomized A/B test in Hyderabad comparing arm_01 (ad_85, English + Shop Now) vs. arm_02 (ad_190, Telugu + Learn More); language and CTA were varied together.",
+                "source_id": "ab-test_641"
+              },
+              {
+                "source_id": "outcome-report_5196",
+                "detail": "ad_190 delivery in scope_1460: $723.84 spend, 224 confirmed qualifying first orders ($3.23 CPO)."
+              },
+              {
+                "detail": "ad_190 secondary metric in scope_1460: 80/904 (8.85%) delivery failure rate, meeting <=10% limit.",
+                "source_id": "secondary-report_2491"
+              },
+              {
+                "detail": "ad_85 delivery in scope_1460: $723.84 spend, 112 confirmed qualifying first orders ($6.46 CPO).",
+                "source_id": "outcome-report_5194"
+              },
+              {
+                "source_id": "secondary-report_2490",
+                "detail": "ad_85 secondary metric in scope_1460: 72/792 (9.09%) delivery failure rate, meeting <=10% limit."
+              },
+              {
+                "source_id": "outcome-report_5198",
+                "detail": "ad_86 delivery in ineligible scope_1461 (Pune): $615.20 spend, 264 confirmed orders ($2.33 CPO), 9.28% (72/776) failure rate."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_190",
+                "scope": {
+                  "scope_id": "scope_1460"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_190\", \"scope\": {\"scope_id\": \"scope_1460\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_190\", \"scope\": {\"scope_id\": \"scope_1460\"}, \"spend_usd\": 723.84, \"qualifying_outcomes\": 224, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.23, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_641",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3219,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3301
+    },
+    {
+      "case_id": "case_641",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10925,
+      "output_tokens": 1764,
+      "thoughts_tokens": 1323,
+      "cached_tokens": 3220,
+      "total_tokens": 14012
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_641",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_190\",\"scope\":{\"scope_id\":\"scope_1460\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_190\",\"scope\":{\"scope_id\":\"scope_1460\"},\"spend_usd\":723.84,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":80,\"denominator\":904}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1460\"},\"spend_usd\":723.84,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":792}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1461\"},\"spend_usd\":615.2,\"qualifying_outcomes\":264,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":776}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_641\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary_ad_copy_language (English to Telugu)\",\"cta (Shop Now to Learn More)\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"destination\",\"total_arm_spend\"],\"finding\":\"In Hyderabad (scope_1460), Arm B (arm_02, ad_190, Telugu copy + 'Learn More' CTA) outperformed Arm A (arm_01, ad_85, English copy + 'Shop Now' CTA) with 224 vs. 112 qualifying first orders and $3.23 vs. $6.46 cost per outcome on equal $723.84 spend. Both arms met the <=10% first-order delivery failure rate limit (8.85% [80/904] vs. 9.09% [72/792]). However, because both primary copy language and CTA changed simultaneously, the test is confounded and the team cannot credit the gain solely to the Telugu translation.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Telugu + Shop Now (ad_189)\",\"Telugu + Learn More (ad_190)\"],\"varied\":[\"cta (Shop Now vs Learn More)\"],\"held_fixed\":[\"primary_ad_copy_language (Telugu)\",\"audience_eligibility\",\"platform_and_placement\",\"media_asset\",\"offer\",\"destination\",\"total_arm_spend\"],\"decision_rule\":\"Keep the variant with lower confirmed cost per first_paid_delivered_eligible_app_order while maintaining first_order_delivery_failure_rate <= 10% to isolate the CTA effect from the Telugu translation.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_641\",\"detail\":\"Campaign request with $120 budget, cost_per_outcome objective on first_paid_delivered_eligible_app_order, <=10% delivery failure rate limit, and 2026-11-20 cutoff.\"},{\"source_id\":\"scope_1460\",\"detail\":\"Eligible Hyderabad Instagram feed scope (Telugu preferred) with $120 max spend cap.\"},{\"source_id\":\"scope_1461\",\"detail\":\"Ineligible Pune Instagram feed scope (eligible=0), excluded from budget allocation.\"},{\"source_id\":\"ab-test_641\",\"detail\":\"Randomized A/B test in Hyderabad comparing arm_01 (ad_85, English + Shop Now) vs. arm_02 (ad_190, Telugu + Learn More); language and CTA were varied together.\"},{\"source_id\":\"outcome-report_5196\",\"detail\":\"ad_190 delivery in scope_1460: $723.84 spend, 224 confirmed qualifying first orders ($3.23 CPO).\"},{\"source_id\":\"secondary-report_2491\",\"detail\":\"ad_190 secondary metric in scope_1460: 80/904 (8.85%) delivery failure rate, meeting <=10% limit.\"},{\"source_id\":\"outcome-report_5194\",\"detail\":\"ad_85 delivery in scope_1460: $723.84 spend, 112 confirmed qualifying first orders ($6.46 CPO).\"},{\"source_id\":\"secondary-report_2490\",\"detail\":\"ad_85 secondary metric in scope_1460: 72/792 (9.09%) delivery failure rate, meeting <=10% limit.\"},{\"source_id\":\"outcome-report_5198\",\"detail\":\"ad_86 delivery in ineligible scope_1461 (Pune): $615.20 spend, 264 confirmed orders ($2.33 CPO), 9.28% (72/776) failure rate.\"}]",
+    "rationale": "Allocate the full $120 budget to ad_190 in scope_1460 (Hyderabad, Instagram feed, Telugu-preferred), leaving $0 unallocated. As of the 2026-11-20 cutoff, ad_190 delivered the best confirmed cost per qualifying first app order among eligible placements at $3.23 (224 orders on $723.84 spend) versus $6.46 for ad_85 (112 orders on $723.84 spend), while both met the <=10% first-order delivery failure rate limit (8.85% vs. 9.09%) and ad_190 fits within the $120 scope cap. Although ad_86 in Pune (scope_1461) achieved a lower $2.33 CPO, scope_1461 is ineligible (eligible=0) and cannot be funded. In ab-test_641, the Telugu ad variant (ad_190) earned better first-order results, but because both the copy language (English to Telugu) and the CTA ('Shop Now' to 'Learn More') changed at the same time, the team cannot attribute the lift solely to the Telugu translation without a follow-up test that isolates one variable at a time."
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "case_id": "case_485",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-23",
+  "elapsed_sec": 24.45,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_485"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_485"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "spend_usd": 362.44,
+                "qualifying_outcomes": null,
+                "primary": {
+                  "status": "unavailable",
+                  "name": "cost_per_outcome",
+                  "value": null,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "value": null,
+                  "status": "unavailable",
+                  "limit": 8,
+                  "meets_limit": null,
+                  "operator": "<=",
+                  "numerator": null,
+                  "name": "failed_guide_delivery_rate",
+                  "denominator": null
+                },
+                "scope": {
+                  "scope_id": "scope_1314"
+                },
+                "ad_variant_id": "ad_46"
+              },
+              {
+                "qualifying_outcomes": 80,
+                "primary": {
+                  "unit": "USD",
+                  "value": 4.8,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1315"
+                },
+                "spend_usd": 383.76,
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 8,
+                  "unit": "percent",
+                  "value": 4.08,
+                  "status": "confirmed",
+                  "denominator": 147,
+                  "numerator": 6,
+                  "name": "failed_guide_delivery_rate",
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_46"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1315"
+                },
+                "spend_usd": 383.76,
+                "qualifying_outcomes": 64,
+                "ad_variant_id": "ad_47",
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "failed_guide_delivery_rate",
+                  "numerator": 12,
+                  "denominator": 196,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "limit": 8,
+                  "value": 6.12
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 6
+                }
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "failed_guide_delivery_rate",
+                  "numerator": 14,
+                  "operator": "<=",
+                  "denominator": 254,
+                  "unit": "percent",
+                  "value": 5.51,
+                  "limit": 8,
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 3.77
+                },
+                "qualifying_outcomes": 120,
+                "spend_usd": 452,
+                "scope": {
+                  "scope_id": "scope_1316"
+                },
+                "ad_variant_id": "ad_47"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1315"
+                },
+                "ad_variant_id": "ad_46",
+                "allocation_usd": 120
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_485",
+                "detail": "Case 485 brief and request: $120 budget, cost_per_outcome objective for unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, as_of 2026-08-23, deadline 2026-08-26."
+              },
+              {
+                "detail": "Reference extract delivery_2286 (ad_46, scope_1314, ineligible): $362.44 spend, 776 outbound_clicks only (outcome-report_4801); no confirmed guide downloads or failed_guide_delivery_rate data, so not a usable benchmark.",
+                "source_id": "delivery_2286"
+              },
+              {
+                "detail": "Outbound click report for delivery_2286 showing 776 clicks (non-qualifying upper-funnel metric).",
+                "source_id": "outcome-report_4801"
+              },
+              {
+                "detail": "Eligible scope (Northeast, iOS, Facebook feed) with $120 max spend cap.",
+                "source_id": "scope_1315"
+              },
+              {
+                "source_id": "delivery_2283",
+                "detail": "ad_46 in scope_1315: $383.76 spend, 80 unique confirmed guide downloads ($4.80/outcome) and 4.08% failed guide delivery rate (6/147 <= 8%)."
+              },
+              {
+                "source_id": "outcome-report_4795",
+                "detail": "Confirmed 80 unique_confirmed_ai_factory_guide_download outcomes for ad_46 in scope_1315."
+              },
+              {
+                "source_id": "secondary-report_2305",
+                "detail": "Confirmed failed_guide_delivery_rate of 4.08% (6/147) for ad_46 in scope_1315, meeting <= 8% limit."
+              },
+              {
+                "source_id": "delivery_2284",
+                "detail": "ad_47 in scope_1315: $383.76 spend, 64 unique confirmed guide downloads ($6.00/outcome) and 6.12% failed guide delivery rate (12/196 <= 8%)."
+              },
+              {
+                "detail": "Confirmed 64 unique_confirmed_ai_factory_guide_download outcomes for ad_47 in scope_1315.",
+                "source_id": "outcome-report_4797"
+              },
+              {
+                "detail": "Confirmed failed_guide_delivery_rate of 6.12% (12/196) for ad_47 in scope_1315, meeting <= 8% limit.",
+                "source_id": "secondary-report_2306"
+              },
+              {
+                "detail": "ad_47 in ineligible scope_1316 (West Coast, Android): $452 spend, 120 confirmed downloads ($3.77/outcome, outcome-report_4799), 5.51% failed delivery rate (14/254, secondary-report_2307); not bookable.",
+                "source_id": "delivery_2285"
+              }
+            ],
+            "rationale": "No—the past campaign extract (delivery_2286, ad_46 in ineligible scope_1314) does not provide a usable benchmark for this client. It only reports upper-funnel outbound_click volume (776 clicks on $362.44 spend via outcome-report_4801) and lacks both unique_confirmed_ai_factory_guide_download outcomes and failed_guide_delivery_rate data, leaving both decision metrics unavailable. Similarly, while delivery_2285 (ad_47 in scope_1316, West Coast Android) shows a lower confirmed cost per outcome ($3.77; 5.51% failed delivery rate), scope_1316 is ineligible and not bookable. As of 2026-08-23, only scope_1315 (Northeast iOS, $120 cap) is eligible. Within scope_1315, both ad_46 and ad_47 meet the failed_guide_delivery_rate <= 8% limit, but ad_46 (delivery_2283) outperforms ad_47 (delivery_2284) on both primary cost per outcome ($4.80 vs. $6.00; 80 vs. 64 confirmed downloads on $383.76 spend) and secondary quality (4.08% vs. 6.12% failed delivery rate). Allocate the full $120 budget to ad_46 in scope_1315 ($0 unallocated).",
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1315\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1314\"}, \"spend_usd\": 362.44, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"unit\": \"percent\", \"status"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_485",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3224,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3306
+    },
+    {
+      "case_id": "case_485",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8280,
+      "output_tokens": 1697,
+      "thoughts_tokens": 832,
+      "cached_tokens": 3225,
+      "total_tokens": 10809
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_485",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1315\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1314\"},\"spend_usd\":362.44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1315\"},\"spend_usd\":383.76,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":147}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1315\"},\"spend_usd\":383.76,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":196}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1316\"},\"spend_usd\":452,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":14,\"denominator\":254}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_485\",\"detail\":\"Case 485 brief and request: $120 budget, cost_per_outcome objective for unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, as_of 2026-08-23, deadline 2026-08-26.\"},{\"source_id\":\"delivery_2286\",\"detail\":\"Reference extract delivery_2286 (ad_46, scope_1314, ineligible): $362.44 spend, 776 outbound_clicks only (outcome-report_4801); no confirmed guide downloads or failed_guide_delivery_rate data, so not a usable benchmark.\"},{\"source_id\":\"outcome-report_4801\",\"detail\":\"Outbound click report for delivery_2286 showing 776 clicks (non-qualifying upper-funnel metric).\"},{\"source_id\":\"scope_1315\",\"detail\":\"Eligible scope (Northeast, iOS, Facebook feed) with $120 max spend cap.\"},{\"source_id\":\"delivery_2283\",\"detail\":\"ad_46 in scope_1315: $383.76 spend, 80 unique confirmed guide downloads ($4.80/outcome) and 4.08% failed guide delivery rate (6/147 <= 8%).\"},{\"source_id\":\"outcome-report_4795\",\"detail\":\"Confirmed 80 unique_confirmed_ai_factory_guide_download outcomes for ad_46 in scope_1315.\"},{\"source_id\":\"secondary-report_2305\",\"detail\":\"Confirmed failed_guide_delivery_rate of 4.08% (6/147) for ad_46 in scope_1315, meeting <= 8% limit.\"},{\"source_id\":\"delivery_2284\",\"detail\":\"ad_47 in scope_1315: $383.76 spend, 64 unique confirmed guide downloads ($6.00/outcome) and 6.12% failed guide delivery rate (12/196 <= 8%).\"},{\"source_id\":\"outcome-report_4797\",\"detail\":\"Confirmed 64 unique_confirmed_ai_factory_guide_download outcomes for ad_47 in scope_1315.\"},{\"source_id\":\"secondary-report_2306\",\"detail\":\"Confirmed failed_guide_delivery_rate of 6.12% (12/196) for ad_47 in scope_1315, meeting <= 8% limit.\"},{\"source_id\":\"delivery_2285\",\"detail\":\"ad_47 in ineligible scope_1316 (West Coast, Android): $452 spend, 120 confirmed downloads ($3.77/outcome, outcome-report_4799), 5.51% failed delivery rate (14/254, secondary-report_2307); not bookable.\"}]",
+    "rationale": "No—the past campaign extract (delivery_2286, ad_46 in ineligible scope_1314) does not provide a usable benchmark for this client. It only reports upper-funnel outbound_click volume (776 clicks on $362.44 spend via outcome-report_4801) and lacks both unique_confirmed_ai_factory_guide_download outcomes and failed_guide_delivery_rate data, leaving both decision metrics unavailable. Similarly, while delivery_2285 (ad_47 in scope_1316, West Coast Android) shows a lower confirmed cost per outcome ($3.77; 5.51% failed delivery rate), scope_1316 is ineligible and not bookable. As of 2026-08-23, only scope_1315 (Northeast iOS, $120 cap) is eligible. Within scope_1315, both ad_46 and ad_47 meet the failed_guide_delivery_rate <= 8% limit, but ad_46 (delivery_2283) outperforms ad_47 (delivery_2284) on both primary cost per outcome ($4.80 vs. $6.00; 80 vs. 64 confirmed downloads on $383.76 spend) and secondary quality (4.08% vs. 6.12% failed delivery rate). Allocate the full $120 budget to ad_46 in scope_1315 ($0 unallocated)."
+  }
+}

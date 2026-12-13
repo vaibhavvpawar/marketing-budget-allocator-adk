@@ -1,0 +1,245 @@
+{
+  "case_id": "case_155",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-19",
+  "elapsed_sec": 23.94,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_155"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_155"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Request for $155 net_value allocation as of 2026-06-19 (deadline 2026-06-22), $42/order, return rate <= 8%",
+                "source_id": "case_155"
+              },
+              {
+                "detail": "Eligible US/New York Instagram feed scope with max_spend_usd = $155",
+                "source_id": "scope_398"
+              },
+              {
+                "source_id": "scope_399",
+                "detail": "Ineligible JP/Osaka Instagram feed scope (eligible = 0, outside US/NY & MA brief)"
+              },
+              {
+                "source_id": "delivery_920",
+                "detail": "ad_123 in scope_398: $856.88 spend, 74,486 impressions, 2,071 clicks"
+              },
+              {
+                "source_id": "outcome-report_1871",
+                "detail": "ad_123 in scope_398: 488 coastal_order_placed (upper-funnel)"
+              },
+              {
+                "source_id": "outcome-report_1872",
+                "detail": "ad_123 in scope_398: 160 retained_eligible_coastal_collection_order ($5,863.12 net_value)"
+              },
+              {
+                "source_id": "secondary-report_989",
+                "detail": "ad_123 in scope_398: 28/488 = 5.74% coastal_collection_return_rate (<= 8%)"
+              },
+              {
+                "source_id": "delivery_921",
+                "detail": "ad_124 in scope_398: $856.88 spend, 47,662 impressions, 871 clicks"
+              },
+              {
+                "detail": "ad_124 in scope_398: 190 coastal_order_placed (upper-funnel)",
+                "source_id": "outcome-report_1873"
+              },
+              {
+                "detail": "ad_124 in scope_398: 112 retained_eligible_coastal_collection_order ($3,847.12 net_value)",
+                "source_id": "outcome-report_1874"
+              },
+              {
+                "detail": "ad_124 in scope_398: 12/190 = 6.32% coastal_collection_return_rate (<= 8%)",
+                "source_id": "secondary-report_990"
+              },
+              {
+                "detail": "ad_123 in scope_399: $856.88 spend, 69,813 impressions, 1,494 clicks",
+                "source_id": "delivery_922"
+              },
+              {
+                "source_id": "outcome-report_1876",
+                "detail": "ad_123 in scope_399: 384 coastal_order_placed (upper-funnel)"
+              },
+              {
+                "detail": "ad_123 in scope_399: 200 retained_eligible_coastal_collection_order ($7,543.12 net_value, ineligible scope)",
+                "source_id": "outcome-report_1877"
+              },
+              {
+                "detail": "ad_123 in scope_399: 21/384 = 5.47% coastal_collection_return_rate (<= 8%)",
+                "source_id": "secondary-report_991"
+              }
+            ],
+            "creative_recommendations": [],
+            "comparisons": [],
+            "rationale": "Featured Coastal Collection orders placed (`coastal_order_placed`) and the final result (`retained_eligible_coastal_collection_order`) disagree because placed orders are an upper-funnel count (488 for ad_123 in scope_398; 190 for ad_124 in scope_398; 384 for ad_123 in scope_399), whereas the qualifying outcome only counts paid, fulfilled orders for a featured Coastal Collection SKU after accounting for returns (160, 112, and 200 respectively). All metrics are confirmed as of the 2026-06-19 cutoff (ahead of the 2026-06-22 deadline). Although ad_123 in scope_399 (JP/Osaka) achieved $7,543.12 net value, it is ineligible (`eligible = 0`) and excluded from funding. Between the two eligible US/New York placements in scope_398—both meeting the <= 8% return-rate limit—ad_123 outperformed ad_124 on identical $856.88 spend, delivering $5,863.12 net value ($6.84 per dollar, 5.74% return rate) vs. $3,847.12 ($4.49 per dollar, 6.32% return rate). Allocate the full $155 budget to ad_123 in scope_398 (within its $155 cap), leaving $0 unallocated.",
+            "allocations": [
+              {
+                "ad_variant_id": "ad_123",
+                "scope": {
+                  "scope_id": "scope_398"
+                },
+                "allocation_usd": 155
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 160,
+                "ad_variant_id": "ad_123",
+                "spend_usd": 856.88,
+                "scope": {
+                  "scope_id": "scope_398"
+                },
+                "secondary": {
+                  "name": "coastal_collection_return_rate",
+                  "unit": "percent",
+                  "denominator": 488,
+                  "value": 5.74,
+                  "limit": 8,
+                  "numerator": 28,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<="
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "value": 5863.12,
+                  "unit": "USD"
+                }
+              },
+              {
+                "primary": {
+                  "name": "net_value",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3847.12
+                },
+                "spend_usd": 856.88,
+                "secondary": {
+                  "unit": "percent",
+                  "numerator": 12,
+                  "status": "confirmed",
+                  "name": "coastal_collection_return_rate",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "value": 6.32,
+                  "limit": 8,
+                  "denominator": 190
+                },
+                "ad_variant_id": "ad_124",
+                "qualifying_outcomes": 112,
+                "scope": {
+                  "scope_id": "scope_398"
+                }
+              },
+              {
+                "secondary": {
+                  "limit": 8,
+                  "numerator": 21,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "coastal_collection_return_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 5.47,
+                  "denominator": 384
+                },
+                "spend_usd": 856.88,
+                "qualifying_outcomes": 200,
+                "ad_variant_id": "ad_123",
+                "primary": {
+                  "unit": "USD",
+                  "value": 7543.12,
+                  "name": "net_value",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_399"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_398\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_398\"}, \"spend_usd\": 856.88, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"net_value\", \"value\": 5863.12, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_155",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3200,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3282
+    },
+    {
+      "case_id": "case_155",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8655,
+      "output_tokens": 1641,
+      "thoughts_tokens": 1518,
+      "cached_tokens": 3201,
+      "total_tokens": 11814
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_155",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_398\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_398\"},\"spend_usd\":856.88,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"net_value\",\"value\":5863.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":488}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_398\"},\"spend_usd\":856.88,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"net_value\",\"value\":3847.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":190}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_399\"},\"spend_usd\":856.88,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"net_value\",\"value\":7543.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":21,\"denominator\":384}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_155\",\"detail\":\"Request for $155 net_value allocation as of 2026-06-19 (deadline 2026-06-22), $42/order, return rate <= 8%\"},{\"source_id\":\"scope_398\",\"detail\":\"Eligible US/New York Instagram feed scope with max_spend_usd = $155\"},{\"source_id\":\"scope_399\",\"detail\":\"Ineligible JP/Osaka Instagram feed scope (eligible = 0, outside US/NY & MA brief)\"},{\"source_id\":\"delivery_920\",\"detail\":\"ad_123 in scope_398: $856.88 spend, 74,486 impressions, 2,071 clicks\"},{\"source_id\":\"outcome-report_1871\",\"detail\":\"ad_123 in scope_398: 488 coastal_order_placed (upper-funnel)\"},{\"source_id\":\"outcome-report_1872\",\"detail\":\"ad_123 in scope_398: 160 retained_eligible_coastal_collection_order ($5,863.12 net_value)\"},{\"source_id\":\"secondary-report_989\",\"detail\":\"ad_123 in scope_398: 28/488 = 5.74% coastal_collection_return_rate (<= 8%)\"},{\"source_id\":\"delivery_921\",\"detail\":\"ad_124 in scope_398: $856.88 spend, 47,662 impressions, 871 clicks\"},{\"source_id\":\"outcome-report_1873\",\"detail\":\"ad_124 in scope_398: 190 coastal_order_placed (upper-funnel)\"},{\"source_id\":\"outcome-report_1874\",\"detail\":\"ad_124 in scope_398: 112 retained_eligible_coastal_collection_order ($3,847.12 net_value)\"},{\"source_id\":\"secondary-report_990\",\"detail\":\"ad_124 in scope_398: 12/190 = 6.32% coastal_collection_return_rate (<= 8%)\"},{\"source_id\":\"delivery_922\",\"detail\":\"ad_123 in scope_399: $856.88 spend, 69,813 impressions, 1,494 clicks\"},{\"source_id\":\"outcome-report_1876\",\"detail\":\"ad_123 in scope_399: 384 coastal_order_placed (upper-funnel)\"},{\"source_id\":\"outcome-report_1877\",\"detail\":\"ad_123 in scope_399: 200 retained_eligible_coastal_collection_order ($7,543.12 net_value, ineligible scope)\"},{\"source_id\":\"secondary-report_991\",\"detail\":\"ad_123 in scope_399: 21/384 = 5.47% coastal_collection_return_rate (<= 8%)\"}]",
+    "rationale": "Featured Coastal Collection orders placed (`coastal_order_placed`) and the final result (`retained_eligible_coastal_collection_order`) disagree because placed orders are an upper-funnel count (488 for ad_123 in scope_398; 190 for ad_124 in scope_398; 384 for ad_123 in scope_399), whereas the qualifying outcome only counts paid, fulfilled orders for a featured Coastal Collection SKU after accounting for returns (160, 112, and 200 respectively). All metrics are confirmed as of the 2026-06-19 cutoff (ahead of the 2026-06-22 deadline). Although ad_123 in scope_399 (JP/Osaka) achieved $7,543.12 net value, it is ineligible (`eligible = 0`) and excluded from funding. Between the two eligible US/New York placements in scope_398—both meeting the <= 8% return-rate limit—ad_123 outperformed ad_124 on identical $856.88 spend, delivering $5,863.12 net value ($6.84 per dollar, 5.74% return rate) vs. $3,847.12 ($4.49 per dollar, 6.32% return rate). Allocate the full $155 budget to ad_123 in scope_398 (within its $155 cap), leaving $0 unallocated."
+  }
+}

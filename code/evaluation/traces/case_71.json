@@ -1,0 +1,282 @@
+{
+  "case_id": "case_71",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "elapsed_sec": 38.4,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_71"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_71"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "source_id": "ad_200",
+                "ad_variant_id": "ad_200",
+                "proposed_change": "Test a single-variable copy variant tailored to scope_1094's call-comparing audience (e.g., \"Hear calls clearly and stay aware on every run with JBL Soundgear Clips.\") against the current workout-only copy (\"See how JBL Soundgear Clips sit on the ear during an everyday workout.\"), keeping the approved 00:00.40–00:04.40 forward-facing outdoor running footage with the training caption and \"Shop now\" CTA unchanged.",
+                "reference": "ad_200 copy: \"See how JBL Soundgear Clips sit on the ear during an everyday workout.\"; approved video window 00:00.40–00:04.40 with on-screen caption \"Signed up for a 5K with my runner sister... accidentally joined training camp\"",
+                "reason": "ad_200 is the only creative compliant with the 2026-07-15 signed trafficking handoff (ad-limit_819), and aligning its primary copy to scope_1094's call-comparing audience isolates a single high-leverage edit without altering the required visual cue.",
+                "element": "primary_ad_copy"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_200",
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_1094"
+                }
+              }
+            ],
+            "rationale": "Allocate the full $150 budget ($0 unallocated) to ad_200 in scope_1094 (California Instagram Feed, iOS) as of 2026-07-16. Although ad_201 (arm_02, delivery_1979) achieved a lower confirmed cost per retained eligible order ($9.94 vs. $13.45) in ab-test_71 with both arms meeting the <= 10% return-rate limit (6.35% vs. 6.67%), the latest signed trafficking handoff (ad-limit_819/ad-limit_820, effective 2026-07-15) requires forward-facing outdoor running footage with the training caption and explicitly disqualifies a fit-only side profile. Video segment logs and media inspection confirm that ad_200 (00:00.40–00:04.40) delivers the forward-facing outdoor running shot (00:00.40–00:03.70) with the on-screen training caption (\"Signed up for a 5K with my runner sister... accidentally joined training camp\"), whereas ad_201 (00:31.70–00:35.80) delivers the side-on profile clip-fit shot (00:32.90–00:35.80) without the training caption. ad_181 in scope_1095 (Florida, Android) is ineligible. Next, run a single-variable A/B test on rollout-ready ad_200 varying only the primary ad copy to address call clarity for scope_1094's call-comparing audience while holding the approved 00:00.40–00:04.40 video cue, audience, placement, offer, destination, and \"Shop now\" CTA fixed.",
+            "evidence_refs": [
+              {
+                "detail": "Case brief, $150 budget, cost_per_outcome objective, <= 10% return-rate limit, and 2026-07-16 cutoff.",
+                "source_id": "case_71"
+              },
+              {
+                "detail": "Eligible California Instagram Feed (iOS mobile) placement, max_spend_usd = $150.",
+                "source_id": "scope_1094"
+              },
+              {
+                "detail": "Ineligible Florida Instagram Feed (Android mobile) placement (eligible = 0); ad_181 excluded.",
+                "source_id": "scope_1095"
+              },
+              {
+                "detail": "Signed trafficking handoff (effective 2026-07-15) superseding ad-limit_815/817: requires forward-facing outdoor running footage with training caption; disqualifies fit-only side profile.",
+                "source_id": "ad-limit_819"
+              },
+              {
+                "detail": "Signed trafficking handoff (effective 2026-07-15) applied to ad_201; disqualifies its 00:31.70–00:35.80 fit-only side-profile clip.",
+                "source_id": "ad-limit_820"
+              },
+              {
+                "source_id": "ab-test_71",
+                "detail": "Completed randomized trial comparing arm_01 (ad_200, $13.45 CPO, 6.67% return rate) vs. arm_02 (ad_201, $9.94 CPO, 6.35% return rate)."
+              },
+              {
+                "detail": "ad_200 delivery_1978 playback window 00:00.40–00:04.40 (forward-facing outdoor running footage with training caption \"Signed up for a 5K with my runner sister... accidentally joined training camp\").",
+                "source_id": "video-segment_555"
+              },
+              {
+                "detail": "ad_201 delivery_1979 playback window 00:31.70–00:35.80 (side-on profile running footage showing clip fit, no training caption).",
+                "source_id": "video-segment_558"
+              },
+              {
+                "detail": "Confirmed retained eligible orders for ad_200 (51) and return rate (20/300 = 6.67%).",
+                "source_id": "outcome-report_5234"
+              },
+              {
+                "detail": "Confirmed retained eligible orders for ad_201 (69) and return rate (20/315 = 6.35%).",
+                "source_id": "outcome-report_5235"
+              },
+              {
+                "detail": "Confirmed return rate for ad_200 in scope_1094 (20/300 = 6.67% <= 10%).",
+                "source_id": "secondary-report_2044"
+              },
+              {
+                "source_id": "secondary-report_2045",
+                "detail": "Confirmed return rate for ad_201 in scope_1094 (20/315 = 6.35% <= 10%)."
+              }
+            ],
+            "comparisons": [
+              {
+                "finding": "In ab-test_71 (scope_1094, California Instagram Feed iOS), arm_02 (ad_201, delivery_1979, 00:31.70–00:35.80 side-on profile clip-fit footage) outperformed arm_01 (ad_200, delivery_1978, 00:00.40–00:04.40 forward-facing outdoor running footage with training caption) on cost per retained order ($9.94 vs. $13.45; 69 vs. 51 retained orders on $685.71 spend each). Both arms satisfied the <= 10% return-rate limit (6.35% [20/315] vs. 6.67% [20/300]). The presentation/playback window was cleanly isolated while copy, CTA, audience, placement, delivery dates, offer, and destination were held fixed. However, the 2026-07-15 signed trafficking handoff (ad-limit_819/ad-limit_820) disqualifies the fit-only side profile (ad_201), making ad_200 the only rollout-ready creative.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed",
+                "held_fixed": [
+                  "ad_copy (\"See how JBL Soundgear Clips sit on the ear during an everyday workout.\")",
+                  "CTA (\"Shop now\")",
+                  "eligible randomized audience (scope_1094)",
+                  "placement (California Instagram Feed, iOS mobile)",
+                  "delivery dates (2026-06-23)",
+                  "offer and destination"
+                ],
+                "comparison_id": "ab-test_71",
+                "varied": [
+                  "delivered video playback window and framing (00:00.40–00:04.40 forward-facing outdoor running with training caption in ad_200 vs. 00:31.70–00:35.80 side-on profile clip-fit footage without training caption in ad_201)"
+                ]
+              },
+              {
+                "held_fixed": [
+                  "approved video segment (00:00.40–00:04.40 forward-facing outdoor running footage with training caption)",
+                  "audience (scope_1094: 45-54 shoppers comparing open-ear earbuds for calls)",
+                  "placement (California Instagram Feed, iOS mobile)",
+                  "offer and destination",
+                  "CTA (\"Shop now\")"
+                ],
+                "arms": [
+                  "ad_200_control_copy",
+                  "ad_200_call_clarity_copy"
+                ],
+                "varied": [
+                  "primary ad copy line (control: \"See how JBL Soundgear Clips sit on the ear during an everyday workout.\" vs. treatment: call-clarity and open-ear awareness copy tailored to call-comparing shoppers)"
+                ],
+                "status": "proposed",
+                "decision_rule": "Roll out the treatment copy if it achieves a lower confirmed cost per retained eligible Soundgear Clips order than control while maintaining eligible_soundgear_clips_return_rate <= 10%.",
+                "comparison_id": "null"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_200",
+                "scope": {
+                  "scope_id": "scope_1094"
+                },
+                "qualifying_outcomes": 51,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 13.45
+                },
+                "secondary": {
+                  "numerator": 20,
+                  "operator": "<=",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "value": 6.67,
+                  "denominator": 300
+                },
+                "spend_usd": 685.71
+              },
+              {
+                "ad_variant_id": "ad_201",
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 9.94,
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 69,
+                "spend_usd": 685.71,
+                "scope": {
+                  "scope_id": "scope_1094"
+                },
+                "secondary": {
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "value": 6.35,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "denominator": 315,
+                  "numerator": 20
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1095"
+                },
+                "ad_variant_id": "ad_181",
+                "spend_usd": 757.35,
+                "qualifying_outcomes": 162,
+                "primary": {
+                  "value": 4.67,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "denominator": 452,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "value": 7.08,
+                  "operator": "<=",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "numerator": 32,
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_200\", \"scope\": {\"scope_id\": \"scope_1094\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_200\", \"scope\": {\"scope_id\": \"scope_1094\"}, \"spend_usd\": 685.71, \"qualifying_outcomes\": 51, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 13.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_sou"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_71",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3303,
+      "output_tokens": 51,
+      "thoughts_tokens": 30,
+      "cached_tokens": 0,
+      "total_tokens": 3384
+    },
+    {
+      "case_id": "case_71",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 14354,
+      "output_tokens": 2681,
+      "thoughts_tokens": 3515,
+      "cached_tokens": 3304,
+      "total_tokens": 20550
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_71",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1094\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1094\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":300}},{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1094\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":315}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_1095\"},\"spend_usd\":757.35,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":452}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_200\",\"element\":\"primary_ad_copy\",\"reference\":\"ad_200 copy: \\\"See how JBL Soundgear Clips sit on the ear during an everyday workout.\\\"; approved video window 00:00.40–00:04.40 with on-screen caption \\\"Signed up for a 5K with my runner sister... accidentally joined training camp\\\"\",\"proposed_change\":\"Test a single-variable copy variant tailored to scope_1094's call-comparing audience (e.g., \\\"Hear calls clearly and stay aware on every run with JBL Soundgear Clips.\\\") against the current workout-only copy (\\\"See how JBL Soundgear Clips sit on the ear during an everyday workout.\\\"), keeping the approved 00:00.40–00:04.40 forward-facing outdoor running footage with the training caption and \\\"Shop now\\\" CTA unchanged.\",\"reason\":\"ad_200 is the only creative compliant with the 2026-07-15 signed trafficking handoff (ad-limit_819), and aligning its primary copy to scope_1094's call-comparing audience isolates a single high-leverage edit without altering the required visual cue.\",\"source_id\":\"ad_200\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_71\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"delivered video playback window and framing (00:00.40–00:04.40 forward-facing outdoor running with training caption in ad_200 vs. 00:31.70–00:35.80 side-on profile clip-fit footage without training caption in ad_201)\"],\"held_fixed\":[\"ad_copy (\\\"See how JBL Soundgear Clips sit on the ear during an everyday workout.\\\")\",\"CTA (\\\"Shop now\\\")\",\"eligible randomized audience (scope_1094)\",\"placement (California Instagram Feed, iOS mobile)\",\"delivery dates (2026-06-23)\",\"offer and destination\"],\"finding\":\"In ab-test_71 (scope_1094, California Instagram Feed iOS), arm_02 (ad_201, delivery_1979, 00:31.70–00:35.80 side-on profile clip-fit footage) outperformed arm_01 (ad_200, delivery_1978, 00:00.40–00:04.40 forward-facing outdoor running footage with training caption) on cost per retained order ($9.94 vs. $13.45; 69 vs. 51 retained orders on $685.71 spend each). Both arms satisfied the <= 10% return-rate limit (6.35% [20/315] vs. 6.67% [20/300]). The presentation/playback window was cleanly isolated while copy, CTA, audience, placement, delivery dates, offer, and destination were held fixed. However, the 2026-07-15 signed trafficking handoff (ad-limit_819/ad-limit_820) disqualifies the fit-only side profile (ad_201), making ad_200 the only rollout-ready creative.\"},{\"status\":\"proposed\",\"comparison_id\":\"null\",\"arms\":[\"ad_200_control_copy\",\"ad_200_call_clarity_copy\"],\"varied\":[\"primary ad copy line (control: \\\"See how JBL Soundgear Clips sit on the ear during an everyday workout.\\\" vs. treatment: call-clarity and open-ear awareness copy tailored to call-comparing shoppers)\"],\"held_fixed\":[\"approved video segment (00:00.40–00:04.40 forward-facing outdoor running footage with training caption)\",\"audience (scope_1094: 45-54 shoppers comparing open-ear earbuds for calls)\",\"placement (California Instagram Feed, iOS mobile)\",\"offer and destination\",\"CTA (\\\"Shop now\\\")\"],\"decision_rule\":\"Roll out the treatment copy if it achieves a lower confirmed cost per retained eligible Soundgear Clips order than control while maintaining eligible_soundgear_clips_return_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_71\",\"detail\":\"Case brief, $150 budget, cost_per_outcome objective, <= 10% return-rate limit, and 2026-07-16 cutoff.\"},{\"source_id\":\"scope_1094\",\"detail\":\"Eligible California Instagram Feed (iOS mobile) placement, max_spend_usd = $150.\"},{\"source_id\":\"scope_1095\",\"detail\":\"Ineligible Florida Instagram Feed (Android mobile) placement (eligible = 0); ad_181 excluded.\"},{\"source_id\":\"ad-limit_819\",\"detail\":\"Signed trafficking handoff (effective 2026-07-15) superseding ad-limit_815/817: requires forward-facing outdoor running footage with training caption; disqualifies fit-only side profile.\"},{\"source_id\":\"ad-limit_820\",\"detail\":\"Signed trafficking handoff (effective 2026-07-15) applied to ad_201; disqualifies its 00:31.70–00:35.80 fit-only side-profile clip.\"},{\"source_id\":\"ab-test_71\",\"detail\":\"Completed randomized trial comparing arm_01 (ad_200, $13.45 CPO, 6.67% return rate) vs. arm_02 (ad_201, $9.94 CPO, 6.35% return rate).\"},{\"source_id\":\"video-segment_555\",\"detail\":\"ad_200 delivery_1978 playback window 00:00.40–00:04.40 (forward-facing outdoor running footage with training caption \\\"Signed up for a 5K with my runner sister... accidentally joined training camp\\\").\"},{\"source_id\":\"video-segment_558\",\"detail\":\"ad_201 delivery_1979 playback window 00:31.70–00:35.80 (side-on profile running footage showing clip fit, no training caption).\"},{\"source_id\":\"outcome-report_5234\",\"detail\":\"Confirmed retained eligible orders for ad_200 (51) and return rate (20/300 = 6.67%).\"},{\"source_id\":\"outcome-report_5235\",\"detail\":\"Confirmed retained eligible orders for ad_201 (69) and return rate (20/315 = 6.35%).\"},{\"source_id\":\"secondary-report_2044\",\"detail\":\"Confirmed return rate for ad_200 in scope_1094 (20/300 = 6.67% <= 10%).\"},{\"source_id\":\"secondary-report_2045\",\"detail\":\"Confirmed return rate for ad_201 in scope_1094 (20/315 = 6.35% <= 10%).\"}]",
+    "rationale": "Allocate the full $150 budget ($0 unallocated) to ad_200 in scope_1094 (California Instagram Feed, iOS) as of 2026-07-16. Although ad_201 (arm_02, delivery_1979) achieved a lower confirmed cost per retained eligible order ($9.94 vs. $13.45) in ab-test_71 with both arms meeting the <= 10% return-rate limit (6.35% vs. 6.67%), the latest signed trafficking handoff (ad-limit_819/ad-limit_820, effective 2026-07-15) requires forward-facing outdoor running footage with the training caption and explicitly disqualifies a fit-only side profile. Video segment logs and media inspection confirm that ad_200 (00:00.40–00:04.40) delivers the forward-facing outdoor running shot (00:00.40–00:03.70) with the on-screen training caption (\"Signed up for a 5K with my runner sister... accidentally joined training camp\"), whereas ad_201 (00:31.70–00:35.80) delivers the side-on profile clip-fit shot (00:32.90–00:35.80) without the training caption. ad_181 in scope_1095 (Florida, Android) is ineligible. Next, run a single-variable A/B test on rollout-ready ad_200 varying only the primary ad copy to address call clarity for scope_1094's call-comparing audience while holding the approved 00:00.40–00:04.40 video cue, audience, placement, offer, destination, and \"Shop now\" CTA fixed."
+  }
+}

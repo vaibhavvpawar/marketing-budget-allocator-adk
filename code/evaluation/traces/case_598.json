@@ -1,0 +1,268 @@
+{
+  "case_id": "case_598",
+  "campaign_id": "campaign_07",
+  "as_of": "2026-05-13",
+  "elapsed_sec": 50.17,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_598"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_598"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_33",
+                "element": "ad_copy",
+                "proposed_change": "Lead with the compatibility check line from ad_153 ('Check your iPhone model before choosing a Stack Leatherette color.') ahead of the existing copy, while keeping the 8-image carousel identical to isolate the copy effect.",
+                "reference": "ad_153 opening line vs. ad_33 copy",
+                "reason": "Tests whether prompting shoppers to verify their iPhone model before choosing a colour reduces wrong-model returns and improves cost per retained eligible order.",
+                "source_id": "ad_153"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_33",
+                "scope": {
+                  "scope_id": "scope_303"
+                },
+                "allocation_usd": 60
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_304"
+                },
+                "ad_variant_id": "ad_34",
+                "allocation_usd": 82
+              }
+            ],
+            "comparisons": [
+              {
+                "estimated_cost_usd": 56,
+                "fits_deadline": null,
+                "decision_rule": "Switch to ad_153 in Mumbai (scope_303) if it achieves a lower confirmed cost_per_outcome (cost per retained_eligible_stack_case_order) than ad_33 while maintaining eligible_case_return_rate <= 10% after the return window settles.",
+                "arms": [
+                  "ad_33 (control: existing copy)",
+                  "ad_153 (treatment: leading compatibility-first copy)"
+                ],
+                "finding": null,
+                "varied": [
+                  "Opening ad copy leading with phone-model compatibility check ('Check your iPhone model before choosing a Stack Leatherette color.' in ad_153 vs. standard copy in ad_33)"
+                ],
+                "available_for_test_usd": 65,
+                "comparison_id": null,
+                "status": "proposed",
+                "held_fixed": [
+                  "scope_303 (Mumbai, Facebook Feed, iOS, mobile, compatible iPhone shoppers)",
+                  "8-image Stack Leatherette carousel creative (stack-leatherette-fit-and-finish-2566306807184176-01.jpg to -08.jpg)",
+                  "equal media spend per arm ($20+ per arm) and simultaneous flight window"
+                ],
+                "fits_budget": true
+              }
+            ],
+            "unallocated_budget_usd": 65,
+            "evidence_refs": [
+              {
+                "source_id": "case_598",
+                "detail": "Case brief, $207 budget, cost_per_outcome objective, eligible_case_return_rate <= 10% limit, as_of 2026-05-13, decision_deadline 2026-05-15."
+              },
+              {
+                "detail": "Mumbai Facebook Feed iOS mobile scope; scope max_spend_usd = $106.",
+                "source_id": "scope_303"
+              },
+              {
+                "source_id": "scope_304",
+                "detail": "Delhi NCR Facebook Feed iOS mobile scope; scope max_spend_usd = $82."
+              },
+              {
+                "detail": "Signed placement clearance effective 2026-05-12 caps ad_33 in scope_303 at $60 (superseding ad-limit_33 of $98).",
+                "source_id": "ad-limit_34"
+              },
+              {
+                "detail": "ad_33 in scope_303: $100 spend, 20 retained eligible orders ($5.00 CPO), 3/47 returns (6.38% <= 10%, bookable).",
+                "source_id": "outcome-report_1547"
+              },
+              {
+                "source_id": "secondary-report_843",
+                "detail": "ad_33 in scope_303 confirmed eligible_case_return_rate = 6.38% (3/47)."
+              },
+              {
+                "detail": "ad_34 in scope_303: $100 spend, 27 retained eligible orders ($3.70 CPO), but 7/55 returns (12.73% > 10%, fails limit).",
+                "source_id": "outcome-report_1551"
+              },
+              {
+                "detail": "ad_34 in scope_303 confirmed eligible_case_return_rate = 12.73% (7/55), exceeding 10% cap.",
+                "source_id": "secondary-report_845"
+              },
+              {
+                "detail": "ad_34 in scope_304: $100 spend, 14 retained eligible orders ($7.14 CPO), 3/44 returns (6.82% <= 10%, bookable).",
+                "source_id": "outcome-report_1549"
+              },
+              {
+                "detail": "ad_34 in scope_304 confirmed eligible_case_return_rate = 6.82% (3/44).",
+                "source_id": "secondary-report_844"
+              },
+              {
+                "detail": "Treatment creative adding the compatibility-first opening line to ad_33's exact 8-image carousel.",
+                "source_id": "ad_153"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 5,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_303"
+                },
+                "spend_usd": 100,
+                "ad_variant_id": "ad_33",
+                "qualifying_outcomes": 20,
+                "secondary": {
+                  "status": "confirmed",
+                  "name": "eligible_case_return_rate",
+                  "value": 6.38,
+                  "unit": "percent",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "numerator": 3,
+                  "denominator": 47,
+                  "operator": "<="
+                }
+              },
+              {
+                "ad_variant_id": "ad_34",
+                "primary": {
+                  "value": 3.7,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "denominator": 55,
+                  "limit": 10,
+                  "numerator": 7,
+                  "meets_limit": false,
+                  "name": "eligible_case_return_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "value": 12.73
+                },
+                "scope": {
+                  "scope_id": "scope_303"
+                },
+                "qualifying_outcomes": 27,
+                "spend_usd": 100
+              },
+              {
+                "secondary": {
+                  "denominator": 44,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 6.82,
+                  "name": "eligible_case_return_rate",
+                  "numerator": 3,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "limit": 10
+                },
+                "primary": {
+                  "value": 7.14,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_304"
+                },
+                "qualifying_outcomes": 14,
+                "ad_variant_id": "ad_34",
+                "spend_usd": 100
+              }
+            ],
+            "rationale": "As of 2026-05-13, mature evidence supports funding two compliant rollout placements out of the $207 budget: (1) ad_33 in Mumbai (scope_303) at its signed placement clearance cap of $60 (ad-limit_34), with confirmed $5.00 cost per retained eligible order (20 orders) and 6.38% return rate (<= 10%); and (2) ad_34 in Delhi NCR (scope_304) at its $82 scope cap, with confirmed $7.14 cost per retained eligible order (14 orders) and 6.82% return rate (<= 10%). ad_34 in Mumbai (scope_303) is excluded because its 12.73% return rate (7/55) breaches the <= 10% limit despite a $3.70 CPO. Total rollout spend is $142, leaving $65 unallocated. A separate Mumbai (scope_303) A/B test comparing ad_33 (control) against ad_153 (treatment adding the leading iPhone-model compatibility check while holding the 8-image carousel and targeting fixed) requires $56 total ($20 media per arm x 2 + $16 one-time setup fee). This fits within the $65 unallocated balance ($9 headroom). No specific test review date is stated in the request; switching to ad_153 is justified only if it achieves a lower confirmed cost per retained eligible order than ad_33 while keeping eligible_case_return_rate <= 10% after the return window settles."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_303\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_34\", \"scope\": {\"scope_id\": \"scope_304\"}, \"allocation_usd\": 82}], \"unallocated_budget_usd\": 65, \"decision_metrics\": [{\"ad_variant_id\": \"ad_33\", \"scope\": {\"scope_id\": \"scope_303\"}, \"spend_usd\": 100, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5,"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_598",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3288,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3387
+    },
+    {
+      "case_id": "case_598",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7850,
+      "output_tokens": 1942,
+      "thoughts_tokens": 1568,
+      "cached_tokens": 3289,
+      "total_tokens": 11360
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_598",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_303\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_304\"},\"allocation_usd\":82}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_33\",\"scope\":{\"scope_id\":\"scope_303\"},\"spend_usd\":100,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":47}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_303\"},\"spend_usd\":100,\"qualifying_outcomes\":27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":12.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":7,\"denominator\":55}},{\"ad_variant_id\":\"ad_34\",\"scope\":{\"scope_id\":\"scope_304\"},\"spend_usd\":100,\"qualifying_outcomes\":14,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_case_return_rate\",\"value\":6.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":44}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_33\",\"element\":\"ad_copy\",\"reference\":\"ad_153 opening line vs. ad_33 copy\",\"proposed_change\":\"Lead with the compatibility check line from ad_153 ('Check your iPhone model before choosing a Stack Leatherette color.') ahead of the existing copy, while keeping the 8-image carousel identical to isolate the copy effect.\",\"reason\":\"Tests whether prompting shoppers to verify their iPhone model before choosing a colour reduces wrong-model returns and improves cost per retained eligible order.\",\"source_id\":\"ad_153\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_33 (control: existing copy)\",\"ad_153 (treatment: leading compatibility-first copy)\"],\"varied\":[\"Opening ad copy leading with phone-model compatibility check ('Check your iPhone model before choosing a Stack Leatherette color.' in ad_153 vs. standard copy in ad_33)\"],\"held_fixed\":[\"scope_303 (Mumbai, Facebook Feed, iOS, mobile, compatible iPhone shoppers)\",\"8-image Stack Leatherette carousel creative (stack-leatherette-fit-and-finish-2566306807184176-01.jpg to -08.jpg)\",\"equal media spend per arm ($20+ per arm) and simultaneous flight window\"],\"decision_rule\":\"Switch to ad_153 in Mumbai (scope_303) if it achieves a lower confirmed cost_per_outcome (cost per retained_eligible_stack_case_order) than ad_33 while maintaining eligible_case_return_rate <= 10% after the return window settles.\",\"estimated_cost_usd\":56,\"available_for_test_usd\":65,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_598\",\"detail\":\"Case brief, $207 budget, cost_per_outcome objective, eligible_case_return_rate <= 10% limit, as_of 2026-05-13, decision_deadline 2026-05-15.\"},{\"source_id\":\"scope_303\",\"detail\":\"Mumbai Facebook Feed iOS mobile scope; scope max_spend_usd = $106.\"},{\"source_id\":\"scope_304\",\"detail\":\"Delhi NCR Facebook Feed iOS mobile scope; scope max_spend_usd = $82.\"},{\"source_id\":\"ad-limit_34\",\"detail\":\"Signed placement clearance effective 2026-05-12 caps ad_33 in scope_303 at $60 (superseding ad-limit_33 of $98).\"},{\"source_id\":\"outcome-report_1547\",\"detail\":\"ad_33 in scope_303: $100 spend, 20 retained eligible orders ($5.00 CPO), 3/47 returns (6.38% <= 10%, bookable).\"},{\"source_id\":\"secondary-report_843\",\"detail\":\"ad_33 in scope_303 confirmed eligible_case_return_rate = 6.38% (3/47).\"},{\"source_id\":\"outcome-report_1551\",\"detail\":\"ad_34 in scope_303: $100 spend, 27 retained eligible orders ($3.70 CPO), but 7/55 returns (12.73% > 10%, fails limit).\"},{\"source_id\":\"secondary-report_845\",\"detail\":\"ad_34 in scope_303 confirmed eligible_case_return_rate = 12.73% (7/55), exceeding 10% cap.\"},{\"source_id\":\"outcome-report_1549\",\"detail\":\"ad_34 in scope_304: $100 spend, 14 retained eligible orders ($7.14 CPO), 3/44 returns (6.82% <= 10%, bookable).\"},{\"source_id\":\"secondary-report_844\",\"detail\":\"ad_34 in scope_304 confirmed eligible_case_return_rate = 6.82% (3/44).\"},{\"source_id\":\"ad_153\",\"detail\":\"Treatment creative adding the compatibility-first opening line to ad_33's exact 8-image carousel.\"}]",
+    "rationale": "As of 2026-05-13, mature evidence supports funding two compliant rollout placements out of the $207 budget: (1) ad_33 in Mumbai (scope_303) at its signed placement clearance cap of $60 (ad-limit_34), with confirmed $5.00 cost per retained eligible order (20 orders) and 6.38% return rate (<= 10%); and (2) ad_34 in Delhi NCR (scope_304) at its $82 scope cap, with confirmed $7.14 cost per retained eligible order (14 orders) and 6.82% return rate (<= 10%). ad_34 in Mumbai (scope_303) is excluded because its 12.73% return rate (7/55) breaches the <= 10% limit despite a $3.70 CPO. Total rollout spend is $142, leaving $65 unallocated. A separate Mumbai (scope_303) A/B test comparing ad_33 (control) against ad_153 (treatment adding the leading iPhone-model compatibility check while holding the 8-image carousel and targeting fixed) requires $56 total ($20 media per arm x 2 + $16 one-time setup fee). This fits within the $65 unallocated balance ($9 headroom). No specific test review date is stated in the request; switching to ad_153 is justified only if it achieves a lower confirmed cost per retained eligible order than ad_33 while keeping eligible_case_return_rate <= 10% after the return window settles."
+  }
+}

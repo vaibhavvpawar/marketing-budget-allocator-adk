@@ -1,0 +1,249 @@
+{
+  "case_id": "case_401",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-19",
+  "elapsed_sec": 39.34,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_401"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_401"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 4.52,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 96,
+                "secondary": {
+                  "numerator": 4,
+                  "limit": 8,
+                  "denominator": 132,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "name": "failed_guide_delivery_rate",
+                  "value": 3.03
+                },
+                "ad_variant_id": "ad_46",
+                "spend_usd": 434.04,
+                "scope": {
+                  "scope_id": "scope_1423"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1424"
+                },
+                "spend_usd": 434.04,
+                "secondary": {
+                  "value": 5.26,
+                  "name": "failed_guide_delivery_rate",
+                  "limit": 8,
+                  "denominator": 380,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "numerator": 20,
+                  "status": "confirmed",
+                  "unit": "percent"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 6.03
+                },
+                "ad_variant_id": "ad_47",
+                "qualifying_outcomes": 72
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_46",
+                "allocation_usd": 70,
+                "scope": {
+                  "scope_id": "scope_1423"
+                }
+              },
+              {
+                "ad_variant_id": "ad_47",
+                "scope": {
+                  "scope_id": "scope_1424"
+                },
+                "allocation_usd": 50
+              }
+            ],
+            "rationale": "As of the 2026-08-19 cutoff, all $120 of the remaining budget can be allocated to next week's rollout while respecting both the $120 shared cap (effective 2026-08-18) and the individual signed spend clearances. Prioritize ad_46 in scope_1423 up to its effective cap of $70 (ad-limit_570; ad-limit_572 for $120 is not effective until 2026-08-23, after the 2026-08-22 decision deadline), as it delivered the lower confirmed cost per unique guide download at $4.52 (96 outcomes) with a 3.03% failed guide delivery rate (<= 8%). Allocate the remaining $50 to ad_47 in scope_1424 up to its effective cap of $50 (ad-limit_571), which also meets the secondary limit at 5.26% (<= 8%) with a $6.03 cost per outcome (72 outcomes), leaving $0 unallocated. Because the current ad_47 image shows an empty data center aisle with no people or on-screen text, we propose a clean follow-up A/B test (once approved and funded) that varies only visual audience explicitness in scope_1424 while holding ad copy, CTA, and targeting fixed.",
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "source_id": "case_401",
+                "detail": "Campaign request: $120 budget, cost_per_outcome objective on unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, shared cap $120 effective 2026-08-18, cutoff 2026-08-19."
+              },
+              {
+                "source_id": "scope_1423",
+                "detail": "Eligible Facebook Feed iOS Northeast placement for ad_46 (scope max spend $120)."
+              },
+              {
+                "detail": "Eligible Facebook Feed Android West Coast placement for ad_47 (scope max spend $85).",
+                "source_id": "scope_1424"
+              },
+              {
+                "detail": "Current signed spend clearance of $70 for ad_46 in scope_1423, effective 2026-08-18 (supersedes $82 limit ad-limit_569).",
+                "source_id": "ad-limit_570"
+              },
+              {
+                "detail": "Current signed spend clearance of $50 for ad_47 in scope_1424, effective 2026-08-18.",
+                "source_id": "ad-limit_571"
+              },
+              {
+                "detail": "Future $120 spend limit for ad_46 in scope_1423 effective 2026-08-23 (after the 2026-08-19 cutoff and 2026-08-22 decision deadline; not applicable today).",
+                "source_id": "ad-limit_572"
+              },
+              {
+                "detail": "ad_46 delivery in scope_1423: $434.04 spend, 23,644 impressions, 454 clicks.",
+                "source_id": "delivery_2428"
+              },
+              {
+                "source_id": "delivery_2429",
+                "detail": "ad_47 delivery in scope_1424: $434.04 spend, 28,399 impressions, 835 clicks."
+              },
+              {
+                "source_id": "outcome-report_5092",
+                "detail": "96 confirmed unique_confirmed_ai_factory_guide_download outcomes for ad_46 in scope_1423 ($4.52 cost per outcome)."
+              },
+              {
+                "source_id": "outcome-report_5094",
+                "detail": "72 confirmed unique_confirmed_ai_factory_guide_download outcomes for ad_47 in scope_1424 ($6.03 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_2439",
+                "detail": "4 failed guide deliveries out of 132 form submissions (3.03% <= 8%) for ad_46 in scope_1423."
+              },
+              {
+                "source_id": "secondary-report_2440",
+                "detail": "20 failed guide deliveries out of 380 form submissions (5.26% <= 8%) for ad_47 in scope_1424."
+              },
+              {
+                "detail": "ad_47 sizing guide creative features an empty data center aisle with 18 gold-bezel DGX units, 0 people, and no on-screen text overlays.",
+                "source_id": "ad_47"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "source_id": "ad_47",
+                "ad_variant_id": "ad_47",
+                "reason": "The current ad_47 image depicts an empty data center aisle with 0 people and no on-screen text overlays, so the audience is only named in external copy; isolating visual audience explicitness directly answers the client's draft creative question.",
+                "element": "visual_composition",
+                "proposed_change": "Test an updated visual for ad_47 that explicitly shows the target audience (e.g., an infrastructure engineer or data center architect in the server aisle, or an explicit role-focused visual cue) while holding the sizing-guide ad copy and Download CTA fixed.",
+                "reference": "Empty data center aisle with 18 gold-bezel DGX server units, 0 people, and no on-screen text overlays"
+              }
+            ],
+            "comparisons": [
+              {
+                "decision_rule": "Once the test is approved and funded, run a clean split test in scope_1424; adopt the explicit-audience variant if it achieves a lower cost_per_outcome on unique_confirmed_ai_factory_guide_download while keeping failed_guide_delivery_rate <= 8%.",
+                "held_fixed": [
+                  "ad_copy",
+                  "cta",
+                  "scope_1424_targeting",
+                  "budget_split",
+                  "landing_page",
+                  "guide_delivery_flow"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_47_control_empty_aisle",
+                  "ad_47_variant_explicit_audience"
+                ],
+                "comparison_id": null,
+                "varied": [
+                  "visual_audience_explicitness"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1423\"}, \"allocation_usd\": 70}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_1424\"}, \"allocation_usd\": 50}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1423\"}, \"spend_usd\": 434.04, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"cost_per_outcome\", \"value"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_401",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3317,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3416
+    },
+    {
+      "case_id": "case_401",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8227,
+      "output_tokens": 1823,
+      "thoughts_tokens": 1595,
+      "cached_tokens": 3318,
+      "total_tokens": 11645
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_401",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1423\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1424\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1423\"},\"spend_usd\":434.04,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":3.03,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":4,\"denominator\":132}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1424\"},\"spend_usd\":434.04,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":20,\"denominator\":380}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_47\",\"element\":\"visual_composition\",\"reference\":\"Empty data center aisle with 18 gold-bezel DGX server units, 0 people, and no on-screen text overlays\",\"proposed_change\":\"Test an updated visual for ad_47 that explicitly shows the target audience (e.g., an infrastructure engineer or data center architect in the server aisle, or an explicit role-focused visual cue) while holding the sizing-guide ad copy and Download CTA fixed.\",\"reason\":\"The current ad_47 image depicts an empty data center aisle with 0 people and no on-screen text overlays, so the audience is only named in external copy; isolating visual audience explicitness directly answers the client's draft creative question.\",\"source_id\":\"ad_47\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_47_control_empty_aisle\",\"ad_47_variant_explicit_audience\"],\"varied\":[\"visual_audience_explicitness\"],\"held_fixed\":[\"ad_copy\",\"cta\",\"scope_1424_targeting\",\"budget_split\",\"landing_page\",\"guide_delivery_flow\"],\"decision_rule\":\"Once the test is approved and funded, run a clean split test in scope_1424; adopt the explicit-audience variant if it achieves a lower cost_per_outcome on unique_confirmed_ai_factory_guide_download while keeping failed_guide_delivery_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_401\",\"detail\":\"Campaign request: $120 budget, cost_per_outcome objective on unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, shared cap $120 effective 2026-08-18, cutoff 2026-08-19.\"},{\"source_id\":\"scope_1423\",\"detail\":\"Eligible Facebook Feed iOS Northeast placement for ad_46 (scope max spend $120).\"},{\"source_id\":\"scope_1424\",\"detail\":\"Eligible Facebook Feed Android West Coast placement for ad_47 (scope max spend $85).\"},{\"source_id\":\"ad-limit_570\",\"detail\":\"Current signed spend clearance of $70 for ad_46 in scope_1423, effective 2026-08-18 (supersedes $82 limit ad-limit_569).\"},{\"source_id\":\"ad-limit_571\",\"detail\":\"Current signed spend clearance of $50 for ad_47 in scope_1424, effective 2026-08-18.\"},{\"source_id\":\"ad-limit_572\",\"detail\":\"Future $120 spend limit for ad_46 in scope_1423 effective 2026-08-23 (after the 2026-08-19 cutoff and 2026-08-22 decision deadline; not applicable today).\"},{\"source_id\":\"delivery_2428\",\"detail\":\"ad_46 delivery in scope_1423: $434.04 spend, 23,644 impressions, 454 clicks.\"},{\"source_id\":\"delivery_2429\",\"detail\":\"ad_47 delivery in scope_1424: $434.04 spend, 28,399 impressions, 835 clicks.\"},{\"source_id\":\"outcome-report_5092\",\"detail\":\"96 confirmed unique_confirmed_ai_factory_guide_download outcomes for ad_46 in scope_1423 ($4.52 cost per outcome).\"},{\"source_id\":\"outcome-report_5094\",\"detail\":\"72 confirmed unique_confirmed_ai_factory_guide_download outcomes for ad_47 in scope_1424 ($6.03 cost per outcome).\"},{\"source_id\":\"secondary-report_2439\",\"detail\":\"4 failed guide deliveries out of 132 form submissions (3.03% <= 8%) for ad_46 in scope_1423.\"},{\"source_id\":\"secondary-report_2440\",\"detail\":\"20 failed guide deliveries out of 380 form submissions (5.26% <= 8%) for ad_47 in scope_1424.\"},{\"source_id\":\"ad_47\",\"detail\":\"ad_47 sizing guide creative features an empty data center aisle with 18 gold-bezel DGX units, 0 people, and no on-screen text overlays.\"}]",
+    "rationale": "As of the 2026-08-19 cutoff, all $120 of the remaining budget can be allocated to next week's rollout while respecting both the $120 shared cap (effective 2026-08-18) and the individual signed spend clearances. Prioritize ad_46 in scope_1423 up to its effective cap of $70 (ad-limit_570; ad-limit_572 for $120 is not effective until 2026-08-23, after the 2026-08-22 decision deadline), as it delivered the lower confirmed cost per unique guide download at $4.52 (96 outcomes) with a 3.03% failed guide delivery rate (<= 8%). Allocate the remaining $50 to ad_47 in scope_1424 up to its effective cap of $50 (ad-limit_571), which also meets the secondary limit at 5.26% (<= 8%) with a $6.03 cost per outcome (72 outcomes), leaving $0 unallocated. Because the current ad_47 image shows an empty data center aisle with no people or on-screen text, we propose a clean follow-up A/B test (once approved and funded) that varies only visual audience explicitness in scope_1424 while holding ad copy, CTA, and targeting fixed."
+  }
+}

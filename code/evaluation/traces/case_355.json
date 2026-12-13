@@ -1,0 +1,262 @@
+{
+  "case_id": "case_355",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-14",
+  "elapsed_sec": 54.98,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_355"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_355"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-11-14, the Northeast opening-line experiment (ab-test_355) in scope_248 is clean, properly isolated, and conclusive: post-flight roster reconciliation confirmed one eligible assignment per subject across both arms, disjoint subjects across the two treatment batches (delivery_708 and delivery_709), distinct eligible event keys, and identical media, body copy, CTA, audience, channel, delivery date, and audit window. On equal spend ($425.85) and impressions (32,123), the new opening line (ad_187, arm_02) improved first_verified_assigned_workflow_after_install from 65 to 120 outcomes, cutting cost_per_outcome from $6.55 to $3.55 while keeping workflow_verification_failure_rate at 10.48% (55/525), below the 12% limit (incumbent ad_139 was 10.87%, 30/276). Because the evidence is conclusive, no experiment redesign is needed. Scope scope_249 (ad_140, West Coast Android) is ineligible (eligible=0) and excluded. All $130 of the available budget is allocated to ad_187 in scope_248 (at its $130 cap), leaving $0 unallocated.",
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "offer and CTA (Download)",
+                  "video media and original body copy",
+                  "market (US Northeast, iOS, 35-54) and channel (youtube_in_feed)",
+                  "delivery date (2026-10-24) and matched audit window",
+                  "mutually exclusive assignment roster with disjoint subjects"
+                ],
+                "decision_rule": null,
+                "available_for_test_usd": null,
+                "fits_deadline": null,
+                "status": "analyzed",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "estimated_cost_usd": null,
+                "varied": [
+                  "opening sentence of ad copy (arm_02 prepends 'Verify the assigned workflow result before finishing the exercise.' to arm_01's original first sentence)"
+                ],
+                "finding": "Conclusive, properly isolated experiment (single-variable opening-line change; post-flight roster reconciliation confirmed disjoint subjects across delivery_707, delivery_708, and delivery_709 with distinct eligible keys and matched audit window). On equal spend ($425.85) and impressions (32,123), arm_02 (ad_187, new opening line) delivered 120 first verified workflows at $3.55 cost per outcome vs. arm_01 (ad_139, incumbent) at 65 verified workflows and $6.55 cost per outcome. Both arms met the <=12% workflow_verification_failure_rate limit (arm_02: 10.48% [55/525] vs. arm_01: 10.87% [30/276]). Because the result is conclusive and unconfounded, no redesign or re-test is required.",
+                "fits_budget": null,
+                "comparison_id": "ab-test_355"
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 65,
+                "scope": {
+                  "scope_id": "scope_248"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "name": "workflow_verification_failure_rate",
+                  "unit": "percent",
+                  "limit": 12,
+                  "operator": "<=",
+                  "numerator": 30,
+                  "value": 10.87,
+                  "denominator": 276,
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_139",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 6.55,
+                  "unit": "USD"
+                },
+                "spend_usd": 425.85
+              },
+              {
+                "spend_usd": 425.85,
+                "qualifying_outcomes": 120,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 3.55,
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_187",
+                "scope": {
+                  "scope_id": "scope_248"
+                },
+                "secondary": {
+                  "name": "workflow_verification_failure_rate",
+                  "unit": "percent",
+                  "denominator": 525,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "value": 10.48,
+                  "status": "confirmed",
+                  "numerator": 55,
+                  "limit": 12
+                }
+              },
+              {
+                "qualifying_outcomes": 87,
+                "scope": {
+                  "scope_id": "scope_249"
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "name": "workflow_verification_failure_rate",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "value": 11.3,
+                  "numerator": 26,
+                  "meets_limit": true,
+                  "denominator": 230,
+                  "limit": 12
+                },
+                "ad_variant_id": "ad_140",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 2.8
+                },
+                "spend_usd": 243.96
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief, $130 budget, cost_per_outcome objective on first_verified_assigned_workflow_after_install, <=12% workflow_verification_failure_rate limit, as_of 2026-11-14.",
+                "source_id": "case_355"
+              },
+              {
+                "detail": "Eligible Northeast iOS youtube_in_feed scope with $130 max_spend_usd.",
+                "source_id": "scope_248"
+              },
+              {
+                "source_id": "scope_249",
+                "detail": "Ineligible West Coast Android youtube_in_feed scope (eligible=0); excluded from allocation."
+              },
+              {
+                "source_id": "ab-test_355",
+                "detail": "Opening-line A/B test comparing arm_01 (ad_139, delivery_707) vs. arm_02 (ad_187, delivery_708 + delivery_709) with verified disjoint roster and matched audit window."
+              },
+              {
+                "source_id": "delivery_707",
+                "detail": "Incumbent control arm_01: $425.85 spend, 65 verified outcomes ($6.55 CPO), 30/276 (10.87%) verification failure rate."
+              },
+              {
+                "detail": "Treatment arm_02 batch 1 ($255.50 spend, 19,271 impressions) for ad_187.",
+                "source_id": "delivery_708"
+              },
+              {
+                "detail": "Treatment arm_02 batch 2 ($170.35 spend, 12,852 impressions) for ad_187; combined arm_02 totals $425.85 spend, 120 verified outcomes ($3.55 CPO), 55/525 (10.48%) failure rate.",
+                "source_id": "delivery_709"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_139 in scope_248 (65).",
+                "source_id": "outcome-report_1470"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_187 in scope_248 across delivery_708 and delivery_709 (120 combined).",
+                "source_id": "outcome-report_1472"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_187 second treatment batch in scope_248.",
+                "source_id": "outcome-report_1474"
+              },
+              {
+                "source_id": "secondary-report_805",
+                "detail": "Confirmed workflow_verification_failure_rate for ad_139 (30/276 = 10.87%)."
+              },
+              {
+                "source_id": "secondary-report_806",
+                "detail": "Confirmed workflow_verification_failure_rate for ad_187 batch 1 and batch 2 (55/525 = 10.48% combined)."
+              },
+              {
+                "source_id": "secondary-report_807",
+                "detail": "Confirmed workflow_verification_failure_rate for ad_187 batch 2."
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_187",
+                "allocation_usd": 130,
+                "scope": {
+                  "scope_id": "scope_248"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_187\", \"scope\": {\"scope_id\": \"scope_248\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_139\", \"scope\": {\"scope_id\": \"scope_248\"}, \"spend_usd\": 425.85, \"qualifying_outcomes\": 65, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.55, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_verifi"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_355",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3223,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3318
+    },
+    {
+      "case_id": "case_355",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9283,
+      "output_tokens": 1941,
+      "thoughts_tokens": 917,
+      "cached_tokens": 3224,
+      "total_tokens": 12141
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_355",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_248\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_139\",\"scope\":{\"scope_id\":\"scope_248\"},\"spend_usd\":425.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":30,\"denominator\":276}},{\"ad_variant_id\":\"ad_187\",\"scope\":{\"scope_id\":\"scope_248\"},\"spend_usd\":425.85,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.48,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":55,\"denominator\":525}},{\"ad_variant_id\":\"ad_140\",\"scope\":{\"scope_id\":\"scope_249\"},\"spend_usd\":243.96,\"qualifying_outcomes\":87,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":11.3,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":26,\"denominator\":230}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_355\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening sentence of ad copy (arm_02 prepends 'Verify the assigned workflow result before finishing the exercise.' to arm_01's original first sentence)\"],\"held_fixed\":[\"offer and CTA (Download)\",\"video media and original body copy\",\"market (US Northeast, iOS, 35-54) and channel (youtube_in_feed)\",\"delivery date (2026-10-24) and matched audit window\",\"mutually exclusive assignment roster with disjoint subjects\"],\"finding\":\"Conclusive, properly isolated experiment (single-variable opening-line change; post-flight roster reconciliation confirmed disjoint subjects across delivery_707, delivery_708, and delivery_709 with distinct eligible keys and matched audit window). On equal spend ($425.85) and impressions (32,123), arm_02 (ad_187, new opening line) delivered 120 first verified workflows at $3.55 cost per outcome vs. arm_01 (ad_139, incumbent) at 65 verified workflows and $6.55 cost per outcome. Both arms met the <=12% workflow_verification_failure_rate limit (arm_02: 10.48% [55/525] vs. arm_01: 10.87% [30/276]). Because the result is conclusive and unconfounded, no redesign or re-test is required.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_355\",\"detail\":\"Campaign brief, $130 budget, cost_per_outcome objective on first_verified_assigned_workflow_after_install, <=12% workflow_verification_failure_rate limit, as_of 2026-11-14.\"},{\"source_id\":\"scope_248\",\"detail\":\"Eligible Northeast iOS youtube_in_feed scope with $130 max_spend_usd.\"},{\"source_id\":\"scope_249\",\"detail\":\"Ineligible West Coast Android youtube_in_feed scope (eligible=0); excluded from allocation.\"},{\"source_id\":\"ab-test_355\",\"detail\":\"Opening-line A/B test comparing arm_01 (ad_139, delivery_707) vs. arm_02 (ad_187, delivery_708 + delivery_709) with verified disjoint roster and matched audit window.\"},{\"source_id\":\"delivery_707\",\"detail\":\"Incumbent control arm_01: $425.85 spend, 65 verified outcomes ($6.55 CPO), 30/276 (10.87%) verification failure rate.\"},{\"source_id\":\"delivery_708\",\"detail\":\"Treatment arm_02 batch 1 ($255.50 spend, 19,271 impressions) for ad_187.\"},{\"source_id\":\"delivery_709\",\"detail\":\"Treatment arm_02 batch 2 ($170.35 spend, 12,852 impressions) for ad_187; combined arm_02 totals $425.85 spend, 120 verified outcomes ($3.55 CPO), 55/525 (10.48%) failure rate.\"},{\"source_id\":\"outcome-report_1470\",\"detail\":\"Confirmed qualifying outcomes for ad_139 in scope_248 (65).\"},{\"source_id\":\"outcome-report_1472\",\"detail\":\"Confirmed qualifying outcomes for ad_187 in scope_248 across delivery_708 and delivery_709 (120 combined).\"},{\"source_id\":\"outcome-report_1474\",\"detail\":\"Confirmed qualifying outcomes for ad_187 second treatment batch in scope_248.\"},{\"source_id\":\"secondary-report_805\",\"detail\":\"Confirmed workflow_verification_failure_rate for ad_139 (30/276 = 10.87%).\"},{\"source_id\":\"secondary-report_806\",\"detail\":\"Confirmed workflow_verification_failure_rate for ad_187 batch 1 and batch 2 (55/525 = 10.48% combined).\"},{\"source_id\":\"secondary-report_807\",\"detail\":\"Confirmed workflow_verification_failure_rate for ad_187 batch 2.\"}]",
+    "rationale": "As of 2026-11-14, the Northeast opening-line experiment (ab-test_355) in scope_248 is clean, properly isolated, and conclusive: post-flight roster reconciliation confirmed one eligible assignment per subject across both arms, disjoint subjects across the two treatment batches (delivery_708 and delivery_709), distinct eligible event keys, and identical media, body copy, CTA, audience, channel, delivery date, and audit window. On equal spend ($425.85) and impressions (32,123), the new opening line (ad_187, arm_02) improved first_verified_assigned_workflow_after_install from 65 to 120 outcomes, cutting cost_per_outcome from $6.55 to $3.55 while keeping workflow_verification_failure_rate at 10.48% (55/525), below the 12% limit (incumbent ad_139 was 10.87%, 30/276). Because the evidence is conclusive, no experiment redesign is needed. Scope scope_249 (ad_140, West Coast Android) is ineligible (eligible=0) and excluded. All $130 of the available budget is allocated to ad_187 in scope_248 (at its $130 cap), leaving $0 unallocated."
+  }
+}

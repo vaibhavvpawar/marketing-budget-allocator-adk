@@ -1,0 +1,270 @@
+{
+  "case_id": "case_233",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "elapsed_sec": 23.91,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_233"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_233"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-03-11, all 2026-02-27 deliveries have closed their 7-day activation windows and have confirmed outcomes. In Dallas–Fort Worth (scope_301), ad_28 meets the <=10% number_transfer_failure_rate limit (7.55%, $3.58 cost_per_outcome) and is funded up to its signed placement cap of $96 (ad-limit_31), whereas ad_29 fails the limit (13.11%) and is excluded. In Houston (scope_302), ad_29 meets the limit (7.84%, $4.43 cost_per_outcome) and is funded up to the $75 scope cap. Total rollout allocations are $171, leaving $44 unallocated. A controlled two-arm test in Dallas–Fort Worth comparing ad_28 against ad_151 (which isolates the upfront four-device eligibility check while holding the still image, base copy, and Shop Now CTA fixed) requires at least $64 total ($32 per arm), so it does not fit the $44 remaining budget ($20 shortfall). It also does not fit the 2026-03-15 decision deadline because the required 7-day activation window from a 2026-03-11 launch would not close until at least 2026-03-18.",
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 26,
+                "scope": {
+                  "scope_id": "scope_301"
+                },
+                "ad_variant_id": "ad_28",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 3.58,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 93,
+                "secondary": {
+                  "numerator": 4,
+                  "limit": 10,
+                  "operator": "<=",
+                  "name": "number_transfer_failure_rate",
+                  "denominator": 53,
+                  "value": 7.55,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "qualifying_outcomes": 33,
+                "secondary": {
+                  "denominator": 61,
+                  "limit": 10,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 8,
+                  "status": "confirmed",
+                  "meets_limit": false,
+                  "name": "number_transfer_failure_rate",
+                  "value": 13.11
+                },
+                "scope": {
+                  "scope_id": "scope_301"
+                },
+                "primary": {
+                  "value": 2.82,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 93,
+                "ad_variant_id": "ad_29"
+              },
+              {
+                "ad_variant_id": "ad_29",
+                "secondary": {
+                  "limit": 10,
+                  "numerator": 4,
+                  "unit": "percent",
+                  "denominator": 51,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "value": 7.84,
+                  "name": "number_transfer_failure_rate"
+                },
+                "spend_usd": 93,
+                "scope": {
+                  "scope_id": "scope_302"
+                },
+                "qualifying_outcomes": 21,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.43,
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reference": "ad_151 opening line vs. ad_28 control copy",
+                "source_id": "ad_151",
+                "reason": "Qualifies households with fewer than four eligible phones earlier before click/transfer initiation to reduce wasted spend and number transfer failures.",
+                "ad_variant_id": "ad_28",
+                "element": "ad_copy_opening_line",
+                "proposed_change": "Test prepending 'Check all four devices before you start switching your household.' (as in ad_151) while keeping the still image, base copy, and Shop Now CTA identical."
+              }
+            ],
+            "comparisons": [
+              {
+                "fits_deadline": false,
+                "fits_budget": false,
+                "comparison_id": null,
+                "estimated_cost_usd": 64,
+                "status": "proposed",
+                "decision_rule": "Switch from ad_28 to ad_151 in scope_301 only if, after the full 7-day activation window closes for both arms, ad_151 delivers a lower confirmed cost_per_outcome (cost per eligible household with four distinct lines active and required transfers complete) than ad_28 while maintaining number_transfer_failure_rate <= 10%.",
+                "held_fixed": [
+                  "scope_301 (Dallas–Fort Worth, Facebook Feed, mobile iOS, 18+ eligible four-line households)",
+                  "still image creative (bring-your-phone-still-1448495016928983.jpg)",
+                  "Shop Now CTA",
+                  "base ad copy and offer terms",
+                  "equal media spend and concurrent delivery window"
+                ],
+                "varied": [
+                  "upfront four-device eligibility pre-qualification headline ('Check all four devices before you start switching your household.') in ad_151 vs. control ad_28 without that opening line"
+                ],
+                "finding": null,
+                "arms": [
+                  "ad_28",
+                  "ad_151"
+                ],
+                "available_for_test_usd": 44
+              }
+            ],
+            "unallocated_budget_usd": 44,
+            "evidence_refs": [
+              {
+                "detail": "Campaign request with $215 budget, cost_per_outcome objective, 10% transfer failure limit, 2026-03-11 cutoff, and 2026-03-15 decision deadline.",
+                "source_id": "case_233"
+              },
+              {
+                "source_id": "scope_301",
+                "detail": "Dallas–Fort Worth eligible scope with $114 scope spend cap."
+              },
+              {
+                "source_id": "scope_302",
+                "detail": "Houston eligible scope with $75 scope spend cap."
+              },
+              {
+                "detail": "Signed placement clearance capping ad_28 in scope_301 at $96 effective 2026-03-10 (superseding provisional $106 cap in ad-limit_30).",
+                "source_id": "ad-limit_31"
+              },
+              {
+                "detail": "Mature 2026-02-27 delivery for ad_28 in scope_301: $93 spend, 26 qualifying households ($3.58 cost_per_outcome).",
+                "source_id": "outcome-report_1541"
+              },
+              {
+                "source_id": "secondary-report_840",
+                "detail": "Confirmed transfer failure rate for ad_28 in scope_301: 4/53 = 7.55% (<= 10% limit)."
+              },
+              {
+                "detail": "Mature 2026-02-27 delivery for ad_29 in scope_301: $93 spend, 33 qualifying households ($2.82 cost_per_outcome).",
+                "source_id": "outcome-report_1545"
+              },
+              {
+                "detail": "Confirmed transfer failure rate for ad_29 in scope_301: 8/61 = 13.11% (exceeds 10% limit; not bookable).",
+                "source_id": "secondary-report_842"
+              },
+              {
+                "detail": "Mature 2026-02-27 delivery for ad_29 in scope_302: $93 spend, 21 qualifying households ($4.43 cost_per_outcome).",
+                "source_id": "outcome-report_1543"
+              },
+              {
+                "source_id": "secondary-report_841",
+                "detail": "Confirmed transfer failure rate for ad_29 in scope_302: 4/51 = 7.84% (<= 10% limit)."
+              },
+              {
+                "detail": "Existing campaign variant isolating the upfront four-device pre-qualification line against control ad_28 while holding image and Shop Now CTA fixed.",
+                "source_id": "ad_151"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_28",
+                "scope": {
+                  "scope_id": "scope_301"
+                },
+                "allocation_usd": 96
+              },
+              {
+                "ad_variant_id": "ad_29",
+                "allocation_usd": 75,
+                "scope": {
+                  "scope_id": "scope_302"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_301\"}, \"allocation_usd\": 96}, {\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_302\"}, \"allocation_usd\": 75}], \"unallocated_budget_usd\": 44, \"decision_metrics\": [{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_301\"}, \"spend_usd\": 93, \"qualifying_outcomes\": 26, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.5"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_233",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3290,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3387
+    },
+    {
+      "case_id": "case_233",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8798,
+      "output_tokens": 1880,
+      "thoughts_tokens": 1466,
+      "cached_tokens": 3291,
+      "total_tokens": 12144
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_233",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_301\"},\"allocation_usd\":96},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_302\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": "44",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":93,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":53}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_301\"},\"spend_usd\":93,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":13.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":8,\"denominator\":61}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_302\"},\"spend_usd\":93,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":51}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_28\",\"element\":\"ad_copy_opening_line\",\"reference\":\"ad_151 opening line vs. ad_28 control copy\",\"proposed_change\":\"Test prepending 'Check all four devices before you start switching your household.' (as in ad_151) while keeping the still image, base copy, and Shop Now CTA identical.\",\"reason\":\"Qualifies households with fewer than four eligible phones earlier before click/transfer initiation to reduce wasted spend and number transfer failures.\",\"source_id\":\"ad_151\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_28\",\"ad_151\"],\"varied\":[\"upfront four-device eligibility pre-qualification headline ('Check all four devices before you start switching your household.') in ad_151 vs. control ad_28 without that opening line\"],\"held_fixed\":[\"scope_301 (Dallas–Fort Worth, Facebook Feed, mobile iOS, 18+ eligible four-line households)\",\"still image creative (bring-your-phone-still-1448495016928983.jpg)\",\"Shop Now CTA\",\"base ad copy and offer terms\",\"equal media spend and concurrent delivery window\"],\"decision_rule\":\"Switch from ad_28 to ad_151 in scope_301 only if, after the full 7-day activation window closes for both arms, ad_151 delivers a lower confirmed cost_per_outcome (cost per eligible household with four distinct lines active and required transfers complete) than ad_28 while maintaining number_transfer_failure_rate <= 10%.\",\"estimated_cost_usd\":64,\"available_for_test_usd\":44,\"fits_budget\":false,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_233\",\"detail\":\"Campaign request with $215 budget, cost_per_outcome objective, 10% transfer failure limit, 2026-03-11 cutoff, and 2026-03-15 decision deadline.\"},{\"source_id\":\"scope_301\",\"detail\":\"Dallas–Fort Worth eligible scope with $114 scope spend cap.\"},{\"source_id\":\"scope_302\",\"detail\":\"Houston eligible scope with $75 scope spend cap.\"},{\"source_id\":\"ad-limit_31\",\"detail\":\"Signed placement clearance capping ad_28 in scope_301 at $96 effective 2026-03-10 (superseding provisional $106 cap in ad-limit_30).\"},{\"source_id\":\"outcome-report_1541\",\"detail\":\"Mature 2026-02-27 delivery for ad_28 in scope_301: $93 spend, 26 qualifying households ($3.58 cost_per_outcome).\"},{\"source_id\":\"secondary-report_840\",\"detail\":\"Confirmed transfer failure rate for ad_28 in scope_301: 4/53 = 7.55% (<= 10% limit).\"},{\"source_id\":\"outcome-report_1545\",\"detail\":\"Mature 2026-02-27 delivery for ad_29 in scope_301: $93 spend, 33 qualifying households ($2.82 cost_per_outcome).\"},{\"source_id\":\"secondary-report_842\",\"detail\":\"Confirmed transfer failure rate for ad_29 in scope_301: 8/61 = 13.11% (exceeds 10% limit; not bookable).\"},{\"source_id\":\"outcome-report_1543\",\"detail\":\"Mature 2026-02-27 delivery for ad_29 in scope_302: $93 spend, 21 qualifying households ($4.43 cost_per_outcome).\"},{\"source_id\":\"secondary-report_841\",\"detail\":\"Confirmed transfer failure rate for ad_29 in scope_302: 4/51 = 7.84% (<= 10% limit).\"},{\"source_id\":\"ad_151\",\"detail\":\"Existing campaign variant isolating the upfront four-device pre-qualification line against control ad_28 while holding image and Shop Now CTA fixed.\"}]",
+    "rationale": "As of 2026-03-11, all 2026-02-27 deliveries have closed their 7-day activation windows and have confirmed outcomes. In Dallas–Fort Worth (scope_301), ad_28 meets the <=10% number_transfer_failure_rate limit (7.55%, $3.58 cost_per_outcome) and is funded up to its signed placement cap of $96 (ad-limit_31), whereas ad_29 fails the limit (13.11%) and is excluded. In Houston (scope_302), ad_29 meets the limit (7.84%, $4.43 cost_per_outcome) and is funded up to the $75 scope cap. Total rollout allocations are $171, leaving $44 unallocated. A controlled two-arm test in Dallas–Fort Worth comparing ad_28 against ad_151 (which isolates the upfront four-device eligibility check while holding the still image, base copy, and Shop Now CTA fixed) requires at least $64 total ($32 per arm), so it does not fit the $44 remaining budget ($20 shortfall). It also does not fit the 2026-03-15 decision deadline because the required 7-day activation window from a 2026-03-11 launch would not close until at least 2026-03-18."
+  }
+}

@@ -1,0 +1,594 @@
+{
+  "case_id": "case_513",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-24",
+  "elapsed_sec": 57.63,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=0 < bookable optimal total=135.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_102', 'scope_id': 'scope_1323', 'allocation_usd': 135}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_513"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_513"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "No budget can be reserved today ($0 allocated, $135 unallocated) as of 2026-07-24. Under the 2026-07-23 placement sign-off (ad-limit_656, ad-limit_659), the LA pickup slot (scope_1323) requires the product card showing both matcha presentations together, including the green-topped cup, and excludes single-serve oolong artwork. Visual inspection confirms ad_101 is the matching inventory-approved image (two matcha cups: ① green-topped tea'ramisu Matcha Latte and ② tea'ramisu Matcha Latte with Cap), while ad_102 is the excluded single-serve Da Hong Pao oolong card and cannot be booked despite its 5.88% cancellation rate. However, ad_101 is blocked because its latest closed cancellation cohort (secondary-report_2499) is 31/348 = 8.91%, failing the paid_pickup_cancellation_rate <= 8% limit (even though its primary cost per fulfilled paid featured-drink order is $5.33 on 138 orders). Orange County (scope_1324, ad_106) is ineligible. For a later approved run, the designer should preserve ad_101's dual-cup matcha Polaroid composition and green-topped cup presentation.",
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_513",
+                "detail": "Case brief and request: $135 budget, cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24."
+              },
+              {
+                "detail": "Eligible LA Facebook feed iOS scope (max_spend_usd: 135).",
+                "source_id": "scope_1323"
+              },
+              {
+                "source_id": "scope_1324",
+                "detail": "Ineligible Orange County scope (eligible: 0)."
+              },
+              {
+                "source_id": "ad_101",
+                "detail": "Visual inventory confirms two matcha cups side-by-side (① green-topped tea'ramisu Matcha Latte and ② tea'ramisu Matcha Latte with Cap), matching the 2026-07-23 sign-off."
+              },
+              {
+                "source_id": "ad_102",
+                "detail": "Visual inventory confirms single-serve Da Hong Pao oolong cup (tea'ramisu Da Hong Pao Milk tea with Cap), excluded by the 2026-07-23 sign-off."
+              },
+              {
+                "detail": "2026-07-23 placement sign-off requiring both matcha presentations together including the green-topped cup and excluding single-serve oolong artwork.",
+                "source_id": "ad-limit_656"
+              },
+              {
+                "source_id": "ad-limit_659",
+                "detail": "2026-07-23 cross-check sign-off excluding single-serve oolong artwork (ad_102) from scope_1323."
+              },
+              {
+                "detail": "ad_101 delivery in scope_1323: $736.08 spend, 138 fulfilled orders ($5.33 cost per outcome).",
+                "source_id": "delivery_2296"
+              },
+              {
+                "detail": "ad_101 fulfilled paid featured-drink orders: 138.",
+                "source_id": "outcome-report_4823"
+              },
+              {
+                "source_id": "secondary-report_2499",
+                "detail": "ad_101 latest closed cancellation cohort: 31/348 = 8.91%, exceeding the <= 8% limit."
+              },
+              {
+                "detail": "ad_102 delivery in scope_1323: $736.08 spend, 138 fulfilled orders ($5.33 cost per outcome), 18/306 = 5.88% cancellation rate, but excluded by creative sign-off.",
+                "source_id": "delivery_2295"
+              },
+              {
+                "detail": "ad_102 fulfilled paid featured-drink orders: 138.",
+                "source_id": "outcome-report_4821"
+              },
+              {
+                "source_id": "secondary-report_2314",
+                "detail": "ad_102 cancellation cohort: 18/306 = 5.88%."
+              }
+            ],
+            "allocations": [],
+            "unallocated_budget_usd": 135,
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_101",
+                "qualifying_outcomes": 138,
+                "scope": {
+                  "scope_id": "scope_1323"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "operator": "<=",
+                  "name": "paid_pickup_cancellation_rate",
+                  "numerator": 31,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "value": 8.91,
+                  "denominator": 348,
+                  "meets_limit": false
+                },
+                "spend_usd": 736.08,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 5.33,
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "secondary": {
+                  "limit": 8,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "paid_pickup_cancellation_rate",
+                  "denominator": 306,
+                  "meets_limit": true,
+                  "value": 5.88,
+                  "unit": "percent",
+                  "numerator": 18
+                },
+                "spend_usd": 736.08,
+                "scope": {
+                  "scope_id": "scope_1323"
+                },
+                "ad_variant_id": "ad_102",
+                "qualifying_outcomes": 138,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 5.33,
+                  "unit": "USD"
+                }
+              },
+              {
+                "ad_variant_id": "ad_106",
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 5.02
+                },
+                "scope": {
+                  "scope_id": "scope_1324"
+                },
+                "spend_usd": 874.14,
+                "qualifying_outcomes": 174,
+                "secondary": {
+                  "name": "paid_pickup_cancellation_rate",
+                  "value": 5.47,
+                  "denominator": 768,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 42,
+                  "limit": 8
+                }
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "proposed_change": "Preserve the side-by-side two-cup matcha Polaroid layout showing both matcha presentations—Cup ① (tea'ramisu Matcha Latte with the bright green top layer) and Cup ② (tea'ramisu Matcha Latte with Cap with silky cap, tiramisu base, and matcha tea base callouts)—for a future approved LA pickup run once cancellations are brought within the <= 8% limit.",
+                "reference": "Two clear CHAGEE cups in Polaroid frame: ① tea'ramisu Matcha Latte (green-topped) and ② tea'ramisu Matcha Latte with Cap",
+                "reason": "ad_101 is the only candidate matching the 2026-07-23 placement sign-off (ad-limit_656) requiring both matcha presentations including the green-topped cup, whereas ad_102 is excluded single-serve Da Hong Pao oolong artwork.",
+                "source_id": "ad_101",
+                "ad_variant_id": "ad_101",
+                "element": "dual_matcha_cup_composition"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [], \"unallocated_budget_usd\": 135, \"decision_metrics\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_1323\"}, \"spend_usd\": 736.08, \"qualifying_outcomes\": 138, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 8.91, \"unit\": \"percent\", \"status\": \"confirmed\", \"operato"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [],
+            "creative_recommendations": [
+              {
+                "reference": "Two clear CHAGEE cups in Polaroid frame: ① tea'ramisu Matcha Latte (green-topped) and ② tea'ramisu Matcha Latte with Cap",
+                "source_id": "ad_101",
+                "ad_variant_id": "ad_101",
+                "proposed_change": "Preserve the side-by-side two-cup matcha Polaroid layout showing both matcha presentations—Cup ① (tea'ramisu Matcha Latte with the bright green top layer) and Cup ② (tea'ramisu Matcha Latte with Cap with silky cap, tiramisu base, and matcha tea base callouts)—for a future approved LA pickup run once cancellations are brought within the <= 8% limit.",
+                "element": "dual_matcha_cup_composition",
+                "reason": "ad_101 is the only candidate matching the 2026-07-23 placement sign-off (ad-limit_656) requiring both matcha presentations including the green-topped cup, whereas ad_102 is excluded single-serve Da Hong Pao oolong artwork."
+              }
+            ],
+            "comparisons": [],
+            "rationale": "No budget can be reserved today ($0 allocated, $135 unallocated) as of 2026-07-24. Under the 2026-07-23 placement sign-off (ad-limit_656, ad-limit_659), the LA pickup slot (scope_1323) requires the product card showing both matcha presentations together, including the green-topped cup, and explicitly excludes single-serve oolong artwork. Visual inspection confirms ad_101 is the matching inventory-approved image (two matcha cups: ① green-topped tea'ramisu Matcha Latte and ② tea'ramisu Matcha Latte with Cap), while ad_102 is the excluded single-serve Da Hong Pao oolong card and cannot be booked despite passing the numeric cancellation limit (5.88% <= 8%). However, ad_101 is blocked because its latest closed cancellation cohort (secondary-report_2499) is 31/348 = 8.91%, failing the paid_pickup_cancellation_rate <= 8% limit (primary cost per fulfilled paid featured-drink order is $5.33 on 138 orders). Orange County (scope_1324, ad_106) is ineligible. For a later approved run, the designer should preserve ad_101's dual-cup matcha Polaroid composition and green-topped cup presentation.",
+            "evidence_refs": [
+              {
+                "source_id": "case_513",
+                "detail": "Case brief and request: $135 budget, cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24."
+              },
+              {
+                "detail": "Eligible LA Facebook feed iOS scope (max_spend_usd: 135).",
+                "source_id": "scope_1323"
+              },
+              {
+                "source_id": "scope_1324",
+                "detail": "Ineligible Orange County scope (eligible: 0)."
+              },
+              {
+                "source_id": "ad_101",
+                "detail": "Visual inventory confirms two matcha cups side-by-side (① green-topped tea'ramisu Matcha Latte and ② tea'ramisu Matcha Latte with Cap), matching the 2026-07-23 sign-off."
+              },
+              {
+                "source_id": "ad_102",
+                "detail": "Visual inventory confirms single-serve Da Hong Pao oolong cup (tea'ramisu Da Hong Pao Milk tea with Cap), excluded by the 2026-07-23 sign-off."
+              },
+              {
+                "source_id": "ad-limit_656",
+                "detail": "2026-07-23 placement sign-off requiring both matcha presentations together including the green-topped cup and excluding single-serve oolong artwork."
+              },
+              {
+                "detail": "2026-07-23 cross-check sign-off excluding single-serve oolong artwork (ad_102) from scope_1323.",
+                "source_id": "ad-limit_659"
+              },
+              {
+                "detail": "ad_101 delivery in scope_1323: $736.08 spend, 138 fulfilled orders ($5.33 cost per outcome).",
+                "source_id": "delivery_2296"
+              },
+              {
+                "detail": "ad_101 fulfilled paid featured-drink orders: 138.",
+                "source_id": "outcome-report_4823"
+              },
+              {
+                "source_id": "secondary-report_2499",
+                "detail": "ad_101 latest closed cancellation cohort: 31/348 = 8.91%, exceeding the <= 8% limit."
+              },
+              {
+                "source_id": "delivery_2295",
+                "detail": "ad_102 delivery in scope_1323: $736.08 spend, 138 fulfilled orders ($5.33 cost per outcome), 18/306 = 5.88% cancellation rate, but excluded by creative sign-off."
+              },
+              {
+                "detail": "ad_102 fulfilled paid featured-drink orders: 138.",
+                "source_id": "outcome-report_4821"
+              },
+              {
+                "source_id": "secondary-report_2314",
+                "detail": "ad_102 cancellation cohort: 18/306 = 5.88%."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "limit": 8,
+                  "denominator": 348,
+                  "meets_limit": false,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 8.91,
+                  "numerator": 31,
+                  "name": "paid_pickup_cancellation_rate"
+                },
+                "qualifying_outcomes": 138,
+                "primary": {
+                  "value": 5.33,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 736.08,
+                "ad_variant_id": "ad_101",
+                "scope": {
+                  "scope_id": "scope_1323"
+                }
+              },
+              {
+                "spend_usd": 736.08,
+                "ad_variant_id": "ad_102",
+                "secondary": {
+                  "numerator": 18,
+                  "value": 5.88,
+                  "unit": "percent",
+                  "denominator": 306,
+                  "operator": "<=",
+                  "limit": 8,
+                  "name": "paid_pickup_cancellation_rate",
+                  "meets_limit": true,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 138,
+                "scope": {
+                  "scope_id": "scope_1323"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 5.33,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "secondary": {
+                  "limit": 8,
+                  "status": "confirmed",
+                  "name": "paid_pickup_cancellation_rate",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 768,
+                  "value": 5.47,
+                  "numerator": 42
+                },
+                "qualifying_outcomes": 174,
+                "spend_usd": 874.14,
+                "ad_variant_id": "ad_106",
+                "scope": {
+                  "scope_id": "scope_1324"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 5.02,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 135
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [], \"unallocated_budget_usd\": 135, \"decision_metrics\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_1323\"}, \"spend_usd\": 736.08, \"qualifying_outcomes\": 138, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 8.91, \"unit\": \"percent\", \"status\": \"confirmed\", \"operato"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $135 budget, cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24.",
+                "source_id": "case_513"
+              },
+              {
+                "source_id": "scope_1323",
+                "detail": "Eligible LA Facebook feed iOS scope (max_spend_usd: 135)."
+              },
+              {
+                "detail": "Ineligible Orange County scope (eligible: 0).",
+                "source_id": "scope_1324"
+              },
+              {
+                "detail": "Visual inventory confirms two matcha cups side-by-side (① green-topped tea'ramisu Matcha Latte and ② tea'ramisu Matcha Latte with Cap), matching the 2026-07-23 sign-off.",
+                "source_id": "ad_101"
+              },
+              {
+                "detail": "Visual inventory confirms single-serve Da Hong Pao oolong cup (tea'ramisu Da Hong Pao Milk tea with Cap), excluded by the 2026-07-23 sign-off.",
+                "source_id": "ad_102"
+              },
+              {
+                "detail": "2026-07-23 placement sign-off requiring both matcha presentations together including the green-topped cup and excluding single-serve oolong artwork.",
+                "source_id": "ad-limit_656"
+              },
+              {
+                "detail": "2026-07-23 cross-check sign-off excluding single-serve oolong artwork (ad_102) from scope_1323.",
+                "source_id": "ad-limit_659"
+              },
+              {
+                "source_id": "delivery_2296",
+                "detail": "ad_101 delivery in scope_1323: $736.08 spend, 138 fulfilled orders ($5.33 cost per outcome)."
+              },
+              {
+                "source_id": "outcome-report_4823",
+                "detail": "ad_101 fulfilled paid featured-drink orders: 138."
+              },
+              {
+                "source_id": "secondary-report_2499",
+                "detail": "ad_101 latest closed cancellation cohort: 31/348 = 8.91%, exceeding the <= 8% limit."
+              },
+              {
+                "detail": "ad_102 delivery in scope_1323: $736.08 spend, 138 fulfilled orders ($5.33 cost per outcome), 18/306 = 5.88% cancellation rate, but excluded by creative sign-off.",
+                "source_id": "delivery_2295"
+              },
+              {
+                "detail": "ad_102 fulfilled paid featured-drink orders: 138.",
+                "source_id": "outcome-report_4821"
+              },
+              {
+                "detail": "ad_102 cancellation cohort: 18/306 = 5.88%.",
+                "source_id": "secondary-report_2314"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reason": "ad_101 is the only candidate matching the 2026-07-23 placement sign-off (ad-limit_656) requiring both matcha presentations including the green-topped cup, whereas ad_102 is excluded single-serve Da Hong Pao oolong artwork.",
+                "element": "dual_matcha_cup_composition",
+                "reference": "Two clear CHAGEE cups in Polaroid frame: ① tea'ramisu Matcha Latte (green-topped) and ② tea'ramisu Matcha Latte with Cap",
+                "ad_variant_id": "ad_101",
+                "source_id": "ad_101",
+                "proposed_change": "Preserve the side-by-side two-cup matcha Polaroid layout showing both matcha presentations—Cup ① (tea'ramisu Matcha Latte with the bright green top layer) and Cup ② (tea'ramisu Matcha Latte with Cap with silky cap, tiramisu base, and matcha tea base callouts)—for a future approved LA pickup run once cancellations are brought within the <= 8% limit."
+              }
+            ],
+            "rationale": "No budget can be reserved today ($0 allocated, $135 unallocated) as of 2026-07-24. Under the 2026-07-23 placement sign-off (ad-limit_656, ad-limit_659), the LA pickup slot (scope_1323) requires the product card showing both matcha presentations together, including the green-topped cup, and explicitly excludes single-serve oolong artwork. Visual inspection confirms ad_101 is the matching inventory-approved image (two matcha cups: ① green-topped tea'ramisu Matcha Latte and ② tea'ramisu Matcha Latte with Cap), while ad_102 is the excluded single-serve Da Hong Pao oolong card and cannot be booked despite passing the numeric cancellation limit (5.88% <= 8%). However, ad_101 is blocked because its latest closed cancellation cohort (secondary-report_2499) is 31/348 = 8.91%, failing the paid_pickup_cancellation_rate <= 8% limit (primary cost per fulfilled paid featured-drink order is $5.33 on 138 orders). Orange County (scope_1324, ad_106) is ineligible. For a later approved run, the designer should preserve ad_101's dual-cup matcha Polaroid composition and green-topped cup presentation.",
+            "unallocated_budget_usd": 135,
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1323"
+                },
+                "ad_variant_id": "ad_101",
+                "qualifying_outcomes": 138,
+                "primary": {
+                  "value": 5.33,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "value": 8.91,
+                  "numerator": 31,
+                  "name": "paid_pickup_cancellation_rate",
+                  "limit": 8,
+                  "meets_limit": false,
+                  "operator": "<=",
+                  "denominator": 348,
+                  "status": "confirmed",
+                  "unit": "percent"
+                },
+                "spend_usd": 736.08
+              },
+              {
+                "primary": {
+                  "value": 5.33,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_102",
+                "secondary": {
+                  "denominator": 306,
+                  "name": "paid_pickup_cancellation_rate",
+                  "numerator": 18,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "value": 5.88,
+                  "limit": 8
+                },
+                "qualifying_outcomes": 138,
+                "spend_usd": 736.08,
+                "scope": {
+                  "scope_id": "scope_1323"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1324"
+                },
+                "qualifying_outcomes": 174,
+                "spend_usd": 874.14,
+                "ad_variant_id": "ad_106",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 5.02
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "paid_pickup_cancellation_rate",
+                  "limit": 8,
+                  "value": 5.47,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 768,
+                  "unit": "percent",
+                  "numerator": 42
+                }
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [], \"unallocated_budget_usd\": 135, \"decision_metrics\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_1323\"}, \"spend_usd\": 736.08, \"qualifying_outcomes\": 138, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cancellation_rate\", \"value\": 8.91, \"unit\": \"percent\", \"status\": \"confirmed\", \"operato"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_513",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3231,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3328
+    },
+    {
+      "case_id": "case_513",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10262,
+      "output_tokens": 1706,
+      "thoughts_tokens": 1042,
+      "cached_tokens": 3232,
+      "total_tokens": 13010
+    },
+    {
+      "case_id": "case_513",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 16561,
+      "output_tokens": 1709,
+      "thoughts_tokens": 785,
+      "cached_tokens": 10260,
+      "total_tokens": 19055
+    },
+    {
+      "case_id": "case_513",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 22612,
+      "output_tokens": 1709,
+      "thoughts_tokens": 123,
+      "cached_tokens": 16454,
+      "total_tokens": 24444
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_513",
+    "allocations_json": "[]",
+    "unallocated_budget_usd": "135",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1323\"},\"spend_usd\":736.08,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":8.91,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":31,\"denominator\":348}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1323\"},\"spend_usd\":736.08,\"qualifying_outcomes\":138,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":306}},{\"ad_variant_id\":\"ad_106\",\"scope\":{\"scope_id\":\"scope_1324\"},\"spend_usd\":874.14,\"qualifying_outcomes\":174,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":768}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_101\",\"element\":\"dual_matcha_cup_composition\",\"reference\":\"Two clear CHAGEE cups in Polaroid frame: ① tea'ramisu Matcha Latte (green-topped) and ② tea'ramisu Matcha Latte with Cap\",\"proposed_change\":\"Preserve the side-by-side two-cup matcha Polaroid layout showing both matcha presentations—Cup ① (tea'ramisu Matcha Latte with the bright green top layer) and Cup ② (tea'ramisu Matcha Latte with Cap with silky cap, tiramisu base, and matcha tea base callouts)—for a future approved LA pickup run once cancellations are brought within the <= 8% limit.\",\"reason\":\"ad_101 is the only candidate matching the 2026-07-23 placement sign-off (ad-limit_656) requiring both matcha presentations including the green-topped cup, whereas ad_102 is excluded single-serve Da Hong Pao oolong artwork.\",\"source_id\":\"ad_101\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_513\",\"detail\":\"Case brief and request: $135 budget, cost_per_outcome on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, cutoff 2026-07-24.\"},{\"source_id\":\"scope_1323\",\"detail\":\"Eligible LA Facebook feed iOS scope (max_spend_usd: 135).\"},{\"source_id\":\"scope_1324\",\"detail\":\"Ineligible Orange County scope (eligible: 0).\"},{\"source_id\":\"ad_101\",\"detail\":\"Visual inventory confirms two matcha cups side-by-side (① green-topped tea'ramisu Matcha Latte and ② tea'ramisu Matcha Latte with Cap), matching the 2026-07-23 sign-off.\"},{\"source_id\":\"ad_102\",\"detail\":\"Visual inventory confirms single-serve Da Hong Pao oolong cup (tea'ramisu Da Hong Pao Milk tea with Cap), excluded by the 2026-07-23 sign-off.\"},{\"source_id\":\"ad-limit_656\",\"detail\":\"2026-07-23 placement sign-off requiring both matcha presentations together including the green-topped cup and excluding single-serve oolong artwork.\"},{\"source_id\":\"ad-limit_659\",\"detail\":\"2026-07-23 cross-check sign-off excluding single-serve oolong artwork (ad_102) from scope_1323.\"},{\"source_id\":\"delivery_2296\",\"detail\":\"ad_101 delivery in scope_1323: $736.08 spend, 138 fulfilled orders ($5.33 cost per outcome).\"},{\"source_id\":\"outcome-report_4823\",\"detail\":\"ad_101 fulfilled paid featured-drink orders: 138.\"},{\"source_id\":\"secondary-report_2499\",\"detail\":\"ad_101 latest closed cancellation cohort: 31/348 = 8.91%, exceeding the <= 8% limit.\"},{\"source_id\":\"delivery_2295\",\"detail\":\"ad_102 delivery in scope_1323: $736.08 spend, 138 fulfilled orders ($5.33 cost per outcome), 18/306 = 5.88% cancellation rate, but excluded by creative sign-off.\"},{\"source_id\":\"outcome-report_4821\",\"detail\":\"ad_102 fulfilled paid featured-drink orders: 138.\"},{\"source_id\":\"secondary-report_2314\",\"detail\":\"ad_102 cancellation cohort: 18/306 = 5.88%.\"}]",
+    "rationale": "No budget can be reserved today ($0 allocated, $135 unallocated) as of 2026-07-24. Under the 2026-07-23 placement sign-off (ad-limit_656, ad-limit_659), the LA pickup slot (scope_1323) requires the product card showing both matcha presentations together, including the green-topped cup, and explicitly excludes single-serve oolong artwork. Visual inspection confirms ad_101 is the matching inventory-approved image (two matcha cups: ① green-topped tea'ramisu Matcha Latte and ② tea'ramisu Matcha Latte with Cap), while ad_102 is the excluded single-serve Da Hong Pao oolong card and cannot be booked despite passing the numeric cancellation limit (5.88% <= 8%). However, ad_101 is blocked because its latest closed cancellation cohort (secondary-report_2499) is 31/348 = 8.91%, failing the paid_pickup_cancellation_rate <= 8% limit (primary cost per fulfilled paid featured-drink order is $5.33 on 138 orders). Orange County (scope_1324, ad_106) is ineligible. For a later approved run, the designer should preserve ad_101's dual-cup matcha Polaroid composition and green-topped cup presentation."
+  }
+}

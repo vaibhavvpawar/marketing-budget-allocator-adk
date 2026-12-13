@@ -1,0 +1,262 @@
+{
+  "case_id": "case_479",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "elapsed_sec": 23.76,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_479"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_479"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 108,
+                "secondary": {
+                  "unit": "percent",
+                  "value": 9.32,
+                  "numerator": 44,
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "denominator": 472,
+                  "operator": "<=",
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_227"
+                },
+                "spend_usd": 1109.88,
+                "ad_variant_id": "ad_117",
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 10.28,
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "primary": {
+                  "value": 5.87,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "spend_usd": 1109.88,
+                "qualifying_outcomes": 189,
+                "secondary": {
+                  "limit": 10,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "denominator": 618,
+                  "numerator": 54,
+                  "operator": "<=",
+                  "value": 8.74
+                },
+                "ad_variant_id": "ad_181",
+                "scope": {
+                  "scope_id": "scope_227"
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 4.03,
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_228"
+                },
+                "spend_usd": 943.38,
+                "qualifying_outcomes": 234,
+                "secondary": {
+                  "value": 9.09,
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "denominator": 704,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "numerator": 64,
+                  "limit": 10
+                },
+                "ad_variant_id": "ad_118"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_227"
+                },
+                "ad_variant_id": "ad_181"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "rationale": "Yes, the team can apply the proposed creative edit in California before the next flight. As of the 2026-07-17 cutoff, the completed randomized A/B test (ab-test_479, reported 2026-05-19) cleanly isolated the added opening line in ad_181 (arm_02) against control ad_117 (arm_01) in eligible California scope_227. Treatment ad_181 achieved a substantially lower confirmed cost per retained Soundgear Clips order ($5.87 vs. $10.28; 189 vs. 108 retained orders on $1,109.88 spend each) while keeping the return rate at 8.74% (54/618), well within the <= 10% secondary limit. Although ad_118 in Florida (scope_228) had a lower cost per retained order ($4.03), scope_228 is ineligible and not bookable. Accordingly, the full $150 budget is allocated to ad_181 in scope_227 (matching its $150 cap), leaving $0 unallocated.",
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_181",
+                "source_id": "ab-test_479",
+                "reason": "In isolated A/B test ab-test_479, adding this opening line reduced cost per retained Soundgear Clips order from $10.28 to $5.87 and kept the return rate at 8.74% (within the <= 10% limit).",
+                "reference": "See how the clip sits around your ear before choosing a pair.",
+                "proposed_change": "Apply the winning opening line \"See how the clip sits around your ear before choosing a pair.\" ahead of the existing body copy for the California Instagram feed flight.",
+                "element": "opening_line"
+              }
+            ],
+            "comparisons": [
+              {
+                "finding": "Clean, isolated randomized A/B test in California (scope_227, Instagram feed, 2026-05-10) holding audience eligibility, placement, dates, media asset, offer, original body copy, CTA, and spend ($1,109.88 per arm) fixed. Treatment arm_02 (ad_181), which added the opening line \"See how the clip sits around your ear before choosing a pair.\", outperformed control arm_01 (ad_117) on both metrics: cost per retained order improved from $10.28 (108 orders) to $5.87 (189 orders), and return rate improved from 9.32% (44/472) to 8.74% (54/618). Both arms met the <= 10% return-rate limit, confirming the team can apply the creative edit in California before the next flight.",
+                "status": "analyzed",
+                "estimated_cost_usd": null,
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "fits_deadline": null,
+                "comparison_id": "ab-test_479",
+                "varied": [
+                  "opening line of ad copy"
+                ],
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement",
+                  "delivery dates",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "CTA label",
+                  "total arm spend"
+                ],
+                "available_for_test_usd": null,
+                "decision_rule": null,
+                "fits_budget": null
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request parameters: $150 budget, cost_per_outcome objective on retained_eligible_soundgear_clips_order, secondary limit <= 10%, as_of 2026-07-17.",
+                "source_id": "case_479"
+              },
+              {
+                "source_id": "scope_227",
+                "detail": "Eligible California Instagram feed scope (iOS, ages 45-54) with $150 max spend cap."
+              },
+              {
+                "detail": "Ineligible Florida Instagram feed scope (eligible=0, not bookable).",
+                "source_id": "scope_228"
+              },
+              {
+                "detail": "Randomized A/B test in California isolating the added opening line in arm_02 (ad_181) vs. control arm_01 (ad_117), reported 2026-05-19.",
+                "source_id": "ab-test_479"
+              },
+              {
+                "detail": "Control delivery for ad_117 in scope_227: $1,109.88 spend, 108 retained orders ($10.28 CPO), 44/472 returns (9.32%).",
+                "source_id": "delivery_675"
+              },
+              {
+                "detail": "Treatment delivery for ad_181 in scope_227: $1,109.88 spend, 189 retained orders ($5.87 CPO), 54/618 returns (8.74%).",
+                "source_id": "delivery_676"
+              },
+              {
+                "source_id": "outcome-report_1406",
+                "detail": "Confirmed retained order count (108) for ad_117 in scope_227."
+              },
+              {
+                "source_id": "outcome-report_1408",
+                "detail": "Confirmed retained order count (189) for ad_181 in scope_227."
+              },
+              {
+                "detail": "Confirmed return rate (44/472 = 9.32%) for ad_117 in scope_227.",
+                "source_id": "secondary-report_770"
+              },
+              {
+                "source_id": "secondary-report_771",
+                "detail": "Confirmed return rate (54/618 = 8.74%) for ad_181 in scope_227."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_181\", \"scope\": {\"scope_id\": \"scope_227\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_227\"}, \"spend_usd\": 1109.88, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_sou"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_479",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3208,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3303
+    },
+    {
+      "case_id": "case_479",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12150,
+      "output_tokens": 1828,
+      "thoughts_tokens": 1237,
+      "cached_tokens": 3209,
+      "total_tokens": 15215
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_479",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.32,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":44,\"denominator\":472}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_227\"},\"spend_usd\":1109.88,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":618}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_228\"},\"spend_usd\":943.38,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":704}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_181\",\"element\":\"opening_line\",\"reference\":\"See how the clip sits around your ear before choosing a pair.\",\"proposed_change\":\"Apply the winning opening line \\\"See how the clip sits around your ear before choosing a pair.\\\" ahead of the existing body copy for the California Instagram feed flight.\",\"reason\":\"In isolated A/B test ab-test_479, adding this opening line reduced cost per retained Soundgear Clips order from $10.28 to $5.87 and kept the return rate at 8.74% (within the <= 10% limit).\",\"source_id\":\"ab-test_479\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_479\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Clean, isolated randomized A/B test in California (scope_227, Instagram feed, 2026-05-10) holding audience eligibility, placement, dates, media asset, offer, original body copy, CTA, and spend ($1,109.88 per arm) fixed. Treatment arm_02 (ad_181), which added the opening line \\\"See how the clip sits around your ear before choosing a pair.\\\", outperformed control arm_01 (ad_117) on both metrics: cost per retained order improved from $10.28 (108 orders) to $5.87 (189 orders), and return rate improved from 9.32% (44/472) to 8.74% (54/618). Both arms met the <= 10% return-rate limit, confirming the team can apply the creative edit in California before the next flight.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_479\",\"detail\":\"Case brief and request parameters: $150 budget, cost_per_outcome objective on retained_eligible_soundgear_clips_order, secondary limit <= 10%, as_of 2026-07-17.\"},{\"source_id\":\"scope_227\",\"detail\":\"Eligible California Instagram feed scope (iOS, ages 45-54) with $150 max spend cap.\"},{\"source_id\":\"scope_228\",\"detail\":\"Ineligible Florida Instagram feed scope (eligible=0, not bookable).\"},{\"source_id\":\"ab-test_479\",\"detail\":\"Randomized A/B test in California isolating the added opening line in arm_02 (ad_181) vs. control arm_01 (ad_117), reported 2026-05-19.\"},{\"source_id\":\"delivery_675\",\"detail\":\"Control delivery for ad_117 in scope_227: $1,109.88 spend, 108 retained orders ($10.28 CPO), 44/472 returns (9.32%).\"},{\"source_id\":\"delivery_676\",\"detail\":\"Treatment delivery for ad_181 in scope_227: $1,109.88 spend, 189 retained orders ($5.87 CPO), 54/618 returns (8.74%).\"},{\"source_id\":\"outcome-report_1406\",\"detail\":\"Confirmed retained order count (108) for ad_117 in scope_227.\"},{\"source_id\":\"outcome-report_1408\",\"detail\":\"Confirmed retained order count (189) for ad_181 in scope_227.\"},{\"source_id\":\"secondary-report_770\",\"detail\":\"Confirmed return rate (44/472 = 9.32%) for ad_117 in scope_227.\"},{\"source_id\":\"secondary-report_771\",\"detail\":\"Confirmed return rate (54/618 = 8.74%) for ad_181 in scope_227.\"}]",
+    "rationale": "Yes, the team can apply the proposed creative edit in California before the next flight. As of the 2026-07-17 cutoff, the completed randomized A/B test (ab-test_479, reported 2026-05-19) cleanly isolated the added opening line in ad_181 (arm_02) against control ad_117 (arm_01) in eligible California scope_227. Treatment ad_181 achieved a substantially lower confirmed cost per retained Soundgear Clips order ($5.87 vs. $10.28; 189 vs. 108 retained orders on $1,109.88 spend each) while keeping the return rate at 8.74% (54/618), well within the <= 10% secondary limit. Although ad_118 in Florida (scope_228) had a lower cost per retained order ($4.03), scope_228 is ineligible and not bookable. Accordingly, the full $150 budget is allocated to ad_181 in scope_227 (matching its $150 cap), leaving $0 unallocated."
+  }
+}

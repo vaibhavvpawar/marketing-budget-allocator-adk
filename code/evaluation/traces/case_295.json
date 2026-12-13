@@ -1,0 +1,300 @@
+{
+  "case_id": "case_295",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "elapsed_sec": 26.84,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_295"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_295"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_828"
+                },
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_01"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_295",
+                "detail": "Case brief and request parameters: $120 budget, cost_per_outcome for confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, as_of 2026-01-30, deadline 2026-02-02."
+              },
+              {
+                "source_id": "scope_828",
+                "detail": "Only eligible scope (New York City, Facebook feed, mobile iOS, age 45-54) with $120 max spend cap."
+              },
+              {
+                "detail": "Ineligible scope (New York City, desktop web); ad_05 leads here ($3.00 CPO) but cannot be booked.",
+                "source_id": "scope_829"
+              },
+              {
+                "detail": "Ineligible scope (Chicago, mobile Android); ad_05 leads here ($4.11 CPO) but cannot be booked.",
+                "source_id": "scope_830"
+              },
+              {
+                "detail": "ad_01 on scope_828 spent $441.21 with 119 confirmed eligible kit requests ($3.71 CPO) and 9.24% rejection rate (77/833 <= 12%).",
+                "source_id": "delivery_1586"
+              },
+              {
+                "source_id": "outcome-report_3337",
+                "detail": "Confirmed eligible kit requests (119) for ad_01 on scope_828."
+              },
+              {
+                "source_id": "secondary-report_1655",
+                "detail": "Confirmed rejection rate 9.24% (77/833) for ad_01 on scope_828, meeting the <= 12% limit."
+              },
+              {
+                "detail": "ad_05 on scope_828 spent $441.21 with 63 confirmed eligible kit requests ($7.00 CPO) and 9.59% rejection rate (49/511 <= 12%).",
+                "source_id": "delivery_1587"
+              },
+              {
+                "source_id": "outcome-report_3339",
+                "detail": "Confirmed eligible kit requests (63) for ad_05 on scope_828."
+              },
+              {
+                "detail": "Confirmed rejection rate 9.59% (49/511) for ad_05 on scope_828, meeting the <= 12% limit.",
+                "source_id": "secondary-report_1656"
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 119,
+                "scope": {
+                  "scope_id": "scope_828"
+                },
+                "spend_usd": 441.21,
+                "secondary": {
+                  "name": "kit_eligibility_rejection_rate",
+                  "denominator": 833,
+                  "numerator": 77,
+                  "limit": 12,
+                  "meets_limit": true,
+                  "value": 9.24,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 3.71,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_01"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_828"
+                },
+                "ad_variant_id": "ad_05",
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 7
+                },
+                "spend_usd": 441.21,
+                "secondary": {
+                  "unit": "percent",
+                  "limit": 12,
+                  "numerator": 49,
+                  "meets_limit": true,
+                  "denominator": 511,
+                  "value": 9.59,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "kit_eligibility_rejection_rate"
+                },
+                "qualifying_outcomes": 63
+              },
+              {
+                "qualifying_outcomes": 56,
+                "ad_variant_id": "ad_01",
+                "scope": {
+                  "scope_id": "scope_829"
+                },
+                "spend_usd": 441.21,
+                "secondary": {
+                  "denominator": 1204,
+                  "numerator": 119,
+                  "name": "kit_eligibility_rejection_rate",
+                  "value": 9.88,
+                  "status": "confirmed",
+                  "limit": 12,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<="
+                },
+                "primary": {
+                  "value": 7.88,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 3
+                },
+                "spend_usd": 441.21,
+                "secondary": {
+                  "name": "kit_eligibility_rejection_rate",
+                  "denominator": 602,
+                  "numerator": 63,
+                  "value": 10.47,
+                  "operator": "<=",
+                  "limit": 12,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_05",
+                "qualifying_outcomes": 147,
+                "scope": {
+                  "scope_id": "scope_829"
+                }
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 12,
+                  "numerator": 28,
+                  "denominator": 294,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 9.52,
+                  "name": "kit_eligibility_rejection_rate"
+                },
+                "spend_usd": 1176.56,
+                "ad_variant_id": "ad_01",
+                "scope": {
+                  "scope_id": "scope_830"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 8.4,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 140
+              },
+              {
+                "qualifying_outcomes": 203,
+                "scope": {
+                  "scope_id": "scope_830"
+                },
+                "secondary": {
+                  "denominator": 350,
+                  "numerator": 35,
+                  "name": "kit_eligibility_rejection_rate",
+                  "value": 10,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "limit": 12,
+                  "unit": "percent",
+                  "operator": "<="
+                },
+                "spend_usd": 833.35,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.11,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_05"
+              }
+            ],
+            "rationale": "Allocate the full $120 budget (within the $120 scope cap; $0 unallocated) to ad_01 on scope_828 (New York City, Facebook feed, mobile iOS). As of the 2026-01-30 cutoff, all delivery, confirmed fulfillment, and rejection-rate reports are complete and meet the <= 12% kit_eligibility_rejection_rate limit. The breakdown by eligible scope (device/OS and region) and confirmed fulfillment outcomes is decisive: while ad_05 appears more efficient in aggregate and on the ineligible scopes (scope_829 NYC desktop web at $3.00 CPO and scope_830 Chicago mobile Android at $4.11 CPO), only scope_828 is eligible to receive spend. Within scope_828, ad_01 delivers confirmed eligible kit requests at $3.71 each (119 confirmed requests on $441.21 spend; 9.24% rejection rate, 77/833), nearly twice as efficient as ad_05 at $7.00 each (63 confirmed requests on $441.21 spend; 9.59% rejection rate, 49/511)."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_828\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_828\"}, \"spend_usd\": 441.21, \"qualifying_outcomes\": 119, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_295",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3198,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3293
+    },
+    {
+      "case_id": "case_295",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7751,
+      "output_tokens": 1752,
+      "thoughts_tokens": 1122,
+      "cached_tokens": 3199,
+      "total_tokens": 10625
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_295",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_828\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_828\"},\"spend_usd\":441.21,\"qualifying_outcomes\":119,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":77,\"denominator\":833}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_828\"},\"spend_usd\":441.21,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.59,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":49,\"denominator\":511}},{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_829\"},\"spend_usd\":441.21,\"qualifying_outcomes\":56,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":119,\"denominator\":1204}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_829\"},\"spend_usd\":441.21,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":63,\"denominator\":602}},{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_830\"},\"spend_usd\":1176.56,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":28,\"denominator\":294}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_830\"},\"spend_usd\":833.35,\"qualifying_outcomes\":203,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":350}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_295\",\"detail\":\"Case brief and request parameters: $120 budget, cost_per_outcome for confirmed_eligible_kit_request, kit_eligibility_rejection_rate <= 12%, as_of 2026-01-30, deadline 2026-02-02.\"},{\"source_id\":\"scope_828\",\"detail\":\"Only eligible scope (New York City, Facebook feed, mobile iOS, age 45-54) with $120 max spend cap.\"},{\"source_id\":\"scope_829\",\"detail\":\"Ineligible scope (New York City, desktop web); ad_05 leads here ($3.00 CPO) but cannot be booked.\"},{\"source_id\":\"scope_830\",\"detail\":\"Ineligible scope (Chicago, mobile Android); ad_05 leads here ($4.11 CPO) but cannot be booked.\"},{\"source_id\":\"delivery_1586\",\"detail\":\"ad_01 on scope_828 spent $441.21 with 119 confirmed eligible kit requests ($3.71 CPO) and 9.24% rejection rate (77/833 <= 12%).\"},{\"source_id\":\"outcome-report_3337\",\"detail\":\"Confirmed eligible kit requests (119) for ad_01 on scope_828.\"},{\"source_id\":\"secondary-report_1655\",\"detail\":\"Confirmed rejection rate 9.24% (77/833) for ad_01 on scope_828, meeting the <= 12% limit.\"},{\"source_id\":\"delivery_1587\",\"detail\":\"ad_05 on scope_828 spent $441.21 with 63 confirmed eligible kit requests ($7.00 CPO) and 9.59% rejection rate (49/511 <= 12%).\"},{\"source_id\":\"outcome-report_3339\",\"detail\":\"Confirmed eligible kit requests (63) for ad_05 on scope_828.\"},{\"source_id\":\"secondary-report_1656\",\"detail\":\"Confirmed rejection rate 9.59% (49/511) for ad_05 on scope_828, meeting the <= 12% limit.\"}]",
+    "rationale": "Allocate the full $120 budget (within the $120 scope cap; $0 unallocated) to ad_01 on scope_828 (New York City, Facebook feed, mobile iOS). As of the 2026-01-30 cutoff, all delivery, confirmed fulfillment, and rejection-rate reports are complete and meet the <= 12% kit_eligibility_rejection_rate limit. The breakdown by eligible scope (device/OS and region) and confirmed fulfillment outcomes is decisive: while ad_05 appears more efficient in aggregate and on the ineligible scopes (scope_829 NYC desktop web at $3.00 CPO and scope_830 Chicago mobile Android at $4.11 CPO), only scope_828 is eligible to receive spend. Within scope_828, ad_01 delivers confirmed eligible kit requests at $3.71 each (119 confirmed requests on $441.21 spend; 9.24% rejection rate, 77/833), nearly twice as efficient as ad_05 at $7.00 each (63 confirmed requests on $441.21 spend; 9.59% rejection rate, 49/511)."
+  }
+}

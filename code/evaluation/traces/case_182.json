@@ -1,0 +1,273 @@
+{
+  "case_id": "case_182",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "elapsed_sec": 37.67,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_182"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_182"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-01-13, mature evidence supports funding two compliant rollout placements out of the $196 budget: (1) ad_54 in Northeast (scope_307) at $4.08 CPO and 17.31% no-show rate (<= 20%), funded up to its signed placement cap of $60 (ad-limit_40, superseding ad-limit_39); and (2) ad_55 in West Coast (scope_308) at $5.10 CPO and 18.0% no-show rate (<= 20%), funded up to its $73 scope cap. ad_55 in Northeast (scope_307) is excluded despite a $3.19 CPO because its 23.33% no-show rate violates the <= 20% secondary limit. Total rollout spend is $133 ($60 + $73), leaving $63 in unallocated budget. For the separate Northeast test slot, the cleanest unconfounded comparison pairs control ad_54 against ad_160, which isolates the concrete cost-ownership example opening line while holding the base body copy, Learn More CTA, and artwork fixed (avoiding ad_161, which confounds the test by also changing the CTA). The test requires $60 total ($24 media per arm x 2 + $12 setup fee), which fits within the $63 unallocated balance (fits_budget = true, leaving $3 buffer). However, it does not fit the stated 2026-01-17 review deadline (fits_deadline = false), because four days from 2026-01-13 is insufficient to run a new flight and allow demo attendance records to settle. Switch to ad_160 only if it delivers a lower confirmed CPO than ad_54 while keeping qualified_demo_no_show_rate <= 20%.",
+            "creative_recommendations": [],
+            "comparisons": [
+              {
+                "finding": null,
+                "available_for_test_usd": 63,
+                "varied": [
+                  "concrete cost-ownership example opening line in ad copy (ad_160 adds 'See which team owns a charge before your next AI-spend review.')"
+                ],
+                "held_fixed": [
+                  "scope_307 (US Northeast, Facebook desktop feed, qualified finance and operations teams)",
+                  "creative artwork (ai-cost-ownership-2699190287187759.jpg)",
+                  "base body copy",
+                  "CTA (Learn More)",
+                  "equal media spend per arm ($24+) and simultaneous flight dates"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_54",
+                  "ad_160"
+                ],
+                "comparison_id": null,
+                "fits_deadline": false,
+                "decision_rule": "Switch from ad_54 to ad_160 in Northeast (scope_307) only if ad_160 achieves a lower confirmed cost per attended qualified Token Spend Management demo than ad_54 while maintaining qualified_demo_no_show_rate <= 20% once attendance records settle.",
+                "estimated_cost_usd": 60,
+                "fits_budget": true
+              }
+            ],
+            "unallocated_budget_usd": 63,
+            "decision_metrics": [
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.08
+                },
+                "spend_usd": 102,
+                "scope": {
+                  "scope_id": "scope_307"
+                },
+                "qualifying_outcomes": 25,
+                "secondary": {
+                  "status": "confirmed",
+                  "numerator": 9,
+                  "limit": 20,
+                  "denominator": 52,
+                  "name": "qualified_demo_no_show_rate",
+                  "operator": "<=",
+                  "value": 17.31,
+                  "meets_limit": true,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_54"
+              },
+              {
+                "qualifying_outcomes": 32,
+                "spend_usd": 102,
+                "scope": {
+                  "scope_id": "scope_307"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 3.19,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "value": 23.33,
+                  "numerator": 14,
+                  "operator": "<=",
+                  "meets_limit": false,
+                  "unit": "percent",
+                  "name": "qualified_demo_no_show_rate",
+                  "limit": 20,
+                  "denominator": 60,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_55"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_308"
+                },
+                "ad_variant_id": "ad_55",
+                "primary": {
+                  "value": 5.1,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "denominator": 50,
+                  "value": 18,
+                  "status": "confirmed",
+                  "numerator": 9,
+                  "name": "qualified_demo_no_show_rate",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 20,
+                  "unit": "percent"
+                },
+                "qualifying_outcomes": 20,
+                "spend_usd": 102
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_182",
+                "detail": "Campaign brief and request: $196 budget, cost_per_outcome objective (attended_qualified_token_spend_demo), qualified_demo_no_show_rate <= 20%, as_of 2026-01-13, decision_deadline 2026-01-17."
+              },
+              {
+                "detail": "Northeast scope (US, Facebook desktop feed, qualified finance and operations teams), scope max_spend_usd = $98.",
+                "source_id": "scope_307"
+              },
+              {
+                "detail": "West Coast scope (US, Facebook desktop feed, qualified finance and operations teams), scope max_spend_usd = $73.",
+                "source_id": "scope_308"
+              },
+              {
+                "source_id": "delivery_780",
+                "detail": "ad_54 in scope_307: $102 spend, 25 attended qualified demos ($4.08 CPO), 9/52 no-show rate (17.31% <= 20%)."
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_54 in scope_307 (25 attended qualified demos).",
+                "source_id": "outcome-report_1559"
+              },
+              {
+                "source_id": "secondary-report_849",
+                "detail": "Confirmed secondary metric for ad_54 in scope_307 (9/52 = 17.31% no-show rate, meets <= 20% limit)."
+              },
+              {
+                "source_id": "ad-limit_40",
+                "detail": "Signed placement clearance effective 2026-01-12 capping ad_54 in scope_307 at $60 (superseding provisional $90 cap in ad-limit_39)."
+              },
+              {
+                "detail": "ad_55 in scope_307: $102 spend, 32 attended qualified demos ($3.19 CPO), but 14/60 no-show rate (23.33% > 20%), disqualifying it from rollout.",
+                "source_id": "delivery_782"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_55 in scope_307 (32 attended qualified demos).",
+                "source_id": "outcome-report_1563"
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_55 in scope_307 (14/60 = 23.33% no-show rate, fails <= 20% limit).",
+                "source_id": "secondary-report_851"
+              },
+              {
+                "detail": "ad_55 in scope_308: $102 spend, 20 attended qualified demos ($5.10 CPO), 9/50 no-show rate (18.0% <= 20%).",
+                "source_id": "delivery_781"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_55 in scope_308 (20 attended qualified demos).",
+                "source_id": "outcome-report_1561"
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_55 in scope_308 (9/50 = 18.0% no-show rate, meets <= 20% limit).",
+                "source_id": "secondary-report_850"
+              },
+              {
+                "source_id": "ad_160",
+                "detail": "Candidate test variant adding concrete cost-ownership example opening line while holding base body copy, Learn More CTA, and artwork identical to ad_54."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 60,
+                "scope": {
+                  "scope_id": "scope_307"
+                },
+                "ad_variant_id": "ad_54"
+              },
+              {
+                "allocation_usd": 73,
+                "scope": {
+                  "scope_id": "scope_308"
+                },
+                "ad_variant_id": "ad_55"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_307\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_308\"}, \"allocation_usd\": 73}], \"unallocated_budget_usd\": 63, \"decision_metrics\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_307\"}, \"spend_usd\": 102, \"qualifying_outcomes\": 25, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4."
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_182",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3281,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3377
+    },
+    {
+      "case_id": "case_182",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8728,
+      "output_tokens": 2020,
+      "thoughts_tokens": 1748,
+      "cached_tokens": 3282,
+      "total_tokens": 12496
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_182",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_307\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_308\"},\"allocation_usd\":73}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_307\"},\"spend_usd\":102,\"qualifying_outcomes\":25,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.31,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":9,\"denominator\":52}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_307\"},\"spend_usd\":102,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":23.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":false,\"numerator\":14,\"denominator\":60}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_308\"},\"spend_usd\":102,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":9,\"denominator\":50}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_54\",\"ad_160\"],\"varied\":[\"concrete cost-ownership example opening line in ad copy (ad_160 adds 'See which team owns a charge before your next AI-spend review.')\"],\"held_fixed\":[\"scope_307 (US Northeast, Facebook desktop feed, qualified finance and operations teams)\",\"creative artwork (ai-cost-ownership-2699190287187759.jpg)\",\"base body copy\",\"CTA (Learn More)\",\"equal media spend per arm ($24+) and simultaneous flight dates\"],\"decision_rule\":\"Switch from ad_54 to ad_160 in Northeast (scope_307) only if ad_160 achieves a lower confirmed cost per attended qualified Token Spend Management demo than ad_54 while maintaining qualified_demo_no_show_rate <= 20% once attendance records settle.\",\"estimated_cost_usd\":60,\"available_for_test_usd\":63,\"fits_budget\":true,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_182\",\"detail\":\"Campaign brief and request: $196 budget, cost_per_outcome objective (attended_qualified_token_spend_demo), qualified_demo_no_show_rate <= 20%, as_of 2026-01-13, decision_deadline 2026-01-17.\"},{\"source_id\":\"scope_307\",\"detail\":\"Northeast scope (US, Facebook desktop feed, qualified finance and operations teams), scope max_spend_usd = $98.\"},{\"source_id\":\"scope_308\",\"detail\":\"West Coast scope (US, Facebook desktop feed, qualified finance and operations teams), scope max_spend_usd = $73.\"},{\"source_id\":\"delivery_780\",\"detail\":\"ad_54 in scope_307: $102 spend, 25 attended qualified demos ($4.08 CPO), 9/52 no-show rate (17.31% <= 20%).\"},{\"source_id\":\"outcome-report_1559\",\"detail\":\"Confirmed qualifying outcomes for ad_54 in scope_307 (25 attended qualified demos).\"},{\"source_id\":\"secondary-report_849\",\"detail\":\"Confirmed secondary metric for ad_54 in scope_307 (9/52 = 17.31% no-show rate, meets <= 20% limit).\"},{\"source_id\":\"ad-limit_40\",\"detail\":\"Signed placement clearance effective 2026-01-12 capping ad_54 in scope_307 at $60 (superseding provisional $90 cap in ad-limit_39).\"},{\"source_id\":\"delivery_782\",\"detail\":\"ad_55 in scope_307: $102 spend, 32 attended qualified demos ($3.19 CPO), but 14/60 no-show rate (23.33% > 20%), disqualifying it from rollout.\"},{\"source_id\":\"outcome-report_1563\",\"detail\":\"Confirmed qualifying outcomes for ad_55 in scope_307 (32 attended qualified demos).\"},{\"source_id\":\"secondary-report_851\",\"detail\":\"Confirmed secondary metric for ad_55 in scope_307 (14/60 = 23.33% no-show rate, fails <= 20% limit).\"},{\"source_id\":\"delivery_781\",\"detail\":\"ad_55 in scope_308: $102 spend, 20 attended qualified demos ($5.10 CPO), 9/50 no-show rate (18.0% <= 20%).\"},{\"source_id\":\"outcome-report_1561\",\"detail\":\"Confirmed qualifying outcomes for ad_55 in scope_308 (20 attended qualified demos).\"},{\"source_id\":\"secondary-report_850\",\"detail\":\"Confirmed secondary metric for ad_55 in scope_308 (9/50 = 18.0% no-show rate, meets <= 20% limit).\"},{\"source_id\":\"ad_160\",\"detail\":\"Candidate test variant adding concrete cost-ownership example opening line while holding base body copy, Learn More CTA, and artwork identical to ad_54.\"}]",
+    "rationale": "As of 2026-01-13, mature evidence supports funding two compliant rollout placements out of the $196 budget: (1) ad_54 in Northeast (scope_307) at $4.08 CPO and 17.31% no-show rate (<= 20%), funded up to its signed placement cap of $60 (ad-limit_40, superseding ad-limit_39); and (2) ad_55 in West Coast (scope_308) at $5.10 CPO and 18.0% no-show rate (<= 20%), funded up to its $73 scope cap. ad_55 in Northeast (scope_307) is excluded despite a $3.19 CPO because its 23.33% no-show rate violates the <= 20% secondary limit. Total rollout spend is $133 ($60 + $73), leaving $63 in unallocated budget. For the separate Northeast test slot, the cleanest unconfounded comparison pairs control ad_54 against ad_160, which isolates the concrete cost-ownership example opening line while holding the base body copy, Learn More CTA, and artwork fixed (avoiding ad_161, which confounds the test by also changing the CTA). The test requires $60 total ($24 media per arm x 2 + $12 setup fee), which fits within the $63 unallocated balance (fits_budget = true, leaving $3 buffer). However, it does not fit the stated 2026-01-17 review deadline (fits_deadline = false), because four days from 2026-01-13 is insufficient to run a new flight and allow demo attendance records to settle. Switch to ad_160 only if it delivers a lower confirmed CPO than ad_54 while keeping qualified_demo_no_show_rate <= 20%."
+  }
+}

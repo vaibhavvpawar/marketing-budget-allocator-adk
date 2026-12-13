@@ -1,0 +1,233 @@
+{
+  "case_id": "case_497",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "elapsed_sec": 19.05,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_497"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_497"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "rationale": "Allocate the full $145 budget to ad_113 in scope_581 (US Northeast, iOS, LinkedIn Feed) with $0 unallocated. As of the 2026-02-08 cutoff (ahead of the 2026-02-11 deadline), all outcome and secondary reports are confirmed. In the eligible scope_581, both ad_113 and ad_114 satisfy the secondary limit of post_publish_verification_failure_rate <= 10% (10% at 80/800 for ad_113; 8% at 40/500 for ad_114), and ad_113 delivers a lower cost per verified first published working project ($4.48 vs. $6.08). Although ad_113 in scope_582 achieved a $4.25 CPO with a 9% failure rate, scope_582 is ineligible (eligible=0) and cannot be funded.",
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "spend_usd": 680.48,
+                "secondary": {
+                  "operator": "<=",
+                  "value": 10,
+                  "limit": 10,
+                  "name": "post_publish_verification_failure_rate",
+                  "numerator": 80,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "denominator": 800
+                },
+                "scope": {
+                  "scope_id": "scope_581"
+                },
+                "qualifying_outcomes": 152,
+                "ad_variant_id": "ad_113",
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.48,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "qualifying_outcomes": 112,
+                "ad_variant_id": "ad_114",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 6.08,
+                  "status": "confirmed"
+                },
+                "spend_usd": 680.48,
+                "secondary": {
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "post_publish_verification_failure_rate",
+                  "value": 8,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "numerator": 40,
+                  "denominator": 500
+                },
+                "scope": {
+                  "scope_id": "scope_581"
+                }
+              },
+              {
+                "primary": {
+                  "value": 4.25,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_113",
+                "qualifying_outcomes": 200,
+                "secondary": {
+                  "numerator": 54,
+                  "meets_limit": true,
+                  "value": 9,
+                  "denominator": 600,
+                  "limit": 10,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "post_publish_verification_failure_rate",
+                  "status": "confirmed"
+                },
+                "spend_usd": 850.56,
+                "scope": {
+                  "scope_id": "scope_582"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "source_id": "case_497",
+                "detail": "Case brief and request: $145 budget, cost_per_outcome objective for verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, as_of 2026-02-08, deadline 2026-02-11."
+              },
+              {
+                "detail": "Eligible US Northeast iOS LinkedIn Feed scope (eligible=1).",
+                "source_id": "scope_581"
+              },
+              {
+                "detail": "Ineligible US West Coast Android LinkedIn Feed scope (eligible=0); excluded from allocation despite $4.25 CPO.",
+                "source_id": "scope_582"
+              },
+              {
+                "source_id": "delivery_1198",
+                "detail": "ad_113 in scope_581: $680.48 spend, 152 verified first published projects ($4.48 CPO)."
+              },
+              {
+                "source_id": "outcome-report_2506",
+                "detail": "Confirmed qualifying outcomes (152) for ad_113 in scope_581."
+              },
+              {
+                "source_id": "secondary-report_1267",
+                "detail": "Confirmed post_publish_verification_failure_rate of 10% (80/800, meets <= 10% limit) for ad_113 in scope_581."
+              },
+              {
+                "source_id": "delivery_1199",
+                "detail": "ad_114 in scope_581: $680.48 spend, 112 verified first published projects ($6.08 CPO)."
+              },
+              {
+                "detail": "Confirmed qualifying outcomes (112) for ad_114 in scope_581.",
+                "source_id": "outcome-report_2508"
+              },
+              {
+                "source_id": "secondary-report_1268",
+                "detail": "Confirmed post_publish_verification_failure_rate of 8% (40/500, meets <= 10% limit) for ad_114 in scope_581."
+              },
+              {
+                "source_id": "delivery_1200",
+                "detail": "ad_113 in ineligible scope_582: $850.56 spend, 200 verified first published projects ($4.25 CPO)."
+              },
+              {
+                "source_id": "outcome-report_2510",
+                "detail": "Confirmed qualifying outcomes (200) for ad_113 in scope_582."
+              },
+              {
+                "detail": "Confirmed post_publish_verification_failure_rate of 9% (54/600, meets <= 10% limit) for ad_113 in scope_582.",
+                "source_id": "secondary-report_1269"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_581"
+                },
+                "ad_variant_id": "ad_113",
+                "allocation_usd": 145
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_581\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_581\"}, \"spend_usd\": 680.48, \"qualifying_outcomes\": 152, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.48, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_v"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_497",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3212,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3294
+    },
+    {
+      "case_id": "case_497",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9095,
+      "output_tokens": 1370,
+      "thoughts_tokens": 682,
+      "cached_tokens": 3213,
+      "total_tokens": 11147
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_497",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_581\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_581\"},\"spend_usd\":680.48,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":80,\"denominator\":800}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_581\"},\"spend_usd\":680.48,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":500}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_582\"},\"spend_usd\":850.56,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":600}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_497\",\"detail\":\"Case brief and request: $145 budget, cost_per_outcome objective for verified_first_published_working_project, post_publish_verification_failure_rate <= 10%, as_of 2026-02-08, deadline 2026-02-11.\"},{\"source_id\":\"scope_581\",\"detail\":\"Eligible US Northeast iOS LinkedIn Feed scope (eligible=1).\"},{\"source_id\":\"scope_582\",\"detail\":\"Ineligible US West Coast Android LinkedIn Feed scope (eligible=0); excluded from allocation despite $4.25 CPO.\"},{\"source_id\":\"delivery_1198\",\"detail\":\"ad_113 in scope_581: $680.48 spend, 152 verified first published projects ($4.48 CPO).\"},{\"source_id\":\"outcome-report_2506\",\"detail\":\"Confirmed qualifying outcomes (152) for ad_113 in scope_581.\"},{\"source_id\":\"secondary-report_1267\",\"detail\":\"Confirmed post_publish_verification_failure_rate of 10% (80/800, meets <= 10% limit) for ad_113 in scope_581.\"},{\"source_id\":\"delivery_1199\",\"detail\":\"ad_114 in scope_581: $680.48 spend, 112 verified first published projects ($6.08 CPO).\"},{\"source_id\":\"outcome-report_2508\",\"detail\":\"Confirmed qualifying outcomes (112) for ad_114 in scope_581.\"},{\"source_id\":\"secondary-report_1268\",\"detail\":\"Confirmed post_publish_verification_failure_rate of 8% (40/500, meets <= 10% limit) for ad_114 in scope_581.\"},{\"source_id\":\"delivery_1200\",\"detail\":\"ad_113 in ineligible scope_582: $850.56 spend, 200 verified first published projects ($4.25 CPO).\"},{\"source_id\":\"outcome-report_2510\",\"detail\":\"Confirmed qualifying outcomes (200) for ad_113 in scope_582.\"},{\"source_id\":\"secondary-report_1269\",\"detail\":\"Confirmed post_publish_verification_failure_rate of 9% (54/600, meets <= 10% limit) for ad_113 in scope_582.\"}]",
+    "rationale": "Allocate the full $145 budget to ad_113 in scope_581 (US Northeast, iOS, LinkedIn Feed) with $0 unallocated. As of the 2026-02-08 cutoff (ahead of the 2026-02-11 deadline), all outcome and secondary reports are confirmed. In the eligible scope_581, both ad_113 and ad_114 satisfy the secondary limit of post_publish_verification_failure_rate <= 10% (10% at 80/800 for ad_113; 8% at 40/500 for ad_114), and ad_113 delivers a lower cost per verified first published working project ($4.48 vs. $6.08). Although ad_113 in scope_582 achieved a $4.25 CPO with a 9% failure rate, scope_582 is ineligible (eligible=0) and cannot be funded."
+  }
+}

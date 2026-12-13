@@ -1,0 +1,273 @@
+{
+  "case_id": "case_50",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-27",
+  "elapsed_sec": 29.28,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_50"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_50"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "source_id": "secondary-report_821",
+                "reference": "ad_05 copy: 'Anchoring furniture keeps homes safer Make your home safer Safer homes start here'",
+                "proposed_change": "Add an explicit upfront eligible dresser model check before inviting users to request the free wall-anchoring kit (e.g., 'Check your dresser model before requesting the free anchoring kit.').",
+                "ad_variant_id": "ad_05",
+                "reason": "ad_05 exceeded the 12% kit_eligibility_rejection_rate limit in New York City (14.29%, 8/56), whereas ad_01 includes an explicit model-check prompt and stayed within the limit (8.33%, 4/48).",
+                "element": "ad_copy"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.33,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 21,
+                "ad_variant_id": "ad_01",
+                "scope": {
+                  "scope_id": "scope_287"
+                },
+                "spend_usd": 91,
+                "secondary": {
+                  "name": "kit_eligibility_rejection_rate",
+                  "meets_limit": true,
+                  "numerator": 4,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "limit": 12,
+                  "unit": "percent",
+                  "denominator": 48,
+                  "value": 8.33
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_287"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 3.25
+                },
+                "qualifying_outcomes": 28,
+                "secondary": {
+                  "numerator": 8,
+                  "meets_limit": false,
+                  "limit": 12,
+                  "unit": "percent",
+                  "value": 14.29,
+                  "operator": "<=",
+                  "name": "kit_eligibility_rejection_rate",
+                  "status": "confirmed",
+                  "denominator": 56
+                },
+                "spend_usd": 91,
+                "ad_variant_id": "ad_05"
+              },
+              {
+                "ad_variant_id": "ad_05",
+                "scope": {
+                  "scope_id": "scope_288"
+                },
+                "qualifying_outcomes": 15,
+                "spend_usd": 91,
+                "secondary": {
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "limit": 12,
+                  "meets_limit": true,
+                  "value": 8.89,
+                  "name": "kit_eligibility_rejection_rate",
+                  "numerator": 4,
+                  "unit": "percent",
+                  "denominator": 45
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 6.07,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 51,
+            "evidence_refs": [
+              {
+                "source_id": "case_50",
+                "detail": "Campaign budget $166, objective cost_per_outcome (confirmed_eligible_kit_request), secondary limit kit_eligibility_rejection_rate <= 12%, as_of 2026-01-27."
+              },
+              {
+                "source_id": "scope_287",
+                "detail": "New York City Facebook mobile iOS scope, max_spend_usd $99."
+              },
+              {
+                "detail": "Chicago Facebook mobile Android scope, max_spend_usd $68.",
+                "source_id": "scope_288"
+              },
+              {
+                "source_id": "delivery_750",
+                "detail": "ad_01 in scope_287: $91 spend, 21 confirmed eligible kit requests ($4.33/outcome), 4/48 (8.33%) rejection rate (meets <=12% limit)."
+              },
+              {
+                "detail": "Confirmed outcome report for ad_01 in scope_287 (21 confirmed_eligible_kit_request).",
+                "source_id": "outcome-report_1499"
+              },
+              {
+                "detail": "Secondary report for ad_01 in scope_287 (4/48 = 8.33% kit_eligibility_rejection_rate).",
+                "source_id": "secondary-report_819"
+              },
+              {
+                "source_id": "ad-limit_10",
+                "detail": "Signed placement clearance for ad_01 in scope_287 capping rollout at $47; NYC test slot Jan 28, $22/arm media floor + $6 setup ($50 total), 15 recipients/arm at 18/day (1 delivery day) + 2 review days = Jan 31 readout."
+              },
+              {
+                "detail": "ad_05 in scope_287: $91 spend, 28 confirmed requests ($3.25/outcome), 8/56 (14.29%) rejection rate (fails <=12% limit).",
+                "source_id": "delivery_752"
+              },
+              {
+                "source_id": "secondary-report_821",
+                "detail": "Secondary report for ad_05 in scope_287 (8/56 = 14.29% kit_eligibility_rejection_rate, fails limit)."
+              },
+              {
+                "source_id": "delivery_751",
+                "detail": "ad_05 in scope_288: $91 spend, 15 confirmed requests ($6.07/outcome), 4/45 (8.89%) rejection rate (meets <=12% limit)."
+              },
+              {
+                "detail": "Confirmed outcome report for ad_05 in scope_288 (15 confirmed_eligible_kit_request).",
+                "source_id": "outcome-report_1501"
+              },
+              {
+                "source_id": "secondary-report_820",
+                "detail": "Secondary report for ad_05 in scope_288 (4/45 = 8.89% kit_eligibility_rejection_rate)."
+              }
+            ],
+            "comparisons": [
+              {
+                "finding": null,
+                "comparison_id": null,
+                "varied": [
+                  "ad_copy (surfacing eligible dresser model check before requesting a free kit)"
+                ],
+                "estimated_cost_usd": 50,
+                "decision_rule": "Adopt the upfront eligible dresser model-check variant in New York City if confirmed kit_eligibility_rejection_rate <= 12% and cost_per_outcome (USD per confirmed_eligible_kit_request) beats or matches the supported rollout.",
+                "status": "proposed",
+                "fits_budget": true,
+                "arms": [
+                  "ad_05 (control)",
+                  "ad_05 + upfront model check"
+                ],
+                "available_for_test_usd": 51,
+                "held_fixed": [
+                  "scope_287 (New York City, Facebook mobile iOS)",
+                  "visual creative",
+                  "CTA (Learn More)",
+                  "start date (2026-01-28)"
+                ],
+                "fits_deadline": true
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 47,
+                "ad_variant_id": "ad_01",
+                "scope": {
+                  "scope_id": "scope_287"
+                }
+              },
+              {
+                "allocation_usd": 68,
+                "scope": {
+                  "scope_id": "scope_288"
+                },
+                "ad_variant_id": "ad_05"
+              }
+            ],
+            "rationale": "As of 2026-01-27, the $166 budget is first reserved for the two confirmed, compliant rollout placements: $47 to ad_01 in scope_287 (New York City; $4.33 cost per confirmed eligible kit request, 8.33% rejection rate <= 12%, capped at $47 by signed placement clearance ad-limit_10) and $68 to ad_05 in scope_288 (Chicago; $6.07 cost per outcome, 8.89% rejection rate <= 12%, capped at scope max $68). ad_05 in scope_287 is excluded because its 14.29% rejection rate (8/56) breaches the 12% limit. This leaves $51 in unallocated_budget_usd ($47 + $68 + $51 = $166). Per ad-limit_10, the proposed two-arm New York City test (surfacing the eligible dresser model check before kit request) costs $50 total ($22 media floor per arm x 2 + $6 one-time readout setup), which fits within the $51 remaining budget. Starting January 28 (day 0), booking 15 distinct eligible recipients per arm at 18 assigned/arm/day (with 34 available/arm) requires 1 full delivery day (January 29) plus 2 full review days for fulfillment and eligibility reporting, yielding results on January 31—meeting the January 31 deadline."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_287\"}, \"allocation_usd\": 47}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_288\"}, \"allocation_usd\": 68}], \"unallocated_budget_usd\": 51, \"decision_metrics\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_287\"}, \"spend_usd\": 91, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.3"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_50",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3227,
+      "output_tokens": 51,
+      "thoughts_tokens": 40,
+      "cached_tokens": 927,
+      "total_tokens": 3318
+    },
+    {
+      "case_id": "case_50",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8720,
+      "output_tokens": 1926,
+      "thoughts_tokens": 1644,
+      "cached_tokens": 3228,
+      "total_tokens": 12290
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_50",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_287\"},\"allocation_usd\":47},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_288\"},\"allocation_usd\":68}]",
+    "unallocated_budget_usd": "51",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_287\"},\"spend_usd\":91,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":4,\"denominator\":48}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_287\"},\"spend_usd\":91,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false,\"numerator\":8,\"denominator\":56}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_288\"},\"spend_usd\":91,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":4,\"denominator\":45}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_05\",\"element\":\"ad_copy\",\"reference\":\"ad_05 copy: 'Anchoring furniture keeps homes safer Make your home safer Safer homes start here'\",\"proposed_change\":\"Add an explicit upfront eligible dresser model check before inviting users to request the free wall-anchoring kit (e.g., 'Check your dresser model before requesting the free anchoring kit.').\",\"reason\":\"ad_05 exceeded the 12% kit_eligibility_rejection_rate limit in New York City (14.29%, 8/56), whereas ad_01 includes an explicit model-check prompt and stayed within the limit (8.33%, 4/48).\",\"source_id\":\"secondary-report_821\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_05 (control)\",\"ad_05 + upfront model check\"],\"varied\":[\"ad_copy (surfacing eligible dresser model check before requesting a free kit)\"],\"held_fixed\":[\"scope_287 (New York City, Facebook mobile iOS)\",\"visual creative\",\"CTA (Learn More)\",\"start date (2026-01-28)\"],\"decision_rule\":\"Adopt the upfront eligible dresser model-check variant in New York City if confirmed kit_eligibility_rejection_rate <= 12% and cost_per_outcome (USD per confirmed_eligible_kit_request) beats or matches the supported rollout.\",\"estimated_cost_usd\":50,\"available_for_test_usd\":51,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_50\",\"detail\":\"Campaign budget $166, objective cost_per_outcome (confirmed_eligible_kit_request), secondary limit kit_eligibility_rejection_rate <= 12%, as_of 2026-01-27.\"},{\"source_id\":\"scope_287\",\"detail\":\"New York City Facebook mobile iOS scope, max_spend_usd $99.\"},{\"source_id\":\"scope_288\",\"detail\":\"Chicago Facebook mobile Android scope, max_spend_usd $68.\"},{\"source_id\":\"delivery_750\",\"detail\":\"ad_01 in scope_287: $91 spend, 21 confirmed eligible kit requests ($4.33/outcome), 4/48 (8.33%) rejection rate (meets <=12% limit).\"},{\"source_id\":\"outcome-report_1499\",\"detail\":\"Confirmed outcome report for ad_01 in scope_287 (21 confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_819\",\"detail\":\"Secondary report for ad_01 in scope_287 (4/48 = 8.33% kit_eligibility_rejection_rate).\"},{\"source_id\":\"ad-limit_10\",\"detail\":\"Signed placement clearance for ad_01 in scope_287 capping rollout at $47; NYC test slot Jan 28, $22/arm media floor + $6 setup ($50 total), 15 recipients/arm at 18/day (1 delivery day) + 2 review days = Jan 31 readout.\"},{\"source_id\":\"delivery_752\",\"detail\":\"ad_05 in scope_287: $91 spend, 28 confirmed requests ($3.25/outcome), 8/56 (14.29%) rejection rate (fails <=12% limit).\"},{\"source_id\":\"secondary-report_821\",\"detail\":\"Secondary report for ad_05 in scope_287 (8/56 = 14.29% kit_eligibility_rejection_rate, fails limit).\"},{\"source_id\":\"delivery_751\",\"detail\":\"ad_05 in scope_288: $91 spend, 15 confirmed requests ($6.07/outcome), 4/45 (8.89%) rejection rate (meets <=12% limit).\"},{\"source_id\":\"outcome-report_1501\",\"detail\":\"Confirmed outcome report for ad_05 in scope_288 (15 confirmed_eligible_kit_request).\"},{\"source_id\":\"secondary-report_820\",\"detail\":\"Secondary report for ad_05 in scope_288 (4/45 = 8.89% kit_eligibility_rejection_rate).\"}]",
+    "rationale": "As of 2026-01-27, the $166 budget is first reserved for the two confirmed, compliant rollout placements: $47 to ad_01 in scope_287 (New York City; $4.33 cost per confirmed eligible kit request, 8.33% rejection rate <= 12%, capped at $47 by signed placement clearance ad-limit_10) and $68 to ad_05 in scope_288 (Chicago; $6.07 cost per outcome, 8.89% rejection rate <= 12%, capped at scope max $68). ad_05 in scope_287 is excluded because its 14.29% rejection rate (8/56) breaches the 12% limit. This leaves $51 in unallocated_budget_usd ($47 + $68 + $51 = $166). Per ad-limit_10, the proposed two-arm New York City test (surfacing the eligible dresser model check before kit request) costs $50 total ($22 media floor per arm x 2 + $6 one-time readout setup), which fits within the $51 remaining budget. Starting January 28 (day 0), booking 15 distinct eligible recipients per arm at 18 assigned/arm/day (with 34 available/arm) requires 1 full delivery day (January 29) plus 2 full review days for fulfillment and eligibility reporting, yielding results on January 31—meeting the January 31 deadline."
+  }
+}

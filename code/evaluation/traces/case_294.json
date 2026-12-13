@@ -1,0 +1,279 @@
+{
+  "case_id": "case_294",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-14",
+  "elapsed_sec": 26.32,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_294"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_294"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_294",
+                "detail": "Campaign brief and request: $145 budget, cost_per_outcome objective, number_transfer_failure_rate <= 10%, as_of 2026-03-14."
+              },
+              {
+                "source_id": "scope_150",
+                "detail": "Eligible scope (Dallas–Fort Worth, Instagram feed, iOS, ages 35–44), max_spend_usd = 145."
+              },
+              {
+                "source_id": "scope_151",
+                "detail": "Ineligible scope (Houston, Instagram feed, Android, ages 35–44, eligible = 0)."
+              },
+              {
+                "detail": "Randomized A/B test comparing arm_01 (ad_28) vs. arm_02 (ad_152) on 2026-03-01 in scope_150; confounded by simultaneous opening-line and CTA changes.",
+                "source_id": "ab-test_294"
+              },
+              {
+                "source_id": "delivery_558",
+                "detail": "Control arm delivery (ad_28 in scope_150): $621.54 spend, 78 qualifying outcomes ($7.97 CPO), 8.57% transfer failure rate (21/245)."
+              },
+              {
+                "source_id": "delivery_559",
+                "detail": "Treatment arm delivery (ad_152 in scope_150): $621.54 spend, 162 qualifying outcomes ($3.84 CPO), 8.66% transfer failure rate (33/381)."
+              },
+              {
+                "source_id": "delivery_560",
+                "detail": "Ineligible Houston delivery (ad_29 in scope_151): $528.30 spend, 192 qualifying outcomes ($2.75 CPO), 8.51% transfer failure rate (48/564)."
+              },
+              {
+                "source_id": "outcome-report_1174",
+                "detail": "Confirmed 7-day qualifying outcomes for ad_152 in scope_150 (162 households)."
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_152 in scope_150: 33/381 (8.66% <= 10%).",
+                "source_id": "secondary-report_649"
+              },
+              {
+                "detail": "Confirmed 7-day qualifying outcomes for ad_28 in scope_150 (78 households).",
+                "source_id": "outcome-report_1172"
+              },
+              {
+                "source_id": "secondary-report_648",
+                "detail": "Confirmed secondary metric for ad_28 in scope_150: 21/245 (8.57% <= 10%)."
+              },
+              {
+                "detail": "Confirmed 7-day qualifying outcomes for ad_29 in scope_151 (192 households).",
+                "source_id": "outcome-report_1176"
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_29 in scope_151: 48/564 (8.51% <= 10%).",
+                "source_id": "secondary-report_650"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 145,
+                "ad_variant_id": "ad_152",
+                "scope": {
+                  "scope_id": "scope_150"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "finding": "arm_02 (ad_152) reduced cost per qualifying household to $3.84 (162 outcomes on $621.54 spend) versus $7.97 for arm_01 (ad_28; 78 outcomes on $621.54 spend), with both arms meeting the <=10% number_transfer_failure_rate limit (8.66% [33/381] vs. 8.57% [21/245]). However, because arm_02 changed both the opening copy line and the CTA (\"Shop Now\" to \"Learn More\") simultaneously, the two edits are confounded; we can only claim the combined change improved performance in scope_150 (Dallas–Fort Worth, Instagram feed, iOS, ages 35–44), not credit a single edit or generalize to ineligible scope_151 (Houston, Android).",
+                "comparison_id": "ab-test_294",
+                "varied": [
+                  "opening copy line added (\"Check all four devices before you start switching your household.\")",
+                  "CTA button (\"Shop Now\" to \"Learn More\")"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "held_fixed": [
+                  "audience eligibility (Households checking whether four unlocked phones can switch)",
+                  "platform and placement (Instagram feed)",
+                  "region (Dallas–Fort Worth)",
+                  "OS (iOS) and age band (35-44)",
+                  "delivery date (2026-03-01)",
+                  "media asset (bring-your-phone-still-1448495016928983.jpg)",
+                  "offer and original body copy",
+                  "total arm spend ($621.54)"
+                ],
+                "status": "analyzed"
+              },
+              {
+                "status": "proposed",
+                "comparison_id": "",
+                "decision_rule": "Compare confirmed 7-day cost per qualifying household with number_transfer_failure_rate <= 10% to isolate whether the \"Learn More\" CTA drives lift independently of the opening line; similarly, comparing ad_28 vs. ad_151 isolates the opening line alone.",
+                "varied": [
+                  "CTA button (\"Shop Now\" vs. \"Learn More\")"
+                ],
+                "arms": [
+                  "ad_151 (opening line + Shop Now)",
+                  "ad_152 (opening line + Learn More)"
+                ],
+                "held_fixed": [
+                  "scope_150 (Dallas–Fort Worth, Instagram feed, iOS, ages 35–44)",
+                  "media asset (bring-your-phone-still-1448495016928983.jpg)",
+                  "added opening line and body copy",
+                  "offer and equal randomized spend"
+                ]
+              }
+            ],
+            "rationale": "As of 2026-03-14, all 2026-03-01 deliveries have closed their 7-day activation windows with confirmed outcomes and number_transfer_failure_rate <= 10%. In ab-test_294 (scope_150: Dallas–Fort Worth, Instagram feed, iOS, ages 35–44), arm_02 (ad_152) achieved $3.84 cost per qualifying household (162 outcomes on $621.54 spend; 8.66% transfer failure rate) versus $7.97 for arm_01 (ad_28; 78 outcomes; 8.57% transfer failure rate). However, we cannot credit a single creative edit because arm_02 changed both the opening copy line and the CTA (\"Shop Now\" to \"Learn More\") together; we can only claim the combined package improved performance in scope_150. We allocate the full $145 budget to ad_152 in scope_150 (up to its $145 cap, leaving $0 unallocated), as scope_151 (Houston, Android, ad_29 at $2.75 CPO) is ineligible (eligible = 0). To isolate which single edit drove the lift, run a clean single-variable test in scope_150 (e.g., ad_151 vs. ad_152 for CTA, or ad_28 vs. ad_151 for the opening line).",
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "limit": 10,
+                  "denominator": 381,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 8.66,
+                  "name": "number_transfer_failure_rate",
+                  "meets_limit": true,
+                  "numerator": 33
+                },
+                "ad_variant_id": "ad_152",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 3.84
+                },
+                "qualifying_outcomes": 162,
+                "scope": {
+                  "scope_id": "scope_150"
+                },
+                "spend_usd": 621.54
+              },
+              {
+                "qualifying_outcomes": 78,
+                "ad_variant_id": "ad_28",
+                "secondary": {
+                  "value": 8.57,
+                  "denominator": 245,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "name": "number_transfer_failure_rate",
+                  "operator": "<=",
+                  "numerator": 21,
+                  "limit": 10
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 7.97,
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 621.54,
+                "scope": {
+                  "scope_id": "scope_150"
+                }
+              },
+              {
+                "primary": {
+                  "value": 2.75,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "spend_usd": 528.3,
+                "qualifying_outcomes": 192,
+                "scope": {
+                  "scope_id": "scope_151"
+                },
+                "secondary": {
+                  "denominator": 564,
+                  "numerator": 48,
+                  "meets_limit": true,
+                  "value": 8.51,
+                  "operator": "<=",
+                  "limit": 10,
+                  "name": "number_transfer_failure_rate",
+                  "unit": "percent",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_29"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_152\", \"scope\": {\"scope_id\": \"scope_150\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_152\", \"scope\": {\"scope_id\": \"scope_150\"}, \"spend_usd\": 621.54, \"qualifying_outcomes\": 162, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.84, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfe"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_294",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3220,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3317
+    },
+    {
+      "case_id": "case_294",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9265,
+      "output_tokens": 2201,
+      "thoughts_tokens": 1295,
+      "cached_tokens": 3221,
+      "total_tokens": 12761
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_294",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_152\",\"scope\":{\"scope_id\":\"scope_150\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_152\",\"scope\":{\"scope_id\":\"scope_150\"},\"spend_usd\":621.54,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.66,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":381}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_150\"},\"spend_usd\":621.54,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":21,\"denominator\":245}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_151\"},\"spend_usd\":528.3,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":564}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_294\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening copy line added (\\\"Check all four devices before you start switching your household.\\\")\",\"CTA button (\\\"Shop Now\\\" to \\\"Learn More\\\")\"],\"held_fixed\":[\"audience eligibility (Households checking whether four unlocked phones can switch)\",\"platform and placement (Instagram feed)\",\"region (Dallas–Fort Worth)\",\"OS (iOS) and age band (35-44)\",\"delivery date (2026-03-01)\",\"media asset (bring-your-phone-still-1448495016928983.jpg)\",\"offer and original body copy\",\"total arm spend ($621.54)\"],\"finding\":\"arm_02 (ad_152) reduced cost per qualifying household to $3.84 (162 outcomes on $621.54 spend) versus $7.97 for arm_01 (ad_28; 78 outcomes on $621.54 spend), with both arms meeting the <=10% number_transfer_failure_rate limit (8.66% [33/381] vs. 8.57% [21/245]). However, because arm_02 changed both the opening copy line and the CTA (\\\"Shop Now\\\" to \\\"Learn More\\\") simultaneously, the two edits are confounded; we can only claim the combined change improved performance in scope_150 (Dallas–Fort Worth, Instagram feed, iOS, ages 35–44), not credit a single edit or generalize to ineligible scope_151 (Houston, Android).\"},{\"status\":\"proposed\",\"comparison_id\":\"\",\"arms\":[\"ad_151 (opening line + Shop Now)\",\"ad_152 (opening line + Learn More)\"],\"varied\":[\"CTA button (\\\"Shop Now\\\" vs. \\\"Learn More\\\")\"],\"held_fixed\":[\"scope_150 (Dallas–Fort Worth, Instagram feed, iOS, ages 35–44)\",\"media asset (bring-your-phone-still-1448495016928983.jpg)\",\"added opening line and body copy\",\"offer and equal randomized spend\"],\"decision_rule\":\"Compare confirmed 7-day cost per qualifying household with number_transfer_failure_rate <= 10% to isolate whether the \\\"Learn More\\\" CTA drives lift independently of the opening line; similarly, comparing ad_28 vs. ad_151 isolates the opening line alone.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_294\",\"detail\":\"Campaign brief and request: $145 budget, cost_per_outcome objective, number_transfer_failure_rate <= 10%, as_of 2026-03-14.\"},{\"source_id\":\"scope_150\",\"detail\":\"Eligible scope (Dallas–Fort Worth, Instagram feed, iOS, ages 35–44), max_spend_usd = 145.\"},{\"source_id\":\"scope_151\",\"detail\":\"Ineligible scope (Houston, Instagram feed, Android, ages 35–44, eligible = 0).\"},{\"source_id\":\"ab-test_294\",\"detail\":\"Randomized A/B test comparing arm_01 (ad_28) vs. arm_02 (ad_152) on 2026-03-01 in scope_150; confounded by simultaneous opening-line and CTA changes.\"},{\"source_id\":\"delivery_558\",\"detail\":\"Control arm delivery (ad_28 in scope_150): $621.54 spend, 78 qualifying outcomes ($7.97 CPO), 8.57% transfer failure rate (21/245).\"},{\"source_id\":\"delivery_559\",\"detail\":\"Treatment arm delivery (ad_152 in scope_150): $621.54 spend, 162 qualifying outcomes ($3.84 CPO), 8.66% transfer failure rate (33/381).\"},{\"source_id\":\"delivery_560\",\"detail\":\"Ineligible Houston delivery (ad_29 in scope_151): $528.30 spend, 192 qualifying outcomes ($2.75 CPO), 8.51% transfer failure rate (48/564).\"},{\"source_id\":\"outcome-report_1174\",\"detail\":\"Confirmed 7-day qualifying outcomes for ad_152 in scope_150 (162 households).\"},{\"source_id\":\"secondary-report_649\",\"detail\":\"Confirmed secondary metric for ad_152 in scope_150: 33/381 (8.66% <= 10%).\"},{\"source_id\":\"outcome-report_1172\",\"detail\":\"Confirmed 7-day qualifying outcomes for ad_28 in scope_150 (78 households).\"},{\"source_id\":\"secondary-report_648\",\"detail\":\"Confirmed secondary metric for ad_28 in scope_150: 21/245 (8.57% <= 10%).\"},{\"source_id\":\"outcome-report_1176\",\"detail\":\"Confirmed 7-day qualifying outcomes for ad_29 in scope_151 (192 households).\"},{\"source_id\":\"secondary-report_650\",\"detail\":\"Confirmed secondary metric for ad_29 in scope_151: 48/564 (8.51% <= 10%).\"}]",
+    "rationale": "As of 2026-03-14, all 2026-03-01 deliveries have closed their 7-day activation windows with confirmed outcomes and number_transfer_failure_rate <= 10%. In ab-test_294 (scope_150: Dallas–Fort Worth, Instagram feed, iOS, ages 35–44), arm_02 (ad_152) achieved $3.84 cost per qualifying household (162 outcomes on $621.54 spend; 8.66% transfer failure rate) versus $7.97 for arm_01 (ad_28; 78 outcomes; 8.57% transfer failure rate). However, we cannot credit a single creative edit because arm_02 changed both the opening copy line and the CTA (\"Shop Now\" to \"Learn More\") together; we can only claim the combined package improved performance in scope_150. We allocate the full $145 budget to ad_152 in scope_150 (up to its $145 cap, leaving $0 unallocated), as scope_151 (Houston, Android, ad_29 at $2.75 CPO) is ineligible (eligible = 0). To isolate which single edit drove the lift, run a clean single-variable test in scope_150 (e.g., ad_151 vs. ad_152 for CTA, or ad_28 vs. ad_151 for the opening line)."
+  }
+}

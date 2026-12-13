@@ -1,0 +1,252 @@
+{
+  "case_id": "case_200",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "elapsed_sec": 22.25,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_200"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_200"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "No—the team cannot apply the proposed creative edit (ad_170) in Atlanta before the next flight or the 2026-07-08 decision deadline. In the isolated A/B test (ab-test_200, scope_200), ad_170 improved cost per fulfilled first grocery order to $5.99 (132 outcomes on $790.32 spend) versus $10.13 for control ad_81 (78 outcomes on $790.32 spend). However, as of 2026-07-04, ad_170's secondary guardrail metric (substitution_rate <= 10%) is still pending (secondary-report_728 settles on 2026-07-09, after the 2026-07-08 deadline), making ad_170 unbookable. Meanwhile, ad_82 in scope_201 (Chicago) is ineligible (eligible = 0). Accordingly, the full $160 budget is allocated to the verified, eligible, and bookable control ad_81 in scope_200 (CPO $10.13, confirmed substitution_rate 8.85% <= 10%, within the $160 cap), leaving $0 unallocated. The team can revisit ad_170 once secondary-report_728 settles on 2026-07-09.",
+            "decision_metrics": [
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 10.13,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_81",
+                "scope": {
+                  "scope_id": "scope_200"
+                },
+                "spend_usd": 790.32,
+                "qualifying_outcomes": 78,
+                "secondary": {
+                  "value": 8.85,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "denominator": 678,
+                  "name": "substitution_rate",
+                  "numerator": 60,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "limit": 10
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 5.99
+                },
+                "qualifying_outcomes": 132,
+                "ad_variant_id": "ad_170",
+                "secondary": {
+                  "value": null,
+                  "operator": "<=",
+                  "status": "pending",
+                  "name": "substitution_rate",
+                  "denominator": null,
+                  "meets_limit": null,
+                  "numerator": null,
+                  "unit": "percent",
+                  "limit": 10
+                },
+                "scope": {
+                  "scope_id": "scope_200"
+                },
+                "spend_usd": 790.32
+              },
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "value": 9.17,
+                  "denominator": 720,
+                  "meets_limit": true,
+                  "numerator": 66,
+                  "name": "substitution_rate",
+                  "limit": 10,
+                  "operator": "<="
+                },
+                "scope": {
+                  "scope_id": "scope_201"
+                },
+                "ad_variant_id": "ad_82",
+                "spend_usd": 671.82,
+                "qualifying_outcomes": 162,
+                "primary": {
+                  "value": 4.15,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: $160 budget, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, secondary limit substitution_rate <= 10%, as_of 2026-07-04, decision_deadline 2026-07-08.",
+                "source_id": "case_200"
+              },
+              {
+                "detail": "Eligible Atlanta Instagram feed iOS 55+ scope with max_spend_usd = $160.",
+                "source_id": "scope_200"
+              },
+              {
+                "detail": "Ineligible Chicago Instagram feed Android 55+ scope (eligible = 0).",
+                "source_id": "scope_201"
+              },
+              {
+                "detail": "Randomized A/B test in Atlanta (2026-06-19, reported 2026-07-02) isolating an added opening copy line between arm_01 (ad_81) and arm_02 (ad_170).",
+                "source_id": "ab-test_200"
+              },
+              {
+                "source_id": "delivery_634",
+                "detail": "Control arm delivery for ad_81 in scope_200: $790.32 spend, 46,948 impressions, 2,055 clicks."
+              },
+              {
+                "detail": "Confirmed 78 fulfilled eligible first grocery orders for ad_81 ($10.13 CPO).",
+                "source_id": "outcome-report_1324"
+              },
+              {
+                "detail": "Confirmed substitution_rate of 8.85% (60/678 <= 10%) for ad_81.",
+                "source_id": "secondary-report_727"
+              },
+              {
+                "source_id": "delivery_635",
+                "detail": "Treatment arm delivery for ad_170 in scope_200: $790.32 spend, 46,948 impressions, 2,624 clicks."
+              },
+              {
+                "source_id": "outcome-report_1326",
+                "detail": "Confirmed 132 fulfilled eligible first grocery orders for ad_170 ($5.99 CPO)."
+              },
+              {
+                "detail": "Pending substitution_rate report for ad_170; settles on 2026-07-09 (after as_of 2026-07-04 and decision_deadline 2026-07-08).",
+                "source_id": "secondary-report_728"
+              },
+              {
+                "detail": "Delivery for ad_82 in ineligible scope_201 (Chicago): $671.82 spend, 162 outcomes ($4.15 CPO), 9.17% substitution_rate (66/720).",
+                "source_id": "delivery_636"
+              }
+            ],
+            "comparisons": [
+              {
+                "varied": [
+                  "opening line added to ad copy"
+                ],
+                "comparison_id": "ab-test_200",
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (Instagram feed, Atlanta)",
+                  "delivery date (2026-06-19)",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "CTA label (Shop Now)",
+                  "total arm spend ($790.32)"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed",
+                "finding": "Isolated randomized A/B test in Atlanta (scope_200, Instagram feed, 2026-06-19) testing an added opening line on ad copy while holding audience, platform/placement, dates, media asset, offer, body copy, CTA, and spend ($790.32 per arm) fixed. Treatment arm_02 (ad_170) reduced cost per fulfilled first grocery order to $5.99 (132 outcomes) vs. control arm_01 (ad_81) at $10.13 (78 outcomes). However, arm_02's substitution_rate (secondary-report_728) is pending and settles on 2026-07-09, after both the 2026-07-04 cutoff and the 2026-07-08 decision deadline. Arm_01 is confirmed compliant at 8.85% substitution_rate (60/678 <= 10%). Therefore, the creative edit cannot be applied before the next flight."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 160,
+                "ad_variant_id": "ad_81",
+                "scope": {
+                  "scope_id": "scope_200"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_200\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_200\"}, \"spend_usd\": 790.32, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.13, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rat"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_200",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3195,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3290
+    },
+    {
+      "case_id": "case_200",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6911,
+      "output_tokens": 1819,
+      "thoughts_tokens": 1303,
+      "cached_tokens": 3196,
+      "total_tokens": 10033
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_200",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_200\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_200\"},\"spend_usd\":790.32,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":678}},{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_200\"},\"spend_usd\":790.32,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_201\"},\"spend_usd\":671.82,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":66,\"denominator\":720}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_200\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (Instagram feed, Atlanta)\",\"delivery date (2026-06-19)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Shop Now)\",\"total arm spend ($790.32)\"],\"finding\":\"Isolated randomized A/B test in Atlanta (scope_200, Instagram feed, 2026-06-19) testing an added opening line on ad copy while holding audience, platform/placement, dates, media asset, offer, body copy, CTA, and spend ($790.32 per arm) fixed. Treatment arm_02 (ad_170) reduced cost per fulfilled first grocery order to $5.99 (132 outcomes) vs. control arm_01 (ad_81) at $10.13 (78 outcomes). However, arm_02's substitution_rate (secondary-report_728) is pending and settles on 2026-07-09, after both the 2026-07-04 cutoff and the 2026-07-08 decision deadline. Arm_01 is confirmed compliant at 8.85% substitution_rate (60/678 <= 10%). Therefore, the creative edit cannot be applied before the next flight.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_200\",\"detail\":\"Campaign request: $160 budget, objective cost_per_outcome on fulfilled_eligible_first_grocery_order, secondary limit substitution_rate <= 10%, as_of 2026-07-04, decision_deadline 2026-07-08.\"},{\"source_id\":\"scope_200\",\"detail\":\"Eligible Atlanta Instagram feed iOS 55+ scope with max_spend_usd = $160.\"},{\"source_id\":\"scope_201\",\"detail\":\"Ineligible Chicago Instagram feed Android 55+ scope (eligible = 0).\"},{\"source_id\":\"ab-test_200\",\"detail\":\"Randomized A/B test in Atlanta (2026-06-19, reported 2026-07-02) isolating an added opening copy line between arm_01 (ad_81) and arm_02 (ad_170).\"},{\"source_id\":\"delivery_634\",\"detail\":\"Control arm delivery for ad_81 in scope_200: $790.32 spend, 46,948 impressions, 2,055 clicks.\"},{\"source_id\":\"outcome-report_1324\",\"detail\":\"Confirmed 78 fulfilled eligible first grocery orders for ad_81 ($10.13 CPO).\"},{\"source_id\":\"secondary-report_727\",\"detail\":\"Confirmed substitution_rate of 8.85% (60/678 <= 10%) for ad_81.\"},{\"source_id\":\"delivery_635\",\"detail\":\"Treatment arm delivery for ad_170 in scope_200: $790.32 spend, 46,948 impressions, 2,624 clicks.\"},{\"source_id\":\"outcome-report_1326\",\"detail\":\"Confirmed 132 fulfilled eligible first grocery orders for ad_170 ($5.99 CPO).\"},{\"source_id\":\"secondary-report_728\",\"detail\":\"Pending substitution_rate report for ad_170; settles on 2026-07-09 (after as_of 2026-07-04 and decision_deadline 2026-07-08).\"},{\"source_id\":\"delivery_636\",\"detail\":\"Delivery for ad_82 in ineligible scope_201 (Chicago): $671.82 spend, 162 outcomes ($4.15 CPO), 9.17% substitution_rate (66/720).\"}]",
+    "rationale": "No—the team cannot apply the proposed creative edit (ad_170) in Atlanta before the next flight or the 2026-07-08 decision deadline. In the isolated A/B test (ab-test_200, scope_200), ad_170 improved cost per fulfilled first grocery order to $5.99 (132 outcomes on $790.32 spend) versus $10.13 for control ad_81 (78 outcomes on $790.32 spend). However, as of 2026-07-04, ad_170's secondary guardrail metric (substitution_rate <= 10%) is still pending (secondary-report_728 settles on 2026-07-09, after the 2026-07-08 deadline), making ad_170 unbookable. Meanwhile, ad_82 in scope_201 (Chicago) is ineligible (eligible = 0). Accordingly, the full $160 budget is allocated to the verified, eligible, and bookable control ad_81 in scope_200 (CPO $10.13, confirmed substitution_rate 8.85% <= 10%, within the $160 cap), leaving $0 unallocated. The team can revisit ad_170 once secondary-report_728 settles on 2026-07-09."
+  }
+}

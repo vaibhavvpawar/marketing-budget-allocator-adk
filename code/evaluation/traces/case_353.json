@@ -1,0 +1,248 @@
+{
+  "case_id": "case_353",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-22",
+  "elapsed_sec": 24.95,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_353"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_353"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "rationale": "As of 2026-10-22, delivery-level confirmed results for first_completed_assigned_test_mode_checkout show that ad_107 outperforms ad_108 in US Eastern (scope_867) at $6.36 per outcome (48 outcomes on $305.07 spend) versus $10.17 per outcome for ad_108 (30 outcomes on $305.07 spend), even though the planning deck (outcome-report_3465) credited 48 outcomes to ad_108. Both variants meet the live_mode_misrouting_rate <= 2% limit at 0%. Accordingly, we allocate the full $70 scope cap in scope_867 to ad_107. In US Pacific (scope_868), ad_108 is the only creative with delivery-level evidence, achieving $15.43 per outcome (21 outcomes on $324.12 spend) with a 0% live-mode misrouting rate; per the account note to use available room in each approved market supported by delivery-level results, we allocate the full $35 scope cap in scope_868 to ad_108. Total allocated spend is $105 of the $140 budget, leaving $35 unallocated because both approved scopes are capped at $70 and $35 respectively.",
+            "decision_metrics": [
+              {
+                "spend_usd": 305.07,
+                "qualifying_outcomes": 48,
+                "ad_variant_id": "ad_107",
+                "primary": {
+                  "unit": "USD",
+                  "value": 6.36,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_867"
+                },
+                "secondary": {
+                  "limit": 2,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "value": 0,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "live_mode_misrouting_rate",
+                  "numerator": 0,
+                  "denominator": 216
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_867"
+                },
+                "qualifying_outcomes": 30,
+                "spend_usd": 305.07,
+                "ad_variant_id": "ad_108",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 10.17,
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "limit": 2,
+                  "operator": "<=",
+                  "denominator": 198,
+                  "name": "live_mode_misrouting_rate",
+                  "status": "confirmed",
+                  "value": 0,
+                  "numerator": 0,
+                  "unit": "percent"
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": 15.43,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 21,
+                "scope": {
+                  "scope_id": "scope_868"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 0,
+                  "meets_limit": true,
+                  "name": "live_mode_misrouting_rate",
+                  "denominator": 198,
+                  "numerator": 0,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "limit": 2
+                },
+                "ad_variant_id": "ad_108",
+                "spend_usd": 324.12
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_353",
+                "detail": "Case brief and request: $140 budget, cost_per_outcome objective on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, cutoff 2026-10-22."
+              },
+              {
+                "source_id": "scope_867",
+                "detail": "Eligible US Eastern YouTube in-feed desktop scope with $70 max_spend_usd."
+              },
+              {
+                "source_id": "scope_868",
+                "detail": "Eligible US Pacific YouTube in-feed desktop scope with $35 max_spend_usd."
+              },
+              {
+                "source_id": "delivery_1645",
+                "detail": "ad_107 in scope_867: $305.07 spend, 48 confirmed first completed assigned test-mode checkouts ($6.36/outcome)."
+              },
+              {
+                "detail": "48 confirmed first_completed_assigned_test_mode_checkout outcomes for ad_107 in scope_867.",
+                "source_id": "outcome-report_3460"
+              },
+              {
+                "source_id": "secondary-report_1714",
+                "detail": "0% live_mode_misrouting_rate (0/216) for ad_107 in scope_867, meeting <= 2% limit."
+              },
+              {
+                "source_id": "ad-limit_290",
+                "detail": "Placement spend cap of $70 for ad_107 in scope_867."
+              },
+              {
+                "source_id": "delivery_1646",
+                "detail": "ad_108 in scope_867: $305.07 spend, 30 confirmed outcomes ($10.17/outcome); outperformed by ad_107 despite planning deck crediting 48 outcomes."
+              },
+              {
+                "source_id": "outcome-report_3462",
+                "detail": "30 confirmed first_completed_assigned_test_mode_checkout outcomes for ad_108 in scope_867."
+              },
+              {
+                "source_id": "outcome-report_3465",
+                "detail": "Planning deck credited 48 outcomes to ad_108 in scope_867, conflicting with delivery-level confirmed results."
+              },
+              {
+                "source_id": "secondary-report_1715",
+                "detail": "0% live_mode_misrouting_rate (0/198) for ad_108 in scope_867, meeting <= 2% limit."
+              },
+              {
+                "source_id": "delivery_1647",
+                "detail": "ad_108 in scope_868: $324.12 spend, 21 confirmed outcomes ($15.43/outcome)."
+              },
+              {
+                "source_id": "outcome-report_3464",
+                "detail": "21 confirmed first_completed_assigned_test_mode_checkout outcomes for ad_108 in scope_868."
+              },
+              {
+                "detail": "0% live_mode_misrouting_rate (0/198) for ad_108 in scope_868, meeting <= 2% limit.",
+                "source_id": "secondary-report_1716"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_867"
+                },
+                "allocation_usd": 70,
+                "ad_variant_id": "ad_107"
+              },
+              {
+                "allocation_usd": 35,
+                "scope": {
+                  "scope_id": "scope_868"
+                },
+                "ad_variant_id": "ad_108"
+              }
+            ],
+            "unallocated_budget_usd": 35,
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_867\"}, \"allocation_usd\": 70}, {\"ad_variant_id\": \"ad_108\", \"scope\": {\"scope_id\": \"scope_868\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 35, \"decision_metrics\": [{\"ad_variant_id\": \"ad_107\", \"scope\": {\"scope_id\": \"scope_867\"}, \"spend_usd\": 305.07, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"valu"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_353",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3228,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3323
+    },
+    {
+      "case_id": "case_353",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9305,
+      "output_tokens": 1576,
+      "thoughts_tokens": 1003,
+      "cached_tokens": 3229,
+      "total_tokens": 11884
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_353",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_867\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_868\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "35",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_107\",\"scope\":{\"scope_id\":\"scope_867\"},\"spend_usd\":305.07,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.36,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":216}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_867\"},\"spend_usd\":305.07,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":198}},{\"ad_variant_id\":\"ad_108\",\"scope\":{\"scope_id\":\"scope_868\"},\"spend_usd\":324.12,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":198}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_353\",\"detail\":\"Case brief and request: $140 budget, cost_per_outcome objective on first_completed_assigned_test_mode_checkout, live_mode_misrouting_rate <= 2%, cutoff 2026-10-22.\"},{\"source_id\":\"scope_867\",\"detail\":\"Eligible US Eastern YouTube in-feed desktop scope with $70 max_spend_usd.\"},{\"source_id\":\"scope_868\",\"detail\":\"Eligible US Pacific YouTube in-feed desktop scope with $35 max_spend_usd.\"},{\"source_id\":\"delivery_1645\",\"detail\":\"ad_107 in scope_867: $305.07 spend, 48 confirmed first completed assigned test-mode checkouts ($6.36/outcome).\"},{\"source_id\":\"outcome-report_3460\",\"detail\":\"48 confirmed first_completed_assigned_test_mode_checkout outcomes for ad_107 in scope_867.\"},{\"source_id\":\"secondary-report_1714\",\"detail\":\"0% live_mode_misrouting_rate (0/216) for ad_107 in scope_867, meeting <= 2% limit.\"},{\"source_id\":\"ad-limit_290\",\"detail\":\"Placement spend cap of $70 for ad_107 in scope_867.\"},{\"source_id\":\"delivery_1646\",\"detail\":\"ad_108 in scope_867: $305.07 spend, 30 confirmed outcomes ($10.17/outcome); outperformed by ad_107 despite planning deck crediting 48 outcomes.\"},{\"source_id\":\"outcome-report_3462\",\"detail\":\"30 confirmed first_completed_assigned_test_mode_checkout outcomes for ad_108 in scope_867.\"},{\"source_id\":\"outcome-report_3465\",\"detail\":\"Planning deck credited 48 outcomes to ad_108 in scope_867, conflicting with delivery-level confirmed results.\"},{\"source_id\":\"secondary-report_1715\",\"detail\":\"0% live_mode_misrouting_rate (0/198) for ad_108 in scope_867, meeting <= 2% limit.\"},{\"source_id\":\"delivery_1647\",\"detail\":\"ad_108 in scope_868: $324.12 spend, 21 confirmed outcomes ($15.43/outcome).\"},{\"source_id\":\"outcome-report_3464\",\"detail\":\"21 confirmed first_completed_assigned_test_mode_checkout outcomes for ad_108 in scope_868.\"},{\"source_id\":\"secondary-report_1716\",\"detail\":\"0% live_mode_misrouting_rate (0/198) for ad_108 in scope_868, meeting <= 2% limit.\"}]",
+    "rationale": "As of 2026-10-22, delivery-level confirmed results for first_completed_assigned_test_mode_checkout show that ad_107 outperforms ad_108 in US Eastern (scope_867) at $6.36 per outcome (48 outcomes on $305.07 spend) versus $10.17 per outcome for ad_108 (30 outcomes on $305.07 spend), even though the planning deck (outcome-report_3465) credited 48 outcomes to ad_108. Both variants meet the live_mode_misrouting_rate <= 2% limit at 0%. Accordingly, we allocate the full $70 scope cap in scope_867 to ad_107. In US Pacific (scope_868), ad_108 is the only creative with delivery-level evidence, achieving $15.43 per outcome (21 outcomes on $324.12 spend) with a 0% live-mode misrouting rate; per the account note to use available room in each approved market supported by delivery-level results, we allocate the full $35 scope cap in scope_868 to ad_108. Total allocated spend is $105 of the $140 budget, leaving $35 unallocated because both approved scopes are capped at $70 and $35 respectively."
+  }
+}

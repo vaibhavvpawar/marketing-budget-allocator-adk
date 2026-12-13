@@ -1,0 +1,236 @@
+{
+  "case_id": "case_264",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "elapsed_sec": 20.9,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_264"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_264"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 60,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 5.6
+                },
+                "spend_usd": 336.12,
+                "scope": {
+                  "scope_id": "scope_1400"
+                },
+                "ad_variant_id": "ad_24",
+                "secondary": {
+                  "limit": 8,
+                  "unit": "percent",
+                  "value": 4.6,
+                  "name": "failed_guide_delivery_rate",
+                  "meets_limit": true,
+                  "numerator": 12,
+                  "denominator": 261,
+                  "operator": "<=",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "spend_usd": 336.12,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 8,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 42,
+                "ad_variant_id": "ad_25",
+                "scope": {
+                  "scope_id": "scope_1401"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "limit": 8,
+                  "value": 5.68,
+                  "numerator": 15,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "denominator": 264,
+                  "name": "failed_guide_delivery_rate",
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "Allocate all $140 of the remaining budget across the two eligible, compliant placements as of 2026-02-18: $80 to ad_24 in scope_1400 and $60 to ad_25 in scope_1401 ($0 unallocated). Both placements have confirmed primary and secondary metrics meeting the failed_guide_delivery_rate <= 8% limit: ad_24/scope_1400 delivers a lower cost per unique confirmed intended guide download at $5.60 (60 outcomes on $336.12 spend; 4.6% failed delivery rate) and is funded up to its current $80 clearance (ad-limit_526, effective 2026-02-17; the $140 clearance in ad-limit_528 does not take effect until 2026-02-22, after the 2026-02-21 deadline). The remaining $60 goes to ad_25/scope_1401 ($8.00 CPO; 42 outcomes on $336.12 spend; 5.68% failed delivery rate), matching its $60 clearance (ad-limit_527) and staying within the $140 shared cap effective 2026-02-17. Because ad_24 and ad_25 previously ran in different scopes (US iOS vs. CA Android), a controlled two-arm A/B test is proposed for after approval to isolate whether finance-specific examples improve guide recognition and lower CPO within a single shared scope while holding channel, CTA, delivery flow, and flight timing fixed.",
+            "evidence_refs": [
+              {
+                "detail": "$140 remaining budget, as_of 2026-02-18, decision deadline 2026-02-21, shared cap $140 effective 2026-02-17, secondary limit failed_guide_delivery_rate <= 8%.",
+                "source_id": "case_264"
+              },
+              {
+                "source_id": "scope_1400",
+                "detail": "US LinkedIn feed mobile iOS scope, eligible=1, scope max_spend_usd=$115."
+              },
+              {
+                "detail": "CA LinkedIn feed mobile Android scope, eligible=1, scope max_spend_usd=$140.",
+                "source_id": "scope_1401"
+              },
+              {
+                "detail": "ad_24 in scope_1400: $336.12 spend, 60 unique confirmed intended guide downloads ($5.60 CPO), 12/261 (4.6%) failed_guide_delivery_rate.",
+                "source_id": "delivery_2400"
+              },
+              {
+                "detail": "Confirmed 60 unique_confirmed_intended_guide_download outcomes for ad_24/scope_1400.",
+                "source_id": "outcome-report_5036"
+              },
+              {
+                "detail": "Confirmed 12/261 (4.6%) failed_guide_delivery_rate for ad_24/scope_1400, meeting <= 8%.",
+                "source_id": "secondary-report_2411"
+              },
+              {
+                "source_id": "ad-limit_526",
+                "detail": "Current signed spend clearance of $80 for ad_24/scope_1400 effective 2026-02-17 (superseding ad-limit_525; ad-limit_528 of $140 is not effective until 2026-02-22)."
+              },
+              {
+                "source_id": "delivery_2401",
+                "detail": "ad_25 in scope_1401: $336.12 spend, 42 unique confirmed intended guide downloads ($8.00 CPO), 15/264 (5.68%) failed_guide_delivery_rate."
+              },
+              {
+                "source_id": "outcome-report_5038",
+                "detail": "Confirmed 42 unique_confirmed_intended_guide_download outcomes for ad_25/scope_1401."
+              },
+              {
+                "detail": "Confirmed 15/264 (5.68%) failed_guide_delivery_rate for ad_25/scope_1401, meeting <= 8%.",
+                "source_id": "secondary-report_2412"
+              },
+              {
+                "source_id": "ad-limit_527",
+                "detail": "Current signed spend clearance of $60 for ad_25/scope_1401 effective 2026-02-17."
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_24",
+                "allocation_usd": 80,
+                "scope": {
+                  "scope_id": "scope_1400"
+                }
+              },
+              {
+                "allocation_usd": 60,
+                "scope": {
+                  "scope_id": "scope_1401"
+                },
+                "ad_variant_id": "ad_25"
+              }
+            ],
+            "comparisons": [
+              {
+                "status": "proposed",
+                "held_fixed": [
+                  "single scope (geography, device, OS, and audience)",
+                  "channel (linkedin_feed)",
+                  "CTA (Download)",
+                  "guide-delivery flow and attribution window",
+                  "flight dates and equal budget split"
+                ],
+                "available_for_test_usd": null,
+                "varied": [
+                  "finance-specific examples in ad copy and matching FinServ guide edition cue"
+                ],
+                "fits_budget": null,
+                "estimated_cost_usd": null,
+                "finding": null,
+                "fits_deadline": null,
+                "arms": [
+                  "general_guide_ad_24",
+                  "finance_specific_examples_variant"
+                ],
+                "comparison_id": null,
+                "decision_rule": "Adopt the finance-specific examples variant if it achieves a lower confirmed cost per unique intended guide download than the general control while keeping failed_guide_delivery_rate <= 8%."
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_1400\"}, \"allocation_usd\": 80}, {\"ad_variant_id\": \"ad_25\", \"scope\": {\"scope_id\": \"scope_1401\"}, \"allocation_usd\": 60}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_1400\"}, \"spend_usd\": 336.12, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_264",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3316,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3412
+    },
+    {
+      "case_id": "case_264",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8550,
+      "output_tokens": 1627,
+      "thoughts_tokens": 1058,
+      "cached_tokens": 3317,
+      "total_tokens": 11235
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_264",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1400\"},\"allocation_usd\":80},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1401\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_1400\"},\"spend_usd\":336.12,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":261}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_1401\"},\"spend_usd\":336.12,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":15,\"denominator\":264}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"general_guide_ad_24\",\"finance_specific_examples_variant\"],\"varied\":[\"finance-specific examples in ad copy and matching FinServ guide edition cue\"],\"held_fixed\":[\"single scope (geography, device, OS, and audience)\",\"channel (linkedin_feed)\",\"CTA (Download)\",\"guide-delivery flow and attribution window\",\"flight dates and equal budget split\"],\"decision_rule\":\"Adopt the finance-specific examples variant if it achieves a lower confirmed cost per unique intended guide download than the general control while keeping failed_guide_delivery_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_264\",\"detail\":\"$140 remaining budget, as_of 2026-02-18, decision deadline 2026-02-21, shared cap $140 effective 2026-02-17, secondary limit failed_guide_delivery_rate <= 8%.\"},{\"source_id\":\"scope_1400\",\"detail\":\"US LinkedIn feed mobile iOS scope, eligible=1, scope max_spend_usd=$115.\"},{\"source_id\":\"scope_1401\",\"detail\":\"CA LinkedIn feed mobile Android scope, eligible=1, scope max_spend_usd=$140.\"},{\"source_id\":\"delivery_2400\",\"detail\":\"ad_24 in scope_1400: $336.12 spend, 60 unique confirmed intended guide downloads ($5.60 CPO), 12/261 (4.6%) failed_guide_delivery_rate.\"},{\"source_id\":\"outcome-report_5036\",\"detail\":\"Confirmed 60 unique_confirmed_intended_guide_download outcomes for ad_24/scope_1400.\"},{\"source_id\":\"secondary-report_2411\",\"detail\":\"Confirmed 12/261 (4.6%) failed_guide_delivery_rate for ad_24/scope_1400, meeting <= 8%.\"},{\"source_id\":\"ad-limit_526\",\"detail\":\"Current signed spend clearance of $80 for ad_24/scope_1400 effective 2026-02-17 (superseding ad-limit_525; ad-limit_528 of $140 is not effective until 2026-02-22).\"},{\"source_id\":\"delivery_2401\",\"detail\":\"ad_25 in scope_1401: $336.12 spend, 42 unique confirmed intended guide downloads ($8.00 CPO), 15/264 (5.68%) failed_guide_delivery_rate.\"},{\"source_id\":\"outcome-report_5038\",\"detail\":\"Confirmed 42 unique_confirmed_intended_guide_download outcomes for ad_25/scope_1401.\"},{\"source_id\":\"secondary-report_2412\",\"detail\":\"Confirmed 15/264 (5.68%) failed_guide_delivery_rate for ad_25/scope_1401, meeting <= 8%.\"},{\"source_id\":\"ad-limit_527\",\"detail\":\"Current signed spend clearance of $60 for ad_25/scope_1401 effective 2026-02-17.\"}]",
+    "rationale": "Allocate all $140 of the remaining budget across the two eligible, compliant placements as of 2026-02-18: $80 to ad_24 in scope_1400 and $60 to ad_25 in scope_1401 ($0 unallocated). Both placements have confirmed primary and secondary metrics meeting the failed_guide_delivery_rate <= 8% limit: ad_24/scope_1400 delivers a lower cost per unique confirmed intended guide download at $5.60 (60 outcomes on $336.12 spend; 4.6% failed delivery rate) and is funded up to its current $80 clearance (ad-limit_526, effective 2026-02-17; the $140 clearance in ad-limit_528 does not take effect until 2026-02-22, after the 2026-02-21 deadline). The remaining $60 goes to ad_25/scope_1401 ($8.00 CPO; 42 outcomes on $336.12 spend; 5.68% failed delivery rate), matching its $60 clearance (ad-limit_527) and staying within the $140 shared cap effective 2026-02-17. Because ad_24 and ad_25 previously ran in different scopes (US iOS vs. CA Android), a controlled two-arm A/B test is proposed for after approval to isolate whether finance-specific examples improve guide recognition and lower CPO within a single shared scope while holding channel, CTA, delivery flow, and flight timing fixed."
+  }
+}

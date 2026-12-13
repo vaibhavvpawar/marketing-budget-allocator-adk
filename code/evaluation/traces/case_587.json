@@ -1,0 +1,250 @@
+{
+  "case_id": "case_587",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-11",
+  "elapsed_sec": 17.07,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_587"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_587"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1350"
+                },
+                "qualifying_outcomes": null,
+                "ad_variant_id": "ad_58",
+                "primary": {
+                  "value": null,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "unavailable"
+                },
+                "spend_usd": 320.04,
+                "secondary": {
+                  "status": "unavailable",
+                  "denominator": null,
+                  "limit": 12,
+                  "value": null,
+                  "meets_limit": null,
+                  "numerator": null,
+                  "name": "two_channel_publication_failure_rate",
+                  "operator": "<=",
+                  "unit": "percent"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1351"
+                },
+                "ad_variant_id": "ad_58",
+                "spend_usd": 338.94,
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "limit": 12,
+                  "value": 10.42,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "numerator": 30,
+                  "name": "two_channel_publication_failure_rate",
+                  "denominator": 288
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 3.77,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 90
+              },
+              {
+                "qualifying_outcomes": 66,
+                "scope": {
+                  "scope_id": "scope_1351"
+                },
+                "spend_usd": 338.94,
+                "secondary": {
+                  "denominator": 306,
+                  "numerator": 30,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 12,
+                  "status": "confirmed",
+                  "name": "two_channel_publication_failure_rate",
+                  "value": 9.8,
+                  "unit": "percent"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 5.14
+                },
+                "ad_variant_id": "ad_61"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1352"
+                },
+                "ad_variant_id": "ad_61",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 2.66,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 150,
+                "secondary": {
+                  "value": 9.45,
+                  "operator": "<=",
+                  "name": "two_channel_publication_failure_rate",
+                  "limit": 12,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "numerator": 48,
+                  "denominator": 508
+                },
+                "spend_usd": 399.18
+              }
+            ],
+            "rationale": "As of 2026-04-11, the reference extract delivery_2335 (ad_58 in ineligible scope_1350) is not a usable benchmark for first_confirmed_two_channel_cross_post because it only reports upper-funnel landing page sessions (4,464) and engaged sessions (156), with both primary cost per outcome and secondary two_channel_publication_failure_rate unavailable. Similarly, while past delivery_2334 (ad_61 in scope_1352, US Pacific) achieved $2.66/outcome (150 confirmed outcomes, 9.45% failure rate), scope_1352 is ineligible for this allocation. Among eligible, bookable placements in scope_1351 (US Eastern, cap $135), both ad_58 and ad_61 meet the <= 12% publication failure rate limit, but ad_58 delivers a substantially lower confirmed cost per outcome ($3.77 across 90 outcomes, 10.42% failure rate) than ad_61 ($5.14 across 66 outcomes, 9.8% failure rate). Therefore, allocate the full $135 budget to ad_58 in scope_1351 with $0 unallocated.",
+            "evidence_refs": [
+              {
+                "source_id": "delivery_2335",
+                "detail": "Reference extract delivery_2335 (ad_58, scope_1350, ineligible) spent $320.04 and only reported upper-funnel landing page sessions (4,464) and engaged sessions (156) with no confirmed cross-post outcomes or failure rate."
+              },
+              {
+                "detail": "Upper-funnel engaged session report (156) for delivery_2335; does not measure first_confirmed_two_channel_cross_post.",
+                "source_id": "outcome-report_4903"
+              },
+              {
+                "source_id": "outcome-report_4904",
+                "detail": "Upper-funnel landing page session report (4,464) for delivery_2335; does not measure first_confirmed_two_channel_cross_post."
+              },
+              {
+                "detail": "Eligible scope_1351 (US Eastern, max_spend_usd $135) delivery_2332 for ad_58 spent $338.94.",
+                "source_id": "delivery_2332"
+              },
+              {
+                "source_id": "outcome-report_4897",
+                "detail": "Confirmed 90 first_confirmed_two_channel_cross_post outcomes for ad_58 in scope_1351 ($3.77/outcome)."
+              },
+              {
+                "detail": "Confirmed failure rate of 10.42% (30/288) for ad_58 in scope_1351, meeting the <= 12% limit.",
+                "source_id": "secondary-report_2347"
+              },
+              {
+                "source_id": "delivery_2333",
+                "detail": "Eligible scope_1351 delivery_2333 for ad_61 spent $338.94."
+              },
+              {
+                "detail": "Confirmed 66 first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_1351 ($5.14/outcome).",
+                "source_id": "outcome-report_4899"
+              },
+              {
+                "detail": "Confirmed failure rate of 9.8% (30/306) for ad_61 in scope_1351, meeting the <= 12% limit.",
+                "source_id": "secondary-report_2348"
+              },
+              {
+                "detail": "Ineligible past US Pacific delivery_2334 (ad_61, scope_1352) spent $399.18 with 150 confirmed outcomes ($2.66/outcome) and 9.45% failure rate (48/508), but scope_1352 is not eligible for allocation.",
+                "source_id": "delivery_2334"
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 135,
+                "ad_variant_id": "ad_58",
+                "scope": {
+                  "scope_id": "scope_1351"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1351\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1350\"}, \"spend_usd\": 320.04, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"two_channel_publication_failure_rate\", \"unit\": \"percent"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_587",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3227,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3309
+    },
+    {
+      "case_id": "case_587",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6509,
+      "output_tokens": 1559,
+      "thoughts_tokens": 750,
+      "cached_tokens": 3228,
+      "total_tokens": 8818
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_587",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1351\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1350\"},\"spend_usd\":320.04,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1351\"},\"spend_usd\":338.94,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.42,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":30,\"denominator\":288}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1351\"},\"spend_usd\":338.94,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":30,\"denominator\":306}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1352\"},\"spend_usd\":399.18,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":48,\"denominator\":508}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"delivery_2335\",\"detail\":\"Reference extract delivery_2335 (ad_58, scope_1350, ineligible) spent $320.04 and only reported upper-funnel landing page sessions (4,464) and engaged sessions (156) with no confirmed cross-post outcomes or failure rate.\"},{\"source_id\":\"outcome-report_4903\",\"detail\":\"Upper-funnel engaged session report (156) for delivery_2335; does not measure first_confirmed_two_channel_cross_post.\"},{\"source_id\":\"outcome-report_4904\",\"detail\":\"Upper-funnel landing page session report (4,464) for delivery_2335; does not measure first_confirmed_two_channel_cross_post.\"},{\"source_id\":\"delivery_2332\",\"detail\":\"Eligible scope_1351 (US Eastern, max_spend_usd $135) delivery_2332 for ad_58 spent $338.94.\"},{\"source_id\":\"outcome-report_4897\",\"detail\":\"Confirmed 90 first_confirmed_two_channel_cross_post outcomes for ad_58 in scope_1351 ($3.77/outcome).\"},{\"source_id\":\"secondary-report_2347\",\"detail\":\"Confirmed failure rate of 10.42% (30/288) for ad_58 in scope_1351, meeting the <= 12% limit.\"},{\"source_id\":\"delivery_2333\",\"detail\":\"Eligible scope_1351 delivery_2333 for ad_61 spent $338.94.\"},{\"source_id\":\"outcome-report_4899\",\"detail\":\"Confirmed 66 first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_1351 ($5.14/outcome).\"},{\"source_id\":\"secondary-report_2348\",\"detail\":\"Confirmed failure rate of 9.8% (30/306) for ad_61 in scope_1351, meeting the <= 12% limit.\"},{\"source_id\":\"delivery_2334\",\"detail\":\"Ineligible past US Pacific delivery_2334 (ad_61, scope_1352) spent $399.18 with 150 confirmed outcomes ($2.66/outcome) and 9.45% failure rate (48/508), but scope_1352 is not eligible for allocation.\"}]",
+    "rationale": "As of 2026-04-11, the reference extract delivery_2335 (ad_58 in ineligible scope_1350) is not a usable benchmark for first_confirmed_two_channel_cross_post because it only reports upper-funnel landing page sessions (4,464) and engaged sessions (156), with both primary cost per outcome and secondary two_channel_publication_failure_rate unavailable. Similarly, while past delivery_2334 (ad_61 in scope_1352, US Pacific) achieved $2.66/outcome (150 confirmed outcomes, 9.45% failure rate), scope_1352 is ineligible for this allocation. Among eligible, bookable placements in scope_1351 (US Eastern, cap $135), both ad_58 and ad_61 meet the <= 12% publication failure rate limit, but ad_58 delivers a substantially lower confirmed cost per outcome ($3.77 across 90 outcomes, 10.42% failure rate) than ad_61 ($5.14 across 66 outcomes, 9.8% failure rate). Therefore, allocate the full $135 budget to ad_58 in scope_1351 with $0 unallocated."
+  }
+}

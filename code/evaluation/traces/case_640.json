@@ -1,0 +1,251 @@
+{
+  "case_id": "case_640",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "elapsed_sec": 23.42,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_640"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_640"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "ad_variant_id": "ad_189",
+                "allocation_usd": 120,
+                "scope": {
+                  "scope_id": "scope_1458"
+                }
+              }
+            ],
+            "rationale": "Allocate the entire $120 budget to the Telugu ad (ad_189) in eligible Hyderabad scope_1458 ($120 cap), leaving $0 unallocated. As of the 2026-11-20 cutoff, randomized A/B test ab-test_640 provides confirmed evidence that ad_189 outperformed the English control (ad_85) in Hyderabad, doubling confirmed first paid, delivered, eligible app orders (196 vs. 98) and halving cost per outcome ($3.61 vs. $7.21) on equal $706.79 spend, while both arms met the <= 10% delivery failure rate limit at 9.09% (77/847 vs. 60/660). Because audience, placement, date, image asset, offer, destination, CTA, and spend were held fixed under random assignment, Flipkart can directly credit the translation for the performance gain. Pune (scope_1459, ad_86, $2.60 CPO) is ineligible (eligible=0) and cannot receive budget.",
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_640",
+                "detail": "Campaign request: $120 budget, cost_per_outcome objective on first_paid_delivered_eligible_app_order, secondary limit first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20, deadline 2026-11-23."
+              },
+              {
+                "detail": "Eligible Hyderabad Instagram feed (iOS, te-IN) scope with $120 max spend cap.",
+                "source_id": "scope_1458"
+              },
+              {
+                "source_id": "scope_1459",
+                "detail": "Ineligible Pune Instagram feed (Android, en-IN) scope (eligible=0), excluded from budget allocation despite $2.60 CPO."
+              },
+              {
+                "source_id": "ab-test_640",
+                "detail": "Randomized A/B test isolating English (arm_01, ad_85) vs. Telugu (arm_02, ad_189) primary copy on 2026-10-11, reported 2026-10-20."
+              },
+              {
+                "detail": "Telugu ad_189 delivery in scope_1458: $706.79 spend, 196 confirmed outcomes ($3.61 CPO), 9.09% delivery failure rate (77/847).",
+                "source_id": "delivery_2477"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes (196) for ad_189 in scope_1458.",
+                "source_id": "outcome-report_5190"
+              },
+              {
+                "detail": "Confirmed delivery failure rate (77/847 = 9.09%, <= 10%) for ad_189 in scope_1458.",
+                "source_id": "secondary-report_2488"
+              },
+              {
+                "detail": "English ad_85 delivery in scope_1458: $706.79 spend, 98 confirmed outcomes ($7.21 CPO), 9.09% delivery failure rate (60/660).",
+                "source_id": "delivery_2476"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes (98) for ad_85 in scope_1458.",
+                "source_id": "outcome-report_5188"
+              },
+              {
+                "source_id": "secondary-report_2487",
+                "detail": "Confirmed delivery failure rate (60/660 = 9.09%, <= 10%) for ad_85 in scope_1458."
+              },
+              {
+                "source_id": "delivery_2478",
+                "detail": "Pune ad_86 delivery in ineligible scope_1459: $600.74 spend, 231 confirmed outcomes ($2.60 CPO), 9.28% delivery failure rate (63/679)."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "comparison_id": "ab-test_640",
+                "held_fixed": [
+                  "audience eligibility (New Flipkart app shoppers checking PIN-code delivery, Telugu preferred)",
+                  "platform and placement (Instagram feed, Hyderabad, iOS)",
+                  "delivery date (2026-10-11)",
+                  "media asset (apparel-first-order-2747340085716616.jpg)",
+                  "offer and destination",
+                  "CTA label (Shop Now)",
+                  "total arm spend ($706.79)"
+                ],
+                "status": "analyzed",
+                "finding": "Randomized A/B test in Hyderabad (scope_1458) cleanly isolated primary ad copy language (English in arm_01/ad_85 vs. Telugu in arm_02/ad_189) with no confounding changes. On identical spend ($706.79), the Telugu version doubled confirmed first paid, delivered, eligible app orders (196 vs. 98) and halved cost per outcome ($3.61 vs. $7.21). Both arms had identical first-order delivery failure rates of 9.09% (77/847 vs. 60/660), meeting the <= 10% limit. Because audience, placement, date, media asset, offer, destination, CTA, and spend were held fixed under random assignment, Flipkart can directly credit the 2x order lift and 50% CPO reduction to the Telugu copy translation.",
+                "varied": [
+                  "primary ad copy language (English to Telugu)"
+                ]
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1458"
+                },
+                "ad_variant_id": "ad_189",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 3.61,
+                  "unit": "USD"
+                },
+                "spend_usd": 706.79,
+                "secondary": {
+                  "operator": "<=",
+                  "denominator": 847,
+                  "value": 9.09,
+                  "name": "first_order_delivery_failure_rate",
+                  "numerator": 77,
+                  "unit": "percent",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 196
+              },
+              {
+                "ad_variant_id": "ad_85",
+                "qualifying_outcomes": 98,
+                "secondary": {
+                  "status": "confirmed",
+                  "limit": 10,
+                  "denominator": 660,
+                  "numerator": 60,
+                  "name": "first_order_delivery_failure_rate",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "value": 9.09,
+                  "operator": "<="
+                },
+                "spend_usd": 706.79,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 7.21,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1458"
+                }
+              },
+              {
+                "ad_variant_id": "ad_86",
+                "scope": {
+                  "scope_id": "scope_1459"
+                },
+                "qualifying_outcomes": 231,
+                "primary": {
+                  "value": 2.6,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "numerator": 63,
+                  "value": 9.28,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "name": "first_order_delivery_failure_rate",
+                  "operator": "<=",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "denominator": 679
+                },
+                "spend_usd": 600.74
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_189\", \"scope\": {\"scope_id\": \"scope_1458\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_189\", \"scope\": {\"scope_id\": \"scope_1458\"}, \"spend_usd\": 706.79, \"qualifying_outcomes\": 196, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.61, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_640",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3219,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3315
+    },
+    {
+      "case_id": "case_640",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10908,
+      "output_tokens": 1794,
+      "thoughts_tokens": 1101,
+      "cached_tokens": 3220,
+      "total_tokens": 13803
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_640",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_189\",\"scope\":{\"scope_id\":\"scope_1458\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_189\",\"scope\":{\"scope_id\":\"scope_1458\"},\"spend_usd\":706.79,\"qualifying_outcomes\":196,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":77,\"denominator\":847}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_1458\"},\"spend_usd\":706.79,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":660}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_1459\"},\"spend_usd\":600.74,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":63,\"denominator\":679}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_640\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"primary ad copy language (English to Telugu)\"],\"held_fixed\":[\"audience eligibility (New Flipkart app shoppers checking PIN-code delivery, Telugu preferred)\",\"platform and placement (Instagram feed, Hyderabad, iOS)\",\"delivery date (2026-10-11)\",\"media asset (apparel-first-order-2747340085716616.jpg)\",\"offer and destination\",\"CTA label (Shop Now)\",\"total arm spend ($706.79)\"],\"finding\":\"Randomized A/B test in Hyderabad (scope_1458) cleanly isolated primary ad copy language (English in arm_01/ad_85 vs. Telugu in arm_02/ad_189) with no confounding changes. On identical spend ($706.79), the Telugu version doubled confirmed first paid, delivered, eligible app orders (196 vs. 98) and halved cost per outcome ($3.61 vs. $7.21). Both arms had identical first-order delivery failure rates of 9.09% (77/847 vs. 60/660), meeting the <= 10% limit. Because audience, placement, date, media asset, offer, destination, CTA, and spend were held fixed under random assignment, Flipkart can directly credit the 2x order lift and 50% CPO reduction to the Telugu copy translation.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_640\",\"detail\":\"Campaign request: $120 budget, cost_per_outcome objective on first_paid_delivered_eligible_app_order, secondary limit first_order_delivery_failure_rate <= 10%, cutoff 2026-11-20, deadline 2026-11-23.\"},{\"source_id\":\"scope_1458\",\"detail\":\"Eligible Hyderabad Instagram feed (iOS, te-IN) scope with $120 max spend cap.\"},{\"source_id\":\"scope_1459\",\"detail\":\"Ineligible Pune Instagram feed (Android, en-IN) scope (eligible=0), excluded from budget allocation despite $2.60 CPO.\"},{\"source_id\":\"ab-test_640\",\"detail\":\"Randomized A/B test isolating English (arm_01, ad_85) vs. Telugu (arm_02, ad_189) primary copy on 2026-10-11, reported 2026-10-20.\"},{\"source_id\":\"delivery_2477\",\"detail\":\"Telugu ad_189 delivery in scope_1458: $706.79 spend, 196 confirmed outcomes ($3.61 CPO), 9.09% delivery failure rate (77/847).\"},{\"source_id\":\"outcome-report_5190\",\"detail\":\"Confirmed qualifying outcomes (196) for ad_189 in scope_1458.\"},{\"source_id\":\"secondary-report_2488\",\"detail\":\"Confirmed delivery failure rate (77/847 = 9.09%, <= 10%) for ad_189 in scope_1458.\"},{\"source_id\":\"delivery_2476\",\"detail\":\"English ad_85 delivery in scope_1458: $706.79 spend, 98 confirmed outcomes ($7.21 CPO), 9.09% delivery failure rate (60/660).\"},{\"source_id\":\"outcome-report_5188\",\"detail\":\"Confirmed qualifying outcomes (98) for ad_85 in scope_1458.\"},{\"source_id\":\"secondary-report_2487\",\"detail\":\"Confirmed delivery failure rate (60/660 = 9.09%, <= 10%) for ad_85 in scope_1458.\"},{\"source_id\":\"delivery_2478\",\"detail\":\"Pune ad_86 delivery in ineligible scope_1459: $600.74 spend, 231 confirmed outcomes ($2.60 CPO), 9.28% delivery failure rate (63/679).\"}]",
+    "rationale": "Allocate the entire $120 budget to the Telugu ad (ad_189) in eligible Hyderabad scope_1458 ($120 cap), leaving $0 unallocated. As of the 2026-11-20 cutoff, randomized A/B test ab-test_640 provides confirmed evidence that ad_189 outperformed the English control (ad_85) in Hyderabad, doubling confirmed first paid, delivered, eligible app orders (196 vs. 98) and halving cost per outcome ($3.61 vs. $7.21) on equal $706.79 spend, while both arms met the <= 10% delivery failure rate limit at 9.09% (77/847 vs. 60/660). Because audience, placement, date, image asset, offer, destination, CTA, and spend were held fixed under random assignment, Flipkart can directly credit the translation for the performance gain. Pune (scope_1459, ad_86, $2.60 CPO) is ineligible (eligible=0) and cannot receive budget."
+  }
+}

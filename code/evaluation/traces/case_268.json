@@ -1,0 +1,304 @@
+{
+  "case_id": "case_268",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "elapsed_sec": 85.47,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_268"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_268"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_202",
+            "focus_question": "Describe what is shown on screen second by second, especially between 00:02.7-00:06.2 and 00:08.7-00:11.6. Which timestamp window shows the automation setup dialog and its trigger fields, and which shows the generated release notes draft with its Highlights section? Also note any on-screen text, UI elements, or visual cues."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "rationale": "Allocate the full $130 budget today (as of 2026-11-13, ahead of the 2026-11-16 decision deadline) to ad_202 in scope_1196 (US Northeast, YouTube in-feed, mobile iOS), leaving $0 unallocated. Although arm_01 (ad_203, delivery_2123) achieved a lower cost per first verified assigned workflow ($6.55 vs. $8.92) in ab-test_268 with both arms meeting the <=12% workflow verification failure rate limit (8.16% vs. 8.20%), visual inspection of the served playback windows reconciles the cut with the live signed trafficking handoff (ad-limit_831/ad-limit_832, effective 2026-11-12): ad_202 (00:02.7–00:06.2) displays the required New automation setup dialog and trigger fields (Weekly, 10:00 AM, Friday), whereas ad_203 (00:08.7–00:11.6) shows only the generated Release notes draft (Highlights section) and cannot fill the onboarding slot. ad_141 in scope_1197 is ineligible. Next, run a single-variable A/B test on ad_202 appending the 00:10.0–00:11.6 Highlights draft after the 00:06.2 Create click while holding the setup dialog, caption, audience, placement, offer, destination, and Download CTA fixed.",
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_202",
+                "spend_usd": 419.46,
+                "secondary": {
+                  "numerator": 25,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "value": 8.2,
+                  "denominator": 305,
+                  "limit": 12,
+                  "name": "workflow_verification_failure_rate",
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 47,
+                "scope": {
+                  "scope_id": "scope_1196"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 8.92
+                }
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 12,
+                  "unit": "percent",
+                  "value": 8.16,
+                  "meets_limit": true,
+                  "numerator": 24,
+                  "status": "confirmed",
+                  "name": "workflow_verification_failure_rate",
+                  "denominator": 294
+                },
+                "scope": {
+                  "scope_id": "scope_1196"
+                },
+                "spend_usd": 419.46,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 6.55,
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 64,
+                "ad_variant_id": "ad_203"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1197"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.76
+                },
+                "qualifying_outcomes": 102,
+                "spend_usd": 485.94,
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "workflow_verification_failure_rate",
+                  "numerator": 55,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "limit": 12,
+                  "denominator": 545,
+                  "value": 10.09
+                },
+                "ad_variant_id": "ad_141"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $130 budget, cost_per_outcome objective on first_verified_assigned_workflow_after_install, workflow_verification_failure_rate <= 12%, as_of 2026-11-13, deadline 2026-11-16.",
+                "source_id": "case_268"
+              },
+              {
+                "detail": "Eligible US Northeast YouTube in-feed mobile iOS scope with $130 max spend.",
+                "source_id": "scope_1196"
+              },
+              {
+                "detail": "Ineligible US West Coast Android scope (eligible=0, bookable=false).",
+                "source_id": "scope_1197"
+              },
+              {
+                "detail": "Live signed trafficking handoff (effective 2026-11-12, superseding ad-limit_827/ad-limit_829): onboarding slot requires the actual automation setup dialog and trigger fields in the footage that actually played; generated notes alone cannot fill it.",
+                "source_id": "ad-limit_831"
+              },
+              {
+                "detail": "Live signed trafficking handoff for ad_203 (effective 2026-11-12): excludes ad_203 from the onboarding slot because its served footage (00:08.7–00:11.6) shows generated release notes rather than the setup dialog.",
+                "source_id": "ad-limit_832"
+              },
+              {
+                "detail": "Completed A/B test comparing arm_01 (ad_203, delivery_2123) vs. arm_02 (ad_202, delivery_2122) on the same asset, copy, CTA, audience, and placement.",
+                "source_id": "ab-test_268"
+              },
+              {
+                "detail": "ad_202 served playback window 00:02.7–00:06.2 showing the New automation setup dialog and trigger fields (Weekly, 10:00 AM, Friday).",
+                "source_id": "video-segment_570"
+              },
+              {
+                "source_id": "video-segment_567",
+                "detail": "ad_203 served playback window 00:08.7–00:11.6 showing the generated Release notes draft and Highlights section."
+              },
+              {
+                "source_id": "outcome-report_5238",
+                "detail": "Confirmed outcomes for ad_202 (47 verified workflows, $8.92 CPO) and ad_203 (64 verified workflows, $6.55 CPO)."
+              },
+              {
+                "source_id": "secondary-report_2170",
+                "detail": "Confirmed secondary metrics for ad_202 (8.20%, 25/305) and ad_203 (8.16%, 24/294), both <= 12%."
+              }
+            ],
+            "comparisons": [
+              {
+                "varied": [
+                  "Served video playback window (arm_01 / ad_203: 00:08.7–00:11.6 showing generated Release notes draft & Highlights vs. arm_02 / ad_202: 00:02.7–00:06.2 showing New automation setup dialog & trigger fields)"
+                ],
+                "comparison_id": "ab-test_268",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "finding": "Cleanly isolated comparison of the served video playback window on the same source asset, copy, and CTA. arm_01 (ad_203, delivery_2123, 00:08.7–00:11.6 showing the generated Release notes draft and Highlights section) achieved a lower cost per verified workflow than arm_02 (ad_202, delivery_2122, 00:02.7–00:06.2 showing the New automation setup dialog and trigger fields): $6.55 (64 outcomes on $419.46 spend) vs. $8.92 (47 outcomes on $419.46 spend), with both meeting the <=12% workflow verification failure rate limit (8.16% [24/294] vs. 8.20% [25/305]). However, under the live signed trafficking handoff (ad-limit_831/ad-limit_832, effective 2026-11-12), only arm_02 (ad_202) satisfies the onboarding slot requirement for the automation setup dialog and trigger fields.",
+                "held_fixed": [
+                  "Source video asset (automate-release-notes-1123269653856922.mp4)",
+                  "Ad copy ('Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.')",
+                  "CTA ('Download')",
+                  "Eligible randomized audience (Northeast US, iOS, YouTube in-feed)",
+                  "Placement, delivery date (2026-10-27), spend ($419.46 per arm), offer, destination, and qualifying cohort"
+                ],
+                "status": "analyzed"
+              },
+              {
+                "comparison_id": null,
+                "decision_rule": "Adopt the variant if it achieves a lower confirmed cost per first_verified_assigned_workflow_after_install than control while maintaining workflow_verification_failure_rate <= 12%; otherwise retain ad_202 control.",
+                "varied": [
+                  "Appending the 00:10.0–00:11.6 generated Release notes draft (Highlights section) immediately after the 00:06.2 Create click vs. ending at 00:06.2"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_202_control_02.7_06.2",
+                  "ad_202_plus_highlights_10.0_11.6"
+                ],
+                "held_fixed": [
+                  "Required New automation setup dialog and trigger fields (00:02.7–00:06.2)",
+                  "Approved caption ('Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.')",
+                  "CTA ('Download')",
+                  "Audience (Northeast US, 18+, new Copilot app users)",
+                  "Placement (YouTube in-feed, mobile iOS, scope_1196)",
+                  "Offer and destination"
+                ]
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reference": "00:02.7–00:06.2 (New automation setup dialog & trigger fields) + 00:10.0–00:11.6 (Release notes draft — Highlights)",
+                "proposed_change": "Retain the required 00:02.7–00:06.2 New automation setup dialog and trigger fields (Trigger: Weekly, Time of day: 10:00 AM, Day of week: Friday) and append the 00:10.0–00:11.6 generated Release notes draft (Highlights section) immediately after the Create click at 00:06.2, keeping the approved caption, audience, placement, offer, destination, and Download CTA fixed.",
+                "element": "Video cut / closing payoff",
+                "ad_variant_id": "ad_202",
+                "reason": "Keeps the onboarding slot compliant with ad-limit_831 while adding the generated Highlights output from arm_01 (ad_203), which drove a lower cost per verified workflow ($6.55 vs. $8.92) at a comparable verification failure rate (8.16% vs. 8.20%).",
+                "source_id": "ad_202"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 130,
+                "scope": {
+                  "scope_id": "scope_1196"
+                },
+                "ad_variant_id": "ad_202"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_202\", \"scope\": {\"scope_id\": \"scope_1196\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_202\", \"scope\": {\"scope_id\": \"scope_1196\"}, \"spend_usd\": 419.46, \"qualifying_outcomes\": 47, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_veri"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_268",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3289,
+      "output_tokens": 53,
+      "thoughts_tokens": 65,
+      "cached_tokens": 0,
+      "total_tokens": 3407
+    },
+    {
+      "case_id": "case_268",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9230,
+      "output_tokens": 120,
+      "thoughts_tokens": 819,
+      "cached_tokens": 3290,
+      "total_tokens": 10169
+    },
+    {
+      "case_id": "case_268",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12253,
+      "output_tokens": 2609,
+      "thoughts_tokens": 3314,
+      "cached_tokens": 9228,
+      "total_tokens": 18176
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_268",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1196\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":25,\"denominator\":305}},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1196\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":294}},{\"ad_variant_id\":\"ad_141\",\"scope\":{\"scope_id\":\"scope_1197\"},\"spend_usd\":485.94,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":55,\"denominator\":545}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_202\",\"element\":\"Video cut / closing payoff\",\"reference\":\"00:02.7–00:06.2 (New automation setup dialog & trigger fields) + 00:10.0–00:11.6 (Release notes draft — Highlights)\",\"proposed_change\":\"Retain the required 00:02.7–00:06.2 New automation setup dialog and trigger fields (Trigger: Weekly, Time of day: 10:00 AM, Day of week: Friday) and append the 00:10.0–00:11.6 generated Release notes draft (Highlights section) immediately after the Create click at 00:06.2, keeping the approved caption, audience, placement, offer, destination, and Download CTA fixed.\",\"reason\":\"Keeps the onboarding slot compliant with ad-limit_831 while adding the generated Highlights output from arm_01 (ad_203), which drove a lower cost per verified workflow ($6.55 vs. $8.92) at a comparable verification failure rate (8.16% vs. 8.20%).\",\"source_id\":\"ad_202\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_268\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Served video playback window (arm_01 / ad_203: 00:08.7–00:11.6 showing generated Release notes draft & Highlights vs. arm_02 / ad_202: 00:02.7–00:06.2 showing New automation setup dialog & trigger fields)\"],\"held_fixed\":[\"Source video asset (automate-release-notes-1123269653856922.mp4)\",\"Ad copy ('Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.')\",\"CTA ('Download')\",\"Eligible randomized audience (Northeast US, iOS, YouTube in-feed)\",\"Placement, delivery date (2026-10-27), spend ($419.46 per arm), offer, destination, and qualifying cohort\"],\"finding\":\"Cleanly isolated comparison of the served video playback window on the same source asset, copy, and CTA. arm_01 (ad_203, delivery_2123, 00:08.7–00:11.6 showing the generated Release notes draft and Highlights section) achieved a lower cost per verified workflow than arm_02 (ad_202, delivery_2122, 00:02.7–00:06.2 showing the New automation setup dialog and trigger fields): $6.55 (64 outcomes on $419.46 spend) vs. $8.92 (47 outcomes on $419.46 spend), with both meeting the <=12% workflow verification failure rate limit (8.16% [24/294] vs. 8.20% [25/305]). However, under the live signed trafficking handoff (ad-limit_831/ad-limit_832, effective 2026-11-12), only arm_02 (ad_202) satisfies the onboarding slot requirement for the automation setup dialog and trigger fields.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_202_control_02.7_06.2\",\"ad_202_plus_highlights_10.0_11.6\"],\"varied\":[\"Appending the 00:10.0–00:11.6 generated Release notes draft (Highlights section) immediately after the 00:06.2 Create click vs. ending at 00:06.2\"],\"held_fixed\":[\"Required New automation setup dialog and trigger fields (00:02.7–00:06.2)\",\"Approved caption ('Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.')\",\"CTA ('Download')\",\"Audience (Northeast US, 18+, new Copilot app users)\",\"Placement (YouTube in-feed, mobile iOS, scope_1196)\",\"Offer and destination\"],\"decision_rule\":\"Adopt the variant if it achieves a lower confirmed cost per first_verified_assigned_workflow_after_install than control while maintaining workflow_verification_failure_rate <= 12%; otherwise retain ad_202 control.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_268\",\"detail\":\"Case brief and request: $130 budget, cost_per_outcome objective on first_verified_assigned_workflow_after_install, workflow_verification_failure_rate <= 12%, as_of 2026-11-13, deadline 2026-11-16.\"},{\"source_id\":\"scope_1196\",\"detail\":\"Eligible US Northeast YouTube in-feed mobile iOS scope with $130 max spend.\"},{\"source_id\":\"scope_1197\",\"detail\":\"Ineligible US West Coast Android scope (eligible=0, bookable=false).\"},{\"source_id\":\"ad-limit_831\",\"detail\":\"Live signed trafficking handoff (effective 2026-11-12, superseding ad-limit_827/ad-limit_829): onboarding slot requires the actual automation setup dialog and trigger fields in the footage that actually played; generated notes alone cannot fill it.\"},{\"source_id\":\"ad-limit_832\",\"detail\":\"Live signed trafficking handoff for ad_203 (effective 2026-11-12): excludes ad_203 from the onboarding slot because its served footage (00:08.7–00:11.6) shows generated release notes rather than the setup dialog.\"},{\"source_id\":\"ab-test_268\",\"detail\":\"Completed A/B test comparing arm_01 (ad_203, delivery_2123) vs. arm_02 (ad_202, delivery_2122) on the same asset, copy, CTA, audience, and placement.\"},{\"source_id\":\"video-segment_570\",\"detail\":\"ad_202 served playback window 00:02.7–00:06.2 showing the New automation setup dialog and trigger fields (Weekly, 10:00 AM, Friday).\"},{\"source_id\":\"video-segment_567\",\"detail\":\"ad_203 served playback window 00:08.7–00:11.6 showing the generated Release notes draft and Highlights section.\"},{\"source_id\":\"outcome-report_5238\",\"detail\":\"Confirmed outcomes for ad_202 (47 verified workflows, $8.92 CPO) and ad_203 (64 verified workflows, $6.55 CPO).\"},{\"source_id\":\"secondary-report_2170\",\"detail\":\"Confirmed secondary metrics for ad_202 (8.20%, 25/305) and ad_203 (8.16%, 24/294), both <= 12%.\"}]",
+    "rationale": "Allocate the full $130 budget today (as of 2026-11-13, ahead of the 2026-11-16 decision deadline) to ad_202 in scope_1196 (US Northeast, YouTube in-feed, mobile iOS), leaving $0 unallocated. Although arm_01 (ad_203, delivery_2123) achieved a lower cost per first verified assigned workflow ($6.55 vs. $8.92) in ab-test_268 with both arms meeting the <=12% workflow verification failure rate limit (8.16% vs. 8.20%), visual inspection of the served playback windows reconciles the cut with the live signed trafficking handoff (ad-limit_831/ad-limit_832, effective 2026-11-12): ad_202 (00:02.7–00:06.2) displays the required New automation setup dialog and trigger fields (Weekly, 10:00 AM, Friday), whereas ad_203 (00:08.7–00:11.6) shows only the generated Release notes draft (Highlights section) and cannot fill the onboarding slot. ad_141 in scope_1197 is ineligible. Next, run a single-variable A/B test on ad_202 appending the 00:10.0–00:11.6 Highlights draft after the 00:06.2 Create click while holding the setup dialog, caption, audience, placement, offer, destination, and Download CTA fixed."
+  }
+}

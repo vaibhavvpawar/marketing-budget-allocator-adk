@@ -1,0 +1,204 @@
+{
+  "case_id": "case_622",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "elapsed_sec": 16.5,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_622"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_622"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "comparisons": [],
+            "allocations": [
+              {
+                "allocation_usd": 130,
+                "scope": {
+                  "scope_id": "scope_1070"
+                },
+                "ad_variant_id": "ad_97"
+              }
+            ],
+            "rationale": "As of 2026-10-15, both eligible placements have confirmed fulfilled first app order outcomes and meet the seven_day_uninstall_rate <= 10% limit. Allocate the full USD 130 budget to ad_97 in scope_1070 (Colorado, iOS, Google Display), which delivers a lower cost per fulfilled first app order (USD 5.21 vs. USD 7.30 for ad_98 in scope_1071) and has an approved effective cap of USD 130 under ad-limit_476 (effective 2026-10-14, prior to the 2026-10-19 decision deadline). Leaving USD 0 unallocated.",
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "numerator": 45,
+                  "value": 6.12,
+                  "operator": "<=",
+                  "denominator": 735,
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 5.21
+                },
+                "scope": {
+                  "scope_id": "scope_1070"
+                },
+                "qualifying_outcomes": 315,
+                "spend_usd": 1642.35,
+                "ad_variant_id": "ad_97"
+              },
+              {
+                "ad_variant_id": "ad_98",
+                "scope": {
+                  "scope_id": "scope_1071"
+                },
+                "spend_usd": 1642.35,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 7.3
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 60,
+                  "value": 6.45,
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10,
+                  "denominator": 930
+                },
+                "qualifying_outcomes": 225
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: USD 130 budget for cost_per_outcome on fulfilled_first_app_order_from_new_install with seven_day_uninstall_rate <= 10%, as_of 2026-10-15 and deadline 2026-10-19.",
+                "source_id": "case_622"
+              },
+              {
+                "detail": "Eligible Colorado iOS google_display scope with scope max spend USD 130.",
+                "source_id": "scope_1070"
+              },
+              {
+                "source_id": "scope_1071",
+                "detail": "Eligible Texas Android google_display scope with scope max spend USD 115."
+              },
+              {
+                "source_id": "delivery_1945",
+                "detail": "Delivery for ad_97 in scope_1070: USD 1,642.35 spend, 109,174 impressions, 3,060 clicks."
+              },
+              {
+                "source_id": "outcome-report_4089",
+                "detail": "Confirmed 315 fulfilled_first_app_order_from_new_install outcomes for ad_97 in scope_1070 (USD 5.21 per outcome)."
+              },
+              {
+                "detail": "Confirmed 7-day uninstall rate of 6.12% (45/735) for ad_97 in scope_1070, meeting the <= 10% limit.",
+                "source_id": "secondary-report_2014"
+              },
+              {
+                "detail": "Operations approval effective 2026-10-14 capping ad_97 in scope_1070 at USD 130 before the 2026-10-19 cutoff (next release ad-limit_477 is not effective until 2026-10-20).",
+                "source_id": "ad-limit_476"
+              },
+              {
+                "detail": "Delivery for ad_98 in scope_1071: USD 1,642.35 spend, 114,271 impressions, 3,821 clicks.",
+                "source_id": "delivery_1946"
+              },
+              {
+                "detail": "Confirmed 225 fulfilled_first_app_order_from_new_install outcomes for ad_98 in scope_1071 (USD 7.30 per outcome).",
+                "source_id": "outcome-report_4091"
+              },
+              {
+                "source_id": "secondary-report_2015",
+                "detail": "Confirmed 7-day uninstall rate of 6.45% (60/930) for ad_98 in scope_1071, meeting the <= 10% limit."
+              },
+              {
+                "source_id": "ad-limit_478",
+                "detail": "Local backup capacity effective 2026-10-14 capping ad_98 in scope_1071 at USD 65."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1070\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_1070\"}, \"spend_usd\": 1642.35, \"qualifying_outcomes\": 315, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.21, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uni"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_622",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3202,
+      "output_tokens": 53,
+      "thoughts_tokens": 63,
+      "cached_tokens": 0,
+      "total_tokens": 3318
+    },
+    {
+      "case_id": "case_622",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7246,
+      "output_tokens": 1212,
+      "thoughts_tokens": 807,
+      "cached_tokens": 3203,
+      "total_tokens": 9265
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_622",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1070\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_1070\"},\"spend_usd\":1642.35,\"qualifying_outcomes\":315,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":45,\"denominator\":735}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_1071\"},\"spend_usd\":1642.35,\"qualifying_outcomes\":225,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":930}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_622\",\"detail\":\"Case brief and request: USD 130 budget for cost_per_outcome on fulfilled_first_app_order_from_new_install with seven_day_uninstall_rate <= 10%, as_of 2026-10-15 and deadline 2026-10-19.\"},{\"source_id\":\"scope_1070\",\"detail\":\"Eligible Colorado iOS google_display scope with scope max spend USD 130.\"},{\"source_id\":\"scope_1071\",\"detail\":\"Eligible Texas Android google_display scope with scope max spend USD 115.\"},{\"source_id\":\"delivery_1945\",\"detail\":\"Delivery for ad_97 in scope_1070: USD 1,642.35 spend, 109,174 impressions, 3,060 clicks.\"},{\"source_id\":\"outcome-report_4089\",\"detail\":\"Confirmed 315 fulfilled_first_app_order_from_new_install outcomes for ad_97 in scope_1070 (USD 5.21 per outcome).\"},{\"source_id\":\"secondary-report_2014\",\"detail\":\"Confirmed 7-day uninstall rate of 6.12% (45/735) for ad_97 in scope_1070, meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_476\",\"detail\":\"Operations approval effective 2026-10-14 capping ad_97 in scope_1070 at USD 130 before the 2026-10-19 cutoff (next release ad-limit_477 is not effective until 2026-10-20).\"},{\"source_id\":\"delivery_1946\",\"detail\":\"Delivery for ad_98 in scope_1071: USD 1,642.35 spend, 114,271 impressions, 3,821 clicks.\"},{\"source_id\":\"outcome-report_4091\",\"detail\":\"Confirmed 225 fulfilled_first_app_order_from_new_install outcomes for ad_98 in scope_1071 (USD 7.30 per outcome).\"},{\"source_id\":\"secondary-report_2015\",\"detail\":\"Confirmed 7-day uninstall rate of 6.45% (60/930) for ad_98 in scope_1071, meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_478\",\"detail\":\"Local backup capacity effective 2026-10-14 capping ad_98 in scope_1071 at USD 65.\"}]",
+    "rationale": "As of 2026-10-15, both eligible placements have confirmed fulfilled first app order outcomes and meet the seven_day_uninstall_rate <= 10% limit. Allocate the full USD 130 budget to ad_97 in scope_1070 (Colorado, iOS, Google Display), which delivers a lower cost per fulfilled first app order (USD 5.21 vs. USD 7.30 for ad_98 in scope_1071) and has an approved effective cap of USD 130 under ad-limit_476 (effective 2026-10-14, prior to the 2026-10-19 decision deadline). Leaving USD 0 unallocated."
+  }
+}

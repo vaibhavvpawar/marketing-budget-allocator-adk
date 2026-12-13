@@ -1,0 +1,196 @@
+{
+  "case_id": "case_315",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "elapsed_sec": 16.42,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_315"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_315"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "comparisons": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_117",
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_487"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 20,
+                "ad_variant_id": "ad_117",
+                "scope": {
+                  "scope_id": "scope_487"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 4.26,
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "operator": "<=",
+                  "denominator": 28,
+                  "unit": "percent",
+                  "numerator": 2,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 7.14,
+                  "limit": 10
+                },
+                "spend_usd": 85.12
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_487"
+                },
+                "spend_usd": 85.12,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 7.74,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_118",
+                "qualifying_outcomes": 11,
+                "secondary": {
+                  "denominator": 50,
+                  "unit": "percent",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "status": "confirmed",
+                  "numerator": 4,
+                  "operator": "<=",
+                  "limit": 10,
+                  "value": 8,
+                  "meets_limit": true
+                }
+              }
+            ],
+            "rationale": "Yes, we can commit the full $150 budget today (as of 2026-07-14, ahead of the 2026-07-17 booking deadline) to ad_117 in scope_487. Both campaign candidates in scope_487 have confirmed metrics as of the cutoff, exceed the minimum threshold of 9 confirmed retained eligible Soundgear Clips orders, and comply with the <=10% return rate limit. However, ad_117 outperforms ad_118 on the primary cost_per_outcome objective ($4.26 vs. $7.74 across 20 vs. 11 confirmed retained orders on $85.12 spend each) and has a lower return rate (7.14% vs. 8%). Because ad_117 has an effective spend cap of $150 in scope_487 (whereas ad_118 is capped at $75 under ad-limit_103), allocating all $150 to ad_117 maximizes expected retained orders with $0 unallocated budget.",
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request parameters: $150 budget, cost_per_outcome objective, >=9 confirmed outcomes required, return rate <=10%, as_of 2026-07-14, deadline 2026-07-17.",
+                "source_id": "case_315"
+              },
+              {
+                "detail": "Eligible Instagram feed mobile iOS scope in California with $150 max spend cap.",
+                "source_id": "scope_487"
+              },
+              {
+                "source_id": "delivery_1056",
+                "detail": "ad_117 delivery in scope_487: $85.12 spend, 5,042 impressions, 126 clicks."
+              },
+              {
+                "detail": "ad_117 confirmed 20 retained eligible Soundgear Clips orders ($4.26 cost per outcome).",
+                "source_id": "outcome-report_2189"
+              },
+              {
+                "source_id": "secondary-report_1125",
+                "detail": "ad_117 confirmed 7.14% return rate (2/28), meeting the <=10% secondary limit."
+              },
+              {
+                "source_id": "delivery_1057",
+                "detail": "ad_118 delivery in scope_487: $85.12 spend, 6,455 impressions, 197 clicks."
+              },
+              {
+                "detail": "ad_118 confirmed 11 retained eligible Soundgear Clips orders ($7.74 cost per outcome).",
+                "source_id": "outcome-report_2187"
+              },
+              {
+                "detail": "ad_118 confirmed 8% return rate (4/50), meeting the <=10% secondary limit.",
+                "source_id": "secondary-report_1126"
+              },
+              {
+                "source_id": "ad-limit_103",
+                "detail": "Spend ceiling of $75 for ad_118 in scope_487 effective 2026-07-13."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_487\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_487\"}, \"spend_usd\": 85.12, \"qualifying_outcomes\": 20, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.26, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soundge"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_315",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3221,
+      "output_tokens": 53,
+      "thoughts_tokens": 62,
+      "cached_tokens": 0,
+      "total_tokens": 3336
+    },
+    {
+      "case_id": "case_315",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11040,
+      "output_tokens": 1054,
+      "thoughts_tokens": 742,
+      "cached_tokens": 3222,
+      "total_tokens": 12836
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_315",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_487\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_487\"},\"spend_usd\":85.12,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":2,\"denominator\":28}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_487\"},\"spend_usd\":85.12,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":50}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_315\",\"detail\":\"Case brief and request parameters: $150 budget, cost_per_outcome objective, >=9 confirmed outcomes required, return rate <=10%, as_of 2026-07-14, deadline 2026-07-17.\"},{\"source_id\":\"scope_487\",\"detail\":\"Eligible Instagram feed mobile iOS scope in California with $150 max spend cap.\"},{\"source_id\":\"delivery_1056\",\"detail\":\"ad_117 delivery in scope_487: $85.12 spend, 5,042 impressions, 126 clicks.\"},{\"source_id\":\"outcome-report_2189\",\"detail\":\"ad_117 confirmed 20 retained eligible Soundgear Clips orders ($4.26 cost per outcome).\"},{\"source_id\":\"secondary-report_1125\",\"detail\":\"ad_117 confirmed 7.14% return rate (2/28), meeting the <=10% secondary limit.\"},{\"source_id\":\"delivery_1057\",\"detail\":\"ad_118 delivery in scope_487: $85.12 spend, 6,455 impressions, 197 clicks.\"},{\"source_id\":\"outcome-report_2187\",\"detail\":\"ad_118 confirmed 11 retained eligible Soundgear Clips orders ($7.74 cost per outcome).\"},{\"source_id\":\"secondary-report_1126\",\"detail\":\"ad_118 confirmed 8% return rate (4/50), meeting the <=10% secondary limit.\"},{\"source_id\":\"ad-limit_103\",\"detail\":\"Spend ceiling of $75 for ad_118 in scope_487 effective 2026-07-13.\"}]",
+    "rationale": "Yes, we can commit the full $150 budget today (as of 2026-07-14, ahead of the 2026-07-17 booking deadline) to ad_117 in scope_487. Both campaign candidates in scope_487 have confirmed metrics as of the cutoff, exceed the minimum threshold of 9 confirmed retained eligible Soundgear Clips orders, and comply with the <=10% return rate limit. However, ad_117 outperforms ad_118 on the primary cost_per_outcome objective ($4.26 vs. $7.74 across 20 vs. 11 confirmed retained orders on $85.12 spend each) and has a lower return rate (7.14% vs. 8%). Because ad_117 has an effective spend cap of $150 in scope_487 (whereas ad_118 is capped at $75 under ad-limit_103), allocating all $150 to ad_117 maximizes expected retained orders with $0 unallocated budget."
+  }
+}

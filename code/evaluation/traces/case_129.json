@@ -1,0 +1,200 @@
+{
+  "case_id": "case_129",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-18",
+  "elapsed_sec": 15.82,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_129"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_129"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "rationale": "As of 2026-02-18, only $70 of the $140 budget can be committed today. In eligible scope_383, ad_25 has confirmed performance of 11 unique intended guide downloads ($9.84 cost per outcome on $108.27 spend), meeting the >= 9 confirmed outcomes requirement, and a confirmed failed_guide_delivery_rate of 5.83% (6/103), which satisfies the <= 8% secondary limit; however, ad-limit_84 caps ad_25 at $70. ad_24 cannot be funded because its confirmed download report (outcome-report_1820) is pending and does not settle until 2026-02-22—after both the 2026-02-18 cutoff and the 2026-02-21 decision deadline—and form submissions (120 in outcome-report_1817) do not count as confirmed downloads. Therefore, allocate $70 to ad_25 in scope_383 and leave the remaining $70 unallocated.",
+            "unallocated_budget_usd": 70,
+            "evidence_refs": [
+              {
+                "source_id": "case_129",
+                "detail": "Case brief and request: $140 budget, as_of 2026-02-18, decision deadline 2026-02-21, cost_per_outcome objective on unique_confirmed_intended_guide_download, secondary limit failed_guide_delivery_rate <= 8%, minimum 9 confirmed outcomes required."
+              },
+              {
+                "source_id": "scope_383",
+                "detail": "Eligible US Instagram Feed mobile iOS scope with $140 scope max spend."
+              },
+              {
+                "source_id": "delivery_896",
+                "detail": "ad_24 delivery in scope_383: $108.27 spend, 9,984 impressions, 212 clicks."
+              },
+              {
+                "detail": "ad_24 funnel report: 120 guide_form_submitted events (not confirmed downloads).",
+                "source_id": "outcome-report_1817"
+              },
+              {
+                "detail": "ad_24 confirmed unique intended guide downloads report is pending and settles on 2026-02-22 (after both as_of 2026-02-18 and decision deadline 2026-02-21).",
+                "source_id": "outcome-report_1820"
+              },
+              {
+                "detail": "ad_24 failed_guide_delivery_rate confirmed at 5.83% (7/120 <= 8%).",
+                "source_id": "secondary-report_965"
+              },
+              {
+                "source_id": "delivery_897",
+                "detail": "ad_25 delivery in scope_383: $108.27 spend, 8,490 impressions, 261 clicks."
+              },
+              {
+                "source_id": "outcome-report_1819",
+                "detail": "ad_25 confirmed 11 unique intended guide downloads ($9.84 cost per outcome), meeting the >= 9 confirmed outcomes requirement."
+              },
+              {
+                "detail": "ad_25 failed_guide_delivery_rate confirmed at 5.83% (6/103 <= 8%).",
+                "source_id": "secondary-report_966"
+              },
+              {
+                "source_id": "ad-limit_84",
+                "detail": "Approved spend ceiling of $70 for ad_25 in scope_383 effective 2026-02-17."
+              }
+            ],
+            "comparisons": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_383"
+                },
+                "ad_variant_id": "ad_25",
+                "allocation_usd": 70
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": null,
+                  "name": "cost_per_outcome",
+                  "status": "pending"
+                },
+                "scope": {
+                  "scope_id": "scope_383"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "name": "failed_guide_delivery_rate",
+                  "status": "confirmed",
+                  "limit": 8,
+                  "denominator": 120,
+                  "value": 5.83,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "numerator": 7
+                },
+                "spend_usd": 108.27,
+                "ad_variant_id": "ad_24",
+                "qualifying_outcomes": null
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_383"
+                },
+                "ad_variant_id": "ad_25",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 9.84,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 11,
+                "secondary": {
+                  "value": 5.83,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "denominator": 103,
+                  "limit": 8,
+                  "unit": "percent",
+                  "name": "failed_guide_delivery_rate",
+                  "status": "confirmed",
+                  "numerator": 6
+                },
+                "spend_usd": 108.27
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_25\", \"scope\": {\"scope_id\": \"scope_383\"}, \"allocation_usd\": 70}], \"unallocated_budget_usd\": 70, \"decision_metrics\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_383\"}, \"spend_usd\": 108.27, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"failed_guide_delivery_rate\", \"value\": 5.83, \"unit\": \"percent\""
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_129",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3216,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3330
+    },
+    {
+      "case_id": "case_129",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7840,
+      "output_tokens": 1156,
+      "thoughts_tokens": 804,
+      "cached_tokens": 3217,
+      "total_tokens": 9800
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_129",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_383\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": "70",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_383\"},\"spend_usd\":108.27,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":7,\"denominator\":120}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_383\"},\"spend_usd\":108.27,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":103}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_129\",\"detail\":\"Case brief and request: $140 budget, as_of 2026-02-18, decision deadline 2026-02-21, cost_per_outcome objective on unique_confirmed_intended_guide_download, secondary limit failed_guide_delivery_rate <= 8%, minimum 9 confirmed outcomes required.\"},{\"source_id\":\"scope_383\",\"detail\":\"Eligible US Instagram Feed mobile iOS scope with $140 scope max spend.\"},{\"source_id\":\"delivery_896\",\"detail\":\"ad_24 delivery in scope_383: $108.27 spend, 9,984 impressions, 212 clicks.\"},{\"source_id\":\"outcome-report_1817\",\"detail\":\"ad_24 funnel report: 120 guide_form_submitted events (not confirmed downloads).\"},{\"source_id\":\"outcome-report_1820\",\"detail\":\"ad_24 confirmed unique intended guide downloads report is pending and settles on 2026-02-22 (after both as_of 2026-02-18 and decision deadline 2026-02-21).\"},{\"source_id\":\"secondary-report_965\",\"detail\":\"ad_24 failed_guide_delivery_rate confirmed at 5.83% (7/120 <= 8%).\"},{\"source_id\":\"delivery_897\",\"detail\":\"ad_25 delivery in scope_383: $108.27 spend, 8,490 impressions, 261 clicks.\"},{\"source_id\":\"outcome-report_1819\",\"detail\":\"ad_25 confirmed 11 unique intended guide downloads ($9.84 cost per outcome), meeting the >= 9 confirmed outcomes requirement.\"},{\"source_id\":\"secondary-report_966\",\"detail\":\"ad_25 failed_guide_delivery_rate confirmed at 5.83% (6/103 <= 8%).\"},{\"source_id\":\"ad-limit_84\",\"detail\":\"Approved spend ceiling of $70 for ad_25 in scope_383 effective 2026-02-17.\"}]",
+    "rationale": "As of 2026-02-18, only $70 of the $140 budget can be committed today. In eligible scope_383, ad_25 has confirmed performance of 11 unique intended guide downloads ($9.84 cost per outcome on $108.27 spend), meeting the >= 9 confirmed outcomes requirement, and a confirmed failed_guide_delivery_rate of 5.83% (6/103), which satisfies the <= 8% secondary limit; however, ad-limit_84 caps ad_25 at $70. ad_24 cannot be funded because its confirmed download report (outcome-report_1820) is pending and does not settle until 2026-02-22—after both the 2026-02-18 cutoff and the 2026-02-21 decision deadline—and form submissions (120 in outcome-report_1817) do not count as confirmed downloads. Therefore, allocate $70 to ad_25 in scope_383 and leave the remaining $70 unallocated."
+  }
+}

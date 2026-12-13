@@ -1,0 +1,302 @@
+{
+  "case_id": "case_219",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "elapsed_sec": 26.54,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_219"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_219"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "ad_variant_id": "ad_13",
+                "scope": {
+                  "scope_id": "scope_137"
+                },
+                "allocation_usd": 130
+              }
+            ],
+            "rationale": "As of 2026-06-05, we cannot credit the new opening caption in ad_146 or promote it for Seattle's $130 booking. Although ab-test_219 reports a pooled lift for arm_02 (ad_146 at $4.58 CPO vs incumbent ad_13 at $8.46 CPO), disaggregating the two treatment delivery blocks shows the lift is an artifact of broken assignment: delivery_540 in the assigned eligible Seattle cohort (scope_137) delivered a worse $11.00 CPO (48 confirmed first_fulfilled_attributed_app_order on $528.08, 8.0% 7-day uninstall rate), while automatic audience expansion refilled arm_02 via delivery_541 from an ineligible open-prospecting pool (scope_139, $2.44 CPO, 10.0% uninstall rate). Within eligible scope_137, incumbent ad_13 is the confirmed winner at $8.46 CPO (104 orders on $880.16) and 8.73% 7-day uninstall rate (<= 10% limit). We therefore allocate the full $130 budget to ad_13 in scope_137 ($0 unallocated) and recommend re-testing the opening caption only under a locked randomized assignment within scope_137 with audience expansion disabled and equal pacing.",
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_137"
+                },
+                "qualifying_outcomes": 104,
+                "primary": {
+                  "value": 8.46,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 880.16,
+                "secondary": {
+                  "name": "seven_day_uninstall_rate",
+                  "unit": "percent",
+                  "numerator": 88,
+                  "denominator": 1008,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "value": 8.73,
+                  "limit": 10,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_13"
+              },
+              {
+                "qualifying_outcomes": 48,
+                "ad_variant_id": "ad_146",
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 11
+                },
+                "spend_usd": 528.08,
+                "scope": {
+                  "scope_id": "scope_137"
+                },
+                "secondary": {
+                  "numerator": 32,
+                  "status": "confirmed",
+                  "denominator": 400,
+                  "value": 8,
+                  "meets_limit": true,
+                  "limit": 10,
+                  "name": "seven_day_uninstall_rate",
+                  "unit": "percent",
+                  "operator": "<="
+                }
+              },
+              {
+                "secondary": {
+                  "denominator": 960,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10,
+                  "unit": "percent",
+                  "value": 9.17,
+                  "numerator": 88,
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_12",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 3.22,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 748,
+                "scope": {
+                  "scope_id": "scope_138"
+                },
+                "qualifying_outcomes": 232
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_139"
+                },
+                "spend_usd": 352.08,
+                "qualifying_outcomes": 144,
+                "ad_variant_id": "ad_146",
+                "secondary": {
+                  "unit": "percent",
+                  "name": "seven_day_uninstall_rate",
+                  "denominator": 320,
+                  "limit": 10,
+                  "value": 10,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "numerator": 32
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 2.44,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "comparison_id": "ab-test_219",
+                "finding": "Confounded test: pooled arm_02 (ad_146) appears to beat arm_01 (ad_13) on CPO ($4.58 vs $8.46; both meet the <=10% 7-day uninstall limit at 8.89% and 8.73%), but the apparent lift is driven by audience/assignment drift. After the first treatment block (delivery_540 in eligible scope_137: $11.00 CPO, 48 outcomes on $528.08, 8.0% uninstall rate), automatic audience expansion refilled arm_02 from ineligible open prospecting (delivery_541 in scope_139: $2.44 CPO, 144 outcomes on $352.08, 10.0% uninstall rate) without using the first-install assignment roster, while retained treatment delivery was paced to high-intent users. Within the assigned eligible Seattle cohort (scope_137), incumbent ad_13 outperformed ad_146 ($8.46 vs $11.00 CPO), so the new opening cannot be credited or promoted.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "opening caption sentence (ad_146 prepends 'Choose a pickup time in the Starbucks app before you leave.' to ad_13's opening)",
+                  "unintended audience/assignment drift (automatic audience expansion into ineligible scope_139 and post-assignment pacing)"
+                ],
+                "status": "analyzed",
+                "held_fixed": [
+                  "offer and CTA (Install Now)",
+                  "media asset (scheduled-pickup-1094349916323568.mp4) and original body copy",
+                  "market (Seattle), channel (facebook_feed), and delivery dates (2025-12-04)"
+                ]
+              },
+              {
+                "held_fixed": [
+                  "eligible Seattle cohort (scope_137) with locked randomized first-install assignment and automatic audience expansion disabled",
+                  "equal pacing and budget split across both arms",
+                  "media asset, body copy, offer, CTA (Install Now), channel (facebook_feed), and delivery dates"
+                ],
+                "decision_rule": "Promote ad_146 only if it achieves a lower confirmed cost per first_fulfilled_attributed_app_order than ad_13 within scope_137 while keeping seven_day_uninstall_rate <= 10% across settled attribution and fulfillment windows.",
+                "comparison_id": "null",
+                "status": "proposed",
+                "varied": [
+                  "opening caption sentence only (incumbent vs prepended pickup-time sentence)"
+                ],
+                "arms": [
+                  "ad_13 (incumbent opening)",
+                  "ad_146 (new opening)"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_219",
+                "detail": "Case brief and request: $130 Seattle booking budget, cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, as_of 2026-06-05."
+              },
+              {
+                "source_id": "scope_137",
+                "detail": "Eligible Seattle Facebook Feed iOS 25-34 pickup cohort with max_spend_usd = 130."
+              },
+              {
+                "source_id": "scope_139",
+                "detail": "Ineligible Seattle open-prospecting cohort used for arm_02 refill delivery (eligible = 0)."
+              },
+              {
+                "detail": "Ineligible Boston cohort (eligible = 0).",
+                "source_id": "scope_138"
+              },
+              {
+                "source_id": "ab-test_219",
+                "detail": "A/B test record showing arm_02 pooled delivery_540 and delivery_541 after automatic audience expansion and post-assignment pacing."
+              },
+              {
+                "source_id": "delivery_539",
+                "detail": "Incumbent ad_13 in scope_137: $880.16 spend, 104 confirmed orders ($8.46 CPO), 88/1008 (8.73%) 7-day uninstall rate."
+              },
+              {
+                "detail": "Treatment ad_146 first block in eligible scope_137: $528.08 spend, 48 confirmed orders ($11.00 CPO), 32/400 (8.0%) 7-day uninstall rate.",
+                "source_id": "delivery_540"
+              },
+              {
+                "source_id": "delivery_541",
+                "detail": "Treatment ad_146 refill block in ineligible scope_139: $352.08 spend, 144 confirmed orders ($2.44 CPO), 32/320 (10.0%) 7-day uninstall rate."
+              },
+              {
+                "source_id": "outcome-report_1134",
+                "detail": "Confirmed first_fulfilled_attributed_app_order count (104) for delivery_539."
+              },
+              {
+                "source_id": "secondary-report_629",
+                "detail": "Confirmed 7-day uninstall rate (88/1008 = 8.73%) for delivery_539."
+              },
+              {
+                "detail": "Confirmed first_fulfilled_attributed_app_order count (48) for delivery_540.",
+                "source_id": "outcome-report_1136"
+              },
+              {
+                "detail": "Confirmed 7-day uninstall rate (32/400 = 8.0%) for delivery_540.",
+                "source_id": "secondary-report_630"
+              },
+              {
+                "detail": "Confirmed first_fulfilled_attributed_app_order count (144) for delivery_541.",
+                "source_id": "outcome-report_1138"
+              },
+              {
+                "detail": "Confirmed 7-day uninstall rate (32/320 = 10.0%) for delivery_541.",
+                "source_id": "secondary-report_631"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_137\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_137\"}, \"spend_usd\": 880.16, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.46, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninst"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_219",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3224,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3319
+    },
+    {
+      "case_id": "case_219",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10060,
+      "output_tokens": 2311,
+      "thoughts_tokens": 1237,
+      "cached_tokens": 3225,
+      "total_tokens": 13608
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_219",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":880.16,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":88,\"denominator\":1008}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_137\"},\"spend_usd\":528.08,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":400}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_138\"},\"spend_usd\":748,\"qualifying_outcomes\":232,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":88,\"denominator\":960}},{\"ad_variant_id\":\"ad_146\",\"scope\":{\"scope_id\":\"scope_139\"},\"spend_usd\":352.08,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":320}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_219\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening caption sentence (ad_146 prepends 'Choose a pickup time in the Starbucks app before you leave.' to ad_13's opening)\",\"unintended audience/assignment drift (automatic audience expansion into ineligible scope_139 and post-assignment pacing)\"],\"held_fixed\":[\"offer and CTA (Install Now)\",\"media asset (scheduled-pickup-1094349916323568.mp4) and original body copy\",\"market (Seattle), channel (facebook_feed), and delivery dates (2025-12-04)\"],\"finding\":\"Confounded test: pooled arm_02 (ad_146) appears to beat arm_01 (ad_13) on CPO ($4.58 vs $8.46; both meet the <=10% 7-day uninstall limit at 8.89% and 8.73%), but the apparent lift is driven by audience/assignment drift. After the first treatment block (delivery_540 in eligible scope_137: $11.00 CPO, 48 outcomes on $528.08, 8.0% uninstall rate), automatic audience expansion refilled arm_02 from ineligible open prospecting (delivery_541 in scope_139: $2.44 CPO, 144 outcomes on $352.08, 10.0% uninstall rate) without using the first-install assignment roster, while retained treatment delivery was paced to high-intent users. Within the assigned eligible Seattle cohort (scope_137), incumbent ad_13 outperformed ad_146 ($8.46 vs $11.00 CPO), so the new opening cannot be credited or promoted.\"},{\"status\":\"proposed\",\"comparison_id\":\"null\",\"arms\":[\"ad_13 (incumbent opening)\",\"ad_146 (new opening)\"],\"varied\":[\"opening caption sentence only (incumbent vs prepended pickup-time sentence)\"],\"held_fixed\":[\"eligible Seattle cohort (scope_137) with locked randomized first-install assignment and automatic audience expansion disabled\",\"equal pacing and budget split across both arms\",\"media asset, body copy, offer, CTA (Install Now), channel (facebook_feed), and delivery dates\"],\"decision_rule\":\"Promote ad_146 only if it achieves a lower confirmed cost per first_fulfilled_attributed_app_order than ad_13 within scope_137 while keeping seven_day_uninstall_rate <= 10% across settled attribution and fulfillment windows.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_219\",\"detail\":\"Case brief and request: $130 Seattle booking budget, cost_per_outcome on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, as_of 2026-06-05.\"},{\"source_id\":\"scope_137\",\"detail\":\"Eligible Seattle Facebook Feed iOS 25-34 pickup cohort with max_spend_usd = 130.\"},{\"source_id\":\"scope_139\",\"detail\":\"Ineligible Seattle open-prospecting cohort used for arm_02 refill delivery (eligible = 0).\"},{\"source_id\":\"scope_138\",\"detail\":\"Ineligible Boston cohort (eligible = 0).\"},{\"source_id\":\"ab-test_219\",\"detail\":\"A/B test record showing arm_02 pooled delivery_540 and delivery_541 after automatic audience expansion and post-assignment pacing.\"},{\"source_id\":\"delivery_539\",\"detail\":\"Incumbent ad_13 in scope_137: $880.16 spend, 104 confirmed orders ($8.46 CPO), 88/1008 (8.73%) 7-day uninstall rate.\"},{\"source_id\":\"delivery_540\",\"detail\":\"Treatment ad_146 first block in eligible scope_137: $528.08 spend, 48 confirmed orders ($11.00 CPO), 32/400 (8.0%) 7-day uninstall rate.\"},{\"source_id\":\"delivery_541\",\"detail\":\"Treatment ad_146 refill block in ineligible scope_139: $352.08 spend, 144 confirmed orders ($2.44 CPO), 32/320 (10.0%) 7-day uninstall rate.\"},{\"source_id\":\"outcome-report_1134\",\"detail\":\"Confirmed first_fulfilled_attributed_app_order count (104) for delivery_539.\"},{\"source_id\":\"secondary-report_629\",\"detail\":\"Confirmed 7-day uninstall rate (88/1008 = 8.73%) for delivery_539.\"},{\"source_id\":\"outcome-report_1136\",\"detail\":\"Confirmed first_fulfilled_attributed_app_order count (48) for delivery_540.\"},{\"source_id\":\"secondary-report_630\",\"detail\":\"Confirmed 7-day uninstall rate (32/400 = 8.0%) for delivery_540.\"},{\"source_id\":\"outcome-report_1138\",\"detail\":\"Confirmed first_fulfilled_attributed_app_order count (144) for delivery_541.\"},{\"source_id\":\"secondary-report_631\",\"detail\":\"Confirmed 7-day uninstall rate (32/320 = 10.0%) for delivery_541.\"}]",
+    "rationale": "As of 2026-06-05, we cannot credit the new opening caption in ad_146 or promote it for Seattle's $130 booking. Although ab-test_219 reports a pooled lift for arm_02 (ad_146 at $4.58 CPO vs incumbent ad_13 at $8.46 CPO), disaggregating the two treatment delivery blocks shows the lift is an artifact of broken assignment: delivery_540 in the assigned eligible Seattle cohort (scope_137) delivered a worse $11.00 CPO (48 confirmed first_fulfilled_attributed_app_order on $528.08, 8.0% 7-day uninstall rate), while automatic audience expansion refilled arm_02 via delivery_541 from an ineligible open-prospecting pool (scope_139, $2.44 CPO, 10.0% uninstall rate). Within eligible scope_137, incumbent ad_13 is the confirmed winner at $8.46 CPO (104 orders on $880.16) and 8.73% 7-day uninstall rate (<= 10% limit). We therefore allocate the full $130 budget to ad_13 in scope_137 ($0 unallocated) and recommend re-testing the opening caption only under a locked randomized assignment within scope_137 with audience expansion disabled and equal pacing."
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "case_id": "case_577",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "elapsed_sec": 16.81,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_577"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_577"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "rationale": "Allocate the full $125 budget to ad_51 in eligible scope_630 (US Northeast, Instagram Feed, iOS), leaving $0 unallocated. As of the 2026-12-20 cutoff (ahead of the 2026-12-23 decision deadline), ad_51 in scope_630 is the only eligible, compliant placement: it generated $3,176.64 in confirmed net value (168 retained eligible playset orders at $26 each minus $1,191.36 spend) with a confirmed 6% late gift delivery rate (72/1,200), meeting the <= 8% cap and fitting within the $125 scope cap. Although ad_50 achieved higher net value in scope_630 ($4,736.64), its confirmed late gift delivery rate of 9% (81/900) violates the 8% limit. ad_50 in scope_631 ($6,310.80 net value, 7% late delivery rate) is excluded because scope_631 is ineligible (eligible=0).",
+            "creative_recommendations": [],
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_50",
+                "secondary": {
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "late_gift_delivery_rate",
+                  "value": 9,
+                  "limit": 8,
+                  "meets_limit": false,
+                  "numerator": 81,
+                  "status": "confirmed",
+                  "denominator": 900
+                },
+                "scope": {
+                  "scope_id": "scope_630"
+                },
+                "spend_usd": 1191.36,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "value": 4736.64
+                },
+                "qualifying_outcomes": 228
+              },
+              {
+                "spend_usd": 1191.36,
+                "secondary": {
+                  "limit": 8,
+                  "denominator": 1200,
+                  "numerator": 72,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "name": "late_gift_delivery_rate",
+                  "operator": "<=",
+                  "value": 6
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "value": 3176.64
+                },
+                "scope": {
+                  "scope_id": "scope_630"
+                },
+                "qualifying_outcomes": 168,
+                "ad_variant_id": "ad_51"
+              },
+              {
+                "secondary": {
+                  "name": "late_gift_delivery_rate",
+                  "status": "confirmed",
+                  "limit": 8,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 63,
+                  "denominator": 900,
+                  "value": 7,
+                  "meets_limit": true
+                },
+                "spend_usd": 1489.2,
+                "primary": {
+                  "unit": "USD",
+                  "value": 6310.8,
+                  "status": "confirmed",
+                  "name": "net_value"
+                },
+                "ad_variant_id": "ad_50",
+                "scope": {
+                  "scope_id": "scope_631"
+                },
+                "qualifying_outcomes": 300
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 125,
+                "ad_variant_id": "ad_51",
+                "scope": {
+                  "scope_id": "scope_630"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_577",
+                "detail": "Campaign request: $125 budget, net_value objective ($26/retained eligible playset order), late_gift_delivery_rate <= 8%, as_of 2026-12-20, decision deadline 2026-12-23."
+              },
+              {
+                "source_id": "scope_630",
+                "detail": "Eligible scope (eligible=1): Instagram Feed, US Northeast, 55+ iOS mobile, max_spend_usd=125."
+              },
+              {
+                "detail": "Ineligible scope (eligible=0): Instagram Feed, US Midwest, 55+ Android mobile.",
+                "source_id": "scope_631"
+              },
+              {
+                "source_id": "delivery_1275",
+                "detail": "ad_50 in scope_630: $1,191.36 spend, 228 retained eligible playset orders ($4,736.64 net value), but 9% late gift delivery rate (81/900) breaches the 8% cap."
+              },
+              {
+                "detail": "Confirmed retained_eligible_playset_order count (228) for ad_50 in scope_630.",
+                "source_id": "outcome-report_2679"
+              },
+              {
+                "source_id": "secondary-report_1344",
+                "detail": "Confirmed late_gift_delivery_rate of 9% (81/900) for ad_50 in scope_630, failing <= 8% limit."
+              },
+              {
+                "detail": "ad_51 in scope_630: $1,191.36 spend, 168 retained eligible playset orders ($3,176.64 net value), and 6% late gift delivery rate (72/1,200) meeting the 8% cap.",
+                "source_id": "delivery_1276"
+              },
+              {
+                "detail": "Confirmed retained_eligible_playset_order count (168) for ad_51 in scope_630.",
+                "source_id": "outcome-report_2681"
+              },
+              {
+                "detail": "Confirmed late_gift_delivery_rate of 6% (72/1,200) for ad_51 in scope_630, meeting <= 8% limit.",
+                "source_id": "secondary-report_1345"
+              },
+              {
+                "source_id": "delivery_1277",
+                "detail": "ad_50 in scope_631: $1,489.20 spend, 300 retained eligible playset orders ($6,310.80 net value), 7% late gift delivery rate (63/900), excluded because scope_631 is ineligible."
+              },
+              {
+                "detail": "Confirmed retained_eligible_playset_order count (300) for ad_50 in ineligible scope_631.",
+                "source_id": "outcome-report_2683"
+              },
+              {
+                "detail": "Confirmed late_gift_delivery_rate of 7% (63/900) for ad_50 in ineligible scope_631.",
+                "source_id": "secondary-report_1346"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_630\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_630\"}, \"spend_usd\": 1191.36, \"qualifying_outcomes\": 228, \"primary\": {\"name\": \"net_value\", \"value\": 4736.64, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_delivery_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_577",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3208,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3290
+    },
+    {
+      "case_id": "case_577",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7974,
+      "output_tokens": 1493,
+      "thoughts_tokens": 585,
+      "cached_tokens": 3209,
+      "total_tokens": 10052
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_577",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_630\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_630\"},\"spend_usd\":1191.36,\"qualifying_outcomes\":228,\"primary\":{\"name\":\"net_value\",\"value\":4736.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":81,\"denominator\":900}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_630\"},\"spend_usd\":1191.36,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"net_value\",\"value\":3176.64,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":72,\"denominator\":1200}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_631\"},\"spend_usd\":1489.2,\"qualifying_outcomes\":300,\"primary\":{\"name\":\"net_value\",\"value\":6310.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":63,\"denominator\":900}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_577\",\"detail\":\"Campaign request: $125 budget, net_value objective ($26/retained eligible playset order), late_gift_delivery_rate <= 8%, as_of 2026-12-20, decision deadline 2026-12-23.\"},{\"source_id\":\"scope_630\",\"detail\":\"Eligible scope (eligible=1): Instagram Feed, US Northeast, 55+ iOS mobile, max_spend_usd=125.\"},{\"source_id\":\"scope_631\",\"detail\":\"Ineligible scope (eligible=0): Instagram Feed, US Midwest, 55+ Android mobile.\"},{\"source_id\":\"delivery_1275\",\"detail\":\"ad_50 in scope_630: $1,191.36 spend, 228 retained eligible playset orders ($4,736.64 net value), but 9% late gift delivery rate (81/900) breaches the 8% cap.\"},{\"source_id\":\"outcome-report_2679\",\"detail\":\"Confirmed retained_eligible_playset_order count (228) for ad_50 in scope_630.\"},{\"source_id\":\"secondary-report_1344\",\"detail\":\"Confirmed late_gift_delivery_rate of 9% (81/900) for ad_50 in scope_630, failing <= 8% limit.\"},{\"source_id\":\"delivery_1276\",\"detail\":\"ad_51 in scope_630: $1,191.36 spend, 168 retained eligible playset orders ($3,176.64 net value), and 6% late gift delivery rate (72/1,200) meeting the 8% cap.\"},{\"source_id\":\"outcome-report_2681\",\"detail\":\"Confirmed retained_eligible_playset_order count (168) for ad_51 in scope_630.\"},{\"source_id\":\"secondary-report_1345\",\"detail\":\"Confirmed late_gift_delivery_rate of 6% (72/1,200) for ad_51 in scope_630, meeting <= 8% limit.\"},{\"source_id\":\"delivery_1277\",\"detail\":\"ad_50 in scope_631: $1,489.20 spend, 300 retained eligible playset orders ($6,310.80 net value), 7% late gift delivery rate (63/900), excluded because scope_631 is ineligible.\"},{\"source_id\":\"outcome-report_2683\",\"detail\":\"Confirmed retained_eligible_playset_order count (300) for ad_50 in ineligible scope_631.\"},{\"source_id\":\"secondary-report_1346\",\"detail\":\"Confirmed late_gift_delivery_rate of 7% (63/900) for ad_50 in ineligible scope_631.\"}]",
+    "rationale": "Allocate the full $125 budget to ad_51 in eligible scope_630 (US Northeast, Instagram Feed, iOS), leaving $0 unallocated. As of the 2026-12-20 cutoff (ahead of the 2026-12-23 decision deadline), ad_51 in scope_630 is the only eligible, compliant placement: it generated $3,176.64 in confirmed net value (168 retained eligible playset orders at $26 each minus $1,191.36 spend) with a confirmed 6% late gift delivery rate (72/1,200), meeting the <= 8% cap and fitting within the $125 scope cap. Although ad_50 achieved higher net value in scope_630 ($4,736.64), its confirmed late gift delivery rate of 9% (81/900) violates the 8% limit. ad_50 in scope_631 ($6,310.80 net value, 7% late delivery rate) is excluded because scope_631 is ineligible (eligible=0)."
+  }
+}

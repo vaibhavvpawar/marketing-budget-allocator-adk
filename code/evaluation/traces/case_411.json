@@ -1,0 +1,266 @@
+{
+  "case_id": "case_411",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-20",
+  "elapsed_sec": 39.18,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_411"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_411"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "rationale": "As of 2026-11-20, randomized A/B test ab-test_411 cleanly isolates a single creative edit—prepending the opening line 'Check delivery for your PIN code before browsing the first-order offer.' (ad_171, arm_02) to the control copy (ad_85, arm_01)—while holding audience, placement, date, media asset, offer, body copy, CTA, and spend ($640.80) fixed in scope_202 (Hyderabad, Google Ads google_display, iOS, mobile, en-IN, 25-34). We can causally claim that this edit doubled confirmed first paid delivered eligible app orders (168 vs. 84) and halved cost_per_outcome ($3.81 vs. $7.63) while keeping first_order_delivery_failure_rate at 9.09% (<= 10%). We can repeat this winning creative in scope_202, where all $120 of the budget is allocated to ad_171 (within its $120 cap, $0 unallocated). Although ad_86 in Pune (scope_203) achieved $2.75 CPO and 9.28% failure rate, scope_203 is ineligible (eligible=0) and unbookable, and the causal claim from ab-test_411 does not extend outside scope_202 without further testing.",
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_171",
+                "element": "opening_line",
+                "reference": "Check delivery for your PIN code before browsing the first-order offer.",
+                "source_id": "ab-test_411",
+                "proposed_change": "Retain and repeat the winning opening line 'Check delivery for your PIN code before browsing the first-order offer.' on Google Display in Hyderabad (scope_202).",
+                "reason": "Isolated randomized test ab-test_411 proved this single copy edit cut cost per first paid delivered eligible app order from $7.63 to $3.81 while keeping delivery failure rate at 9.09% (<= 10%)."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 3.81
+                },
+                "qualifying_outcomes": 168,
+                "ad_variant_id": "ad_171",
+                "scope": {
+                  "scope_id": "scope_202"
+                },
+                "secondary": {
+                  "value": 9.09,
+                  "limit": 10,
+                  "name": "first_order_delivery_failure_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "numerator": 66,
+                  "operator": "<=",
+                  "denominator": 726,
+                  "unit": "percent"
+                },
+                "spend_usd": 640.8
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 7.63
+                },
+                "spend_usd": 640.8,
+                "qualifying_outcomes": 84,
+                "scope": {
+                  "scope_id": "scope_202"
+                },
+                "ad_variant_id": "ad_85",
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "first_order_delivery_failure_rate",
+                  "operator": "<=",
+                  "denominator": 660,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "value": 9.09,
+                  "numerator": 60,
+                  "unit": "percent"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_203"
+                },
+                "ad_variant_id": "ad_86",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 2.75
+                },
+                "spend_usd": 544.62,
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 582,
+                  "value": 9.28,
+                  "limit": 10,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "numerator": 54,
+                  "name": "first_order_delivery_failure_rate"
+                },
+                "qualifying_outcomes": 198
+              }
+            ],
+            "comparisons": [
+              {
+                "available_for_test_usd": null,
+                "varied": [
+                  "Added opening line to ad copy: 'Check delivery for your PIN code before browsing the first-order offer.'"
+                ],
+                "fits_deadline": null,
+                "comparison_id": "ab-test_411",
+                "finding": "Clean, randomized, single-variable A/B test in scope_202 (Hyderabad, Google Ads google_display, iOS, mobile, en-IN, 25-34) with no confounding elements. Adding the PIN-code opening line in arm_02 (ad_171) doubled confirmed first paid delivered eligible app orders from 84 to 168 on identical $640.80 spend, reducing cost_per_outcome from $7.63 (arm_01, ad_85) to $3.81 (arm_02, ad_171). Both arms maintained an identical 9.09% first_order_delivery_failure_rate (66/726 for arm_02 vs. 60/660 for arm_01), meeting the <= 10% limit. We can causally credit the opening-line edit for the improvement within scope_202 and repeat it there, but we cannot extrapolate the causal claim to Pune (scope_203, Android, ineligible) or other untested placements.",
+                "decision_rule": null,
+                "fits_budget": null,
+                "estimated_cost_usd": null,
+                "status": "analyzed",
+                "held_fixed": [
+                  "audience eligibility (New Flipkart app shoppers checking PIN-code delivery)",
+                  "platform and placement (Google Ads google_display, Hyderabad, mobile, iOS, en-IN, 25-34)",
+                  "delivery date (2026-07-17)",
+                  "media asset (apparel-first-order-2747340085716616.jpg)",
+                  "offer",
+                  "original body copy",
+                  "CTA label (Shop Now)",
+                  "total arm spend ($640.80)"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_411",
+                "detail": "Campaign_19 request as_of 2026-11-20, $120 budget, cost_per_outcome objective, first_order_delivery_failure_rate <= 10%."
+              },
+              {
+                "detail": "Eligible scope: Hyderabad, Google Ads google_display, iOS, mobile, en-IN, 25-34, max_spend_usd $120.",
+                "source_id": "scope_202"
+              },
+              {
+                "source_id": "scope_203",
+                "detail": "Ineligible scope (eligible=0): Pune, Google Ads google_display, Android, mobile, en-IN, 25-34; cannot be booked."
+              },
+              {
+                "source_id": "ab-test_411",
+                "detail": "Randomized A/B test isolating the PIN-code opening line (arm_01 ad_85 vs. arm_02 ad_171) in scope_202 on 2026-07-17."
+              },
+              {
+                "detail": "Treatment ad_171 delivery in scope_202: $640.80 spend, 168 confirmed outcomes ($3.81 CPO), 9.09% failure rate (66/726).",
+                "source_id": "delivery_638"
+              },
+              {
+                "detail": "Confirmed 168 first_paid_delivered_eligible_app_order outcomes for delivery_638 (ad_171).",
+                "source_id": "outcome-report_1332"
+              },
+              {
+                "source_id": "secondary-report_732",
+                "detail": "Confirmed 66/726 (9.09%) first_order_delivery_failure_rate for delivery_638 (ad_171), meeting <= 10% limit."
+              },
+              {
+                "detail": "Control ad_85 delivery in scope_202: $640.80 spend, 84 confirmed outcomes ($7.63 CPO), 9.09% failure rate (60/660).",
+                "source_id": "delivery_637"
+              },
+              {
+                "detail": "Confirmed 84 first_paid_delivered_eligible_app_order outcomes for delivery_637 (ad_85).",
+                "source_id": "outcome-report_1330"
+              },
+              {
+                "detail": "Confirmed 60/660 (9.09%) first_order_delivery_failure_rate for delivery_637 (ad_85), meeting <= 10% limit.",
+                "source_id": "secondary-report_731"
+              },
+              {
+                "detail": "Ineligible Pune delivery_639 (ad_86): $544.62 spend, 198 outcomes ($2.75 CPO), 9.28% failure rate (54/582).",
+                "source_id": "delivery_639"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_171",
+                "scope": {
+                  "scope_id": "scope_202"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_171\", \"scope\": {\"scope_id\": \"scope_202\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_171\", \"scope\": {\"scope_id\": \"scope_202\"}, \"spend_usd\": 640.8, \"qualifying_outcomes\": 168, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.81, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_del"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_411",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3215,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3314
+    },
+    {
+      "case_id": "case_411",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10844,
+      "output_tokens": 2140,
+      "thoughts_tokens": 1726,
+      "cached_tokens": 3216,
+      "total_tokens": 14710
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_411",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_171\",\"scope\":{\"scope_id\":\"scope_202\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_171\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":640.8,\"qualifying_outcomes\":168,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":66,\"denominator\":726}},{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_202\"},\"spend_usd\":640.8,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":660}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_203\"},\"spend_usd\":544.62,\"qualifying_outcomes\":198,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":9.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":582}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_171\",\"element\":\"opening_line\",\"reference\":\"Check delivery for your PIN code before browsing the first-order offer.\",\"proposed_change\":\"Retain and repeat the winning opening line 'Check delivery for your PIN code before browsing the first-order offer.' on Google Display in Hyderabad (scope_202).\",\"reason\":\"Isolated randomized test ab-test_411 proved this single copy edit cut cost per first paid delivered eligible app order from $7.63 to $3.81 while keeping delivery failure rate at 9.09% (<= 10%).\",\"source_id\":\"ab-test_411\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_411\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to ad copy: 'Check delivery for your PIN code before browsing the first-order offer.'\"],\"held_fixed\":[\"audience eligibility (New Flipkart app shoppers checking PIN-code delivery)\",\"platform and placement (Google Ads google_display, Hyderabad, mobile, iOS, en-IN, 25-34)\",\"delivery date (2026-07-17)\",\"media asset (apparel-first-order-2747340085716616.jpg)\",\"offer\",\"original body copy\",\"CTA label (Shop Now)\",\"total arm spend ($640.80)\"],\"finding\":\"Clean, randomized, single-variable A/B test in scope_202 (Hyderabad, Google Ads google_display, iOS, mobile, en-IN, 25-34) with no confounding elements. Adding the PIN-code opening line in arm_02 (ad_171) doubled confirmed first paid delivered eligible app orders from 84 to 168 on identical $640.80 spend, reducing cost_per_outcome from $7.63 (arm_01, ad_85) to $3.81 (arm_02, ad_171). Both arms maintained an identical 9.09% first_order_delivery_failure_rate (66/726 for arm_02 vs. 60/660 for arm_01), meeting the <= 10% limit. We can causally credit the opening-line edit for the improvement within scope_202 and repeat it there, but we cannot extrapolate the causal claim to Pune (scope_203, Android, ineligible) or other untested placements.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_411\",\"detail\":\"Campaign_19 request as_of 2026-11-20, $120 budget, cost_per_outcome objective, first_order_delivery_failure_rate <= 10%.\"},{\"source_id\":\"scope_202\",\"detail\":\"Eligible scope: Hyderabad, Google Ads google_display, iOS, mobile, en-IN, 25-34, max_spend_usd $120.\"},{\"source_id\":\"scope_203\",\"detail\":\"Ineligible scope (eligible=0): Pune, Google Ads google_display, Android, mobile, en-IN, 25-34; cannot be booked.\"},{\"source_id\":\"ab-test_411\",\"detail\":\"Randomized A/B test isolating the PIN-code opening line (arm_01 ad_85 vs. arm_02 ad_171) in scope_202 on 2026-07-17.\"},{\"source_id\":\"delivery_638\",\"detail\":\"Treatment ad_171 delivery in scope_202: $640.80 spend, 168 confirmed outcomes ($3.81 CPO), 9.09% failure rate (66/726).\"},{\"source_id\":\"outcome-report_1332\",\"detail\":\"Confirmed 168 first_paid_delivered_eligible_app_order outcomes for delivery_638 (ad_171).\"},{\"source_id\":\"secondary-report_732\",\"detail\":\"Confirmed 66/726 (9.09%) first_order_delivery_failure_rate for delivery_638 (ad_171), meeting <= 10% limit.\"},{\"source_id\":\"delivery_637\",\"detail\":\"Control ad_85 delivery in scope_202: $640.80 spend, 84 confirmed outcomes ($7.63 CPO), 9.09% failure rate (60/660).\"},{\"source_id\":\"outcome-report_1330\",\"detail\":\"Confirmed 84 first_paid_delivered_eligible_app_order outcomes for delivery_637 (ad_85).\"},{\"source_id\":\"secondary-report_731\",\"detail\":\"Confirmed 60/660 (9.09%) first_order_delivery_failure_rate for delivery_637 (ad_85), meeting <= 10% limit.\"},{\"source_id\":\"delivery_639\",\"detail\":\"Ineligible Pune delivery_639 (ad_86): $544.62 spend, 198 outcomes ($2.75 CPO), 9.28% failure rate (54/582).\"}]",
+    "rationale": "As of 2026-11-20, randomized A/B test ab-test_411 cleanly isolates a single creative edit—prepending the opening line 'Check delivery for your PIN code before browsing the first-order offer.' (ad_171, arm_02) to the control copy (ad_85, arm_01)—while holding audience, placement, date, media asset, offer, body copy, CTA, and spend ($640.80) fixed in scope_202 (Hyderabad, Google Ads google_display, iOS, mobile, en-IN, 25-34). We can causally claim that this edit doubled confirmed first paid delivered eligible app orders (168 vs. 84) and halved cost_per_outcome ($3.81 vs. $7.63) while keeping first_order_delivery_failure_rate at 9.09% (<= 10%). We can repeat this winning creative in scope_202, where all $120 of the budget is allocated to ad_171 (within its $120 cap, $0 unallocated). Although ad_86 in Pune (scope_203) achieved $2.75 CPO and 9.28% failure rate, scope_203 is ineligible (eligible=0) and unbookable, and the causal claim from ab-test_411 does not extend outside scope_202 without further testing."
+  }
+}

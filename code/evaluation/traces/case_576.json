@@ -1,0 +1,210 @@
+{
+  "case_id": "case_576",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-08",
+  "elapsed_sec": 16.83,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_576"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_576"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: USD 135 budget, cost_per_outcome objective for first_confirmed_two_channel_cross_post, secondary limit two_channel_publication_failure_rate <= 12%, as_of 2026-04-08, decision deadline 2026-04-11.",
+                "source_id": "case_576"
+              },
+              {
+                "detail": "ad_58 in scope_1031 (US Eastern): $465.85 spend, 95 confirmed first_confirmed_two_channel_cross_post outcomes ($4.90/outcome), 35/400 (8.75%) two_channel_publication_failure_rate (meets <= 12%).",
+                "source_id": "delivery_1880"
+              },
+              {
+                "source_id": "outcome-report_3953",
+                "detail": "Confirmed 95 qualifying first_confirmed_two_channel_cross_post outcomes for ad_58 in scope_1031."
+              },
+              {
+                "detail": "Confirmed 35/400 (8.75%) two_channel_publication_failure_rate for ad_58 in scope_1031.",
+                "source_id": "secondary-report_1949"
+              },
+              {
+                "source_id": "ad-limit_453",
+                "detail": "Effective 2026-04-07, ad_58 in scope_1031 has 0 remaining capacity (max_spend_usd = 0); local capacity cannot be transferred."
+              },
+              {
+                "detail": "Next USD 135 capacity release for ad_58 in scope_1031 is effective 2026-04-12, after the 2026-04-11 decision deadline.",
+                "source_id": "ad-limit_454"
+              },
+              {
+                "detail": "ad_61 in scope_1032 (US Pacific): $465.85 spend, 65 confirmed first_confirmed_two_channel_cross_post outcomes ($7.17/outcome), 35/380 (9.21%) two_channel_publication_failure_rate (meets <= 12%).",
+                "source_id": "delivery_1881"
+              },
+              {
+                "detail": "Confirmed 65 qualifying first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_1032.",
+                "source_id": "outcome-report_3955"
+              },
+              {
+                "detail": "Confirmed 35/380 (9.21%) two_channel_publication_failure_rate for ad_61 in scope_1032.",
+                "source_id": "secondary-report_1950"
+              },
+              {
+                "detail": "Effective 2026-04-07, ad_61 in scope_1032 has approved local backup capacity capped at max_spend_usd = 67.",
+                "source_id": "ad-limit_455"
+              }
+            ],
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "spend_usd": 465.85,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.9
+                },
+                "scope": {
+                  "scope_id": "scope_1031"
+                },
+                "qualifying_outcomes": 95,
+                "ad_variant_id": "ad_58",
+                "secondary": {
+                  "meets_limit": true,
+                  "limit": 12,
+                  "unit": "percent",
+                  "numerator": 35,
+                  "name": "two_channel_publication_failure_rate",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 400,
+                  "value": 8.75
+                }
+              },
+              {
+                "spend_usd": 465.85,
+                "scope": {
+                  "scope_id": "scope_1032"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 7.17,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "limit": 12,
+                  "meets_limit": true,
+                  "numerator": 35,
+                  "operator": "<=",
+                  "name": "two_channel_publication_failure_rate",
+                  "value": 9.21,
+                  "denominator": 380,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_61",
+                "qualifying_outcomes": 65
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 67,
+                "scope": {
+                  "scope_id": "scope_1032"
+                },
+                "ad_variant_id": "ad_61"
+              }
+            ],
+            "rationale": "To minimize cost per first_confirmed_two_channel_cross_post while keeping two_channel_publication_failure_rate <= 12% as of 2026-04-08 and before the 2026-04-11 operating cutoff, both evaluated placements meet the secondary limit with confirmed data: ad_58 in scope_1031 ($4.90/outcome, 8.75% failure rate) and ad_61 in scope_1032 ($7.17/outcome, 9.21% failure rate). However, ad_58 in scope_1031 currently has 0 remaining local capacity (ad-limit_453, effective 2026-04-07), and its next USD 135 release (ad-limit_454) does not take effect until 2026-04-12, after the 2026-04-11 deadline. Therefore, only ad_61 in scope_1032 is bookable, up to its approved local backup cap of USD 67 (ad-limit_455). We allocate USD 67 to ad_61 in scope_1032 and leave the remaining USD 68 of the USD 135 budget unallocated.",
+            "unallocated_budget_usd": 68,
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_1032\"}, \"allocation_usd\": 67}], \"unallocated_budget_usd\": 68, \"decision_metrics\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1031\"}, \"spend_usd\": 465.85, \"qualifying_outcomes\": 95, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.9, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_publ"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_576",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3201,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3283
+    },
+    {
+      "case_id": "case_190",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1354,
+      "output_tokens": 1136,
+      "thoughts_tokens": 1528,
+      "cached_tokens": 0,
+      "total_tokens": 4018
+    },
+    {
+      "case_id": "case_576",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6148,
+      "output_tokens": 1353,
+      "thoughts_tokens": 740,
+      "cached_tokens": 3202,
+      "total_tokens": 8241
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_576",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1032\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1031\"},\"spend_usd\":465.85,\"qualifying_outcomes\":95,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":400}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1032\"},\"spend_usd\":465.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.21,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":380}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_576\",\"detail\":\"Case brief and request: USD 135 budget, cost_per_outcome objective for first_confirmed_two_channel_cross_post, secondary limit two_channel_publication_failure_rate <= 12%, as_of 2026-04-08, decision deadline 2026-04-11.\"},{\"source_id\":\"delivery_1880\",\"detail\":\"ad_58 in scope_1031 (US Eastern): $465.85 spend, 95 confirmed first_confirmed_two_channel_cross_post outcomes ($4.90/outcome), 35/400 (8.75%) two_channel_publication_failure_rate (meets <= 12%).\"},{\"source_id\":\"outcome-report_3953\",\"detail\":\"Confirmed 95 qualifying first_confirmed_two_channel_cross_post outcomes for ad_58 in scope_1031.\"},{\"source_id\":\"secondary-report_1949\",\"detail\":\"Confirmed 35/400 (8.75%) two_channel_publication_failure_rate for ad_58 in scope_1031.\"},{\"source_id\":\"ad-limit_453\",\"detail\":\"Effective 2026-04-07, ad_58 in scope_1031 has 0 remaining capacity (max_spend_usd = 0); local capacity cannot be transferred.\"},{\"source_id\":\"ad-limit_454\",\"detail\":\"Next USD 135 capacity release for ad_58 in scope_1031 is effective 2026-04-12, after the 2026-04-11 decision deadline.\"},{\"source_id\":\"delivery_1881\",\"detail\":\"ad_61 in scope_1032 (US Pacific): $465.85 spend, 65 confirmed first_confirmed_two_channel_cross_post outcomes ($7.17/outcome), 35/380 (9.21%) two_channel_publication_failure_rate (meets <= 12%).\"},{\"source_id\":\"outcome-report_3955\",\"detail\":\"Confirmed 65 qualifying first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_1032.\"},{\"source_id\":\"secondary-report_1950\",\"detail\":\"Confirmed 35/380 (9.21%) two_channel_publication_failure_rate for ad_61 in scope_1032.\"},{\"source_id\":\"ad-limit_455\",\"detail\":\"Effective 2026-04-07, ad_61 in scope_1032 has approved local backup capacity capped at max_spend_usd = 67.\"}]",
+    "rationale": "To minimize cost per first_confirmed_two_channel_cross_post while keeping two_channel_publication_failure_rate <= 12% as of 2026-04-08 and before the 2026-04-11 operating cutoff, both evaluated placements meet the secondary limit with confirmed data: ad_58 in scope_1031 ($4.90/outcome, 8.75% failure rate) and ad_61 in scope_1032 ($7.17/outcome, 9.21% failure rate). However, ad_58 in scope_1031 currently has 0 remaining local capacity (ad-limit_453, effective 2026-04-07), and its next USD 135 release (ad-limit_454) does not take effect until 2026-04-12, after the 2026-04-11 deadline. Therefore, only ad_61 in scope_1032 is bookable, up to its approved local backup cap of USD 67 (ad-limit_455). We allocate USD 67 to ad_61 in scope_1032 and leave the remaining USD 68 of the USD 135 budget unallocated."
+  }
+}

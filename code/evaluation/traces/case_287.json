@@ -1,0 +1,254 @@
+{
+  "case_id": "case_287",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-23",
+  "elapsed_sec": 21.18,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_287"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_287"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_1216"
+                },
+                "ad_variant_id": "ad_72"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [],
+            "rationale": "No—the past campaign extract `delivery_2151` (`ad_72` in ineligible `scope_1215`, $312.76 spend) does not provide a usable benchmark for this client's objective. It only reports upper-funnel web activity (`landing_page_session`: 4,344 in `outcome-report_4518`; `landing_engaged_session`: 228 in `outcome-report_4517`) and lacks both receipt-verified eligible in-store purchase counts (`primary.status = unavailable`) and `invalid_campaign_code_rate` (`secondary.status = unavailable`). Similarly, historical `delivery_2150` (`ad_71` in `scope_1218`, $3.90 CPO and 7.5% invalid code rate) is ineligible (`eligible = 0`, `bookable = false`) and cannot receive budget.\n\nAs of the 2026-05-23 cutoff (ahead of the 2026-05-25 decision deadline), two bookable placements have confirmed receipt-verified purchase and secondary-limit metrics:\n- `ad_72` in `scope_1216` (Parbhani, iOS, cap $150): $5.52 cost per verified in-store purchase (60 purchases on $331.12 spend) and 7.5% invalid campaign code rate (12/160, within the <= 10% limit).\n- `ad_71` in `scope_1217` (Nashik, Android, cap $150): $7.53 cost per verified in-store purchase (44 purchases on $331.12 spend) and 7.69% invalid campaign code rate (19/247, within the <= 10% limit).\n\nBecause `ad_72` in `scope_1216` delivers a substantially lower confirmed cost per verified in-store purchase ($5.52 vs. $7.53), complies with the <= 10% invalid campaign code rate limit, and can absorb the full USD 150 budget within its USD 150 cap, allocate the entire USD 150 to `ad_72` in `scope_1216` with USD 0 unallocated.",
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_287",
+                "detail": "Campaign request: USD 150 budget, cost_per_outcome for verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-23, decision deadline 2026-05-25."
+              },
+              {
+                "detail": "Reference past delivery for ad_72 in ineligible scope_1215 ($312.76 spend on 2026-04-21); only upper-funnel web sessions reported, no verified purchase or invalid code rate data.",
+                "source_id": "delivery_2151"
+              },
+              {
+                "source_id": "outcome-report_4517",
+                "detail": "Upper-funnel report for delivery_2151 showing 228 landing_engaged_session events (not receipt-verified purchases)."
+              },
+              {
+                "source_id": "outcome-report_4518",
+                "detail": "Upper-funnel report for delivery_2151 showing 4,344 landing_page_session events (not receipt-verified purchases)."
+              },
+              {
+                "source_id": "scope_1216",
+                "detail": "Eligible, bookable Parbhani iOS scope (max_spend_usd = 150) for ad_72 (delivery_2148, $331.12 spend)."
+              },
+              {
+                "detail": "Confirmed 60 verified_eligible_in_store_purchase outcomes for ad_72 in scope_1216 ($5.52 cost per outcome).",
+                "source_id": "outcome-report_4511"
+              },
+              {
+                "detail": "Confirmed invalid_campaign_code_rate of 7.5% (12/160) for ad_72 in scope_1216, meeting the <= 10% limit.",
+                "source_id": "secondary-report_2191"
+              },
+              {
+                "detail": "Eligible, bookable Nashik Android scope (max_spend_usd = 150) for ad_71 (delivery_2149, $331.12 spend).",
+                "source_id": "scope_1217"
+              },
+              {
+                "detail": "Confirmed 44 verified_eligible_in_store_purchase outcomes for ad_71 in scope_1217 ($7.53 cost per outcome).",
+                "source_id": "outcome-report_4513"
+              },
+              {
+                "detail": "Confirmed invalid_campaign_code_rate of 7.69% (19/247) for ad_71 in scope_1217, meeting the <= 10% limit.",
+                "source_id": "secondary-report_2192"
+              },
+              {
+                "source_id": "scope_1218",
+                "detail": "Ineligible historical Nashik Android scope for ad_71 (delivery_2150, $390.04 spend); cannot be funded despite $3.90 CPO (outcome-report_4515) and 7.5% invalid code rate (secondary-report_2193)."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "spend_usd": 312.76,
+                "secondary": {
+                  "value": null,
+                  "operator": "<=",
+                  "meets_limit": null,
+                  "limit": 10,
+                  "status": "unavailable",
+                  "unit": "percent",
+                  "denominator": null,
+                  "numerator": null,
+                  "name": "invalid_campaign_code_rate"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "unavailable",
+                  "unit": "USD",
+                  "value": null
+                },
+                "qualifying_outcomes": null,
+                "scope": {
+                  "scope_id": "scope_1215"
+                },
+                "ad_variant_id": "ad_72"
+              },
+              {
+                "qualifying_outcomes": 60,
+                "scope": {
+                  "scope_id": "scope_1216"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 5.52,
+                  "unit": "USD"
+                },
+                "spend_usd": 331.12,
+                "secondary": {
+                  "numerator": 12,
+                  "name": "invalid_campaign_code_rate",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "denominator": 160,
+                  "operator": "<=",
+                  "value": 7.5,
+                  "limit": 10,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_72"
+              },
+              {
+                "spend_usd": 331.12,
+                "qualifying_outcomes": 44,
+                "secondary": {
+                  "name": "invalid_campaign_code_rate",
+                  "numerator": 19,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 7.69,
+                  "denominator": 247
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 7.53,
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_1217"
+                },
+                "ad_variant_id": "ad_71"
+              },
+              {
+                "qualifying_outcomes": 100,
+                "scope": {
+                  "scope_id": "scope_1218"
+                },
+                "spend_usd": 390.04,
+                "ad_variant_id": "ad_71",
+                "secondary": {
+                  "denominator": 480,
+                  "name": "invalid_campaign_code_rate",
+                  "unit": "percent",
+                  "numerator": 36,
+                  "value": 7.5,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "meets_limit": true
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 3.9,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1216\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1215\"}, \"spend_usd\": 312.76, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"invalid_campaign_code_rate\", \"unit\": \"percent\", \"status"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_287",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3225,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3320
+    },
+    {
+      "case_id": "case_287",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9224,
+      "output_tokens": 1863,
+      "thoughts_tokens": 847,
+      "cached_tokens": 3226,
+      "total_tokens": 11934
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_287",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1216\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1215\"},\"spend_usd\":312.76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1216\"},\"spend_usd\":331.12,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":160}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1217\"},\"spend_usd\":331.12,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.53,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":19,\"denominator\":247}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1218\"},\"spend_usd\":390.04,\"qualifying_outcomes\":100,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":480}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_287\",\"detail\":\"Campaign request: USD 150 budget, cost_per_outcome for verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-23, decision deadline 2026-05-25.\"},{\"source_id\":\"delivery_2151\",\"detail\":\"Reference past delivery for ad_72 in ineligible scope_1215 ($312.76 spend on 2026-04-21); only upper-funnel web sessions reported, no verified purchase or invalid code rate data.\"},{\"source_id\":\"outcome-report_4517\",\"detail\":\"Upper-funnel report for delivery_2151 showing 228 landing_engaged_session events (not receipt-verified purchases).\"},{\"source_id\":\"outcome-report_4518\",\"detail\":\"Upper-funnel report for delivery_2151 showing 4,344 landing_page_session events (not receipt-verified purchases).\"},{\"source_id\":\"scope_1216\",\"detail\":\"Eligible, bookable Parbhani iOS scope (max_spend_usd = 150) for ad_72 (delivery_2148, $331.12 spend).\"},{\"source_id\":\"outcome-report_4511\",\"detail\":\"Confirmed 60 verified_eligible_in_store_purchase outcomes for ad_72 in scope_1216 ($5.52 cost per outcome).\"},{\"source_id\":\"secondary-report_2191\",\"detail\":\"Confirmed invalid_campaign_code_rate of 7.5% (12/160) for ad_72 in scope_1216, meeting the <= 10% limit.\"},{\"source_id\":\"scope_1217\",\"detail\":\"Eligible, bookable Nashik Android scope (max_spend_usd = 150) for ad_71 (delivery_2149, $331.12 spend).\"},{\"source_id\":\"outcome-report_4513\",\"detail\":\"Confirmed 44 verified_eligible_in_store_purchase outcomes for ad_71 in scope_1217 ($7.53 cost per outcome).\"},{\"source_id\":\"secondary-report_2192\",\"detail\":\"Confirmed invalid_campaign_code_rate of 7.69% (19/247) for ad_71 in scope_1217, meeting the <= 10% limit.\"},{\"source_id\":\"scope_1218\",\"detail\":\"Ineligible historical Nashik Android scope for ad_71 (delivery_2150, $390.04 spend); cannot be funded despite $3.90 CPO (outcome-report_4515) and 7.5% invalid code rate (secondary-report_2193).\"}]",
+    "rationale": "No—the past campaign extract `delivery_2151` (`ad_72` in ineligible `scope_1215`, $312.76 spend) does not provide a usable benchmark for this client's objective. It only reports upper-funnel web activity (`landing_page_session`: 4,344 in `outcome-report_4518`; `landing_engaged_session`: 228 in `outcome-report_4517`) and lacks both receipt-verified eligible in-store purchase counts (`primary.status = unavailable`) and `invalid_campaign_code_rate` (`secondary.status = unavailable`). Similarly, historical `delivery_2150` (`ad_71` in `scope_1218`, $3.90 CPO and 7.5% invalid code rate) is ineligible (`eligible = 0`, `bookable = false`) and cannot receive budget. As of the 2026-05-23 cutoff (ahead of the 2026-05-25 decision deadline), two bookable placements have confirmed receipt-verified purchase and secondary-limit metrics: - `ad_72` in `scope_1216` (Parbhani, iOS, cap $150): $5.52 cost per verified in-store purchase (60 purchases on $331.12 spend) and 7.5% invalid campaign code rate (12/160, within the <= 10% limit). - `ad_71` in `scope_1217` (Nashik, Android, cap $150): $7.53 cost per verified in-store purchase (44 purchases on $331.12 spend) and 7.69% invalid campaign code rate (19/247, within the <= 10% limit). Because `ad_72` in `scope_1216` delivers a substantially lower confirmed cost per verified in-store purchase ($5.52 vs. $7.53), complies with the <= 10% invalid campaign code rate limit, and can absorb the full USD 150 budget within its USD 150 cap, allocate the entire USD 150 to `ad_72` in `scope_1216` with USD 0 unallocated."
+  }
+}

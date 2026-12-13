@@ -1,0 +1,200 @@
+{
+  "case_id": "case_418",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "elapsed_sec": 15.99,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_418"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_418"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_542"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 3.78,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_72",
+                "spend_usd": 71.84,
+                "secondary": {
+                  "numerator": 9,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 10,
+                  "unit": "percent",
+                  "name": "invalid_campaign_code_rate",
+                  "denominator": 119,
+                  "value": 7.56
+                },
+                "qualifying_outcomes": 19
+              },
+              {
+                "secondary": {
+                  "denominator": 113,
+                  "limit": 10,
+                  "numerator": 9,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "name": "invalid_campaign_code_rate",
+                  "operator": "<=",
+                  "value": 7.96,
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_543"
+                },
+                "qualifying_outcomes": 10,
+                "spend_usd": 71.84,
+                "ad_variant_id": "ad_71",
+                "primary": {
+                  "value": 7.18,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_72",
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_542"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_418",
+                "detail": "Campaign brief and request: $150 budget, cost_per_outcome objective for verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, minimum 8 confirmed outcomes, cutoff 2026-05-19, deadline 2026-05-21."
+              },
+              {
+                "source_id": "scope_542",
+                "detail": "Eligible Parbhani Google Display iOS scope with $150 max_spend_usd."
+              },
+              {
+                "source_id": "delivery_1139",
+                "detail": "Delivery for ad_72 in scope_542: $71.84 spend, 12,936 impressions, 316 clicks on 2026-05-08."
+              },
+              {
+                "source_id": "outcome-report_2377",
+                "detail": "Confirmed 19 verified_eligible_in_store_purchase outcomes for ad_72 in scope_542 ($3.78 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_1208",
+                "detail": "Confirmed invalid_campaign_code_rate of 7.56% (9/119) for ad_72 in scope_542, meeting the <= 10% limit."
+              },
+              {
+                "source_id": "scope_543",
+                "detail": "Eligible Nashik Google Display Android scope with $150 scope max_spend_usd."
+              },
+              {
+                "source_id": "ad-limit_109",
+                "detail": "Ad-level spend cap of $75 for ad_71 in scope_543 effective 2026-05-18."
+              },
+              {
+                "detail": "Delivery for ad_71 in scope_543: $71.84 spend, 17,901 impressions, 522 clicks on 2026-05-08.",
+                "source_id": "delivery_1140"
+              },
+              {
+                "detail": "Confirmed 10 verified_eligible_in_store_purchase outcomes for ad_71 in scope_543 ($7.18 cost per outcome).",
+                "source_id": "outcome-report_2375"
+              },
+              {
+                "source_id": "secondary-report_1209",
+                "detail": "Confirmed invalid_campaign_code_rate of 7.96% (9/113) for ad_71 in scope_543, meeting the <= 10% limit."
+              }
+            ],
+            "comparisons": [],
+            "creative_recommendations": [],
+            "rationale": "Yes—the full $150 remaining budget can be committed today (as of 2026-05-19, ahead of the 2026-05-21 booking deadline) to ad_72 in scope_542 (Parbhani, Google Display iOS). Both evaluated placements have confirmed receipt-verified purchase outcomes and invalid_campaign_code_rate reports as of the cutoff, exceed the minimum 8 confirmed outcomes requirement, and satisfy the <= 10% invalid campaign code rate limit. However, ad_72 in scope_542 delivers a substantially better cost per verified in-store purchase ($3.78 across 19 confirmed outcomes on $71.84 spend; 7.56% invalid code rate) than ad_71 in scope_543 ($7.18 across 10 confirmed outcomes on $71.84 spend; 7.96% invalid code rate; also capped at $75 by ad-limit_109). Because scope_542 has an effective cap of $150, allocating all $150 to ad_72 in scope_542 maximizes expected verified in-store purchases with $0 unallocated."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_542\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_542\"}, \"spend_usd\": 71.84, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.78, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_c"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_418",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3221,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3317
+    },
+    {
+      "case_id": "case_418",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8369,
+      "output_tokens": 1207,
+      "thoughts_tokens": 673,
+      "cached_tokens": 3222,
+      "total_tokens": 10249
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_418",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_542\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_542\"},\"spend_usd\":71.84,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.78,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":119}},{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_543\"},\"spend_usd\":71.84,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":113}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_418\",\"detail\":\"Campaign brief and request: $150 budget, cost_per_outcome objective for verified_eligible_in_store_purchase, invalid_campaign_code_rate <= 10%, minimum 8 confirmed outcomes, cutoff 2026-05-19, deadline 2026-05-21.\"},{\"source_id\":\"scope_542\",\"detail\":\"Eligible Parbhani Google Display iOS scope with $150 max_spend_usd.\"},{\"source_id\":\"delivery_1139\",\"detail\":\"Delivery for ad_72 in scope_542: $71.84 spend, 12,936 impressions, 316 clicks on 2026-05-08.\"},{\"source_id\":\"outcome-report_2377\",\"detail\":\"Confirmed 19 verified_eligible_in_store_purchase outcomes for ad_72 in scope_542 ($3.78 cost per outcome).\"},{\"source_id\":\"secondary-report_1208\",\"detail\":\"Confirmed invalid_campaign_code_rate of 7.56% (9/119) for ad_72 in scope_542, meeting the <= 10% limit.\"},{\"source_id\":\"scope_543\",\"detail\":\"Eligible Nashik Google Display Android scope with $150 scope max_spend_usd.\"},{\"source_id\":\"ad-limit_109\",\"detail\":\"Ad-level spend cap of $75 for ad_71 in scope_543 effective 2026-05-18.\"},{\"source_id\":\"delivery_1140\",\"detail\":\"Delivery for ad_71 in scope_543: $71.84 spend, 17,901 impressions, 522 clicks on 2026-05-08.\"},{\"source_id\":\"outcome-report_2375\",\"detail\":\"Confirmed 10 verified_eligible_in_store_purchase outcomes for ad_71 in scope_543 ($7.18 cost per outcome).\"},{\"source_id\":\"secondary-report_1209\",\"detail\":\"Confirmed invalid_campaign_code_rate of 7.96% (9/113) for ad_71 in scope_543, meeting the <= 10% limit.\"}]",
+    "rationale": "Yes—the full $150 remaining budget can be committed today (as of 2026-05-19, ahead of the 2026-05-21 booking deadline) to ad_72 in scope_542 (Parbhani, Google Display iOS). Both evaluated placements have confirmed receipt-verified purchase outcomes and invalid_campaign_code_rate reports as of the cutoff, exceed the minimum 8 confirmed outcomes requirement, and satisfy the <= 10% invalid campaign code rate limit. However, ad_72 in scope_542 delivers a substantially better cost per verified in-store purchase ($3.78 across 19 confirmed outcomes on $71.84 spend; 7.56% invalid code rate) than ad_71 in scope_543 ($7.18 across 10 confirmed outcomes on $71.84 spend; 7.96% invalid code rate; also capped at $75 by ad-limit_109). Because scope_542 has an effective cap of $150, allocating all $150 to ad_72 in scope_542 maximizes expected verified in-store purchases with $0 unallocated."
+  }
+}

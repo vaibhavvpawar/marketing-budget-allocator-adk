@@ -1,0 +1,261 @@
+{
+  "case_id": "case_474",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-20",
+  "elapsed_sec": 25.48,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_474"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_474"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of the 2026-06-20 cutoff (ahead of the 2026-06-23 deadline), randomized A/B test ab-test_474 (reported 2026-06-13) confirms that the team can apply the proposed opening-line creative edit (ad_182) in New York (scope_231) before the next flight. Holding audience, placement, delivery date, media asset, CTA, original body copy, and spend ($642.32) constant, treatment ad_182 delivered $6,749.68 in net value from 176 retained Coastal Collection orders ($42/order) versus $3,725.68 from 104 retained orders for control ad_123—a +$3,024.00 lift—while remaining within the <= 8% return rate limit (7.53% vs. 6.61%). Because scope_232 (Massachusetts, ad_124) is ineligible for this flight, the entire $155 budget is allocated to ad_182 in scope_231 (matching its $155 cap), leaving $0 unallocated.",
+            "allocations": [
+              {
+                "allocation_usd": 155,
+                "ad_variant_id": "ad_182",
+                "scope": {
+                  "scope_id": "scope_231"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "finding": "Randomized A/B test in New York (scope_231) cleanly isolated the added opening copy line with no confounders. Treatment arm_02 (ad_182) generated $6,749.68 net value (176 retained orders on $642.32 spend; $10.51 net value/$) vs. control arm_01 (ad_123) at $3,725.68 net value (104 retained orders on $642.32 spend; $5.80 net value/$)—a +$3,024.00 (+81.2%) net contribution lift. Both arms met the <= 8% coastal_collection_return_rate limit (7.53% for arm_02 vs. 6.61% for arm_01).",
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (Instagram feed, New York, iOS, 35-54)",
+                  "delivery date (2026-06-03)",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "CTA label (Shop Now)",
+                  "total arm spend ($642.32)"
+                ],
+                "varied": [
+                  "opening line added to ad copy (\"Check availability for the Coastal Collection open earbuds first.\")"
+                ],
+                "comparison_id": "ab-test_474",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "reference": "Check availability for the Coastal Collection open earbuds first.",
+                "reason": "In randomized test ab-test_474, this isolated copy edit increased net contribution from retained Coastal Collection orders by $3,024.00 ($6,749.68 vs. $3,725.68 at equal $642.32 spend) while keeping the return rate at 7.53% (within the <= 8% limit).",
+                "source_id": "ab-test_474",
+                "proposed_change": "Apply the tested opening line (\"Check availability for the Coastal Collection open earbuds first.\") ahead of the existing Sport Open Earbuds copy in New York (scope_231) before the next flight.",
+                "ad_variant_id": "ad_182",
+                "element": "opening_copy_line"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Request brief: $155 budget, net_value objective ($42/retained order), coastal_collection_return_rate <= 8%, cutoff 2026-06-20, deadline 2026-06-23.",
+                "source_id": "case_474"
+              },
+              {
+                "source_id": "scope_231",
+                "detail": "Eligible bookable New York Instagram feed scope (iOS, 35-54) with $155 max spend cap."
+              },
+              {
+                "source_id": "scope_232",
+                "detail": "Ineligible Massachusetts Instagram feed scope (eligible=0); excluded from allocation."
+              },
+              {
+                "source_id": "ab-test_474",
+                "detail": "Randomized A/B test reported 2026-06-13 isolating the opening copy line between arm_01 (ad_123) and arm_02 (ad_182) in scope_231."
+              },
+              {
+                "source_id": "delivery_681",
+                "detail": "Control arm_01 delivery in scope_231: $642.32 spend, 42,176 impressions, 1,808 clicks on 2026-06-03."
+              },
+              {
+                "detail": "Treatment arm_02 delivery in scope_231: $642.32 spend, 42,176 impressions, 2,035 clicks on 2026-06-03.",
+                "source_id": "delivery_682"
+              },
+              {
+                "source_id": "outcome-report_1418",
+                "detail": "Confirmed 104 retained eligible Coastal Collection orders for ad_123 (net value $3,725.68)."
+              },
+              {
+                "detail": "Confirmed 176 retained eligible Coastal Collection orders for ad_182 (net value $6,749.68).",
+                "source_id": "outcome-report_1420"
+              },
+              {
+                "detail": "Confirmed return rate for ad_123: 40/605 = 6.61% (<= 8%).",
+                "source_id": "secondary-report_777"
+              },
+              {
+                "detail": "Confirmed return rate for ad_182: 56/744 = 7.53% (<= 8%).",
+                "source_id": "secondary-report_778"
+              },
+              {
+                "detail": "Confirmed 216 retained eligible orders ($8,526.00 net value) and 7.23% return rate (48/664) for ad_124 in ineligible scope_232.",
+                "source_id": "outcome-report_1422"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "spend_usd": 642.32,
+                "qualifying_outcomes": 104,
+                "secondary": {
+                  "unit": "percent",
+                  "value": 6.61,
+                  "name": "coastal_collection_return_rate",
+                  "status": "confirmed",
+                  "numerator": 40,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "denominator": 605
+                },
+                "primary": {
+                  "value": 3725.68,
+                  "name": "net_value",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_231"
+                },
+                "ad_variant_id": "ad_123"
+              },
+              {
+                "qualifying_outcomes": 176,
+                "ad_variant_id": "ad_182",
+                "secondary": {
+                  "numerator": 56,
+                  "status": "confirmed",
+                  "value": 7.53,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "name": "coastal_collection_return_rate",
+                  "denominator": 744
+                },
+                "spend_usd": 642.32,
+                "primary": {
+                  "value": 6749.68,
+                  "unit": "USD",
+                  "name": "net_value",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_231"
+                }
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "name": "net_value",
+                  "unit": "USD",
+                  "value": 8526
+                },
+                "secondary": {
+                  "numerator": 48,
+                  "value": 7.23,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "coastal_collection_return_rate",
+                  "status": "confirmed",
+                  "limit": 8,
+                  "denominator": 664,
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_232"
+                },
+                "spend_usd": 546,
+                "qualifying_outcomes": 216,
+                "ad_variant_id": "ad_124"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_182\", \"scope\": {\"scope_id\": \"scope_231\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_231\"}, \"spend_usd\": 642.32, \"qualifying_outcomes\": 104, \"primary\": {\"name\": \"net_value\", \"value\": 3725.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_474",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3206,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3305
+    },
+    {
+      "case_id": "case_474",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6846,
+      "output_tokens": 1935,
+      "thoughts_tokens": 1501,
+      "cached_tokens": 3207,
+      "total_tokens": 10282
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_474",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"net_value\",\"value\":3725.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":605}},{\"ad_variant_id\":\"ad_182\",\"scope\":{\"scope_id\":\"scope_231\"},\"spend_usd\":642.32,\"qualifying_outcomes\":176,\"primary\":{\"name\":\"net_value\",\"value\":6749.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":7.53,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":56,\"denominator\":744}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_232\"},\"spend_usd\":546,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"net_value\",\"value\":8526,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":7.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":664}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_182\",\"element\":\"opening_copy_line\",\"reference\":\"Check availability for the Coastal Collection open earbuds first.\",\"proposed_change\":\"Apply the tested opening line (\\\"Check availability for the Coastal Collection open earbuds first.\\\") ahead of the existing Sport Open Earbuds copy in New York (scope_231) before the next flight.\",\"reason\":\"In randomized test ab-test_474, this isolated copy edit increased net contribution from retained Coastal Collection orders by $3,024.00 ($6,749.68 vs. $3,725.68 at equal $642.32 spend) while keeping the return rate at 7.53% (within the <= 8% limit).\",\"source_id\":\"ab-test_474\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_474\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to ad copy (\\\"Check availability for the Coastal Collection open earbuds first.\\\")\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (Instagram feed, New York, iOS, 35-54)\",\"delivery date (2026-06-03)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Shop Now)\",\"total arm spend ($642.32)\"],\"finding\":\"Randomized A/B test in New York (scope_231) cleanly isolated the added opening copy line with no confounders. Treatment arm_02 (ad_182) generated $6,749.68 net value (176 retained orders on $642.32 spend; $10.51 net value/$) vs. control arm_01 (ad_123) at $3,725.68 net value (104 retained orders on $642.32 spend; $5.80 net value/$)—a +$3,024.00 (+81.2%) net contribution lift. Both arms met the <= 8% coastal_collection_return_rate limit (7.53% for arm_02 vs. 6.61% for arm_01).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_474\",\"detail\":\"Request brief: $155 budget, net_value objective ($42/retained order), coastal_collection_return_rate <= 8%, cutoff 2026-06-20, deadline 2026-06-23.\"},{\"source_id\":\"scope_231\",\"detail\":\"Eligible bookable New York Instagram feed scope (iOS, 35-54) with $155 max spend cap.\"},{\"source_id\":\"scope_232\",\"detail\":\"Ineligible Massachusetts Instagram feed scope (eligible=0); excluded from allocation.\"},{\"source_id\":\"ab-test_474\",\"detail\":\"Randomized A/B test reported 2026-06-13 isolating the opening copy line between arm_01 (ad_123) and arm_02 (ad_182) in scope_231.\"},{\"source_id\":\"delivery_681\",\"detail\":\"Control arm_01 delivery in scope_231: $642.32 spend, 42,176 impressions, 1,808 clicks on 2026-06-03.\"},{\"source_id\":\"delivery_682\",\"detail\":\"Treatment arm_02 delivery in scope_231: $642.32 spend, 42,176 impressions, 2,035 clicks on 2026-06-03.\"},{\"source_id\":\"outcome-report_1418\",\"detail\":\"Confirmed 104 retained eligible Coastal Collection orders for ad_123 (net value $3,725.68).\"},{\"source_id\":\"outcome-report_1420\",\"detail\":\"Confirmed 176 retained eligible Coastal Collection orders for ad_182 (net value $6,749.68).\"},{\"source_id\":\"secondary-report_777\",\"detail\":\"Confirmed return rate for ad_123: 40/605 = 6.61% (<= 8%).\"},{\"source_id\":\"secondary-report_778\",\"detail\":\"Confirmed return rate for ad_182: 56/744 = 7.53% (<= 8%).\"},{\"source_id\":\"outcome-report_1422\",\"detail\":\"Confirmed 216 retained eligible orders ($8,526.00 net value) and 7.23% return rate (48/664) for ad_124 in ineligible scope_232.\"}]",
+    "rationale": "As of the 2026-06-20 cutoff (ahead of the 2026-06-23 deadline), randomized A/B test ab-test_474 (reported 2026-06-13) confirms that the team can apply the proposed opening-line creative edit (ad_182) in New York (scope_231) before the next flight. Holding audience, placement, delivery date, media asset, CTA, original body copy, and spend ($642.32) constant, treatment ad_182 delivered $6,749.68 in net value from 176 retained Coastal Collection orders ($42/order) versus $3,725.68 from 104 retained orders for control ad_123—a +$3,024.00 lift—while remaining within the <= 8% return rate limit (7.53% vs. 6.61%). Because scope_232 (Massachusetts, ad_124) is ineligible for this flight, the entire $155 budget is allocated to ad_182 in scope_231 (matching its $155 cap), leaving $0 unallocated."
+  }
+}

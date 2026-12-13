@@ -1,0 +1,248 @@
+{
+  "case_id": "case_266",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-14",
+  "elapsed_sec": 19.83,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_266"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_266"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 30,
+            "evidence_refs": [
+              {
+                "detail": "Budget $130, objective cost_per_outcome for attended_qualified_token_spend_demo, secondary limit qualified_demo_no_show_rate <= 20%, as_of 2026-01-14, deadline 2026-01-18.",
+                "source_id": "case_266"
+              },
+              {
+                "detail": "Eligible US Northeast LinkedIn feed scope with $65 max_spend_usd.",
+                "source_id": "scope_810"
+              },
+              {
+                "source_id": "scope_811",
+                "detail": "Eligible US West Coast LinkedIn feed scope with $35 max_spend_usd."
+              },
+              {
+                "detail": "ad_54 in scope_810: $365.16 spend, 52 attended qualified demos ($7.02 CPO) and 17.97% no-show rate (46/256 <= 20%).",
+                "source_id": "delivery_1560"
+              },
+              {
+                "detail": "Confirmed 52 attended_qualified_token_spend_demo outcomes for ad_54 in scope_810.",
+                "source_id": "outcome-report_3283"
+              },
+              {
+                "detail": "Confirmed 46/256 (17.97%) qualified_demo_no_show_rate for ad_54 in scope_810.",
+                "source_id": "secondary-report_1629"
+              },
+              {
+                "detail": "Placement approval cap of $65 for ad_54 in scope_810.",
+                "source_id": "ad-limit_240"
+              },
+              {
+                "source_id": "delivery_1561",
+                "detail": "ad_55 in scope_810: $365.16 spend, 28 attended qualified demos ($13.04 CPO) and 15.56% no-show rate (21/135 <= 20%)."
+              },
+              {
+                "detail": "Confirmed 28 attended_qualified_token_spend_demo outcomes for ad_55 in scope_810.",
+                "source_id": "outcome-report_3285"
+              },
+              {
+                "source_id": "outcome-report_3288",
+                "detail": "Performance deck miscredited 52 outcomes to ad_55 in scope_810; delivery-level report confirms 28."
+              },
+              {
+                "source_id": "secondary-report_1630",
+                "detail": "Confirmed 21/135 (15.56%) qualified_demo_no_show_rate for ad_55 in scope_810."
+              },
+              {
+                "detail": "ad_55 in scope_811: $388.00 spend, 16 attended qualified demos ($24.25 CPO) and 17.71% no-show rate (51/288 <= 20%).",
+                "source_id": "delivery_1562"
+              },
+              {
+                "source_id": "outcome-report_3287",
+                "detail": "Confirmed 16 attended_qualified_token_spend_demo outcomes for ad_55 in scope_811."
+              },
+              {
+                "detail": "Confirmed 51/288 (17.71%) qualified_demo_no_show_rate for ad_55 in scope_811.",
+                "source_id": "secondary-report_1631"
+              }
+            ],
+            "rationale": "As of 2026-01-14 (ahead of the 2026-01-18 decision deadline), the objective is to minimize cost per attended_qualified_token_spend_demo within a $130 budget while keeping qualified_demo_no_show_rate <= 20%. Although the performance deck (outcome-report_3288) credited 52 outcomes to ad_55 in US Northeast (scope_810), confirmed delivery-level reports show ad_54 actually drove 52 attended qualified demos at $7.02 CPO (17.97% no-show rate, meeting the <= 20% limit) compared to ad_55's 28 demos at $13.04 CPO (15.56% no-show rate). We therefore allocate the full $65 scope_810 cap to ad_54. In US West Coast (scope_811), ad_55 is the only variant with delivery-level results, delivering 16 attended qualified demos at $24.25 CPO with a compliant 17.71% no-show rate, so we allocate the full $35 scope_811 cap to ad_55. Because both approved markets are at their maximum spend caps ($65 + $35 = $100), the remaining $30 is left unallocated.",
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_810"
+                },
+                "secondary": {
+                  "limit": 20,
+                  "value": 17.97,
+                  "status": "confirmed",
+                  "denominator": 256,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "qualified_demo_no_show_rate",
+                  "numerator": 46,
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_54",
+                "spend_usd": 365.16,
+                "qualifying_outcomes": 52,
+                "primary": {
+                  "unit": "USD",
+                  "value": 7.02,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "spend_usd": 365.16,
+                "ad_variant_id": "ad_55",
+                "primary": {
+                  "value": 13.04,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "limit": 20,
+                  "meets_limit": true,
+                  "value": 15.56,
+                  "denominator": 135,
+                  "operator": "<=",
+                  "name": "qualified_demo_no_show_rate",
+                  "numerator": 21
+                },
+                "scope": {
+                  "scope_id": "scope_810"
+                },
+                "qualifying_outcomes": 28
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_811"
+                },
+                "qualifying_outcomes": 16,
+                "spend_usd": 388,
+                "primary": {
+                  "unit": "USD",
+                  "value": 24.25,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "value": 17.71,
+                  "limit": 20,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "qualified_demo_no_show_rate",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 288,
+                  "numerator": 51
+                },
+                "ad_variant_id": "ad_55"
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_810"
+                },
+                "allocation_usd": 65,
+                "ad_variant_id": "ad_54"
+              },
+              {
+                "ad_variant_id": "ad_55",
+                "allocation_usd": 35,
+                "scope": {
+                  "scope_id": "scope_811"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_810\"}, \"allocation_usd\": 65}, {\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_811\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 30, \"decision_metrics\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_810\"}, \"spend_usd\": 365.16, \"qualifying_outcomes\": 52, \"primary\": {\"name\": \"cost_per_outcome\", \"value\":"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_266",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3217,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3312
+    },
+    {
+      "case_id": "case_266",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6617,
+      "output_tokens": 1626,
+      "thoughts_tokens": 1135,
+      "cached_tokens": 3218,
+      "total_tokens": 9378
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_266",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_810\"},\"allocation_usd\":65},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_811\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_810\"},\"spend_usd\":365.16,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":46,\"denominator\":256}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_810\"},\"spend_usd\":365.16,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":21,\"denominator\":135}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_811\"},\"spend_usd\":388,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":24.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":51,\"denominator\":288}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_266\",\"detail\":\"Budget $130, objective cost_per_outcome for attended_qualified_token_spend_demo, secondary limit qualified_demo_no_show_rate <= 20%, as_of 2026-01-14, deadline 2026-01-18.\"},{\"source_id\":\"scope_810\",\"detail\":\"Eligible US Northeast LinkedIn feed scope with $65 max_spend_usd.\"},{\"source_id\":\"scope_811\",\"detail\":\"Eligible US West Coast LinkedIn feed scope with $35 max_spend_usd.\"},{\"source_id\":\"delivery_1560\",\"detail\":\"ad_54 in scope_810: $365.16 spend, 52 attended qualified demos ($7.02 CPO) and 17.97% no-show rate (46/256 <= 20%).\"},{\"source_id\":\"outcome-report_3283\",\"detail\":\"Confirmed 52 attended_qualified_token_spend_demo outcomes for ad_54 in scope_810.\"},{\"source_id\":\"secondary-report_1629\",\"detail\":\"Confirmed 46/256 (17.97%) qualified_demo_no_show_rate for ad_54 in scope_810.\"},{\"source_id\":\"ad-limit_240\",\"detail\":\"Placement approval cap of $65 for ad_54 in scope_810.\"},{\"source_id\":\"delivery_1561\",\"detail\":\"ad_55 in scope_810: $365.16 spend, 28 attended qualified demos ($13.04 CPO) and 15.56% no-show rate (21/135 <= 20%).\"},{\"source_id\":\"outcome-report_3285\",\"detail\":\"Confirmed 28 attended_qualified_token_spend_demo outcomes for ad_55 in scope_810.\"},{\"source_id\":\"outcome-report_3288\",\"detail\":\"Performance deck miscredited 52 outcomes to ad_55 in scope_810; delivery-level report confirms 28.\"},{\"source_id\":\"secondary-report_1630\",\"detail\":\"Confirmed 21/135 (15.56%) qualified_demo_no_show_rate for ad_55 in scope_810.\"},{\"source_id\":\"delivery_1562\",\"detail\":\"ad_55 in scope_811: $388.00 spend, 16 attended qualified demos ($24.25 CPO) and 17.71% no-show rate (51/288 <= 20%).\"},{\"source_id\":\"outcome-report_3287\",\"detail\":\"Confirmed 16 attended_qualified_token_spend_demo outcomes for ad_55 in scope_811.\"},{\"source_id\":\"secondary-report_1631\",\"detail\":\"Confirmed 51/288 (17.71%) qualified_demo_no_show_rate for ad_55 in scope_811.\"}]",
+    "rationale": "As of 2026-01-14 (ahead of the 2026-01-18 decision deadline), the objective is to minimize cost per attended_qualified_token_spend_demo within a $130 budget while keeping qualified_demo_no_show_rate <= 20%. Although the performance deck (outcome-report_3288) credited 52 outcomes to ad_55 in US Northeast (scope_810), confirmed delivery-level reports show ad_54 actually drove 52 attended qualified demos at $7.02 CPO (17.97% no-show rate, meeting the <= 20% limit) compared to ad_55's 28 demos at $13.04 CPO (15.56% no-show rate). We therefore allocate the full $65 scope_810 cap to ad_54. In US West Coast (scope_811), ad_55 is the only variant with delivery-level results, delivering 16 attended qualified demos at $24.25 CPO with a compliant 17.71% no-show rate, so we allocate the full $35 scope_811 cap to ad_55. Because both approved markets are at their maximum spend caps ($65 + $35 = $100), the remaining $30 is left unallocated."
+  }
+}

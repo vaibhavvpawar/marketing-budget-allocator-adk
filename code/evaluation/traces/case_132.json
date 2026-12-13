@@ -1,0 +1,321 @@
+{
+  "case_id": "case_132",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-18",
+  "elapsed_sec": 59.38,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_132"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_132"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_09",
+            "focus_question": "Describe the visual composition, the Apple Watch close-up details, on-screen text, colors, band/face details, and what exact visual elements are visible in this creative."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_132",
+                "detail": "Campaign request: $125 budget, as_of 2026-12-18, deadline 2026-12-21, objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit), limit late_gift_fulfillment_rate <= 6%, placement requires Apple Watch close-up."
+              },
+              {
+                "detail": "Eligible scope (eligible=1, max_spend_usd=125): Twin Cities, Google Ads google_display, mobile iOS, 18-24.",
+                "source_id": "scope_1127"
+              },
+              {
+                "detail": "Ineligible scope (eligible=0, bookable=false): Chicago, Google Ads google_display, mobile Android, 18-24.",
+                "source_id": "scope_1128"
+              },
+              {
+                "source_id": "ad_09",
+                "detail": "Campaign ad using Apple Watch Series 12 close-up (two floating bronze watches showing rear green-LED sensor and front 62 bpm heart-rate screen, 'New' badge, headline, wordmark, disclaimer)."
+              },
+              {
+                "detail": "Campaign ad using AirPods Max 2 sound-waves visual; does not satisfy the Apple Watch close-up placement requirement.",
+                "source_id": "ad_11"
+              },
+              {
+                "source_id": "ad_145",
+                "detail": "Campaign ad using Apple Watch Series 12 close-up with holiday pickup availability lead-in, but only delivered in ineligible scope_1128."
+              },
+              {
+                "detail": "ad_09 in scope_1127 on 2026-12-07: $790.80 spend, 87,969 impressions, 1,773 clicks.",
+                "source_id": "delivery_2025"
+              },
+              {
+                "source_id": "outcome-report_4255",
+                "detail": "Confirmed 170 net_fulfilled_featured_apple_unit for ad_09 in scope_1127."
+              },
+              {
+                "detail": "Confirmed late_gift_fulfillment_rate of 4.17% (20/480, <= 6%) for ad_09 in scope_1127.",
+                "source_id": "secondary-report_2086"
+              },
+              {
+                "source_id": "delivery_2026",
+                "detail": "ad_11 in scope_1127 on 2026-12-07: $790.80 spend, 59,325 impressions, 1,068 clicks."
+              },
+              {
+                "source_id": "outcome-report_4257",
+                "detail": "Confirmed 170 net_fulfilled_featured_apple_unit for ad_11 in scope_1127."
+              },
+              {
+                "source_id": "secondary-report_2087",
+                "detail": "Confirmed late_gift_fulfillment_rate of 2.94% (9/306, <= 6%) for ad_11 in scope_1127."
+              },
+              {
+                "source_id": "delivery_2027",
+                "detail": "ad_145 in scope_1128 on 2026-11-23: $916.20 spend, 82,603 impressions, 2,995 clicks."
+              },
+              {
+                "detail": "Confirmed 230 net_fulfilled_featured_apple_unit for ad_145 in scope_1128.",
+                "source_id": "outcome-report_4259"
+              },
+              {
+                "source_id": "secondary-report_2088",
+                "detail": "Confirmed late_gift_fulfillment_rate of 3.7% (27/729, <= 6%) for ad_145 in scope_1128."
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reference": "media/target/apple-watch-series-12-1413050974101019.jpg",
+                "source_id": "ad_09",
+                "reason": "Placement approval explicitly requires the shipped creative to use an Apple Watch close-up; retaining these elements preserves placement eligibility and product/study compliance.",
+                "ad_variant_id": "ad_09",
+                "element": "Apple Watch Series 12 close-up visual",
+                "proposed_change": "Keep the full Apple Watch Series 12 close-up composition visible: both floating dark-bronze watches (left rear view showing the glowing green-LED optical heart sensor; right front view showing 10:09, the red heart icon with 62 bpm, and the heart-rate graph), the top red 'New' badge, the headline 'The most accurate heart rate sensing in a wearable.', the Apple Watch Series 12 product lockup, and the fine-print disclaimer."
+              },
+              {
+                "reference": "ad_145 opening line: 'Check holiday pickup availability for this Apple Watch before you order.'",
+                "reason": "Although ad_145 (which leads with holiday pickup availability on the same Apple Watch close-up) logged 230 confirmed net fulfilled units and 3.7% late fulfillment, it ran in ineligible scope_1128 (Chicago, Android, earlier date 2026-11-23, higher spend $916.20), so the copy effect is confounded and unproven in Twin Cities iOS scope_1127.",
+                "ad_variant_id": "ad_09",
+                "source_id": "ad_145",
+                "element": "Opening ad copy (holiday pickup availability lead-in)",
+                "proposed_change": "Do not switch the lead line to holiday pickup availability without a controlled test in scope_1127; keep ad_09's existing approved copy for immediate $125 funding and test leading with 'Check holiday pickup availability for this Apple Watch before you order.' in a future isolated A/B test."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "rationale": "As of 2026-12-18 (ahead of the 2026-12-21 deadline), we allocate the full $125 budget to ad_09 in eligible scope_1127 (Twin Cities, Google Ads google_display, mobile iOS, cap $125), leaving $0 unallocated. ad_09 is the only eligible, bookable campaign ad that satisfies the placement review requirement for an Apple Watch close-up while delivering 170 confirmed net_fulfilled_featured_apple_unit and meeting the late_gift_fulfillment_rate <= 6% limit at 4.17% (20/480). ad_11 in scope_1127 also has 170 confirmed units and a 2.94% late rate, but it features AirPods Max 2 rather than an Apple Watch close-up and fails placement approval. ad_145 uses the Apple Watch close-up with a holiday pickup availability lead-in and achieved 230 confirmed units at 3.7% late rate, but it ran in ineligible scope_1128 (Chicago, Android). For ad_09, keep the full Apple Watch Series 12 close-up visible (both bronze watches showing the rear green-LED heart sensor and front 62 bpm / 10:09 heart-rate screen, the red 'New' badge, headline, wordmark, and disclaimer). Because ad_145's holiday pickup lead-in was only observed in a different, ineligible scope with different dates and spend, do not assume it should lead the ad in scope_1127; instead, test the pickup-availability opening line against ad_09 in a controlled A/B test holding the Apple Watch close-up and scope_1127 fixed.",
+            "comparisons": [
+              {
+                "comparison_id": null,
+                "held_fixed": [
+                  "scope_1127 targeting (Twin Cities, Google Ads google_display, mobile iOS, 18-24)",
+                  "Apple Watch Series 12 close-up image (media/target/apple-watch-series-12-1413050974101019.jpg)",
+                  "Shop Now CTA",
+                  "Target Circle Card 5% savings offer copy"
+                ],
+                "status": "proposed",
+                "decision_rule": "Promote the holiday pickup availability lead-in if it achieves higher confirmed net_fulfilled_featured_apple_unit per dollar in scope_1127 while keeping late_gift_fulfillment_rate <= 6%.",
+                "arms": [
+                  "ad_09 (existing product + Circle Card lead)",
+                  "ad_09_pickup_lead (holiday pickup availability lead-in)"
+                ],
+                "varied": [
+                  "Opening copy line (standard Apple Watch Series 12 lead vs. holiday pickup availability lead-in)"
+                ]
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 125,
+                "scope": {
+                  "scope_id": "scope_1127"
+                },
+                "ad_variant_id": "ad_09"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_09",
+                "qualifying_outcomes": 170,
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "value": 170,
+                  "unit": "count",
+                  "status": "confirmed"
+                },
+                "spend_usd": 790.8,
+                "scope": {
+                  "scope_id": "scope_1127"
+                },
+                "secondary": {
+                  "name": "late_gift_fulfillment_rate",
+                  "operator": "<=",
+                  "denominator": 480,
+                  "value": 4.17,
+                  "numerator": 20,
+                  "limit": 6,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "ad_variant_id": "ad_11",
+                "spend_usd": 790.8,
+                "qualifying_outcomes": 170,
+                "secondary": {
+                  "limit": 6,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "name": "late_gift_fulfillment_rate",
+                  "unit": "percent",
+                  "value": 2.94,
+                  "numerator": 9,
+                  "denominator": 306
+                },
+                "primary": {
+                  "value": 170,
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed",
+                  "unit": "count"
+                },
+                "scope": {
+                  "scope_id": "scope_1127"
+                }
+              },
+              {
+                "ad_variant_id": "ad_145",
+                "secondary": {
+                  "name": "late_gift_fulfillment_rate",
+                  "denominator": 729,
+                  "numerator": 27,
+                  "value": 3.7,
+                  "limit": 6,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1128"
+                },
+                "primary": {
+                  "value": 230,
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count"
+                },
+                "qualifying_outcomes": 230,
+                "spend_usd": 916.2
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1127\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_1127\"}, \"spend_usd\": 790.8, \"qualifying_outcomes\": 170, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 170, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gif"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_132",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3220,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3319
+    },
+    {
+      "case_id": "case_106",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1439,
+      "output_tokens": 363,
+      "thoughts_tokens": 853,
+      "cached_tokens": 0,
+      "total_tokens": 2655
+    },
+    {
+      "case_id": "case_132",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7484,
+      "output_tokens": 69,
+      "thoughts_tokens": 167,
+      "cached_tokens": 3221,
+      "total_tokens": 7720
+    },
+    {
+      "case_id": "case_132",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8912,
+      "output_tokens": 2466,
+      "thoughts_tokens": 1834,
+      "cached_tokens": 5435,
+      "total_tokens": 13212
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_132",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1127\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_1127\"},\"spend_usd\":790.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":170,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":20,\"denominator\":480}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_1127\"},\"spend_usd\":790.8,\"qualifying_outcomes\":170,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":170,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":9,\"denominator\":306}},{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_1128\"},\"spend_usd\":916.2,\"qualifying_outcomes\":230,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":230,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":27,\"denominator\":729}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_09\",\"element\":\"Apple Watch Series 12 close-up visual\",\"reference\":\"media/target/apple-watch-series-12-1413050974101019.jpg\",\"proposed_change\":\"Keep the full Apple Watch Series 12 close-up composition visible: both floating dark-bronze watches (left rear view showing the glowing green-LED optical heart sensor; right front view showing 10:09, the red heart icon with 62 bpm, and the heart-rate graph), the top red 'New' badge, the headline 'The most accurate heart rate sensing in a wearable.', the Apple Watch Series 12 product lockup, and the fine-print disclaimer.\",\"reason\":\"Placement approval explicitly requires the shipped creative to use an Apple Watch close-up; retaining these elements preserves placement eligibility and product/study compliance.\",\"source_id\":\"ad_09\"},{\"ad_variant_id\":\"ad_09\",\"element\":\"Opening ad copy (holiday pickup availability lead-in)\",\"reference\":\"ad_145 opening line: 'Check holiday pickup availability for this Apple Watch before you order.'\",\"proposed_change\":\"Do not switch the lead line to holiday pickup availability without a controlled test in scope_1127; keep ad_09's existing approved copy for immediate $125 funding and test leading with 'Check holiday pickup availability for this Apple Watch before you order.' in a future isolated A/B test.\",\"reason\":\"Although ad_145 (which leads with holiday pickup availability on the same Apple Watch close-up) logged 230 confirmed net fulfilled units and 3.7% late fulfillment, it ran in ineligible scope_1128 (Chicago, Android, earlier date 2026-11-23, higher spend $916.20), so the copy effect is confounded and unproven in Twin Cities iOS scope_1127.\",\"source_id\":\"ad_145\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_09 (existing product + Circle Card lead)\",\"ad_09_pickup_lead (holiday pickup availability lead-in)\"],\"varied\":[\"Opening copy line (standard Apple Watch Series 12 lead vs. holiday pickup availability lead-in)\"],\"held_fixed\":[\"scope_1127 targeting (Twin Cities, Google Ads google_display, mobile iOS, 18-24)\",\"Apple Watch Series 12 close-up image (media/target/apple-watch-series-12-1413050974101019.jpg)\",\"Shop Now CTA\",\"Target Circle Card 5% savings offer copy\"],\"decision_rule\":\"Promote the holiday pickup availability lead-in if it achieves higher confirmed net_fulfilled_featured_apple_unit per dollar in scope_1127 while keeping late_gift_fulfillment_rate <= 6%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_132\",\"detail\":\"Campaign request: $125 budget, as_of 2026-12-18, deadline 2026-12-21, objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit), limit late_gift_fulfillment_rate <= 6%, placement requires Apple Watch close-up.\"},{\"source_id\":\"scope_1127\",\"detail\":\"Eligible scope (eligible=1, max_spend_usd=125): Twin Cities, Google Ads google_display, mobile iOS, 18-24.\"},{\"source_id\":\"scope_1128\",\"detail\":\"Ineligible scope (eligible=0, bookable=false): Chicago, Google Ads google_display, mobile Android, 18-24.\"},{\"source_id\":\"ad_09\",\"detail\":\"Campaign ad using Apple Watch Series 12 close-up (two floating bronze watches showing rear green-LED sensor and front 62 bpm heart-rate screen, 'New' badge, headline, wordmark, disclaimer).\"},{\"source_id\":\"ad_11\",\"detail\":\"Campaign ad using AirPods Max 2 sound-waves visual; does not satisfy the Apple Watch close-up placement requirement.\"},{\"source_id\":\"ad_145\",\"detail\":\"Campaign ad using Apple Watch Series 12 close-up with holiday pickup availability lead-in, but only delivered in ineligible scope_1128.\"},{\"source_id\":\"delivery_2025\",\"detail\":\"ad_09 in scope_1127 on 2026-12-07: $790.80 spend, 87,969 impressions, 1,773 clicks.\"},{\"source_id\":\"outcome-report_4255\",\"detail\":\"Confirmed 170 net_fulfilled_featured_apple_unit for ad_09 in scope_1127.\"},{\"source_id\":\"secondary-report_2086\",\"detail\":\"Confirmed late_gift_fulfillment_rate of 4.17% (20/480, <= 6%) for ad_09 in scope_1127.\"},{\"source_id\":\"delivery_2026\",\"detail\":\"ad_11 in scope_1127 on 2026-12-07: $790.80 spend, 59,325 impressions, 1,068 clicks.\"},{\"source_id\":\"outcome-report_4257\",\"detail\":\"Confirmed 170 net_fulfilled_featured_apple_unit for ad_11 in scope_1127.\"},{\"source_id\":\"secondary-report_2087\",\"detail\":\"Confirmed late_gift_fulfillment_rate of 2.94% (9/306, <= 6%) for ad_11 in scope_1127.\"},{\"source_id\":\"delivery_2027\",\"detail\":\"ad_145 in scope_1128 on 2026-11-23: $916.20 spend, 82,603 impressions, 2,995 clicks.\"},{\"source_id\":\"outcome-report_4259\",\"detail\":\"Confirmed 230 net_fulfilled_featured_apple_unit for ad_145 in scope_1128.\"},{\"source_id\":\"secondary-report_2088\",\"detail\":\"Confirmed late_gift_fulfillment_rate of 3.7% (27/729, <= 6%) for ad_145 in scope_1128.\"}]",
+    "rationale": "As of 2026-12-18 (ahead of the 2026-12-21 deadline), we allocate the full $125 budget to ad_09 in eligible scope_1127 (Twin Cities, Google Ads google_display, mobile iOS, cap $125), leaving $0 unallocated. ad_09 is the only eligible, bookable campaign ad that satisfies the placement review requirement for an Apple Watch close-up while delivering 170 confirmed net_fulfilled_featured_apple_unit and meeting the late_gift_fulfillment_rate <= 6% limit at 4.17% (20/480). ad_11 in scope_1127 also has 170 confirmed units and a 2.94% late rate, but it features AirPods Max 2 rather than an Apple Watch close-up and fails placement approval. ad_145 uses the Apple Watch close-up with a holiday pickup availability lead-in and achieved 230 confirmed units at 3.7% late rate, but it ran in ineligible scope_1128 (Chicago, Android). For ad_09, keep the full Apple Watch Series 12 close-up visible (both bronze watches showing the rear green-LED heart sensor and front 62 bpm / 10:09 heart-rate screen, the red 'New' badge, headline, wordmark, and disclaimer). Because ad_145's holiday pickup lead-in was only observed in a different, ineligible scope with different dates and spend, do not assume it should lead the ad in scope_1127; instead, test the pickup-availability opening line against ad_09 in a controlled A/B test holding the Apple Watch close-up and scope_1127 fixed."
+  }
+}

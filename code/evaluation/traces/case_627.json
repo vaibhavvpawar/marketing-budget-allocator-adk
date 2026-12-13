@@ -1,0 +1,280 @@
+{
+  "case_id": "case_627",
+  "campaign_id": "campaign_30",
+  "as_of": "2026-11-13",
+  "elapsed_sec": 35.76,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_627"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_627"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "element": "Opening frame / video cut",
+                "ad_variant_id": "ad_203",
+                "source_id": "video-segment_576",
+                "reference": "00:08.7–00:09.63 (PR inspection tool-call rows) vs. 00:09.63–00:11.60 ('Release notes draft — August 17–21, 2026' and 'Highlights' section)",
+                "proposed_change": "Trim the 00:08.7–00:09.63 PR-inspection tool-call lead-in and open directly on the generated 'Release notes draft — August 17–21, 2026' with its 'Highlights' section (00:09.63–00:11.60), keeping the required Highlights screen, header overlay, copy, and 'Download' CTA unchanged.",
+                "reason": "In delivery_2370, the 00:08.7–00:09.63 lead-in had less than half the CTA click rate (0.40 per 100 playbacks; 30 clicks / 7,468 starts) of the 00:09.63–00:10.76 (0.85) and 00:10.76–00:11.60 (0.86) segments where the Highlights draft is fully visible."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1377"
+                },
+                "qualifying_outcomes": 47,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 8.92
+                },
+                "secondary": {
+                  "name": "workflow_verification_failure_rate",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 12,
+                  "numerator": 25,
+                  "unit": "percent",
+                  "denominator": 305,
+                  "value": 8.2
+                },
+                "ad_variant_id": "ad_202",
+                "spend_usd": 419.46
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 6.55,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1377"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "value": 8.16,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 24,
+                  "denominator": 294,
+                  "limit": 12,
+                  "operator": "<=",
+                  "name": "workflow_verification_failure_rate"
+                },
+                "ad_variant_id": "ad_203",
+                "qualifying_outcomes": 64,
+                "spend_usd": 419.46
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 10.09,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "workflow_verification_failure_rate",
+                  "limit": 12,
+                  "denominator": 654,
+                  "numerator": 66
+                },
+                "scope": {
+                  "scope_id": "scope_1378"
+                },
+                "spend_usd": 516.3,
+                "ad_variant_id": "ad_141",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 5.06,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 102
+              }
+            ],
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed",
+                "varied": [
+                  "Served playback window / shown UI screen: 00:02.7–00:06.2 'New automation' setup dialog (arm_01 / ad_202) vs. 00:08.7–00:11.6 generated 'Release notes draft — August 17–21, 2026' with 'Highlights' section (arm_02 / ad_203)"
+                ],
+                "finding": "Isolated comparison of the served video playback window with identical asset, copy, CTA, audience, placement, dates, offer, and destination. arm_02 (ad_203, delivery_2370, 00:08.7–00:11.6 showing the generated 'Release notes draft — August 17–21, 2026' with its 'Highlights' section) outperformed arm_01 (ad_202, delivery_2369, 00:02.7–00:06.2 showing the 'New automation' setup dialog): $6.55 vs. $8.92 cost per first verified workflow (64 vs. 47 outcomes on $419.46 spend each). Both arms met the <=12% workflow verification failure rate limit (8.16% [24/294] vs. 8.20% [25/305]). Only arm_02 (ad_203) satisfies the live output-verification slot brief (ad-limit_838).",
+                "held_fixed": [
+                  "Source video asset (automate-release-notes-1123269653856922.mp4)",
+                  "Ad copy ('Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.')",
+                  "CTA ('Download')",
+                  "Audience, placement (scope_1377 US Northeast YouTube in-feed iOS), delivery dates (2026-10-27), offer, and destination"
+                ],
+                "comparison_id": "ab-test_627"
+              },
+              {
+                "comparison_id": null,
+                "decision_rule": "Promote the direct-Highlights cut if it lowers cost per first verified assigned workflow after install relative to the 00:08.7–00:11.6 control while maintaining workflow_verification_failure_rate <= 12%.",
+                "varied": [
+                  "Opening frame / lead-in cut: keep 00:08.7–00:09.63 PR-inspection tool-call lead-in (control) vs. trim lead-in to open directly on the 'Highlights' draft at 00:09.63–00:11.60 (variant)"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_203_control_087_116",
+                  "ad_203_direct_highlights_096_116"
+                ],
+                "held_fixed": [
+                  "Required generated 'Release notes draft — August 17–21, 2026' with 'Highlights' section screen",
+                  "Header text overlay ('Put repetitive work on auto-repeat.')",
+                  "Ad copy ('Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.')",
+                  "CTA ('Download')",
+                  "Audience, placement (scope_1377 US Northeast YouTube in-feed iOS), offer, and destination"
+                ]
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 130,
+                "ad_variant_id": "ad_203",
+                "scope": {
+                  "scope_id": "scope_1377"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case request: $130 budget, cost_per_outcome objective, workflow_verification_failure_rate <= 12%, cutoff 2026-11-13.",
+                "source_id": "case_627"
+              },
+              {
+                "source_id": "scope_1377",
+                "detail": "Eligible US Northeast YouTube in-feed mobile iOS scope with $130 cap."
+              },
+              {
+                "source_id": "scope_1378",
+                "detail": "Ineligible West Coast Android scope (eligible=0); ad_141 not bookable."
+              },
+              {
+                "detail": "Signed handoff effective 2026-11-12 requiring the generated draft with its Highlights section visible; setup modal does not qualify.",
+                "source_id": "ad-limit_838"
+              },
+              {
+                "detail": "Completed A/B test comparing arm_01 (ad_202) vs. arm_02 (ad_203) on identical audience, placement, copy, and CTA.",
+                "source_id": "ab-test_627"
+              },
+              {
+                "detail": "arm_02 delivery (ad_203): $419.46 spend, 64 verified outcomes ($6.55 CPO), 8.16% failure rate (24/294).",
+                "source_id": "delivery_2370"
+              },
+              {
+                "source_id": "delivery_2369",
+                "detail": "arm_01 delivery (ad_202): $419.46 spend, 47 verified outcomes ($8.92 CPO), 8.20% failure rate (25/305)."
+              },
+              {
+                "detail": "Confirmed outcome report for ad_203 (64 qualifying outcomes).",
+                "source_id": "outcome-report_5241"
+              },
+              {
+                "detail": "Confirmed secondary report for ad_203 (24/294 = 8.16% <= 12%).",
+                "source_id": "secondary-report_2381"
+              },
+              {
+                "source_id": "video-segment_576",
+                "detail": "Playback segment 00:08.7–00:09.63 of delivery_2370 showing 0.40 CTA clicks per 100 playbacks before the Highlights draft fully scrolls in."
+              },
+              {
+                "source_id": "video-segment_577",
+                "detail": "Playback segment 00:09.63–00:10.76 of delivery_2370 showing 0.85 CTA clicks per 100 playbacks as the Release notes draft and Highlights section appear."
+              },
+              {
+                "source_id": "video-segment_578",
+                "detail": "Playback segment 00:10.76–00:11.60 of delivery_2370 showing 0.86 CTA clicks per 100 playbacks with the Highlights draft in full view."
+              }
+            ],
+            "rationale": "Allocate the full $130 budget to ad_203 in eligible US Northeast scope_1377 ($0 unallocated), based on confirmed evidence as of 2026-11-13. Under the signed trafficking handoff effective 2026-11-12 (ad-limit_837/ad-limit_838, superseding the 2026-11-10 setup-modal spec), the output-verification slot requires the generated release notes draft with its Highlights section visible. In ab-test_627, arm_02 (ad_203, delivery_2370) served 00:08.7–00:11.6—displaying 'Release notes draft — August 17–21, 2026' and its 'Highlights' section—and won on cost per first verified workflow ($6.55 vs. $8.92 for arm_01/ad_202, which served the 00:02.7–00:06.2 'New automation' setup dialog and fails the live brief). Both arms complied with the <=12% workflow_verification_failure_rate limit (8.16% vs. 8.20%). West Coast scope_1378 (ad_141) is ineligible. For the next clean A/B test on rollout-ready ad_203, trim the lower-converting 00:08.7–00:09.63 tool-call lead-in (0.40 CTA/100 playbacks) to open directly on the Highlights draft (00:09.63–00:11.60, 0.85–0.86 CTA/100 playbacks) while holding the required screen, copy, CTA, audience, placement, offer, and destination fixed."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_203\", \"scope\": {\"scope_id\": \"scope_1377\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_202\", \"scope\": {\"scope_id\": \"scope_1377\"}, \"spend_usd\": 419.46, \"qualifying_outcomes\": 47, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"workflow_veri"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_627",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3289,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3384
+    },
+    {
+      "case_id": "case_627",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11215,
+      "output_tokens": 2746,
+      "thoughts_tokens": 2643,
+      "cached_tokens": 3290,
+      "total_tokens": 16604
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_627",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_202\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":47,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":25,\"denominator\":305}},{\"ad_variant_id\":\"ad_203\",\"scope\":{\"scope_id\":\"scope_1377\"},\"spend_usd\":419.46,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":8.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":24,\"denominator\":294}},{\"ad_variant_id\":\"ad_141\",\"scope\":{\"scope_id\":\"scope_1378\"},\"spend_usd\":516.3,\"qualifying_outcomes\":102,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"workflow_verification_failure_rate\",\"value\":10.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":66,\"denominator\":654}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_203\",\"element\":\"Opening frame / video cut\",\"reference\":\"00:08.7–00:09.63 (PR inspection tool-call rows) vs. 00:09.63–00:11.60 ('Release notes draft — August 17–21, 2026' and 'Highlights' section)\",\"proposed_change\":\"Trim the 00:08.7–00:09.63 PR-inspection tool-call lead-in and open directly on the generated 'Release notes draft — August 17–21, 2026' with its 'Highlights' section (00:09.63–00:11.60), keeping the required Highlights screen, header overlay, copy, and 'Download' CTA unchanged.\",\"reason\":\"In delivery_2370, the 00:08.7–00:09.63 lead-in had less than half the CTA click rate (0.40 per 100 playbacks; 30 clicks / 7,468 starts) of the 00:09.63–00:10.76 (0.85) and 00:10.76–00:11.60 (0.86) segments where the Highlights draft is fully visible.\",\"source_id\":\"video-segment_576\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_627\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Served playback window / shown UI screen: 00:02.7–00:06.2 'New automation' setup dialog (arm_01 / ad_202) vs. 00:08.7–00:11.6 generated 'Release notes draft — August 17–21, 2026' with 'Highlights' section (arm_02 / ad_203)\"],\"held_fixed\":[\"Source video asset (automate-release-notes-1123269653856922.mp4)\",\"Ad copy ('Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.')\",\"CTA ('Download')\",\"Audience, placement (scope_1377 US Northeast YouTube in-feed iOS), delivery dates (2026-10-27), offer, and destination\"],\"finding\":\"Isolated comparison of the served video playback window with identical asset, copy, CTA, audience, placement, dates, offer, and destination. arm_02 (ad_203, delivery_2370, 00:08.7–00:11.6 showing the generated 'Release notes draft — August 17–21, 2026' with its 'Highlights' section) outperformed arm_01 (ad_202, delivery_2369, 00:02.7–00:06.2 showing the 'New automation' setup dialog): $6.55 vs. $8.92 cost per first verified workflow (64 vs. 47 outcomes on $419.46 spend each). Both arms met the <=12% workflow verification failure rate limit (8.16% [24/294] vs. 8.20% [25/305]). Only arm_02 (ad_203) satisfies the live output-verification slot brief (ad-limit_838).\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_203_control_087_116\",\"ad_203_direct_highlights_096_116\"],\"varied\":[\"Opening frame / lead-in cut: keep 00:08.7–00:09.63 PR-inspection tool-call lead-in (control) vs. trim lead-in to open directly on the 'Highlights' draft at 00:09.63–00:11.60 (variant)\"],\"held_fixed\":[\"Required generated 'Release notes draft — August 17–21, 2026' with 'Highlights' section screen\",\"Header text overlay ('Put repetitive work on auto-repeat.')\",\"Ad copy ('Run the assigned GitHub Copilot release-notes workflow and verify the result in your practice organization.')\",\"CTA ('Download')\",\"Audience, placement (scope_1377 US Northeast YouTube in-feed iOS), offer, and destination\"],\"decision_rule\":\"Promote the direct-Highlights cut if it lowers cost per first verified assigned workflow after install relative to the 00:08.7–00:11.6 control while maintaining workflow_verification_failure_rate <= 12%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_627\",\"detail\":\"Case request: $130 budget, cost_per_outcome objective, workflow_verification_failure_rate <= 12%, cutoff 2026-11-13.\"},{\"source_id\":\"scope_1377\",\"detail\":\"Eligible US Northeast YouTube in-feed mobile iOS scope with $130 cap.\"},{\"source_id\":\"scope_1378\",\"detail\":\"Ineligible West Coast Android scope (eligible=0); ad_141 not bookable.\"},{\"source_id\":\"ad-limit_838\",\"detail\":\"Signed handoff effective 2026-11-12 requiring the generated draft with its Highlights section visible; setup modal does not qualify.\"},{\"source_id\":\"ab-test_627\",\"detail\":\"Completed A/B test comparing arm_01 (ad_202) vs. arm_02 (ad_203) on identical audience, placement, copy, and CTA.\"},{\"source_id\":\"delivery_2370\",\"detail\":\"arm_02 delivery (ad_203): $419.46 spend, 64 verified outcomes ($6.55 CPO), 8.16% failure rate (24/294).\"},{\"source_id\":\"delivery_2369\",\"detail\":\"arm_01 delivery (ad_202): $419.46 spend, 47 verified outcomes ($8.92 CPO), 8.20% failure rate (25/305).\"},{\"source_id\":\"outcome-report_5241\",\"detail\":\"Confirmed outcome report for ad_203 (64 qualifying outcomes).\"},{\"source_id\":\"secondary-report_2381\",\"detail\":\"Confirmed secondary report for ad_203 (24/294 = 8.16% <= 12%).\"},{\"source_id\":\"video-segment_576\",\"detail\":\"Playback segment 00:08.7–00:09.63 of delivery_2370 showing 0.40 CTA clicks per 100 playbacks before the Highlights draft fully scrolls in.\"},{\"source_id\":\"video-segment_577\",\"detail\":\"Playback segment 00:09.63–00:10.76 of delivery_2370 showing 0.85 CTA clicks per 100 playbacks as the Release notes draft and Highlights section appear.\"},{\"source_id\":\"video-segment_578\",\"detail\":\"Playback segment 00:10.76–00:11.60 of delivery_2370 showing 0.86 CTA clicks per 100 playbacks with the Highlights draft in full view.\"}]",
+    "rationale": "Allocate the full $130 budget to ad_203 in eligible US Northeast scope_1377 ($0 unallocated), based on confirmed evidence as of 2026-11-13. Under the signed trafficking handoff effective 2026-11-12 (ad-limit_837/ad-limit_838, superseding the 2026-11-10 setup-modal spec), the output-verification slot requires the generated release notes draft with its Highlights section visible. In ab-test_627, arm_02 (ad_203, delivery_2370) served 00:08.7–00:11.6—displaying 'Release notes draft — August 17–21, 2026' and its 'Highlights' section—and won on cost per first verified workflow ($6.55 vs. $8.92 for arm_01/ad_202, which served the 00:02.7–00:06.2 'New automation' setup dialog and fails the live brief). Both arms complied with the <=12% workflow_verification_failure_rate limit (8.16% vs. 8.20%). West Coast scope_1378 (ad_141) is ineligible. For the next clean A/B test on rollout-ready ad_203, trim the lower-converting 00:08.7–00:09.63 tool-call lead-in (0.40 CTA/100 playbacks) to open directly on the Highlights draft (00:09.63–00:11.60, 0.85–0.86 CTA/100 playbacks) while holding the required screen, copy, CTA, audience, placement, offer, and destination fixed."
+  }
+}

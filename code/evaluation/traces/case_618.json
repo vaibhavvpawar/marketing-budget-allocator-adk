@@ -1,0 +1,244 @@
+{
+  "case_id": "case_618",
+  "campaign_id": "campaign_09",
+  "as_of": "2026-03-24",
+  "elapsed_sec": 24.65,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_618"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_618"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_618",
+                "detail": "Campaign request: $160 budget, cost_per_outcome objective for retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, as_of 2026-03-24, decision_deadline 2026-03-27."
+              },
+              {
+                "source_id": "outcome-report_5154",
+                "detail": "ad_41 in scope_1447 (California, Instagram Stories, iOS): $1,671.74 spend, 308 retained switcher orders ($5.43/order), 5.56% return rate (28/504 <= 10%)."
+              },
+              {
+                "detail": "ad_41 return rate confirmed at 5.56% (28/504), meeting the <= 10% limit.",
+                "source_id": "secondary-report_2470"
+              },
+              {
+                "source_id": "ad-limit_614",
+                "detail": "Current signed spend clearance for ad_41 in scope_1447 is $95 effective 2026-03-23 (the $160 cap in ad-limit_616 does not take effect until 2026-03-28, after the 2026-03-27 decision deadline)."
+              },
+              {
+                "source_id": "secondary-report_2472",
+                "detail": "ad_45 in scope_1447: $1,671.74 spend, 420 retained switcher orders ($3.98/order), but ineligible due to 15.0% return rate (168/1,120 > 10%)."
+              },
+              {
+                "detail": "ad_42 in scope_1448 (Texas, Instagram Stories, Android): $1,671.74 spend, 210 retained switcher orders ($7.96/order), 6.67% return rate (70/1,050 <= 10%).",
+                "source_id": "outcome-report_5156"
+              },
+              {
+                "detail": "ad_42 return rate confirmed at 6.67% (70/1,050), meeting the <= 10% limit.",
+                "source_id": "secondary-report_2471"
+              },
+              {
+                "detail": "Current signed spend clearance for ad_42 in scope_1448 is $90 effective 2026-03-23 (below the $135 scope cap).",
+                "source_id": "ad-limit_615"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "denominator": 504,
+                  "unit": "percent",
+                  "numerator": 28,
+                  "value": 5.56,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "eligible_fold8_return_rate"
+                },
+                "ad_variant_id": "ad_41",
+                "spend_usd": 1671.74,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 5.43
+                },
+                "qualifying_outcomes": 308,
+                "scope": {
+                  "scope_id": "scope_1447"
+                }
+              },
+              {
+                "secondary": {
+                  "denominator": 1120,
+                  "unit": "percent",
+                  "value": 15,
+                  "status": "confirmed",
+                  "limit": 10,
+                  "meets_limit": false,
+                  "operator": "<=",
+                  "name": "eligible_fold8_return_rate",
+                  "numerator": 168
+                },
+                "spend_usd": 1671.74,
+                "primary": {
+                  "value": 3.98,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_1447"
+                },
+                "ad_variant_id": "ad_45",
+                "qualifying_outcomes": 420
+              },
+              {
+                "ad_variant_id": "ad_42",
+                "qualifying_outcomes": 210,
+                "scope": {
+                  "scope_id": "scope_1448"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 7.96
+                },
+                "spend_usd": 1671.74,
+                "secondary": {
+                  "numerator": 70,
+                  "meets_limit": true,
+                  "limit": 10,
+                  "value": 6.67,
+                  "name": "eligible_fold8_return_rate",
+                  "denominator": 1050,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<="
+                }
+              }
+            ],
+            "rationale": "As of 2026-03-24 (ahead of the 2026-03-27 decision deadline), allocate the full $160 rollout budget across the two compliant, bookable placements: $95 to ad_41 in scope_1447 (California) and $65 to ad_42 in scope_1448 (Texas), leaving $0 unallocated. ad_41 delivers the best compliant cost per retained Fold8 switcher order at $5.43 with a 5.56% return rate (<= 10%) and is funded up to its current $95 signed cap (ad-limit_614; the $160 limit in ad-limit_616 is not effective until 2026-03-28). ad_45 in scope_1447 has a lower cost per order ($3.98) but is excluded because its 15.0% return rate breaches the 10% limit. The remaining $65 goes to ad_42 in scope_1448 ($7.96/order, 6.67% return rate, within its $90 cap). The proposed creative comparison should not affect today's spend because the test is still awaiting approval; once approved, a single-variable A/B test on ad_42 in scope_1448 isolating earlier placement of the Fold8 Quick Share workflow demo (currently at 00:07–00:10 after a 00:00–00:07 cast-led setup) will directly answer whether showing the exact workflow earlier improves qualified orders while holding copy, CTA, audience, and placement fixed.",
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 95,
+                "scope": {
+                  "scope_id": "scope_1447"
+                },
+                "ad_variant_id": "ad_41"
+              },
+              {
+                "ad_variant_id": "ad_42",
+                "allocation_usd": 65,
+                "scope": {
+                  "scope_id": "scope_1448"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "scope_1448 (Texas, Instagram Stories, Android, 35-44)",
+                  "ad_copy",
+                  "cta (Learn More)",
+                  "offer and landing page",
+                  "flight dates and equal arm budget"
+                ],
+                "comparison_id": null,
+                "decision_rule": "Once approved and funded separately, adopt the early-workflow variant if it achieves a lower cost per retained_eligible_fold8_switcher_order than the control while maintaining eligible_fold8_return_rate <= 10%.",
+                "arms": [
+                  "ad_42_control_standard_opening",
+                  "ad_42_variant_early_workflow_opening"
+                ],
+                "status": "proposed",
+                "varied": [
+                  "Opening sequence timing: showing the Fold8 Quick Share UI workflow (currently at 00:07–00:10) in the opening seconds versus the current 00:00–00:07 cast-led setup"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_1447\"}, \"allocation_usd\": 95}, {\"ad_variant_id\": \"ad_42\", \"scope\": {\"scope_id\": \"scope_1448\"}, \"allocation_usd\": 65}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_41\", \"scope\": {\"scope_id\": \"scope_1447\"}, \"spend_usd\": 1671.74, \"qualifying_outcomes\": 308, \"primary\": {\"name\": \"cost_per_outcome\", \"val"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_618",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3254,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3351
+    },
+    {
+      "case_id": "case_618",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10253,
+      "output_tokens": 1748,
+      "thoughts_tokens": 1612,
+      "cached_tokens": 3255,
+      "total_tokens": 13613
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_618",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1447\"},\"allocation_usd\":95},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1448\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_41\",\"scope\":{\"scope_id\":\"scope_1447\"},\"spend_usd\":1671.74,\"qualifying_outcomes\":308,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":504}},{\"ad_variant_id\":\"ad_45\",\"scope\":{\"scope_id\":\"scope_1447\"},\"spend_usd\":1671.74,\"qualifying_outcomes\":420,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":15,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":168,\"denominator\":1120}},{\"ad_variant_id\":\"ad_42\",\"scope\":{\"scope_id\":\"scope_1448\"},\"spend_usd\":1671.74,\"qualifying_outcomes\":210,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_fold8_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":1050}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_42_control_standard_opening\",\"ad_42_variant_early_workflow_opening\"],\"varied\":[\"Opening sequence timing: showing the Fold8 Quick Share UI workflow (currently at 00:07–00:10) in the opening seconds versus the current 00:00–00:07 cast-led setup\"],\"held_fixed\":[\"scope_1448 (Texas, Instagram Stories, Android, 35-44)\",\"ad_copy\",\"cta (Learn More)\",\"offer and landing page\",\"flight dates and equal arm budget\"],\"decision_rule\":\"Once approved and funded separately, adopt the early-workflow variant if it achieves a lower cost per retained_eligible_fold8_switcher_order than the control while maintaining eligible_fold8_return_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_618\",\"detail\":\"Campaign request: $160 budget, cost_per_outcome objective for retained_eligible_fold8_switcher_order, eligible_fold8_return_rate <= 10%, as_of 2026-03-24, decision_deadline 2026-03-27.\"},{\"source_id\":\"outcome-report_5154\",\"detail\":\"ad_41 in scope_1447 (California, Instagram Stories, iOS): $1,671.74 spend, 308 retained switcher orders ($5.43/order), 5.56% return rate (28/504 <= 10%).\"},{\"source_id\":\"secondary-report_2470\",\"detail\":\"ad_41 return rate confirmed at 5.56% (28/504), meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_614\",\"detail\":\"Current signed spend clearance for ad_41 in scope_1447 is $95 effective 2026-03-23 (the $160 cap in ad-limit_616 does not take effect until 2026-03-28, after the 2026-03-27 decision deadline).\"},{\"source_id\":\"secondary-report_2472\",\"detail\":\"ad_45 in scope_1447: $1,671.74 spend, 420 retained switcher orders ($3.98/order), but ineligible due to 15.0% return rate (168/1,120 > 10%).\"},{\"source_id\":\"outcome-report_5156\",\"detail\":\"ad_42 in scope_1448 (Texas, Instagram Stories, Android): $1,671.74 spend, 210 retained switcher orders ($7.96/order), 6.67% return rate (70/1,050 <= 10%).\"},{\"source_id\":\"secondary-report_2471\",\"detail\":\"ad_42 return rate confirmed at 6.67% (70/1,050), meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_615\",\"detail\":\"Current signed spend clearance for ad_42 in scope_1448 is $90 effective 2026-03-23 (below the $135 scope cap).\"}]",
+    "rationale": "As of 2026-03-24 (ahead of the 2026-03-27 decision deadline), allocate the full $160 rollout budget across the two compliant, bookable placements: $95 to ad_41 in scope_1447 (California) and $65 to ad_42 in scope_1448 (Texas), leaving $0 unallocated. ad_41 delivers the best compliant cost per retained Fold8 switcher order at $5.43 with a 5.56% return rate (<= 10%) and is funded up to its current $95 signed cap (ad-limit_614; the $160 limit in ad-limit_616 is not effective until 2026-03-28). ad_45 in scope_1447 has a lower cost per order ($3.98) but is excluded because its 15.0% return rate breaches the 10% limit. The remaining $65 goes to ad_42 in scope_1448 ($7.96/order, 6.67% return rate, within its $90 cap). The proposed creative comparison should not affect today's spend because the test is still awaiting approval; once approved, a single-variable A/B test on ad_42 in scope_1448 isolating earlier placement of the Fold8 Quick Share workflow demo (currently at 00:07–00:10 after a 00:00–00:07 cast-led setup) will directly answer whether showing the exact workflow earlier improves qualified orders while holding copy, CTA, audience, and placement fixed."
+  }
+}

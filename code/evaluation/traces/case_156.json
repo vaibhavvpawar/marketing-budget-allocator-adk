@@ -1,0 +1,252 @@
+{
+  "case_id": "case_156",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-17",
+  "elapsed_sec": 23.71,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_156"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_156"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "ad_variant_id": "ad_09",
+                "allocation_usd": 62,
+                "scope": {
+                  "scope_id": "scope_725"
+                }
+              },
+              {
+                "allocation_usd": 35,
+                "scope": {
+                  "scope_id": "scope_726"
+                },
+                "ad_variant_id": "ad_11"
+              }
+            ],
+            "unallocated_budget_usd": 28,
+            "rationale": "As of 2026-12-17, the objective is to maximize confirmed net fulfilled featured Apple units within the $125 budget while keeping late_gift_fulfillment_rate <= 6%. Although the planning deck (outcome-report_2989) credited ad_11 in Twin Cities (scope_725) with 187 outcomes, delivery-level reporting shows ad_09 actually delivered 187 confirmed net fulfilled units on $1,090.65 spend with a 2.41% late fulfillment rate (22/913), outperforming ad_11's 121 confirmed units and 3.70% late fulfillment rate (52/1,404) on the same spend. Therefore, we allocate the full $62 Twin Cities scope cap to ad_09 in scope_725. In Chicago (scope_726), ad_11 is the only variant with delivery-level support, achieving 88 confirmed net fulfilled units and a 3.45% late fulfillment rate (22/638, <= 6%), so we allocate the full $35 Chicago scope cap to ad_11 in scope_726. Total allocated spend is $97, leaving $28 unallocated because both approved markets are funded to their maximum spend caps.",
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "spend_usd": 1090.65,
+                "qualifying_outcomes": 187,
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "value": 187,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_725"
+                },
+                "ad_variant_id": "ad_09",
+                "secondary": {
+                  "denominator": 913,
+                  "value": 2.41,
+                  "status": "confirmed",
+                  "numerator": 22,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "limit": 6,
+                  "operator": "<=",
+                  "name": "late_gift_fulfillment_rate"
+                }
+              },
+              {
+                "qualifying_outcomes": 121,
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "status": "confirmed",
+                  "value": 121
+                },
+                "spend_usd": 1090.65,
+                "ad_variant_id": "ad_11",
+                "secondary": {
+                  "value": 3.7,
+                  "meets_limit": true,
+                  "denominator": 1404,
+                  "limit": 6,
+                  "name": "late_gift_fulfillment_rate",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "numerator": 52
+                },
+                "scope": {
+                  "scope_id": "scope_725"
+                }
+              },
+              {
+                "ad_variant_id": "ad_11",
+                "primary": {
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed",
+                  "value": 88
+                },
+                "spend_usd": 1158.85,
+                "qualifying_outcomes": 88,
+                "secondary": {
+                  "status": "confirmed",
+                  "name": "late_gift_fulfillment_rate",
+                  "operator": "<=",
+                  "denominator": 638,
+                  "unit": "percent",
+                  "limit": 6,
+                  "value": 3.45,
+                  "numerator": 22,
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_726"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_156",
+                "detail": "Case brief and constraints: $125 budget, objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit), late_gift_fulfillment_rate <= 6%, as_of 2026-12-17."
+              },
+              {
+                "source_id": "scope_725",
+                "detail": "Approved Twin Cities Instagram Stories iOS scope with max_spend_usd = $62."
+              },
+              {
+                "source_id": "scope_726",
+                "detail": "Approved Chicago Instagram Stories Android scope with max_spend_usd = $35."
+              },
+              {
+                "source_id": "ad-limit_186",
+                "detail": "Placement spend limit of $62 for ad_09 in scope_725."
+              },
+              {
+                "detail": "Placement spend limit of $62 for ad_11 in scope_725.",
+                "source_id": "ad-limit_187"
+              },
+              {
+                "source_id": "delivery_1417",
+                "detail": "ad_09 in scope_725 delivery ($1,090.65 spend) with 187 confirmed net fulfilled featured Apple units and 2.41% (22/913) late gift fulfillment rate."
+              },
+              {
+                "source_id": "outcome-report_2984",
+                "detail": "Confirmed 187 net_fulfilled_featured_apple_unit for ad_09 in scope_725."
+              },
+              {
+                "source_id": "secondary-report_1486",
+                "detail": "Confirmed 2.41% (22/913) late_gift_fulfillment_rate for ad_09 in scope_725 (<= 6%)."
+              },
+              {
+                "source_id": "delivery_1418",
+                "detail": "ad_11 in scope_725 delivery ($1,090.65 spend) with 121 confirmed net fulfilled featured Apple units and 3.70% (52/1,404) late gift fulfillment rate."
+              },
+              {
+                "source_id": "outcome-report_2986",
+                "detail": "Confirmed 121 net_fulfilled_featured_apple_unit for ad_11 in scope_725."
+              },
+              {
+                "detail": "Planning deck credited 187 outcomes to ad_11 in scope_725, conflicting with delivery-level confirmed net fulfilled units (121 for ad_11 vs. 187 for ad_09).",
+                "source_id": "outcome-report_2989"
+              },
+              {
+                "detail": "Confirmed 3.70% (52/1,404) late_gift_fulfillment_rate for ad_11 in scope_725 (<= 6%).",
+                "source_id": "secondary-report_1487"
+              },
+              {
+                "source_id": "delivery_1419",
+                "detail": "ad_11 in scope_726 delivery ($1,158.85 spend) with 88 confirmed net fulfilled featured Apple units and 3.45% (22/638) late gift fulfillment rate."
+              },
+              {
+                "source_id": "outcome-report_2988",
+                "detail": "Confirmed 88 net_fulfilled_featured_apple_unit for ad_11 in scope_726."
+              },
+              {
+                "source_id": "secondary-report_1488",
+                "detail": "Confirmed 3.45% (22/638) late_gift_fulfillment_rate for ad_11 in scope_726 (<= 6%)."
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_725\"}, \"allocation_usd\": 62}, {\"ad_variant_id\": \"ad_11\", \"scope\": {\"scope_id\": \"scope_726\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 28, \"decision_metrics\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_725\"}, \"spend_usd\": 1090.65, \"qualifying_outcomes\": 187, \"primary\": {\"name\": \"max_confirmed_outcomes\", "
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_156",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3225,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3339
+    },
+    {
+      "case_id": "case_156",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10811,
+      "output_tokens": 1652,
+      "thoughts_tokens": 1298,
+      "cached_tokens": 3226,
+      "total_tokens": 13761
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_156",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_725\"},\"allocation_usd\":62},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_726\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "28",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_725\"},\"spend_usd\":1090.65,\"qualifying_outcomes\":187,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":187,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":2.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":22,\"denominator\":913}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_725\"},\"spend_usd\":1090.65,\"qualifying_outcomes\":121,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":121,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":52,\"denominator\":1404}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_726\"},\"spend_usd\":1158.85,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":88,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":3.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":22,\"denominator\":638}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_156\",\"detail\":\"Case brief and constraints: $125 budget, objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit), late_gift_fulfillment_rate <= 6%, as_of 2026-12-17.\"},{\"source_id\":\"scope_725\",\"detail\":\"Approved Twin Cities Instagram Stories iOS scope with max_spend_usd = $62.\"},{\"source_id\":\"scope_726\",\"detail\":\"Approved Chicago Instagram Stories Android scope with max_spend_usd = $35.\"},{\"source_id\":\"ad-limit_186\",\"detail\":\"Placement spend limit of $62 for ad_09 in scope_725.\"},{\"source_id\":\"ad-limit_187\",\"detail\":\"Placement spend limit of $62 for ad_11 in scope_725.\"},{\"source_id\":\"delivery_1417\",\"detail\":\"ad_09 in scope_725 delivery ($1,090.65 spend) with 187 confirmed net fulfilled featured Apple units and 2.41% (22/913) late gift fulfillment rate.\"},{\"source_id\":\"outcome-report_2984\",\"detail\":\"Confirmed 187 net_fulfilled_featured_apple_unit for ad_09 in scope_725.\"},{\"source_id\":\"secondary-report_1486\",\"detail\":\"Confirmed 2.41% (22/913) late_gift_fulfillment_rate for ad_09 in scope_725 (<= 6%).\"},{\"source_id\":\"delivery_1418\",\"detail\":\"ad_11 in scope_725 delivery ($1,090.65 spend) with 121 confirmed net fulfilled featured Apple units and 3.70% (52/1,404) late gift fulfillment rate.\"},{\"source_id\":\"outcome-report_2986\",\"detail\":\"Confirmed 121 net_fulfilled_featured_apple_unit for ad_11 in scope_725.\"},{\"source_id\":\"outcome-report_2989\",\"detail\":\"Planning deck credited 187 outcomes to ad_11 in scope_725, conflicting with delivery-level confirmed net fulfilled units (121 for ad_11 vs. 187 for ad_09).\"},{\"source_id\":\"secondary-report_1487\",\"detail\":\"Confirmed 3.70% (52/1,404) late_gift_fulfillment_rate for ad_11 in scope_725 (<= 6%).\"},{\"source_id\":\"delivery_1419\",\"detail\":\"ad_11 in scope_726 delivery ($1,158.85 spend) with 88 confirmed net fulfilled featured Apple units and 3.45% (22/638) late gift fulfillment rate.\"},{\"source_id\":\"outcome-report_2988\",\"detail\":\"Confirmed 88 net_fulfilled_featured_apple_unit for ad_11 in scope_726.\"},{\"source_id\":\"secondary-report_1488\",\"detail\":\"Confirmed 3.45% (22/638) late_gift_fulfillment_rate for ad_11 in scope_726 (<= 6%).\"}]",
+    "rationale": "As of 2026-12-17, the objective is to maximize confirmed net fulfilled featured Apple units within the $125 budget while keeping late_gift_fulfillment_rate <= 6%. Although the planning deck (outcome-report_2989) credited ad_11 in Twin Cities (scope_725) with 187 outcomes, delivery-level reporting shows ad_09 actually delivered 187 confirmed net fulfilled units on $1,090.65 spend with a 2.41% late fulfillment rate (22/913), outperforming ad_11's 121 confirmed units and 3.70% late fulfillment rate (52/1,404) on the same spend. Therefore, we allocate the full $62 Twin Cities scope cap to ad_09 in scope_725. In Chicago (scope_726), ad_11 is the only variant with delivery-level support, achieving 88 confirmed net fulfilled units and a 3.45% late fulfillment rate (22/638, <= 6%), so we allocate the full $35 Chicago scope cap to ad_11 in scope_726. Total allocated spend is $97, leaving $28 unallocated because both approved markets are funded to their maximum spend caps."
+  }
+}

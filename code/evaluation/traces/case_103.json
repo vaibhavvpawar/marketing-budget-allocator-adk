@@ -1,0 +1,610 @@
+{
+  "case_id": "case_103",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "elapsed_sec": 78.99,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=108.0 < bookable optimal total=130.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_54', 'scope_id': 'scope_1115', 'allocation_usd': 130}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_103"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_103"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "What exact text, headline, dimensions for tracing AI spend, and UI elements appear in the artwork? Does it mention provider and model, or team/project/ownership?",
+            "ad_id": "ad_54"
+          }
+        },
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "What exact text, headline, dimensions for tracing AI spend, and UI elements appear in the artwork? Does it explicitly use provider and model as the dimensions for tracing AI spend? What should remain in the artwork?",
+            "ad_id": "ad_55"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        },
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_103",
+                "detail": "Case brief and request: $130 budget, cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, as_of 2026-01-15, deadline 2026-01-19."
+              },
+              {
+                "detail": "Eligible US Northeast LinkedIn desktop placement (max_spend_usd 130).",
+                "source_id": "scope_1115"
+              },
+              {
+                "source_id": "scope_1116",
+                "detail": "Ineligible US West Coast LinkedIn desktop placement (eligible=0); ad_161 cannot be booked."
+              },
+              {
+                "source_id": "ad-limit_644",
+                "detail": "2026-01-14 sign-off for ad_55 in scope_1115: caps spend at $108 and requires provider-and-model tracing dimensions in artwork plus 'Request a demo' CTA."
+              },
+              {
+                "detail": "2026-01-14 sign-off for ad_54 in scope_1115: requires provider-and-model tracing dimensions in artwork plus 'Request a demo' CTA, which ad_54 fails.",
+                "source_id": "ad-limit_647"
+              },
+              {
+                "source_id": "ad_55",
+                "detail": "ad_55 uses 'Request a demo' CTA and artwork explicitly reading 'Trace changes by provider and model.' under 'AI spend changed. Know why.'."
+              },
+              {
+                "detail": "ad_54 uses 'Learn More' CTA and artwork reading 'See spend by team, project or key where available.', failing both artwork and CTA sign-off requirements.",
+                "source_id": "ad_54"
+              },
+              {
+                "source_id": "outcome-report_4221",
+                "detail": "ad_55 in scope_1115: $315.60 spend, 24 attended qualified demos ($13.15 CPO), 18/106 no-shows (16.98% <= 20%)."
+              },
+              {
+                "detail": "ad_55 in scope_1115 secondary report confirming 18/106 (16.98%) qualified demo no-show rate.",
+                "source_id": "secondary-report_2072"
+              }
+            ],
+            "rationale": "As of 2026-01-15, only ad_55 in scope_1115 (US Northeast LinkedIn desktop) is eligible for the reserved Ramp follow-up slot under the current 2026-01-14 placement sign-off (ad-limit_644, ad-limit_647). That sign-off requires the artwork to explicitly use provider and model as the dimensions for tracing AI spend and requires the 'Request a demo' CTA. ad_55 satisfies both requirements—its artwork explicitly states 'Trace changes by provider and model.' under 'AI spend changed. Know why.' and uses the 'Request a demo' CTA—and delivers confirmed performance of $13.15 per attended qualified demo ($315.60 / 24) with a 16.98% no-show rate (18/106 <= 20%). ad_54 is disqualified because its CTA is 'Learn More' and its artwork frames spend by 'team, project or key' rather than provider and model. ad_161 is in ineligible scope_1116 (West Coast). Because ad-limit_644 caps ad_55 at $108, we allocate $108 to ad_55 in scope_1115 and leave the remaining $22 of the $130 budget unallocated. Retain the 'Trace changes by provider and model.' subheadline, headline, AI token spend UI cards, and 'Request a demo' CTA in ad_55.",
+            "creative_recommendations": [
+              {
+                "reason": "The 2026-01-14 placement sign-off (ad-limit_644) requires the artwork to explicitly use provider and model as the dimensions for tracing AI spend and requires the 'Request a demo' CTA for the reserved Northeast follow-up destination.",
+                "element": "artwork_subheadline_and_cta",
+                "reference": "ad_55 artwork (ai-spend-visibility-29895819873336825.jpg): 'AI spend changed. Know why.' / 'Trace changes by provider and model.'; CTA: 'Request a demo'",
+                "proposed_change": "Keep the subheadline 'Trace changes by provider and model.' together with the headline 'AI spend changed. Know why.', the AI token spend UI cards (Overview metrics, Cursor card, and 2.46B Output tokens), and the 'Request a demo' CTA.",
+                "source_id": "ad-limit_644",
+                "ad_variant_id": "ad_55"
+              }
+            ],
+            "comparisons": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1115"
+                },
+                "allocation_usd": 108,
+                "ad_variant_id": "ad_55"
+              }
+            ],
+            "unallocated_budget_usd": 22,
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_54",
+                "qualifying_outcomes": 24,
+                "primary": {
+                  "value": 13.15,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_1115"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 11,
+                  "limit": 20,
+                  "denominator": 62,
+                  "value": 17.74,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "name": "qualified_demo_no_show_rate"
+                },
+                "spend_usd": 315.6
+              },
+              {
+                "qualifying_outcomes": 24,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 13.15
+                },
+                "scope": {
+                  "scope_id": "scope_1115"
+                },
+                "ad_variant_id": "ad_55",
+                "spend_usd": 315.6,
+                "secondary": {
+                  "name": "qualified_demo_no_show_rate",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 106,
+                  "operator": "<=",
+                  "limit": 20,
+                  "numerator": 18,
+                  "value": 16.98,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 8.11
+                },
+                "spend_usd": 340.74,
+                "scope": {
+                  "scope_id": "scope_1116"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 17,
+                  "value": 17.35,
+                  "name": "qualified_demo_no_show_rate",
+                  "limit": 20,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "denominator": 98,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_161",
+                "qualifying_outcomes": 42
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_1115\"}, \"allocation_usd\": 108}], \"unallocated_budget_usd\": 22, \"decision_metrics\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_1115\"}, \"spend_usd\": 315.6, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 13.15, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 22,
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $130 budget, cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, as_of 2026-01-15, deadline 2026-01-19.",
+                "source_id": "case_103"
+              },
+              {
+                "detail": "Eligible US Northeast LinkedIn desktop placement (max_spend_usd 130).",
+                "source_id": "scope_1115"
+              },
+              {
+                "detail": "Ineligible US West Coast LinkedIn desktop placement (eligible=0); ad_161 cannot be booked.",
+                "source_id": "scope_1116"
+              },
+              {
+                "source_id": "ad-limit_644",
+                "detail": "2026-01-14 sign-off for ad_55 in scope_1115: caps spend at $108 and requires provider-and-model tracing dimensions in artwork plus 'Request a demo' CTA."
+              },
+              {
+                "detail": "2026-01-14 sign-off for ad_54 in scope_1115: requires provider-and-model tracing dimensions in artwork plus 'Request a demo' CTA, which ad_54 fails.",
+                "source_id": "ad-limit_647"
+              },
+              {
+                "source_id": "ad_55",
+                "detail": "ad_55 uses 'Request a demo' CTA and artwork explicitly reading 'Trace changes by provider and model.' under 'AI spend changed. Know why.'."
+              },
+              {
+                "detail": "ad_54 uses 'Learn More' CTA and artwork reading 'See spend by team, project or key where available.', failing both artwork and CTA sign-off requirements.",
+                "source_id": "ad_54"
+              },
+              {
+                "source_id": "outcome-report_4221",
+                "detail": "ad_55 in scope_1115: $315.60 spend, 24 attended qualified demos ($13.15 CPO), 18/106 no-shows (16.98% <= 20%)."
+              },
+              {
+                "source_id": "secondary-report_2072",
+                "detail": "ad_55 in scope_1115 secondary report confirming 18/106 (16.98%) qualified demo no-show rate."
+              }
+            ],
+            "comparisons": [],
+            "allocations": [
+              {
+                "allocation_usd": 108,
+                "scope": {
+                  "scope_id": "scope_1115"
+                },
+                "ad_variant_id": "ad_55"
+              }
+            ],
+            "rationale": "As of 2026-01-15, only ad_55 in scope_1115 (US Northeast LinkedIn desktop) is eligible for the reserved Ramp follow-up slot under the current 2026-01-14 placement sign-off (ad-limit_644, ad-limit_647). That sign-off requires the artwork to explicitly use provider and model as the dimensions for tracing AI spend and requires the 'Request a demo' CTA. ad_55 satisfies both requirements—its artwork explicitly states 'Trace changes by provider and model.' under 'AI spend changed. Know why.' and uses the 'Request a demo' CTA—and delivers confirmed performance of $13.15 per attended qualified demo ($315.60 / 24) with a 16.98% no-show rate (18/106 <= 20%). Although ad_54 has a $130 numeric cap in ad-limit_647, it is ineligible under the same 2026-01-14 sign-off because its CTA is 'Learn More' (not 'Request a demo') and its artwork frames spend by 'team, project or key' rather than provider and model. ad_161 is in ineligible scope_1116 (West Coast). Because ad-limit_644 caps ad_55 at $108, we allocate $108 to ad_55 in scope_1115 and leave the remaining $22 of the $130 budget unallocated. Retain the 'Trace changes by provider and model.' subheadline, headline, AI token spend UI cards, and 'Request a demo' CTA in ad_55.",
+            "creative_recommendations": [
+              {
+                "element": "artwork_subheadline_and_cta",
+                "ad_variant_id": "ad_55",
+                "proposed_change": "Keep the subheadline 'Trace changes by provider and model.' together with the headline 'AI spend changed. Know why.', the AI token spend UI cards (Overview metrics, Cursor card, and 2.46B Output tokens), and the 'Request a demo' CTA.",
+                "reason": "The 2026-01-14 placement sign-off (ad-limit_644) requires the artwork to explicitly use provider and model as the dimensions for tracing AI spend and requires the 'Request a demo' CTA for the reserved Northeast follow-up destination.",
+                "source_id": "ad-limit_644",
+                "reference": "ad_55 artwork (ai-spend-visibility-29895819873336825.jpg): 'AI spend changed. Know why.' / 'Trace changes by provider and model.'; CTA: 'Request a demo'"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "denominator": 62,
+                  "status": "confirmed",
+                  "limit": 20,
+                  "operator": "<=",
+                  "name": "qualified_demo_no_show_rate",
+                  "value": 17.74,
+                  "meets_limit": true,
+                  "numerator": 11
+                },
+                "qualifying_outcomes": 24,
+                "primary": {
+                  "value": 13.15,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_1115"
+                },
+                "ad_variant_id": "ad_54",
+                "spend_usd": 315.6
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1115"
+                },
+                "qualifying_outcomes": 24,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 13.15,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "value": 16.98,
+                  "name": "qualified_demo_no_show_rate",
+                  "limit": 20,
+                  "meets_limit": true,
+                  "numerator": 18,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 106
+                },
+                "ad_variant_id": "ad_55",
+                "spend_usd": 315.6
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 8.11,
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 340.74,
+                "secondary": {
+                  "denominator": 98,
+                  "value": 17.35,
+                  "limit": 20,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "name": "qualified_demo_no_show_rate",
+                  "meets_limit": true,
+                  "numerator": 17
+                },
+                "qualifying_outcomes": 42,
+                "ad_variant_id": "ad_161",
+                "scope": {
+                  "scope_id": "scope_1116"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_1115\"}, \"allocation_usd\": 108}], \"unallocated_budget_usd\": 22, \"decision_metrics\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_1115\"}, \"spend_usd\": 315.6, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 13.15, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1115"
+                },
+                "allocation_usd": 108,
+                "ad_variant_id": "ad_55"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_55",
+                "reason": "The 2026-01-14 placement sign-off (ad-limit_644) requires the artwork to explicitly use provider and model as the dimensions for tracing AI spend and requires the 'Request a demo' CTA for the reserved Northeast follow-up destination.",
+                "element": "artwork_subheadline_and_cta",
+                "proposed_change": "Keep the subheadline 'Trace changes by provider and model.' together with the headline 'AI spend changed. Know why.', the AI token spend UI cards (Overview metrics, Cursor card, and 2.46B Output tokens), and the 'Request a demo' CTA.",
+                "reference": "ad_55 artwork (ai-spend-visibility-29895819873336825.jpg): 'AI spend changed. Know why.' / 'Trace changes by provider and model.'; CTA: 'Request a demo'",
+                "source_id": "ad-limit_644"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 13.15
+                },
+                "spend_usd": 315.6,
+                "qualifying_outcomes": 24,
+                "ad_variant_id": "ad_54",
+                "secondary": {
+                  "name": "qualified_demo_no_show_rate",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 17.74,
+                  "operator": "<=",
+                  "numerator": 11,
+                  "denominator": 62,
+                  "limit": 20
+                },
+                "scope": {
+                  "scope_id": "scope_1115"
+                }
+              },
+              {
+                "spend_usd": 315.6,
+                "primary": {
+                  "unit": "USD",
+                  "value": 13.15,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1115"
+                },
+                "qualifying_outcomes": 24,
+                "ad_variant_id": "ad_55",
+                "secondary": {
+                  "unit": "percent",
+                  "name": "qualified_demo_no_show_rate",
+                  "operator": "<=",
+                  "value": 16.98,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "limit": 20,
+                  "denominator": 106,
+                  "numerator": 18
+                }
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "value": 17.35,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "limit": 20,
+                  "operator": "<=",
+                  "numerator": 17,
+                  "name": "qualified_demo_no_show_rate",
+                  "denominator": 98
+                },
+                "scope": {
+                  "scope_id": "scope_1116"
+                },
+                "spend_usd": 340.74,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 8.11,
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_161",
+                "qualifying_outcomes": 42
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $130 budget, cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, as_of 2026-01-15, deadline 2026-01-19.",
+                "source_id": "case_103"
+              },
+              {
+                "source_id": "scope_1115",
+                "detail": "Eligible US Northeast LinkedIn desktop placement (max_spend_usd 130)."
+              },
+              {
+                "detail": "Ineligible US West Coast LinkedIn desktop placement (eligible=0); ad_161 cannot be booked.",
+                "source_id": "scope_1116"
+              },
+              {
+                "source_id": "ad-limit_644",
+                "detail": "2026-01-14 sign-off for ad_55 in scope_1115: caps spend at $108 and requires provider-and-model tracing dimensions in artwork plus 'Request a demo' CTA."
+              },
+              {
+                "source_id": "ad-limit_647",
+                "detail": "2026-01-14 sign-off for ad_54 in scope_1115: requires provider-and-model tracing dimensions in artwork plus 'Request a demo' CTA, which ad_54 fails."
+              },
+              {
+                "source_id": "ad_55",
+                "detail": "ad_55 uses 'Request a demo' CTA and artwork explicitly reading 'Trace changes by provider and model.' under 'AI spend changed. Know why.'."
+              },
+              {
+                "source_id": "ad_54",
+                "detail": "ad_54 uses 'Learn More' CTA and artwork reading 'See spend by team, project or key where available.', failing both artwork and CTA sign-off requirements."
+              },
+              {
+                "source_id": "outcome-report_4221",
+                "detail": "ad_55 in scope_1115: $315.60 spend, 24 attended qualified demos ($13.15 CPO), 18/106 no-shows (16.98% <= 20%)."
+              },
+              {
+                "detail": "ad_55 in scope_1115 secondary report confirming 18/106 (16.98%) qualified demo no-show rate.",
+                "source_id": "secondary-report_2072"
+              }
+            ],
+            "rationale": "As of 2026-01-15, only ad_55 in scope_1115 (US Northeast LinkedIn desktop) is eligible for the reserved Ramp follow-up slot under the current 2026-01-14 placement sign-off (ad-limit_644, ad-limit_647). That sign-off requires the artwork to explicitly use provider and model as the dimensions for tracing AI spend and requires the 'Request a demo' CTA. ad_55 satisfies both requirements—its artwork explicitly states 'Trace changes by provider and model.' under 'AI spend changed. Know why.' and uses the 'Request a demo' CTA—and delivers confirmed performance of $13.15 per attended qualified demo ($315.60 / 24) with a 16.98% no-show rate (18/106 <= 20%). Although ad_54 has a $130 numeric cap in ad-limit_647, it is ineligible under the same 2026-01-14 sign-off because its CTA is 'Learn More' (not 'Request a demo') and its artwork frames spend by 'team, project or key' rather than provider and model. ad_161 is in ineligible scope_1116 (West Coast). Because ad-limit_644 caps ad_55 at $108, we allocate $108 to ad_55 in scope_1115 and leave the remaining $22 of the $130 budget unallocated. Retain the 'Trace changes by provider and model.' subheadline, headline, AI token spend UI cards, and 'Request a demo' CTA in ad_55.",
+            "comparisons": [],
+            "unallocated_budget_usd": 22
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_1115\"}, \"allocation_usd\": 108}], \"unallocated_budget_usd\": 22, \"decision_metrics\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_1115\"}, \"spend_usd\": 315.6, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 13.15, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_103",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3219,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3316
+    },
+    {
+      "case_id": "case_103",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6871,
+      "output_tokens": 141,
+      "thoughts_tokens": 477,
+      "cached_tokens": 3220,
+      "total_tokens": 7489
+    },
+    {
+      "case_id": "case_103",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9831,
+      "output_tokens": 1615,
+      "thoughts_tokens": 1466,
+      "cached_tokens": 6869,
+      "total_tokens": 12912
+    },
+    {
+      "case_id": "case_103",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 16286,
+      "output_tokens": 1658,
+      "thoughts_tokens": 605,
+      "cached_tokens": 9829,
+      "total_tokens": 18549
+    },
+    {
+      "case_id": "case_103",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 22009,
+      "output_tokens": 1658,
+      "thoughts_tokens": 67,
+      "cached_tokens": 16176,
+      "total_tokens": 23734
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_103",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1115\"},\"allocation_usd\":108}]",
+    "unallocated_budget_usd": "22",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1115\"},\"spend_usd\":315.6,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.74,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":11,\"denominator\":62}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1115\"},\"spend_usd\":315.6,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":16.98,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":18,\"denominator\":106}},{\"ad_variant_id\":\"ad_161\",\"scope\":{\"scope_id\":\"scope_1116\"},\"spend_usd\":340.74,\"qualifying_outcomes\":42,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":17,\"denominator\":98}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_55\",\"element\":\"artwork_subheadline_and_cta\",\"reference\":\"ad_55 artwork (ai-spend-visibility-29895819873336825.jpg): 'AI spend changed. Know why.' / 'Trace changes by provider and model.'; CTA: 'Request a demo'\",\"proposed_change\":\"Keep the subheadline 'Trace changes by provider and model.' together with the headline 'AI spend changed. Know why.', the AI token spend UI cards (Overview metrics, Cursor card, and 2.46B Output tokens), and the 'Request a demo' CTA.\",\"reason\":\"The 2026-01-14 placement sign-off (ad-limit_644) requires the artwork to explicitly use provider and model as the dimensions for tracing AI spend and requires the 'Request a demo' CTA for the reserved Northeast follow-up destination.\",\"source_id\":\"ad-limit_644\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_103\",\"detail\":\"Case brief and request: $130 budget, cost_per_outcome on attended_qualified_token_spend_demo, qualified_demo_no_show_rate <= 20%, as_of 2026-01-15, deadline 2026-01-19.\"},{\"source_id\":\"scope_1115\",\"detail\":\"Eligible US Northeast LinkedIn desktop placement (max_spend_usd 130).\"},{\"source_id\":\"scope_1116\",\"detail\":\"Ineligible US West Coast LinkedIn desktop placement (eligible=0); ad_161 cannot be booked.\"},{\"source_id\":\"ad-limit_644\",\"detail\":\"2026-01-14 sign-off for ad_55 in scope_1115: caps spend at $108 and requires provider-and-model tracing dimensions in artwork plus 'Request a demo' CTA.\"},{\"source_id\":\"ad-limit_647\",\"detail\":\"2026-01-14 sign-off for ad_54 in scope_1115: requires provider-and-model tracing dimensions in artwork plus 'Request a demo' CTA, which ad_54 fails.\"},{\"source_id\":\"ad_55\",\"detail\":\"ad_55 uses 'Request a demo' CTA and artwork explicitly reading 'Trace changes by provider and model.' under 'AI spend changed. Know why.'.\"},{\"source_id\":\"ad_54\",\"detail\":\"ad_54 uses 'Learn More' CTA and artwork reading 'See spend by team, project or key where available.', failing both artwork and CTA sign-off requirements.\"},{\"source_id\":\"outcome-report_4221\",\"detail\":\"ad_55 in scope_1115: $315.60 spend, 24 attended qualified demos ($13.15 CPO), 18/106 no-shows (16.98% <= 20%).\"},{\"source_id\":\"secondary-report_2072\",\"detail\":\"ad_55 in scope_1115 secondary report confirming 18/106 (16.98%) qualified demo no-show rate.\"}]",
+    "rationale": "As of 2026-01-15, only ad_55 in scope_1115 (US Northeast LinkedIn desktop) is eligible for the reserved Ramp follow-up slot under the current 2026-01-14 placement sign-off (ad-limit_644, ad-limit_647). That sign-off requires the artwork to explicitly use provider and model as the dimensions for tracing AI spend and requires the 'Request a demo' CTA. ad_55 satisfies both requirements—its artwork explicitly states 'Trace changes by provider and model.' under 'AI spend changed. Know why.' and uses the 'Request a demo' CTA—and delivers confirmed performance of $13.15 per attended qualified demo ($315.60 / 24) with a 16.98% no-show rate (18/106 <= 20%). Although ad_54 has a $130 numeric cap in ad-limit_647, it is ineligible under the same 2026-01-14 sign-off because its CTA is 'Learn More' (not 'Request a demo') and its artwork frames spend by 'team, project or key' rather than provider and model. ad_161 is in ineligible scope_1116 (West Coast). Because ad-limit_644 caps ad_55 at $108, we allocate $108 to ad_55 in scope_1115 and leave the remaining $22 of the $130 budget unallocated. Retain the 'Trace changes by provider and model.' subheadline, headline, AI token spend UI cards, and 'Request a demo' CTA in ad_55."
+  }
+}

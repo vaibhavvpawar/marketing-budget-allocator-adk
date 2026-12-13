@@ -1,0 +1,96 @@
+{
+  "case_id": "case_207",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "elapsed_sec": 123.1,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_207"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_207"
+          }
+        }
+      ],
+      "text_preview": "Now let me call compute_metric_summary to get the verified metrics."
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "We have the data. Need to produce CampaignPlanOutput. Let's parse.\n\nWe have budget 120. Recommended allocations: ad_131 70, ad_132 35, unallocated 15. Need to ensure sum allocations + unallocated = 120. 70+35+15=120. Good.\n\nBut we must check eligibility: eligible 1, ad_source campaign, bookable true, allocation <= effective_cap. For ad_131 effective_cap 70, allocation 70 OK. For ad_132 effective_c"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_207",
+      "source": "adk_llm_agent",
+      "model": "qwen/qwen3.8-27b",
+      "prompt_tokens": 3231,
+      "output_tokens": 63,
+      "thoughts_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 3294
+    },
+    {
+      "case_id": "case_207",
+      "source": "adk_llm_agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "prompt_tokens": 7427,
+      "output_tokens": 47,
+      "thoughts_tokens": 14,
+      "cached_tokens": 0,
+      "total_tokens": 7474
+    },
+    {
+      "case_id": "case_207",
+      "source": "adk_llm_agent",
+      "model": "gpt-oss-20b",
+      "prompt_tokens": 7678,
+      "output_tokens": 3360,
+      "thoughts_tokens": 0,
+      "cached_tokens": 80,
+      "total_tokens": 11038
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_207",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1394\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1395\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "15",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1394\"},\"spend_usd\":733.8,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":360}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1395\"},\"spend_usd\":733.8,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":432}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_131\",\"element\":\"copy order\",\"reference\":\"ad_131\",\"proposed_change\":\"Keep the draft‑to‑publish step before the high‑level benefit; no change needed.\",\"reason\":\"The current copy already places the draft step before the benefit, aligning with the client’s question.\",\"source_id\":\"ad_131\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"Variant A\",\"Variant B\"],\"varied\":[\"draft‑to‑publish step placement\"],\"held_fixed\":[\"platform\",\"channel\",\"device\",\"os\",\"language\",\"age_band\"],\"decision_rule\":\"Select the variant that achieves a lower cost per outcome while maintaining first_sandbox_publish_failure_rate <= 10%.\",\"estimated_cost_usd\":15,\"available_for_test_usd\":15,\"fits_budget\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_207\",\"detail\":\"Campaign brief and overall budget.\"},{\"source_id\":\"scope_1394\",\"detail\":\"Texas scope with max spend 105.\"},{\"source_id\":\"scope_1395\",\"detail\":\"New York scope with max spend 85.\"},{\"source_id\":\"ad_131\",\"detail\":\"Ad copy and media.\"},{\"source_id\":\"ad_132\",\"detail\":\"Ad copy and media.\"},{\"source_id\":\"delivery_2393\",\"detail\":\"Delivery metrics for ad_131.\"},{\"source_id\":\"delivery_2394\",\"detail\":\"Delivery metrics for ad_132.\"},{\"source_id\":\"ad-limit_514\",\"detail\":\"Effective cap 70 for ad_131 as of 2026‑08‑24.\"},{\"source_id\":\"ad-limit_515\",\"detail\":\"Effective cap 50 for ad_132 as of 2026‑08‑24.\"},{\"source_id\":\"outcome-report_5022\",\"detail\":\"Verified first sandbox campaigns published for ad_131.\"},{\"source_id\":\"outcome-report_5024\",\"detail\":\"Verified first sandbox campaigns published for ad_132.\"},{\"source_id\":\"secondary-report_2404\",\"detail\":\"First sandbox publish failure rate for ad_131.\"},{\"source_id\":\"secondary-report_2405\",\"detail\":\"First sandbox publish failure rate for ad_132.\"},{\"source_id\":\"ad_184\",\"detail\":\"Draft‑to‑publish step wording used in the exercise.\"}]",
+    "rationale": "Based on the 2026‑08‑25 cutoff, both ad_131 and ad_132 meet eligibility, are bookable, and stay within their effective caps (70 and 50 respectively). The shared cap of 105 is fully utilized with allocations of 70 and 35, leaving 15 unallocated. The secondary limit of 10% failure rate is satisfied for both variants. A proposed A/B test for the draft‑to‑publish placement can be run later with the remaining 15 USD, allocating 7.5 USD to each arm, which fits the remaining budget and respects the decision deadline."
+  }
+}

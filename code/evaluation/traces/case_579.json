@@ -1,0 +1,326 @@
+{
+  "case_id": "case_579",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "elapsed_sec": 50.56,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_579"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_579"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "What exact title, edition label, subtitle, and visual details appear on the guide cover thumbnail? Specifically check if it says 'for Financial Services' or is the general edition.",
+            "ad_id": "ad_210"
+          }
+        },
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "What exact title, edition label, subtitle, and visual details appear on the guide cover thumbnail? Specifically check if it says 'for Financial Services' or is the general edition.",
+            "ad_id": "ad_211"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        },
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Allocate the full USD 140 budget to ad_210 in scope_1342 (US LinkedIn mobile iOS) with USD 0 unallocated. Visual inspection of the two nearly identical thumbnails confirms that ad_210 displays the cover title 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default', whereas ad_211 displays the general cover 'API Platform Engineering: From API Sprawl to Governed by Default' without the 'for Financial Services' label. Under the active 2026-02-19 signed trafficking handoff (ad-limit_886, superseding the 2026-02-17 preliminary spec), only the Financial Services PDF and its matching cover with the edition name visible are cleared to go live. ad_210 also won the completed pilot ab-test_579 with a lower confirmed cost_per_outcome ($6.07 vs. $8.21; 92 vs. 68 unique confirmed intended guide downloads) while meeting the failed_guide_delivery_rate <= 8% limit (5.88% vs. 5.56%). ad_26 in scope_1343 (Canada) is ineligible and excluded. Because ab-test_579 varied both the cover edition and destination together, the proposed follow-up A/B test isolates a single change—testing a Financial Services-specific audience message in the ad copy against the current generic caption—while holding the approved FinServ cover cue, audience, placement, offer, destination, and 'Download' CTA fixed.",
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed",
+                "fits_deadline": null,
+                "finding": "arm_02 (ad_210, Financial Services edition) outperformed arm_01 (ad_211, general edition) on primary cost_per_outcome ($6.07 vs. $8.21; 92 vs. 68 confirmed intended guide downloads on $558.46 spend each). Both arms met the <=8% failed_guide_delivery_rate limit (5.88% [17/289] for arm_02 vs. 5.56% [20/360] for arm_01). Because both the advertised PDF edition/cover title ('Platform Engineering for Financial Services:' vs. 'API Platform Engineering:') and the matching landing destination changed together, the test confounded presentation with edition/destination rather than isolating a single creative variable.",
+                "held_fixed": [
+                  "audience",
+                  "placement",
+                  "delivery_dates",
+                  "qualifying_cohort",
+                  "ad_copy",
+                  "cta"
+                ],
+                "available_for_test_usd": null,
+                "fits_budget": null,
+                "decision_rule": null,
+                "estimated_cost_usd": null,
+                "varied": [
+                  "advertised_pdf_edition_and_cover_title",
+                  "edition_landing_destination"
+                ],
+                "comparison_id": "ab-test_579"
+              },
+              {
+                "status": "proposed",
+                "held_fixed": [
+                  "approved_finserv_cover_cue",
+                  "audience",
+                  "placement",
+                  "offer",
+                  "destination",
+                  "cta"
+                ],
+                "finding": null,
+                "fits_deadline": null,
+                "estimated_cost_usd": null,
+                "available_for_test_usd": null,
+                "decision_rule": "Randomize eligible US engineering managers in scope_1342 between the two arms and adopt the FinServ-specific audience message variant only if it achieves a lower confirmed cost_per_outcome (unique_confirmed_intended_guide_download) than control while maintaining failed_guide_delivery_rate <= 8%.",
+                "arms": [
+                  "ad_210_control_generic_copy",
+                  "ad_210_variant_finserv_audience_copy"
+                ],
+                "varied": [
+                  "ad_copy_audience_message"
+                ],
+                "fits_budget": null,
+                "comparison_id": ""
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 140,
+                "scope": {
+                  "scope_id": "scope_1342"
+                },
+                "ad_variant_id": "ad_210"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_579",
+                "detail": "Request brief: USD 140 budget, cost_per_outcome objective, unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, as_of 2026-02-20, US engineering audience."
+              },
+              {
+                "source_id": "scope_1342",
+                "detail": "Eligible US LinkedIn mobile iOS scope (max_spend_usd 140)."
+              },
+              {
+                "detail": "Ineligible Canada LinkedIn mobile Android scope (eligible=0, bookable=false).",
+                "source_id": "scope_1343"
+              },
+              {
+                "source_id": "ad-limit_886",
+                "detail": "Active signed handoff (effective 2026-02-19, superseding 2026-02-17 spec): sponsor cleared only the Financial Services PDF and its matching cover with edition name visible; max_spend_usd 140."
+              },
+              {
+                "detail": "Served creative for arm_02: cover explicitly reads 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'; copy 'Download the assigned Postman guide to managing API sprawl.'; CTA 'Download'.",
+                "source_id": "ad_210"
+              },
+              {
+                "detail": "Served creative for arm_01: cover reads 'API Platform Engineering: From API Sprawl to Governed by Default' with no 'for Financial Services' label, violating the 2026-02-19 signed handoff.",
+                "source_id": "ad_211"
+              },
+              {
+                "source_id": "ab-test_579",
+                "detail": "Completed randomized pilot comparing arm_01 (ad_211 / delivery_2322) vs. arm_02 (ad_210 / delivery_2323) with edition and destination varied together."
+              },
+              {
+                "detail": "Confirmed outcomes for ad_210 (92) and ad_211 (68) on $558.46 spend each.",
+                "source_id": "outcome-report_5257"
+              },
+              {
+                "source_id": "secondary-report_2339",
+                "detail": "Confirmed failed_guide_delivery_rate for ad_210: 17/289 (5.88% <= 8%)."
+              },
+              {
+                "source_id": "secondary-report_2338",
+                "detail": "Confirmed failed_guide_delivery_rate for ad_211: 20/360 (5.56% <= 8%)."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_210",
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 5.88,
+                  "denominator": 289,
+                  "operator": "<=",
+                  "limit": 8,
+                  "name": "failed_guide_delivery_rate",
+                  "numerator": 17,
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 6.07
+                },
+                "spend_usd": 558.46,
+                "qualifying_outcomes": 92,
+                "scope": {
+                  "scope_id": "scope_1342"
+                }
+              },
+              {
+                "qualifying_outcomes": 68,
+                "spend_usd": 558.46,
+                "ad_variant_id": "ad_211",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 8.21
+                },
+                "scope": {
+                  "scope_id": "scope_1342"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 360,
+                  "meets_limit": true,
+                  "value": 5.56,
+                  "numerator": 20,
+                  "name": "failed_guide_delivery_rate"
+                }
+              },
+              {
+                "qualifying_outcomes": 125,
+                "spend_usd": 466.15,
+                "scope": {
+                  "scope_id": "scope_1343"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "name": "failed_guide_delivery_rate",
+                  "operator": "<=",
+                  "numerator": 40,
+                  "meets_limit": true,
+                  "denominator": 665,
+                  "status": "confirmed",
+                  "value": 6.02,
+                  "unit": "percent"
+                },
+                "primary": {
+                  "value": 3.73,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_26"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "proposed_change": "Test replacing the generic caption with a Financial Services-specific audience message (e.g., addressing API sprawl and governance for financial-services engineering teams) while keeping the approved 'Platform Engineering for Financial Services:' cover artwork, FinServ PDF offer/destination, and 'Download' CTA fixed.",
+                "reference": "ad_copy: 'Download the assigned Postman guide to managing API sprawl.'; cover title: 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'",
+                "element": "ad_copy",
+                "source_id": "ad_210",
+                "ad_variant_id": "ad_210",
+                "reason": "The current caption ('Download the assigned Postman guide to managing API sprawl.') is generic and does not reinforce the cleared Financial Services edition cue visible on the cover."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_210\", \"scope\": {\"scope_id\": \"scope_1342\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_210\", \"scope\": {\"scope_id\": \"scope_1342\"}, \"spend_usd\": 558.46, \"qualifying_outcomes\": 92, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.07, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_579",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3291,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3386
+    },
+    {
+      "case_id": "case_579",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8104,
+      "output_tokens": 137,
+      "thoughts_tokens": 197,
+      "cached_tokens": 3292,
+      "total_tokens": 8438
+    },
+    {
+      "case_id": "case_579",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10369,
+      "output_tokens": 2122,
+      "thoughts_tokens": 1755,
+      "cached_tokens": 8102,
+      "total_tokens": 14246
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_579",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_210\",\"scope\":{\"scope_id\":\"scope_1342\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_210\",\"scope\":{\"scope_id\":\"scope_1342\"},\"spend_usd\":558.46,\"qualifying_outcomes\":92,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":17,\"denominator\":289}},{\"ad_variant_id\":\"ad_211\",\"scope\":{\"scope_id\":\"scope_1342\"},\"spend_usd\":558.46,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":20,\"denominator\":360}},{\"ad_variant_id\":\"ad_26\",\"scope\":{\"scope_id\":\"scope_1343\"},\"spend_usd\":466.15,\"qualifying_outcomes\":125,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.73,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":665}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_210\",\"element\":\"ad_copy\",\"reference\":\"ad_copy: 'Download the assigned Postman guide to managing API sprawl.'; cover title: 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'\",\"proposed_change\":\"Test replacing the generic caption with a Financial Services-specific audience message (e.g., addressing API sprawl and governance for financial-services engineering teams) while keeping the approved 'Platform Engineering for Financial Services:' cover artwork, FinServ PDF offer/destination, and 'Download' CTA fixed.\",\"reason\":\"The current caption ('Download the assigned Postman guide to managing API sprawl.') is generic and does not reinforce the cleared Financial Services edition cue visible on the cover.\",\"source_id\":\"ad_210\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_579\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"advertised_pdf_edition_and_cover_title\",\"edition_landing_destination\"],\"held_fixed\":[\"audience\",\"placement\",\"delivery_dates\",\"qualifying_cohort\",\"ad_copy\",\"cta\"],\"finding\":\"arm_02 (ad_210, Financial Services edition) outperformed arm_01 (ad_211, general edition) on primary cost_per_outcome ($6.07 vs. $8.21; 92 vs. 68 confirmed intended guide downloads on $558.46 spend each). Both arms met the <=8% failed_guide_delivery_rate limit (5.88% [17/289] for arm_02 vs. 5.56% [20/360] for arm_01). Because both the advertised PDF edition/cover title ('Platform Engineering for Financial Services:' vs. 'API Platform Engineering:') and the matching landing destination changed together, the test confounded presentation with edition/destination rather than isolating a single creative variable.\"},{\"status\":\"proposed\",\"comparison_id\":\"\",\"arms\":[\"ad_210_control_generic_copy\",\"ad_210_variant_finserv_audience_copy\"],\"varied\":[\"ad_copy_audience_message\"],\"held_fixed\":[\"approved_finserv_cover_cue\",\"audience\",\"placement\",\"offer\",\"destination\",\"cta\"],\"decision_rule\":\"Randomize eligible US engineering managers in scope_1342 between the two arms and adopt the FinServ-specific audience message variant only if it achieves a lower confirmed cost_per_outcome (unique_confirmed_intended_guide_download) than control while maintaining failed_guide_delivery_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_579\",\"detail\":\"Request brief: USD 140 budget, cost_per_outcome objective, unique_confirmed_intended_guide_download, failed_guide_delivery_rate <= 8%, as_of 2026-02-20, US engineering audience.\"},{\"source_id\":\"scope_1342\",\"detail\":\"Eligible US LinkedIn mobile iOS scope (max_spend_usd 140).\"},{\"source_id\":\"scope_1343\",\"detail\":\"Ineligible Canada LinkedIn mobile Android scope (eligible=0, bookable=false).\"},{\"source_id\":\"ad-limit_886\",\"detail\":\"Active signed handoff (effective 2026-02-19, superseding 2026-02-17 spec): sponsor cleared only the Financial Services PDF and its matching cover with edition name visible; max_spend_usd 140.\"},{\"source_id\":\"ad_210\",\"detail\":\"Served creative for arm_02: cover explicitly reads 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default'; copy 'Download the assigned Postman guide to managing API sprawl.'; CTA 'Download'.\"},{\"source_id\":\"ad_211\",\"detail\":\"Served creative for arm_01: cover reads 'API Platform Engineering: From API Sprawl to Governed by Default' with no 'for Financial Services' label, violating the 2026-02-19 signed handoff.\"},{\"source_id\":\"ab-test_579\",\"detail\":\"Completed randomized pilot comparing arm_01 (ad_211 / delivery_2322) vs. arm_02 (ad_210 / delivery_2323) with edition and destination varied together.\"},{\"source_id\":\"outcome-report_5257\",\"detail\":\"Confirmed outcomes for ad_210 (92) and ad_211 (68) on $558.46 spend each.\"},{\"source_id\":\"secondary-report_2339\",\"detail\":\"Confirmed failed_guide_delivery_rate for ad_210: 17/289 (5.88% <= 8%).\"},{\"source_id\":\"secondary-report_2338\",\"detail\":\"Confirmed failed_guide_delivery_rate for ad_211: 20/360 (5.56% <= 8%).\"}]",
+    "rationale": "Allocate the full USD 140 budget to ad_210 in scope_1342 (US LinkedIn mobile iOS) with USD 0 unallocated. Visual inspection of the two nearly identical thumbnails confirms that ad_210 displays the cover title 'Platform Engineering for Financial Services: From API Sprawl to Governed by Default', whereas ad_211 displays the general cover 'API Platform Engineering: From API Sprawl to Governed by Default' without the 'for Financial Services' label. Under the active 2026-02-19 signed trafficking handoff (ad-limit_886, superseding the 2026-02-17 preliminary spec), only the Financial Services PDF and its matching cover with the edition name visible are cleared to go live. ad_210 also won the completed pilot ab-test_579 with a lower confirmed cost_per_outcome ($6.07 vs. $8.21; 92 vs. 68 unique confirmed intended guide downloads) while meeting the failed_guide_delivery_rate <= 8% limit (5.88% vs. 5.56%). ad_26 in scope_1343 (Canada) is ineligible and excluded. Because ab-test_579 varied both the cover edition and destination together, the proposed follow-up A/B test isolates a single change—testing a Financial Services-specific audience message in the ad copy against the current generic caption—while holding the approved FinServ cover cue, audience, placement, offer, destination, and 'Download' CTA fixed."
+  }
+}

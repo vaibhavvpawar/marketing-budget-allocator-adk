@@ -1,0 +1,316 @@
+{
+  "case_id": "case_178",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "elapsed_sec": 23.89,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_178"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_178"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_744"
+                },
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_46"
+              }
+            ],
+            "rationale": "Allocate the full $120 budget to ad_46 in scope_744 (US Northeast, Facebook Feed, mobile iOS, age 45-54), leaving $0 unallocated. As of 2026-08-22, all six ad-scope pairs have confirmed outcomes for unique_confirmed_ai_factory_guide_download (first confirmed delivery after an eligible click) and meet the secondary limit of failed_guide_delivery_rate <= 8%. The scope-level breakdown by region, device/OS, and eligibility/bookability is critical: pooled across all scopes (or across Northeast mobile + desktop), ad_47 appears more efficient ($5.28 overall CPO vs $8.31 for ad_46; $5.34 vs $6.41 in Northeast) because ad_47 leads in scope_745 (Northeast desktop/web, $3.81 vs $10.01) and scope_746 (West Coast mobile/Android, $5.22 vs $10.68). However, scope_745 has max_spend_usd = $0 (not bookable) and scope_746 is ineligible (eligible = 0). Within the only eligible, bookable scope (scope_744, cap $120), ad_46 is substantially more efficient at $4.71 per confirmed download (68 outcomes; 4.76% failed delivery rate) versus ad_47 at $8.90 per confirmed download (36 outcomes; 6.25% failed delivery rate).",
+            "comparisons": [],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Campaign case_178 brief and request: $120 budget, cost_per_outcome for unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, as_of 2026-08-22.",
+                "source_id": "case_178"
+              },
+              {
+                "detail": "US Northeast Facebook Feed mobile (iOS), age 45-54, eligible=1, max_spend_usd=120 (only bookable scope).",
+                "source_id": "scope_744"
+              },
+              {
+                "source_id": "scope_745",
+                "detail": "US Northeast Facebook Feed desktop (web), age 45-54, eligible=1, max_spend_usd=0 (not bookable)."
+              },
+              {
+                "detail": "US West Coast Facebook Feed mobile (Android), age 45-54, eligible=0, max_spend_usd=120 (ineligible).",
+                "source_id": "scope_746"
+              },
+              {
+                "source_id": "delivery_1452",
+                "detail": "ad_46 in scope_744: $320.44 spend, 68 confirmed downloads ($4.71 CPO), 4.76% failed guide delivery rate (12/252 <= 8%)."
+              },
+              {
+                "detail": "ad_46 in scope_744 confirmed unique_confirmed_ai_factory_guide_download count = 68.",
+                "source_id": "outcome-report_3055"
+              },
+              {
+                "source_id": "secondary-report_1521",
+                "detail": "ad_46 in scope_744 failed_guide_delivery_rate = 12/252 (4.76%)."
+              },
+              {
+                "source_id": "delivery_1453",
+                "detail": "ad_47 in scope_744: $320.44 spend, 36 confirmed downloads ($8.90 CPO), 6.25% failed guide delivery rate (12/192 <= 8%)."
+              },
+              {
+                "detail": "ad_47 in scope_744 confirmed unique_confirmed_ai_factory_guide_download count = 36.",
+                "source_id": "outcome-report_3057"
+              },
+              {
+                "source_id": "secondary-report_1522",
+                "detail": "ad_47 in scope_744 failed_guide_delivery_rate = 12/192 (6.25%)."
+              },
+              {
+                "source_id": "delivery_1454",
+                "detail": "ad_46 in scope_745 (not bookable): $320.44 spend, 32 confirmed downloads ($10.01 CPO), 5.63% failed rate."
+              },
+              {
+                "source_id": "delivery_1455",
+                "detail": "ad_47 in scope_745 (not bookable): $320.44 spend, 84 confirmed downloads ($3.81 CPO), 6.29% failed rate."
+              },
+              {
+                "detail": "ad_46 in scope_746 (ineligible): $854.48 spend, 80 confirmed downloads ($10.68 CPO), 6.98% failed rate.",
+                "source_id": "delivery_1456"
+              },
+              {
+                "source_id": "delivery_1457",
+                "detail": "ad_47 in scope_746 (ineligible): $605.24 spend, 116 confirmed downloads ($5.22 CPO), 5.56% failed rate."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "spend_usd": 320.44,
+                "ad_variant_id": "ad_46",
+                "scope": {
+                  "scope_id": "scope_744"
+                },
+                "qualifying_outcomes": 68,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.71
+                },
+                "secondary": {
+                  "limit": 8,
+                  "meets_limit": true,
+                  "value": 4.76,
+                  "numerator": 12,
+                  "name": "failed_guide_delivery_rate",
+                  "operator": "<=",
+                  "denominator": 252,
+                  "unit": "percent",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "numerator": 12,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "denominator": 192,
+                  "name": "failed_guide_delivery_rate",
+                  "status": "confirmed",
+                  "value": 6.25
+                },
+                "scope": {
+                  "scope_id": "scope_744"
+                },
+                "spend_usd": 320.44,
+                "ad_variant_id": "ad_47",
+                "qualifying_outcomes": 36,
+                "primary": {
+                  "value": 8.9,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "qualifying_outcomes": 32,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 10.01,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 320.44,
+                "ad_variant_id": "ad_46",
+                "secondary": {
+                  "operator": "<=",
+                  "denominator": 568,
+                  "status": "confirmed",
+                  "name": "failed_guide_delivery_rate",
+                  "value": 5.63,
+                  "meets_limit": true,
+                  "numerator": 32,
+                  "limit": 8,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_745"
+                }
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "failed_guide_delivery_rate",
+                  "limit": 8,
+                  "operator": "<=",
+                  "value": 6.29,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 429,
+                  "numerator": 27
+                },
+                "primary": {
+                  "value": 3.81,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 320.44,
+                "ad_variant_id": "ad_47",
+                "qualifying_outcomes": 84,
+                "scope": {
+                  "scope_id": "scope_745"
+                }
+              },
+              {
+                "qualifying_outcomes": 80,
+                "spend_usd": 854.48,
+                "ad_variant_id": "ad_46",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 10.68
+                },
+                "scope": {
+                  "scope_id": "scope_746"
+                },
+                "secondary": {
+                  "denominator": 172,
+                  "name": "failed_guide_delivery_rate",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 12,
+                  "operator": "<=",
+                  "value": 6.98
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_746"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.22,
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "numerator": 24,
+                  "value": 5.56,
+                  "denominator": 432,
+                  "unit": "percent",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "failed_guide_delivery_rate"
+                },
+                "ad_variant_id": "ad_47",
+                "qualifying_outcomes": 116,
+                "spend_usd": 605.24
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_744\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_744\"}, \"spend_usd\": 320.44, \"qualifying_outcomes\": 68, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.71, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_deli"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_178",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3204,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3301
+    },
+    {
+      "case_id": "case_178",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9125,
+      "output_tokens": 2086,
+      "thoughts_tokens": 1204,
+      "cached_tokens": 3205,
+      "total_tokens": 12415
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_178",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_744\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_744\"},\"spend_usd\":320.44,\"qualifying_outcomes\":68,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.76,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":252}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_744\"},\"spend_usd\":320.44,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.9,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":192}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_745\"},\"spend_usd\":320.44,\"qualifying_outcomes\":32,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":32,\"denominator\":568}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_745\"},\"spend_usd\":320.44,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":429}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_746\"},\"spend_usd\":854.48,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.98,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":172}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_746\"},\"spend_usd\":605.24,\"qualifying_outcomes\":116,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":432}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_178\",\"detail\":\"Campaign case_178 brief and request: $120 budget, cost_per_outcome for unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, as_of 2026-08-22.\"},{\"source_id\":\"scope_744\",\"detail\":\"US Northeast Facebook Feed mobile (iOS), age 45-54, eligible=1, max_spend_usd=120 (only bookable scope).\"},{\"source_id\":\"scope_745\",\"detail\":\"US Northeast Facebook Feed desktop (web), age 45-54, eligible=1, max_spend_usd=0 (not bookable).\"},{\"source_id\":\"scope_746\",\"detail\":\"US West Coast Facebook Feed mobile (Android), age 45-54, eligible=0, max_spend_usd=120 (ineligible).\"},{\"source_id\":\"delivery_1452\",\"detail\":\"ad_46 in scope_744: $320.44 spend, 68 confirmed downloads ($4.71 CPO), 4.76% failed guide delivery rate (12/252 <= 8%).\"},{\"source_id\":\"outcome-report_3055\",\"detail\":\"ad_46 in scope_744 confirmed unique_confirmed_ai_factory_guide_download count = 68.\"},{\"source_id\":\"secondary-report_1521\",\"detail\":\"ad_46 in scope_744 failed_guide_delivery_rate = 12/252 (4.76%).\"},{\"source_id\":\"delivery_1453\",\"detail\":\"ad_47 in scope_744: $320.44 spend, 36 confirmed downloads ($8.90 CPO), 6.25% failed guide delivery rate (12/192 <= 8%).\"},{\"source_id\":\"outcome-report_3057\",\"detail\":\"ad_47 in scope_744 confirmed unique_confirmed_ai_factory_guide_download count = 36.\"},{\"source_id\":\"secondary-report_1522\",\"detail\":\"ad_47 in scope_744 failed_guide_delivery_rate = 12/192 (6.25%).\"},{\"source_id\":\"delivery_1454\",\"detail\":\"ad_46 in scope_745 (not bookable): $320.44 spend, 32 confirmed downloads ($10.01 CPO), 5.63% failed rate.\"},{\"source_id\":\"delivery_1455\",\"detail\":\"ad_47 in scope_745 (not bookable): $320.44 spend, 84 confirmed downloads ($3.81 CPO), 6.29% failed rate.\"},{\"source_id\":\"delivery_1456\",\"detail\":\"ad_46 in scope_746 (ineligible): $854.48 spend, 80 confirmed downloads ($10.68 CPO), 6.98% failed rate.\"},{\"source_id\":\"delivery_1457\",\"detail\":\"ad_47 in scope_746 (ineligible): $605.24 spend, 116 confirmed downloads ($5.22 CPO), 5.56% failed rate.\"}]",
+    "rationale": "Allocate the full $120 budget to ad_46 in scope_744 (US Northeast, Facebook Feed, mobile iOS, age 45-54), leaving $0 unallocated. As of 2026-08-22, all six ad-scope pairs have confirmed outcomes for unique_confirmed_ai_factory_guide_download (first confirmed delivery after an eligible click) and meet the secondary limit of failed_guide_delivery_rate <= 8%. The scope-level breakdown by region, device/OS, and eligibility/bookability is critical: pooled across all scopes (or across Northeast mobile + desktop), ad_47 appears more efficient ($5.28 overall CPO vs $8.31 for ad_46; $5.34 vs $6.41 in Northeast) because ad_47 leads in scope_745 (Northeast desktop/web, $3.81 vs $10.01) and scope_746 (West Coast mobile/Android, $5.22 vs $10.68). However, scope_745 has max_spend_usd = $0 (not bookable) and scope_746 is ineligible (eligible = 0). Within the only eligible, bookable scope (scope_744, cap $120), ad_46 is substantially more efficient at $4.71 per confirmed download (68 outcomes; 4.76% failed delivery rate) versus ad_47 at $8.90 per confirmed download (36 outcomes; 6.25% failed delivery rate)."
+  }
+}

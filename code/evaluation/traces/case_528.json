@@ -1,0 +1,262 @@
+{
+  "case_id": "case_528",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "elapsed_sec": 21.71,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_528"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_528"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "proposed_change": "Apply the winning opening line \"Check the PUMA app for products you can order during the drop.\" above the existing body copy in Colorado before the next flight.",
+                "ad_variant_id": "ad_174",
+                "reference": "Check the PUMA app for products you can order during the drop.",
+                "reason": "In isolated A/B test ab-test_528, this edit reduced cost per fulfilled first app order from $5.80 to $3.31 (147 vs. 84 orders) while lowering 7-day uninstall rate from 9.47% to 8.85% (within the <= 10% limit).",
+                "element": "ad_copy_opening_line",
+                "source_id": "ab-test_528"
+              }
+            ],
+            "comparisons": [
+              {
+                "fits_budget": null,
+                "finding": "Isolated randomized A/B test in Colorado (scope_211) on 2026-09-04 (reported 2026-09-13). Adding the opening line in arm_02 (ad_174) outperformed control arm_01 (ad_97) on cost per fulfilled first app order ($3.31 with 147 orders vs. $5.80 with 84 orders on equal $486.92 spend) and also achieved a lower 7-day uninstall rate (8.85%, 70/791 vs. 9.47%, 63/665), with both arms meeting the <= 10% limit. Because all other elements were held fixed, the creative edit is validated for immediate rollout in Colorado.",
+                "varied": [
+                  "opening line added to ad copy"
+                ],
+                "estimated_cost_usd": null,
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "available_for_test_usd": null,
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (Instagram feed, Colorado)",
+                  "delivery date (2026-09-04)",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "CTA label (Install Now)",
+                  "total arm spend ($486.92)"
+                ],
+                "comparison_id": "ab-test_528",
+                "decision_rule": null,
+                "status": "analyzed",
+                "fits_deadline": null
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $130 budget, cost_per_outcome for fulfilled_first_app_order_from_new_install, secondary limit seven_day_uninstall_rate <= 10%, as_of 2026-10-17, deadline 2026-10-21.",
+                "source_id": "case_528"
+              },
+              {
+                "detail": "Colorado Instagram feed iOS scope: eligible=1, max_spend_usd=130.",
+                "source_id": "scope_211"
+              },
+              {
+                "source_id": "scope_212",
+                "detail": "Texas Instagram feed Android scope: eligible=0 (not bookable despite $2.27 CPO for ad_98)."
+              },
+              {
+                "source_id": "ab-test_528",
+                "detail": "Randomized A/B test in Colorado (reported 2026-09-13) isolating the opening-line copy edit between arm_01 (ad_97) and arm_02 (ad_174)."
+              },
+              {
+                "source_id": "outcome-report_1360",
+                "detail": "Treatment arm (ad_174, delivery_652): $486.92 spend, 147 fulfilled first app orders ($3.31 CPO)."
+              },
+              {
+                "detail": "Treatment arm (ad_174, delivery_652): 70/791 (8.85%) 7-day uninstall rate, meeting <= 10% limit.",
+                "source_id": "secondary-report_746"
+              },
+              {
+                "detail": "Control arm (ad_97, delivery_651): $486.92 spend, 84 fulfilled first app orders ($5.80 CPO).",
+                "source_id": "outcome-report_1358"
+              },
+              {
+                "detail": "Control arm (ad_97, delivery_651): 63/665 (9.47%) 7-day uninstall rate, meeting <= 10% limit.",
+                "source_id": "secondary-report_745"
+              },
+              {
+                "source_id": "outcome-report_1362",
+                "detail": "Ineligible Texas placement (ad_98, delivery_653): $413.91 spend, 182 fulfilled first app orders ($2.27 CPO)."
+              },
+              {
+                "detail": "Ineligible Texas placement (ad_98, delivery_653): 70/791 (8.85%) 7-day uninstall rate.",
+                "source_id": "secondary-report_747"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "rationale": "Yes, the team can apply the proposed creative edit (ad_174) in Colorado (scope_211) before the next flight. In the randomized, isolated A/B test ab-test_528 (reported 2026-09-13, well before the 2026-10-17 cutoff), adding the opening line \"Check the PUMA app for products you can order during the drop.\" lowered cost per fulfilled first app order from $5.80 (84 orders on $486.92 spend for control ad_97) to $3.31 (147 orders on $486.92 spend for treatment ad_174), while also improving the 7-day uninstall rate from 9.47% to 8.85% (both within the <= 10% limit). Because Texas (scope_212, ad_98) is ineligible (eligible=0), the full $130 budget is allocated to ad_174 in Colorado (scope_211, max_spend_usd=$130), leaving $0 unallocated.",
+            "allocations": [
+              {
+                "ad_variant_id": "ad_174",
+                "allocation_usd": 130,
+                "scope": {
+                  "scope_id": "scope_211"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "denominator": 791,
+                  "unit": "percent",
+                  "numerator": 70,
+                  "meets_limit": true,
+                  "value": 8.85,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10
+                },
+                "scope": {
+                  "scope_id": "scope_211"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.31
+                },
+                "ad_variant_id": "ad_174",
+                "spend_usd": 486.92,
+                "qualifying_outcomes": 147
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 5.8,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "denominator": 665,
+                  "limit": 10,
+                  "numerator": 63,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 9.47,
+                  "operator": "<=",
+                  "name": "seven_day_uninstall_rate"
+                },
+                "ad_variant_id": "ad_97",
+                "scope": {
+                  "scope_id": "scope_211"
+                },
+                "spend_usd": 486.92,
+                "qualifying_outcomes": 84
+              },
+              {
+                "secondary": {
+                  "value": 8.85,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "numerator": 70,
+                  "status": "confirmed",
+                  "limit": 10,
+                  "denominator": 791,
+                  "name": "seven_day_uninstall_rate",
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_212"
+                },
+                "qualifying_outcomes": 182,
+                "primary": {
+                  "value": 2.27,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 413.91,
+                "ad_variant_id": "ad_98"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_174\", \"scope\": {\"scope_id\": \"scope_211\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_174\", \"scope\": {\"scope_id\": \"scope_211\"}, \"spend_usd\": 486.92, \"qualifying_outcomes\": 147, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.31, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_unin"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_528",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3211,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3306
+    },
+    {
+      "case_id": "case_528",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7811,
+      "output_tokens": 1878,
+      "thoughts_tokens": 1115,
+      "cached_tokens": 3212,
+      "total_tokens": 10804
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_528",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_211\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_211\"},\"spend_usd\":486.92,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.31,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":791}},{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_211\"},\"spend_usd\":486.92,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":9.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":63,\"denominator\":665}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_212\"},\"spend_usd\":413.91,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.27,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":791}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_174\",\"element\":\"ad_copy_opening_line\",\"reference\":\"Check the PUMA app for products you can order during the drop.\",\"proposed_change\":\"Apply the winning opening line \\\"Check the PUMA app for products you can order during the drop.\\\" above the existing body copy in Colorado before the next flight.\",\"reason\":\"In isolated A/B test ab-test_528, this edit reduced cost per fulfilled first app order from $5.80 to $3.31 (147 vs. 84 orders) while lowering 7-day uninstall rate from 9.47% to 8.85% (within the <= 10% limit).\",\"source_id\":\"ab-test_528\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_528\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (Instagram feed, Colorado)\",\"delivery date (2026-09-04)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label (Install Now)\",\"total arm spend ($486.92)\"],\"finding\":\"Isolated randomized A/B test in Colorado (scope_211) on 2026-09-04 (reported 2026-09-13). Adding the opening line in arm_02 (ad_174) outperformed control arm_01 (ad_97) on cost per fulfilled first app order ($3.31 with 147 orders vs. $5.80 with 84 orders on equal $486.92 spend) and also achieved a lower 7-day uninstall rate (8.85%, 70/791 vs. 9.47%, 63/665), with both arms meeting the <= 10% limit. Because all other elements were held fixed, the creative edit is validated for immediate rollout in Colorado.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_528\",\"detail\":\"Campaign brief and request: $130 budget, cost_per_outcome for fulfilled_first_app_order_from_new_install, secondary limit seven_day_uninstall_rate <= 10%, as_of 2026-10-17, deadline 2026-10-21.\"},{\"source_id\":\"scope_211\",\"detail\":\"Colorado Instagram feed iOS scope: eligible=1, max_spend_usd=130.\"},{\"source_id\":\"scope_212\",\"detail\":\"Texas Instagram feed Android scope: eligible=0 (not bookable despite $2.27 CPO for ad_98).\"},{\"source_id\":\"ab-test_528\",\"detail\":\"Randomized A/B test in Colorado (reported 2026-09-13) isolating the opening-line copy edit between arm_01 (ad_97) and arm_02 (ad_174).\"},{\"source_id\":\"outcome-report_1360\",\"detail\":\"Treatment arm (ad_174, delivery_652): $486.92 spend, 147 fulfilled first app orders ($3.31 CPO).\"},{\"source_id\":\"secondary-report_746\",\"detail\":\"Treatment arm (ad_174, delivery_652): 70/791 (8.85%) 7-day uninstall rate, meeting <= 10% limit.\"},{\"source_id\":\"outcome-report_1358\",\"detail\":\"Control arm (ad_97, delivery_651): $486.92 spend, 84 fulfilled first app orders ($5.80 CPO).\"},{\"source_id\":\"secondary-report_745\",\"detail\":\"Control arm (ad_97, delivery_651): 63/665 (9.47%) 7-day uninstall rate, meeting <= 10% limit.\"},{\"source_id\":\"outcome-report_1362\",\"detail\":\"Ineligible Texas placement (ad_98, delivery_653): $413.91 spend, 182 fulfilled first app orders ($2.27 CPO).\"},{\"source_id\":\"secondary-report_747\",\"detail\":\"Ineligible Texas placement (ad_98, delivery_653): 70/791 (8.85%) 7-day uninstall rate.\"}]",
+    "rationale": "Yes, the team can apply the proposed creative edit (ad_174) in Colorado (scope_211) before the next flight. In the randomized, isolated A/B test ab-test_528 (reported 2026-09-13, well before the 2026-10-17 cutoff), adding the opening line \"Check the PUMA app for products you can order during the drop.\" lowered cost per fulfilled first app order from $5.80 (84 orders on $486.92 spend for control ad_97) to $3.31 (147 orders on $486.92 spend for treatment ad_174), while also improving the 7-day uninstall rate from 9.47% to 8.85% (both within the <= 10% limit). Because Texas (scope_212, ad_98) is ineligible (eligible=0), the full $130 budget is allocated to ad_174 in Colorado (scope_211, max_spend_usd=$130), leaving $0 unallocated."
+  }
+}

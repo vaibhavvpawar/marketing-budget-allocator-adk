@@ -1,0 +1,204 @@
+{
+  "case_id": "case_398",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-07",
+  "elapsed_sec": 17.34,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_398"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_398"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_398",
+                "detail": "Campaign request: $125 budget, cost_per_outcome objective for first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12%, as_of 2026-10-07, decision_deadline 2026-10-10."
+              },
+              {
+                "detail": "Eligible US Northeast desktop Facebook feed scope for ad_135.",
+                "source_id": "scope_900"
+              },
+              {
+                "source_id": "scope_901",
+                "detail": "Eligible US West Coast desktop Facebook feed scope for ad_136 with scope max spend $75."
+              },
+              {
+                "source_id": "delivery_1696",
+                "detail": "Delivery for ad_135 in scope_900: $446.95 spend, 37,957 impressions, 1,264 clicks."
+              },
+              {
+                "detail": "Confirmed 110 qualifying outcomes for ad_135 in scope_900 ($4.06 cost per outcome).",
+                "source_id": "outcome-report_3565"
+              },
+              {
+                "source_id": "secondary-report_1765",
+                "detail": "Confirmed first_exercise_test_failure_rate of 9.72% (49/504) for ad_135 in scope_900, meeting <= 12% limit."
+              },
+              {
+                "source_id": "ad-limit_321",
+                "detail": "Updated operations approval capping ad_135 in scope_900 at $125 effective 2026-10-06 (active as of 2026-10-07 and before 2026-10-10 cutoff)."
+              },
+              {
+                "detail": "Delivery for ad_136 in scope_901: $446.95 spend, 34,176 impressions, 854 clicks.",
+                "source_id": "delivery_1697"
+              },
+              {
+                "detail": "Confirmed 80 qualifying outcomes for ad_136 in scope_901 ($5.59 cost per outcome).",
+                "source_id": "outcome-report_3567"
+              },
+              {
+                "source_id": "secondary-report_1766",
+                "detail": "Confirmed first_exercise_test_failure_rate of 10.34% (39/377) for ad_136 in scope_901, meeting <= 12% limit."
+              },
+              {
+                "detail": "Approved local backup capacity capping ad_136 in scope_901 at $62 effective 2026-10-06.",
+                "source_id": "ad-limit_323"
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 125,
+                "scope": {
+                  "scope_id": "scope_900"
+                },
+                "ad_variant_id": "ad_135"
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 110,
+                "scope": {
+                  "scope_id": "scope_900"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 49,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "limit": 12,
+                  "name": "first_exercise_test_failure_rate",
+                  "denominator": 504,
+                  "value": 9.72
+                },
+                "spend_usd": 446.95,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 4.06,
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_135"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_901"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 5.59
+                },
+                "qualifying_outcomes": 80,
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 377,
+                  "numerator": 39,
+                  "name": "first_exercise_test_failure_rate",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 12,
+                  "unit": "percent",
+                  "value": 10.34
+                },
+                "spend_usd": 446.95,
+                "ad_variant_id": "ad_136"
+              }
+            ],
+            "rationale": "Allocate the full $125 budget to ad_135 in scope_900 (US Northeast) with $0 unallocated. As of the 2026-10-07 evidence cutoff (ahead of the 2026-10-10 decision deadline), both eligible placements have confirmed metrics meeting the <= 12% first_exercise_test_failure_rate limit. ad_135 in scope_900 delivers a lower confirmed cost per outcome ($4.06 across 110 qualifying reviews, 9.72% failure rate) than ad_136 in scope_901 ($5.59 across 80 qualifying reviews, 10.34% failure rate). Because ad-limit_321 (effective 2026-10-06) approves up to $125 of usable local capacity for ad_135 in scope_900, the entire $125 budget can be deployed there without needing the higher-cost backup capacity in scope_901 (capped at $62 under ad-limit_323)."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_900\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_900\"}, \"spend_usd\": 446.95, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.06, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_398",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3206,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3301
+    },
+    {
+      "case_id": "case_398",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6543,
+      "output_tokens": 1257,
+      "thoughts_tokens": 690,
+      "cached_tokens": 3207,
+      "total_tokens": 8490
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_398",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_900\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_900\"},\"spend_usd\":446.95,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.06,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.72,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":49,\"denominator\":504}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_901\"},\"spend_usd\":446.95,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.34,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":39,\"denominator\":377}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_398\",\"detail\":\"Campaign request: $125 budget, cost_per_outcome objective for first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12%, as_of 2026-10-07, decision_deadline 2026-10-10.\"},{\"source_id\":\"scope_900\",\"detail\":\"Eligible US Northeast desktop Facebook feed scope for ad_135.\"},{\"source_id\":\"scope_901\",\"detail\":\"Eligible US West Coast desktop Facebook feed scope for ad_136 with scope max spend $75.\"},{\"source_id\":\"delivery_1696\",\"detail\":\"Delivery for ad_135 in scope_900: $446.95 spend, 37,957 impressions, 1,264 clicks.\"},{\"source_id\":\"outcome-report_3565\",\"detail\":\"Confirmed 110 qualifying outcomes for ad_135 in scope_900 ($4.06 cost per outcome).\"},{\"source_id\":\"secondary-report_1765\",\"detail\":\"Confirmed first_exercise_test_failure_rate of 9.72% (49/504) for ad_135 in scope_900, meeting <= 12% limit.\"},{\"source_id\":\"ad-limit_321\",\"detail\":\"Updated operations approval capping ad_135 in scope_900 at $125 effective 2026-10-06 (active as of 2026-10-07 and before 2026-10-10 cutoff).\"},{\"source_id\":\"delivery_1697\",\"detail\":\"Delivery for ad_136 in scope_901: $446.95 spend, 34,176 impressions, 854 clicks.\"},{\"source_id\":\"outcome-report_3567\",\"detail\":\"Confirmed 80 qualifying outcomes for ad_136 in scope_901 ($5.59 cost per outcome).\"},{\"source_id\":\"secondary-report_1766\",\"detail\":\"Confirmed first_exercise_test_failure_rate of 10.34% (39/377) for ad_136 in scope_901, meeting <= 12% limit.\"},{\"source_id\":\"ad-limit_323\",\"detail\":\"Approved local backup capacity capping ad_136 in scope_901 at $62 effective 2026-10-06.\"}]",
+    "rationale": "Allocate the full $125 budget to ad_135 in scope_900 (US Northeast) with $0 unallocated. As of the 2026-10-07 evidence cutoff (ahead of the 2026-10-10 decision deadline), both eligible placements have confirmed metrics meeting the <= 12% first_exercise_test_failure_rate limit. ad_135 in scope_900 delivers a lower confirmed cost per outcome ($4.06 across 110 qualifying reviews, 9.72% failure rate) than ad_136 in scope_901 ($5.59 across 80 qualifying reviews, 10.34% failure rate). Because ad-limit_321 (effective 2026-10-06) approves up to $125 of usable local capacity for ad_135 in scope_900, the entire $125 budget can be deployed there without needing the higher-cost backup capacity in scope_901 (capped at $62 under ad-limit_323)."
+  }
+}

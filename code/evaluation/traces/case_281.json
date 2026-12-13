@@ -1,0 +1,260 @@
+{
+  "case_id": "case_281",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "elapsed_sec": 30.55,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_281"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_281"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "source_id": "ad_135",
+                "reference": "ad_135 copy ('Run one prompt across multiple models... Review demos, not diffs.') lacks the test-before-submit instruction present in ad_136 ('Check that the assigned change passes the exercise tests before submitting your first review.').",
+                "ad_variant_id": "ad_135",
+                "reason": "In scope_469, ad_135 generated 512 starter_review_opened events with a 10.16% test failure rate but a settled count of 0 qualifying submitted reviews, whereas ad_136 explicitly instructs developers to check that the assigned change passes the exercise tests before submitting and achieved 44 qualifying reviews at $11.88 CPO.",
+                "proposed_change": "Add an explicit instruction to run the starter repository exercise tests and verify the assigned change passes before submitting the first review, while keeping the video asset and CTA unchanged.",
+                "element": "ad_copy"
+              }
+            ],
+            "unallocated_budget_usd": 63,
+            "rationale": "As of 2026-10-06, we commit $62 of the $125 budget to ad_136 in eligible scope_469, which is the only bookable placement with confirmed qualifying outcomes (44 first submitted reviews at $11.88 CPO) and a passing secondary metric (10.47% first_exercise_test_failure_rate <= 12%), capped at $62 by ad-limit_100. The remaining $63 is left unallocated because ad_135 in scope_469 has a settled count of 0 qualifying outcomes (making cost_per_outcome unavailable) and ad_135 in scope_470 is ineligible (eligible=0). Because ad_135 in the current eligible cohort (scope_469) has a settled count of zero rather than pending data, the account note's condition is met: we recommend a single-variable follow-up creative test revising ad_135's copy to explicitly instruct developers to run and pass the starter exercise tests before submitting their first review, while holding the video asset, CTA, and scope_469 fixed.",
+            "decision_metrics": [
+              {
+                "spend_usd": 440.28,
+                "qualifying_outcomes": 0,
+                "primary": {
+                  "unit": "USD",
+                  "status": "unavailable",
+                  "name": "cost_per_outcome",
+                  "value": null
+                },
+                "secondary": {
+                  "denominator": 512,
+                  "name": "first_exercise_test_failure_rate",
+                  "numerator": 52,
+                  "limit": 12,
+                  "value": 10.16,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_135",
+                "scope": {
+                  "scope_id": "scope_469"
+                }
+              },
+              {
+                "spend_usd": 522.84,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 11.88,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 44,
+                "ad_variant_id": "ad_136",
+                "secondary": {
+                  "name": "first_exercise_test_failure_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "denominator": 344,
+                  "numerator": 36,
+                  "unit": "percent",
+                  "limit": 12,
+                  "value": 10.47,
+                  "operator": "<="
+                },
+                "scope": {
+                  "scope_id": "scope_469"
+                }
+              },
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "numerator": 20,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "value": 8.47,
+                  "name": "first_exercise_test_failure_rate",
+                  "denominator": 236,
+                  "limit": 12
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 27.52,
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 8,
+                "ad_variant_id": "ad_135",
+                "spend_usd": 220.16,
+                "scope": {
+                  "scope_id": "scope_470"
+                }
+              }
+            ],
+            "comparisons": [
+              {
+                "arms": [
+                  "ad_135_control",
+                  "ad_135_revised_copy"
+                ],
+                "varied": [
+                  "ad_copy"
+                ],
+                "status": "proposed",
+                "held_fixed": [
+                  "video_asset (review-agent-work-faster-1594766782215046.mp4)",
+                  "cta (Open the starter exercise)",
+                  "scope_469 (US Northeast YouTube desktop)"
+                ],
+                "decision_rule": "Adopt ad_135_revised_copy only if it produces confirmed first_submitted_review_of_passing_agent_change outcomes at a lower cost_per_outcome than control while keeping first_exercise_test_failure_rate <= 12%.",
+                "comparison_id": null
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_281",
+                "detail": "Budget $125, cutoff 2026-10-06, deadline 2026-10-09, objective cost_per_outcome, secondary limit first_exercise_test_failure_rate <= 12%, and account note requiring a settled zero count to recommend a follow-up test for ad_135."
+              },
+              {
+                "source_id": "scope_469",
+                "detail": "Eligible US Northeast YouTube in-feed desktop scope."
+              },
+              {
+                "detail": "Ineligible (eligible=0) US West Coast YouTube in-feed desktop scope.",
+                "source_id": "scope_470"
+              },
+              {
+                "source_id": "ad-limit_100",
+                "detail": "Approved spend ceiling of $62 for ad_136 in scope_469 effective 2026-10-05."
+              },
+              {
+                "detail": "ad_136 in scope_469 spent $522.84, achieving 44 confirmed qualifying reviews ($11.88 CPO) and 10.47% failure rate (36/344 <= 12%).",
+                "source_id": "delivery_1029"
+              },
+              {
+                "detail": "44 confirmed first_submitted_review_of_passing_agent_change outcomes for ad_136 in scope_469.",
+                "source_id": "outcome-report_2123"
+              },
+              {
+                "detail": "Confirmed 10.47% (36/344) first_exercise_test_failure_rate for ad_136 in scope_469.",
+                "source_id": "secondary-report_1098"
+              },
+              {
+                "detail": "ad_135 in scope_469 spent $440.28 with 512 starter_review_opened events.",
+                "source_id": "delivery_1028"
+              },
+              {
+                "detail": "Settled count of 0 first_submitted_review_of_passing_agent_change outcomes for ad_135 in scope_469 (cost_per_outcome unavailable).",
+                "source_id": "outcome-report_2125"
+              },
+              {
+                "detail": "Dashboard display count of 0 reported on 2026-10-06 for ad_135 in scope_469.",
+                "source_id": "outcome-report_2128"
+              },
+              {
+                "detail": "Confirmed 10.16% (52/512) first_exercise_test_failure_rate for ad_135 in scope_469.",
+                "source_id": "secondary-report_1097"
+              },
+              {
+                "source_id": "delivery_1030",
+                "detail": "ad_135 in ineligible scope_470 spent $220.16 with 8 confirmed reviews ($27.52 CPO) and 8.47% failure rate (20/236)."
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_469"
+                },
+                "ad_variant_id": "ad_136",
+                "allocation_usd": 62
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_136\", \"scope\": {\"scope_id\": \"scope_469\"}, \"allocation_usd\": 62}], \"unallocated_budget_usd\": 63, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_469\"}, \"spend_usd\": 440.28, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_r"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_281",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3249,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3345
+    },
+    {
+      "case_id": "case_281",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8151,
+      "output_tokens": 1835,
+      "thoughts_tokens": 2623,
+      "cached_tokens": 3250,
+      "total_tokens": 12609
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_281",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_469\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_469\"},\"spend_usd\":440.28,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":52,\"denominator\":512}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_469\"},\"spend_usd\":522.84,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":344}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_470\"},\"spend_usd\":220.16,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":27.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":8.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":20,\"denominator\":236}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_135\",\"element\":\"ad_copy\",\"reference\":\"ad_135 copy ('Run one prompt across multiple models... Review demos, not diffs.') lacks the test-before-submit instruction present in ad_136 ('Check that the assigned change passes the exercise tests before submitting your first review.').\",\"proposed_change\":\"Add an explicit instruction to run the starter repository exercise tests and verify the assigned change passes before submitting the first review, while keeping the video asset and CTA unchanged.\",\"reason\":\"In scope_469, ad_135 generated 512 starter_review_opened events with a 10.16% test failure rate but a settled count of 0 qualifying submitted reviews, whereas ad_136 explicitly instructs developers to check that the assigned change passes the exercise tests before submitting and achieved 44 qualifying reviews at $11.88 CPO.\",\"source_id\":\"ad_135\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_135_control\",\"ad_135_revised_copy\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"video_asset (review-agent-work-faster-1594766782215046.mp4)\",\"cta (Open the starter exercise)\",\"scope_469 (US Northeast YouTube desktop)\"],\"decision_rule\":\"Adopt ad_135_revised_copy only if it produces confirmed first_submitted_review_of_passing_agent_change outcomes at a lower cost_per_outcome than control while keeping first_exercise_test_failure_rate <= 12%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_281\",\"detail\":\"Budget $125, cutoff 2026-10-06, deadline 2026-10-09, objective cost_per_outcome, secondary limit first_exercise_test_failure_rate <= 12%, and account note requiring a settled zero count to recommend a follow-up test for ad_135.\"},{\"source_id\":\"scope_469\",\"detail\":\"Eligible US Northeast YouTube in-feed desktop scope.\"},{\"source_id\":\"scope_470\",\"detail\":\"Ineligible (eligible=0) US West Coast YouTube in-feed desktop scope.\"},{\"source_id\":\"ad-limit_100\",\"detail\":\"Approved spend ceiling of $62 for ad_136 in scope_469 effective 2026-10-05.\"},{\"source_id\":\"delivery_1029\",\"detail\":\"ad_136 in scope_469 spent $522.84, achieving 44 confirmed qualifying reviews ($11.88 CPO) and 10.47% failure rate (36/344 <= 12%).\"},{\"source_id\":\"outcome-report_2123\",\"detail\":\"44 confirmed first_submitted_review_of_passing_agent_change outcomes for ad_136 in scope_469.\"},{\"source_id\":\"secondary-report_1098\",\"detail\":\"Confirmed 10.47% (36/344) first_exercise_test_failure_rate for ad_136 in scope_469.\"},{\"source_id\":\"delivery_1028\",\"detail\":\"ad_135 in scope_469 spent $440.28 with 512 starter_review_opened events.\"},{\"source_id\":\"outcome-report_2125\",\"detail\":\"Settled count of 0 first_submitted_review_of_passing_agent_change outcomes for ad_135 in scope_469 (cost_per_outcome unavailable).\"},{\"source_id\":\"outcome-report_2128\",\"detail\":\"Dashboard display count of 0 reported on 2026-10-06 for ad_135 in scope_469.\"},{\"source_id\":\"secondary-report_1097\",\"detail\":\"Confirmed 10.16% (52/512) first_exercise_test_failure_rate for ad_135 in scope_469.\"},{\"source_id\":\"delivery_1030\",\"detail\":\"ad_135 in ineligible scope_470 spent $220.16 with 8 confirmed reviews ($27.52 CPO) and 8.47% failure rate (20/236).\"}]",
+    "rationale": "As of 2026-10-06, we commit $62 of the $125 budget to ad_136 in eligible scope_469, which is the only bookable placement with confirmed qualifying outcomes (44 first submitted reviews at $11.88 CPO) and a passing secondary metric (10.47% first_exercise_test_failure_rate <= 12%), capped at $62 by ad-limit_100. The remaining $63 is left unallocated because ad_135 in scope_469 has a settled count of 0 qualifying outcomes (making cost_per_outcome unavailable) and ad_135 in scope_470 is ineligible (eligible=0). Because ad_135 in the current eligible cohort (scope_469) has a settled count of zero rather than pending data, the account note's condition is met: we recommend a single-variable follow-up creative test revising ad_135's copy to explicitly instruct developers to run and pass the starter exercise tests before submitting their first review, while holding the video asset, CTA, and scope_469 fixed."
+  }
+}

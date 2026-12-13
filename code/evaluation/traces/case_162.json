@@ -1,0 +1,276 @@
+{
+  "case_id": "case_162",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-24",
+  "elapsed_sec": 34.12,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_162"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_162"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_162",
+                "detail": "Case brief, $155 budget, cost_per_outcome objective for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-24."
+              },
+              {
+                "source_id": "scope_1146",
+                "detail": "Eligible Greater London Google Display iOS scope with $155 max spend cap."
+              },
+              {
+                "source_id": "scope_1147",
+                "detail": "Ineligible West Midlands Google Display Android scope (eligible=0)."
+              },
+              {
+                "detail": "Signed 2026-04-23 consideration placement conditions for ad_75: Learn More CTA, caption asking how the exact electric trim fits a route, generic Kangoo Van title allowed on artwork, $155 cap.",
+                "source_id": "ad-limit_686"
+              },
+              {
+                "detail": "Signed 2026-04-23 placement cross-check for ad_76 confirming direct dealer-calendar bookings (Book Now) are a separate placement.",
+                "source_id": "ad-limit_689"
+              },
+              {
+                "detail": "ad_75 copy asks 'Could the Kangoo E-Tech electric work for your next route?' with Learn More CTA.",
+                "source_id": "ad_75"
+              },
+              {
+                "detail": "ad_76 uses Book Now CTA for direct dealer booking rather than the consideration page Learn More CTA.",
+                "source_id": "ad_76"
+              },
+              {
+                "detail": "ad_75 delivery ($455.64 spend) in scope_1146.",
+                "source_id": "delivery_2051"
+              },
+              {
+                "source_id": "outcome-report_4310",
+                "detail": "72 confirmed attended_eligible_kangoo_e_tech_test_drive outcomes for ad_75 ($6.33 CPO)."
+              },
+              {
+                "detail": "14% confirmed dealer_no_show_rate (42/300) for ad_75, meeting <= 18% limit.",
+                "source_id": "secondary-report_2107"
+              },
+              {
+                "detail": "ad_76 delivery ($455.64 spend) in scope_1146.",
+                "source_id": "delivery_2052"
+              },
+              {
+                "source_id": "outcome-report_4312",
+                "detail": "72 confirmed attended_eligible_kangoo_e_tech_test_drive outcomes for ad_76 ($6.33 CPO)."
+              },
+              {
+                "detail": "14.29% confirmed dealer_no_show_rate (39/273) for ad_76, meeting <= 18% limit.",
+                "source_id": "secondary-report_2108"
+              },
+              {
+                "source_id": "delivery_2053",
+                "detail": "ad_169 delivery ($515.28 spend) in ineligible scope_1147."
+              },
+              {
+                "source_id": "outcome-report_4314",
+                "detail": "108 confirmed attended_eligible_kangoo_e_tech_test_drive outcomes for ad_169 ($4.77 CPO) in ineligible scope_1147."
+              },
+              {
+                "source_id": "secondary-report_2109",
+                "detail": "16.04% confirmed dealer_no_show_rate (85/530) for ad_169 in ineligible scope_1147."
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_75",
+                "element": "caption",
+                "proposed_change": "Retain the route-fit question naming the exact electric trim: 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.'",
+                "source_id": "ad-limit_686",
+                "reason": "Signed 2026-04-23 consideration slot conditions require the caption to ask how the exact electric trim fits a route, while the artwork may carry the generic Kangoo Van title.",
+                "reference": "Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive."
+              },
+              {
+                "reference": "Learn More",
+                "ad_variant_id": "ad_75",
+                "proposed_change": "Retain the 'Learn More' CTA button to match the consideration page destination rather than a direct dealer-calendar 'Book Now' button.",
+                "source_id": "ad-limit_686",
+                "element": "cta_button",
+                "reason": "Signed 2026-04-23 placement conditions specify that the consideration page uses 'Learn More' and that direct dealer-calendar bookings are a separate placement."
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_75",
+                "scope": {
+                  "scope_id": "scope_1146"
+                },
+                "allocation_usd": 155
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1146"
+                },
+                "qualifying_outcomes": 72,
+                "ad_variant_id": "ad_75",
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "dealer_no_show_rate",
+                  "value": 14,
+                  "operator": "<=",
+                  "denominator": 300,
+                  "status": "confirmed",
+                  "limit": 18,
+                  "unit": "percent",
+                  "numerator": 42
+                },
+                "spend_usd": 455.64,
+                "primary": {
+                  "value": 6.33,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "secondary": {
+                  "name": "dealer_no_show_rate",
+                  "operator": "<=",
+                  "value": 14.29,
+                  "status": "confirmed",
+                  "limit": 18,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 273,
+                  "numerator": 39
+                },
+                "scope": {
+                  "scope_id": "scope_1146"
+                },
+                "qualifying_outcomes": 72,
+                "spend_usd": 455.64,
+                "primary": {
+                  "value": 6.33,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_76"
+              },
+              {
+                "ad_variant_id": "ad_169",
+                "secondary": {
+                  "meets_limit": true,
+                  "limit": 18,
+                  "operator": "<=",
+                  "name": "dealer_no_show_rate",
+                  "numerator": 85,
+                  "denominator": 530,
+                  "unit": "percent",
+                  "value": 16.04,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1147"
+                },
+                "qualifying_outcomes": 108,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 4.77
+                },
+                "spend_usd": 515.28
+              }
+            ],
+            "rationale": "Reserve the full $155 budget ($0 unallocated) for ad_75 in Greater London scope_1146 based on evidence as of 2026-04-24. For the cost_per_outcome objective (crediting one attended Kangoo E-Tech electric test drive in the featured trim per eligible business) under the dealer_no_show_rate <= 18% limit, ad_75 and ad_76 both achieve a confirmed $6.33 CPO (72 qualifying outcomes on $455.64 spend) and meet the no-show limit (14% for ad_75 vs. 14.29% for ad_76). However, the signed 2026-04-23 consideration slot conditions (ad-limit_686, ad-limit_689) require the 'Learn More' CTA and a caption asking how the exact electric trim fits a route, whereas direct dealer-calendar bookings ('Book Now', used by ad_76) are a separate placement. ad_169 in West Midlands (scope_1147) is ineligible for this Greater London slot. ad_75 must retain its 'Learn More' button and its route-fit caption naming 'Kangoo E-Tech electric' (the artwork may keep the generic Kangoo Van title).",
+            "unallocated_budget_usd": 0,
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_1146\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_1146\"}, \"spend_usd\": 455.64, \"qualifying_outcomes\": 72, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_162",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3220,
+      "output_tokens": 53,
+      "thoughts_tokens": 62,
+      "cached_tokens": 0,
+      "total_tokens": 3335
+    },
+    {
+      "case_id": "case_162",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8614,
+      "output_tokens": 1872,
+      "thoughts_tokens": 2149,
+      "cached_tokens": 3221,
+      "total_tokens": 12635
+    },
+    {
+      "case_id": "case_275",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1335,
+      "output_tokens": 910,
+      "thoughts_tokens": 1273,
+      "cached_tokens": 0,
+      "total_tokens": 3518
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_162",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1146\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1146\"},\"spend_usd\":455.64,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":42,\"denominator\":300}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1146\"},\"spend_usd\":455.64,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":39,\"denominator\":273}},{\"ad_variant_id\":\"ad_169\",\"scope\":{\"scope_id\":\"scope_1147\"},\"spend_usd\":515.28,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16.04,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":85,\"denominator\":530}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"caption\",\"reference\":\"Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.\",\"proposed_change\":\"Retain the route-fit question naming the exact electric trim: 'Could the Kangoo E-Tech electric work for your next route? Get a closer look at the van before you book a test drive.'\",\"reason\":\"Signed 2026-04-23 consideration slot conditions require the caption to ask how the exact electric trim fits a route, while the artwork may carry the generic Kangoo Van title.\",\"source_id\":\"ad-limit_686\"},{\"ad_variant_id\":\"ad_75\",\"element\":\"cta_button\",\"reference\":\"Learn More\",\"proposed_change\":\"Retain the 'Learn More' CTA button to match the consideration page destination rather than a direct dealer-calendar 'Book Now' button.\",\"reason\":\"Signed 2026-04-23 placement conditions specify that the consideration page uses 'Learn More' and that direct dealer-calendar bookings are a separate placement.\",\"source_id\":\"ad-limit_686\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_162\",\"detail\":\"Case brief, $155 budget, cost_per_outcome objective for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, cutoff 2026-04-24.\"},{\"source_id\":\"scope_1146\",\"detail\":\"Eligible Greater London Google Display iOS scope with $155 max spend cap.\"},{\"source_id\":\"scope_1147\",\"detail\":\"Ineligible West Midlands Google Display Android scope (eligible=0).\"},{\"source_id\":\"ad-limit_686\",\"detail\":\"Signed 2026-04-23 consideration placement conditions for ad_75: Learn More CTA, caption asking how the exact electric trim fits a route, generic Kangoo Van title allowed on artwork, $155 cap.\"},{\"source_id\":\"ad-limit_689\",\"detail\":\"Signed 2026-04-23 placement cross-check for ad_76 confirming direct dealer-calendar bookings (Book Now) are a separate placement.\"},{\"source_id\":\"ad_75\",\"detail\":\"ad_75 copy asks 'Could the Kangoo E-Tech electric work for your next route?' with Learn More CTA.\"},{\"source_id\":\"ad_76\",\"detail\":\"ad_76 uses Book Now CTA for direct dealer booking rather than the consideration page Learn More CTA.\"},{\"source_id\":\"delivery_2051\",\"detail\":\"ad_75 delivery ($455.64 spend) in scope_1146.\"},{\"source_id\":\"outcome-report_4310\",\"detail\":\"72 confirmed attended_eligible_kangoo_e_tech_test_drive outcomes for ad_75 ($6.33 CPO).\"},{\"source_id\":\"secondary-report_2107\",\"detail\":\"14% confirmed dealer_no_show_rate (42/300) for ad_75, meeting <= 18% limit.\"},{\"source_id\":\"delivery_2052\",\"detail\":\"ad_76 delivery ($455.64 spend) in scope_1146.\"},{\"source_id\":\"outcome-report_4312\",\"detail\":\"72 confirmed attended_eligible_kangoo_e_tech_test_drive outcomes for ad_76 ($6.33 CPO).\"},{\"source_id\":\"secondary-report_2108\",\"detail\":\"14.29% confirmed dealer_no_show_rate (39/273) for ad_76, meeting <= 18% limit.\"},{\"source_id\":\"delivery_2053\",\"detail\":\"ad_169 delivery ($515.28 spend) in ineligible scope_1147.\"},{\"source_id\":\"outcome-report_4314\",\"detail\":\"108 confirmed attended_eligible_kangoo_e_tech_test_drive outcomes for ad_169 ($4.77 CPO) in ineligible scope_1147.\"},{\"source_id\":\"secondary-report_2109\",\"detail\":\"16.04% confirmed dealer_no_show_rate (85/530) for ad_169 in ineligible scope_1147.\"}]",
+    "rationale": "Reserve the full $155 budget ($0 unallocated) for ad_75 in Greater London scope_1146 based on evidence as of 2026-04-24. For the cost_per_outcome objective (crediting one attended Kangoo E-Tech electric test drive in the featured trim per eligible business) under the dealer_no_show_rate <= 18% limit, ad_75 and ad_76 both achieve a confirmed $6.33 CPO (72 qualifying outcomes on $455.64 spend) and meet the no-show limit (14% for ad_75 vs. 14.29% for ad_76). However, the signed 2026-04-23 consideration slot conditions (ad-limit_686, ad-limit_689) require the 'Learn More' CTA and a caption asking how the exact electric trim fits a route, whereas direct dealer-calendar bookings ('Book Now', used by ad_76) are a separate placement. ad_169 in West Midlands (scope_1147) is ineligible for this Greater London slot. ad_75 must retain its 'Learn More' button and its route-fit caption naming 'Kangoo E-Tech electric' (the artwork may keep the generic Kangoo Van title)."
+  }
+}

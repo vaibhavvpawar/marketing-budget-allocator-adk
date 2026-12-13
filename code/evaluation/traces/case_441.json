@@ -1,0 +1,252 @@
+{
+  "case_id": "case_441",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "elapsed_sec": 26.51,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_441"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_441"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "spend_usd": 206.07,
+                "secondary": {
+                  "operator": "<=",
+                  "denominator": 99,
+                  "limit": 8,
+                  "meets_limit": true,
+                  "name": "failed_guide_delivery_rate",
+                  "unit": "percent",
+                  "value": 6.06,
+                  "numerator": 6,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_921"
+                },
+                "qualifying_outcomes": 39,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.28,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_46"
+              },
+              {
+                "ad_variant_id": "ad_47",
+                "qualifying_outcomes": 57,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 3.62,
+                  "status": "confirmed"
+                },
+                "spend_usd": 206.07,
+                "scope": {
+                  "scope_id": "scope_921"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "name": "failed_guide_delivery_rate",
+                  "status": "confirmed",
+                  "limit": 8,
+                  "value": 5.84,
+                  "numerator": 8,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "denominator": 137
+                }
+              },
+              {
+                "qualifying_outcomes": 30,
+                "secondary": {
+                  "denominator": 124,
+                  "name": "failed_guide_delivery_rate",
+                  "unit": "percent",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 6,
+                  "status": "confirmed",
+                  "value": 4.84
+                },
+                "ad_variant_id": "ad_47",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 7.3,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_922"
+                },
+                "spend_usd": 218.94
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: USD 120 budget, cost_per_outcome objective for unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-08-20.",
+                "source_id": "case_441"
+              },
+              {
+                "source_id": "scope_921",
+                "detail": "Eligible scope US Northeast (LinkedIn mobile iOS), max spend USD 60."
+              },
+              {
+                "source_id": "scope_922",
+                "detail": "Eligible scope US West Coast (LinkedIn mobile Android), max spend USD 35."
+              },
+              {
+                "detail": "Placement approval cap of USD 60 for ad_46 in scope_921.",
+                "source_id": "ad-limit_344"
+              },
+              {
+                "detail": "Placement approval cap of USD 60 for ad_47 in scope_921.",
+                "source_id": "ad-limit_345"
+              },
+              {
+                "source_id": "delivery_1722",
+                "detail": "Delivery for ad_46 in scope_921: USD 206.07 spend, 216 clicks, 13,804 impressions."
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_46 in scope_921: 39 unique confirmed guide downloads (USD 5.28/outcome).",
+                "source_id": "outcome-report_3619"
+              },
+              {
+                "detail": "Planning deck miscredited 57 outcomes to ad_46 in scope_921; delivery-level report confirms only 39.",
+                "source_id": "outcome-report_3624"
+              },
+              {
+                "source_id": "secondary-report_1791",
+                "detail": "Secondary metric for ad_46 in scope_921: 6/99 failed guide deliveries (6.06% <= 8%)."
+              },
+              {
+                "detail": "Delivery for ad_47 in scope_921: USD 206.07 spend, 411 clicks, 16,483 impressions.",
+                "source_id": "delivery_1723"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_47 in scope_921: 57 unique confirmed guide downloads (USD 3.62/outcome).",
+                "source_id": "outcome-report_3621"
+              },
+              {
+                "source_id": "secondary-report_1792",
+                "detail": "Secondary metric for ad_47 in scope_921: 8/137 failed guide deliveries (5.84% <= 8%)."
+              },
+              {
+                "detail": "Delivery for ad_47 in scope_922: USD 218.94 spend, 292 clicks, 15,668 impressions.",
+                "source_id": "delivery_1724"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_47 in scope_922: 30 unique confirmed guide downloads (USD 7.30/outcome).",
+                "source_id": "outcome-report_3623"
+              },
+              {
+                "source_id": "secondary-report_1793",
+                "detail": "Secondary metric for ad_47 in scope_922: 6/124 failed guide deliveries (4.84% <= 8%)."
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 25,
+            "rationale": "Fund ad_47 across both eligible markets up to each scope's maximum spend cap: USD 60 in scope_921 (US Northeast, LinkedIn mobile iOS) and USD 35 in scope_922 (US West Coast, LinkedIn mobile Android), leaving USD 25 of the USD 120 budget unallocated because both approved scopes are capped at a combined USD 95. Although the planning deck (outcome-report_3624) credited ad_46 with 57 outcomes in scope_921, delivery-level confirmed reports as of 2026-08-20 show ad_47 actually delivered the 57 unique confirmed AI factory guide downloads at USD 3.62 per outcome (failed_guide_delivery_rate 5.84% <= 8%), outperforming ad_46's 39 confirmed downloads at USD 5.28 per outcome (6.06% <= 8%). In scope_922, ad_47 is supported by confirmed delivery-level results of 30 downloads at USD 7.30 per outcome and a 4.84% failed guide delivery rate (<= 8%), justifying full use of the USD 35 cap.",
+            "allocations": [
+              {
+                "allocation_usd": 60,
+                "scope": {
+                  "scope_id": "scope_921"
+                },
+                "ad_variant_id": "ad_47"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_922"
+                },
+                "allocation_usd": 35,
+                "ad_variant_id": "ad_47"
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_921\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_922\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 25, \"decision_metrics\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_921\"}, \"spend_usd\": 206.07, \"qualifying_outcomes\": 39, \"primary\": {\"name\": \"cost_per_outcome\", \"value\":"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_441",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3225,
+      "output_tokens": 53,
+      "thoughts_tokens": 31,
+      "cached_tokens": 0,
+      "total_tokens": 3309
+    },
+    {
+      "case_id": "case_441",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8286,
+      "output_tokens": 1556,
+      "thoughts_tokens": 1229,
+      "cached_tokens": 3226,
+      "total_tokens": 11071
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_441",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_921\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_922\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "25",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_921\"},\"spend_usd\":206.07,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":99}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_921\"},\"spend_usd\":206.07,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":8,\"denominator\":137}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_922\"},\"spend_usd\":218.94,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":124}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_441\",\"detail\":\"Campaign brief and request: USD 120 budget, cost_per_outcome objective for unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, cutoff 2026-08-20.\"},{\"source_id\":\"scope_921\",\"detail\":\"Eligible scope US Northeast (LinkedIn mobile iOS), max spend USD 60.\"},{\"source_id\":\"scope_922\",\"detail\":\"Eligible scope US West Coast (LinkedIn mobile Android), max spend USD 35.\"},{\"source_id\":\"ad-limit_344\",\"detail\":\"Placement approval cap of USD 60 for ad_46 in scope_921.\"},{\"source_id\":\"ad-limit_345\",\"detail\":\"Placement approval cap of USD 60 for ad_47 in scope_921.\"},{\"source_id\":\"delivery_1722\",\"detail\":\"Delivery for ad_46 in scope_921: USD 206.07 spend, 216 clicks, 13,804 impressions.\"},{\"source_id\":\"outcome-report_3619\",\"detail\":\"Confirmed qualifying outcomes for ad_46 in scope_921: 39 unique confirmed guide downloads (USD 5.28/outcome).\"},{\"source_id\":\"outcome-report_3624\",\"detail\":\"Planning deck miscredited 57 outcomes to ad_46 in scope_921; delivery-level report confirms only 39.\"},{\"source_id\":\"secondary-report_1791\",\"detail\":\"Secondary metric for ad_46 in scope_921: 6/99 failed guide deliveries (6.06% <= 8%).\"},{\"source_id\":\"delivery_1723\",\"detail\":\"Delivery for ad_47 in scope_921: USD 206.07 spend, 411 clicks, 16,483 impressions.\"},{\"source_id\":\"outcome-report_3621\",\"detail\":\"Confirmed qualifying outcomes for ad_47 in scope_921: 57 unique confirmed guide downloads (USD 3.62/outcome).\"},{\"source_id\":\"secondary-report_1792\",\"detail\":\"Secondary metric for ad_47 in scope_921: 8/137 failed guide deliveries (5.84% <= 8%).\"},{\"source_id\":\"delivery_1724\",\"detail\":\"Delivery for ad_47 in scope_922: USD 218.94 spend, 292 clicks, 15,668 impressions.\"},{\"source_id\":\"outcome-report_3623\",\"detail\":\"Confirmed qualifying outcomes for ad_47 in scope_922: 30 unique confirmed guide downloads (USD 7.30/outcome).\"},{\"source_id\":\"secondary-report_1793\",\"detail\":\"Secondary metric for ad_47 in scope_922: 6/124 failed guide deliveries (4.84% <= 8%).\"}]",
+    "rationale": "Fund ad_47 across both eligible markets up to each scope's maximum spend cap: USD 60 in scope_921 (US Northeast, LinkedIn mobile iOS) and USD 35 in scope_922 (US West Coast, LinkedIn mobile Android), leaving USD 25 of the USD 120 budget unallocated because both approved scopes are capped at a combined USD 95. Although the planning deck (outcome-report_3624) credited ad_46 with 57 outcomes in scope_921, delivery-level confirmed reports as of 2026-08-20 show ad_47 actually delivered the 57 unique confirmed AI factory guide downloads at USD 3.62 per outcome (failed_guide_delivery_rate 5.84% <= 8%), outperforming ad_46's 39 confirmed downloads at USD 5.28 per outcome (6.06% <= 8%). In scope_922, ad_47 is supported by confirmed delivery-level results of 30 downloads at USD 7.30 per outcome and a 4.84% failed guide delivery rate (<= 8%), justifying full use of the USD 35 cap."
+  }
+}

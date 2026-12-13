@@ -1,0 +1,264 @@
+{
+  "case_id": "case_490",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "elapsed_sec": 27.67,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_490"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_490"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 4.52,
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 104,
+                "qualifying_outcomes": 23,
+                "ad_variant_id": "ad_75",
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 50,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "dealer_no_show_rate",
+                  "numerator": 8,
+                  "value": 16,
+                  "limit": 18
+                },
+                "scope": {
+                  "scope_id": "scope_317"
+                }
+              },
+              {
+                "secondary": {
+                  "numerator": 12,
+                  "denominator": 58,
+                  "meets_limit": false,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 20.69,
+                  "name": "dealer_no_show_rate",
+                  "limit": 18,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_76",
+                "scope": {
+                  "scope_id": "scope_317"
+                },
+                "qualifying_outcomes": 30,
+                "spend_usd": 104,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 3.47,
+                  "status": "confirmed",
+                  "unit": "USD"
+                }
+              },
+              {
+                "qualifying_outcomes": 16,
+                "spend_usd": 104,
+                "scope": {
+                  "scope_id": "scope_318"
+                },
+                "ad_variant_id": "ad_76",
+                "secondary": {
+                  "denominator": 46,
+                  "meets_limit": true,
+                  "name": "dealer_no_show_rate",
+                  "numerator": 7,
+                  "unit": "percent",
+                  "limit": 18,
+                  "status": "confirmed",
+                  "value": 15.22,
+                  "operator": "<="
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 6.5
+                }
+              }
+            ],
+            "rationale": "As of 2026-04-22, the $204 budget is allocated to the two approved, limit-compliant rollout placements up to their effective caps: $85 to ad_75 in Greater London (scope_317; confirmed $4.52 cost per attended eligible Kangoo E-Tech test drive, 16% dealer_no_show_rate <= 18%, capped at $85 by ad-limit_55) and $78 to ad_76 in West Midlands (scope_318; confirmed $6.50 CPO, 15.22% dealer_no_show_rate <= 18%, capped at $78 by scope_318). ad_76 in Greater London (scope_317) is excluded despite its lower $3.47 CPO because its confirmed 20.69% dealer_no_show_rate (12/58) violates the <= 18% limit. This leaves $41 in unallocated_budget_usd. For the proposed Greater London A/B test isolating a clearer participating-dealer booking cue (ad_75 vs. ad_168, holding scope_317, image, and Learn More CTA fixed), the minimum two-arm media cost is $56 ($28 per arm), which exceeds the $41 remaining balance by $15 (fits_budget: false). In addition, the 2026-04-26 decision deadline is only 4 days after the 2026-04-22 cutoff, which does not allow sufficient time to launch the test and collect mature test-drive attendance and no-show results (fits_deadline: false). Switching to ad_168 would only be justified if a properly funded test achieves a lower CPO than ad_75 ($4.52) while keeping dealer_no_show_rate <= 18%.",
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $204 budget, objective cost_per_outcome (attended_eligible_kangoo_e_tech_test_drive), secondary limit dealer_no_show_rate <= 18%, as_of 2026-04-22, decision_deadline 2026-04-26.",
+                "source_id": "case_490"
+              },
+              {
+                "detail": "Greater London Facebook Feed iOS scope; eligible, max_spend_usd 103.",
+                "source_id": "scope_317"
+              },
+              {
+                "detail": "West Midlands Facebook Feed Android scope; eligible, max_spend_usd 78.",
+                "source_id": "scope_318"
+              },
+              {
+                "detail": "Signed placement clearance for ad_75 in scope_317 effective 2026-04-21, capping spend at $85 (superseding provisional $95 cap ad-limit_54).",
+                "source_id": "ad-limit_55"
+              },
+              {
+                "detail": "ad_75 in scope_317: $104 spend, 23 attended eligible test drives ($4.52 CPO), 8/50 no-shows (16% <= 18%).",
+                "source_id": "outcome-report_1589"
+              },
+              {
+                "detail": "ad_75 in scope_317 confirmed dealer_no_show_rate 16% (8/50, meets <= 18% limit).",
+                "source_id": "secondary-report_864"
+              },
+              {
+                "source_id": "secondary-report_866",
+                "detail": "ad_76 in scope_317: $104 spend, 30 attended eligible test drives ($3.47 CPO), but excluded due to 12/58 no-shows (20.69% > 18%)."
+              },
+              {
+                "detail": "ad_76 in scope_318: $104 spend, 16 attended eligible test drives ($6.50 CPO), 7/46 no-shows (15.22% <= 18%).",
+                "source_id": "outcome-report_1591"
+              },
+              {
+                "detail": "ad_76 in scope_318 confirmed dealer_no_show_rate 15.22% (7/46, meets <= 18% limit).",
+                "source_id": "secondary-report_865"
+              },
+              {
+                "detail": "Proposed test variant isolating the clearer participating-dealer booking cue while holding the ad_75 image and Learn More CTA fixed.",
+                "source_id": "ad_168"
+              }
+            ],
+            "comparisons": [
+              {
+                "comparison_id": null,
+                "status": "proposed",
+                "decision_rule": "Switch from ad_75 to ad_168 in Greater London (scope_317) only if ad_168 achieves a lower confirmed cost per attended eligible Kangoo E-Tech test drive than ad_75 ($4.52 baseline) while maintaining dealer_no_show_rate <= 18%.",
+                "held_fixed": [
+                  "scope_317 (Greater London, Facebook Feed, mobile, iOS, en-GB, eligible owner-operators and small fleets)",
+                  "creative image (media/renault/discover-kangoo-28046608111677272.jpg)",
+                  "CTA (Learn More)"
+                ],
+                "arms": [
+                  "ad_75 (control)",
+                  "ad_168 (clearer participating-dealer booking cue)"
+                ],
+                "finding": null,
+                "fits_deadline": false,
+                "fits_budget": false,
+                "estimated_cost_usd": 56,
+                "available_for_test_usd": 41,
+                "varied": [
+                  "ad_copy opening booking cue (adding 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' in ad_168 vs. ad_75)"
+                ]
+              }
+            ],
+            "unallocated_budget_usd": 41,
+            "allocations": [
+              {
+                "allocation_usd": 85,
+                "ad_variant_id": "ad_75",
+                "scope": {
+                  "scope_id": "scope_317"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_318"
+                },
+                "ad_variant_id": "ad_76",
+                "allocation_usd": 78
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reason": "Clarifies that test drives must be booked with a participating dealer for the Kangoo E-Tech electric without confounding the test with a CTA change (unlike ad_169's 'See Details').",
+                "proposed_change": "Prepend the explicit participating-dealer booking cue ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.') as in ad_168, while keeping the image and 'Learn More' CTA fixed so the booking cue is isolated in an A/B test.",
+                "reference": "ad_168 opening line vs. ad_75 copy",
+                "element": "ad_copy",
+                "source_id": "ad_168",
+                "ad_variant_id": "ad_75"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_317\"}, \"allocation_usd\": 85}, {\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_318\"}, \"allocation_usd\": 78}], \"unallocated_budget_usd\": 41, \"decision_metrics\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_317\"}, \"spend_usd\": 104, \"qualifying_outcomes\": 23, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4."
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_490",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3286,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3400
+    },
+    {
+      "case_id": "case_490",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11938,
+      "output_tokens": 1989,
+      "thoughts_tokens": 1710,
+      "cached_tokens": 3287,
+      "total_tokens": 15637
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_490",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_317\"},\"allocation_usd\":85},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_318\"},\"allocation_usd\":78}]",
+    "unallocated_budget_usd": "41",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_317\"},\"spend_usd\":104,\"qualifying_outcomes\":23,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":8,\"denominator\":50}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_317\"},\"spend_usd\":104,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":20.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false,\"numerator\":12,\"denominator\":58}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_318\"},\"spend_usd\":104,\"qualifying_outcomes\":16,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":7,\"denominator\":46}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_75\",\"element\":\"ad_copy\",\"reference\":\"ad_168 opening line vs. ad_75 copy\",\"proposed_change\":\"Prepend the explicit participating-dealer booking cue ('Ask a participating dealer to book a Kangoo E-Tech electric test drive.') as in ad_168, while keeping the image and 'Learn More' CTA fixed so the booking cue is isolated in an A/B test.\",\"reason\":\"Clarifies that test drives must be booked with a participating dealer for the Kangoo E-Tech electric without confounding the test with a CTA change (unlike ad_169's 'See Details').\",\"source_id\":\"ad_168\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_75 (control)\",\"ad_168 (clearer participating-dealer booking cue)\"],\"varied\":[\"ad_copy opening booking cue (adding 'Ask a participating dealer to book a Kangoo E-Tech electric test drive.' in ad_168 vs. ad_75)\"],\"held_fixed\":[\"scope_317 (Greater London, Facebook Feed, mobile, iOS, en-GB, eligible owner-operators and small fleets)\",\"creative image (media/renault/discover-kangoo-28046608111677272.jpg)\",\"CTA (Learn More)\"],\"decision_rule\":\"Switch from ad_75 to ad_168 in Greater London (scope_317) only if ad_168 achieves a lower confirmed cost per attended eligible Kangoo E-Tech test drive than ad_75 ($4.52 baseline) while maintaining dealer_no_show_rate <= 18%.\",\"estimated_cost_usd\":56,\"available_for_test_usd\":41,\"fits_budget\":false,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_490\",\"detail\":\"Campaign brief and request: $204 budget, objective cost_per_outcome (attended_eligible_kangoo_e_tech_test_drive), secondary limit dealer_no_show_rate <= 18%, as_of 2026-04-22, decision_deadline 2026-04-26.\"},{\"source_id\":\"scope_317\",\"detail\":\"Greater London Facebook Feed iOS scope; eligible, max_spend_usd 103.\"},{\"source_id\":\"scope_318\",\"detail\":\"West Midlands Facebook Feed Android scope; eligible, max_spend_usd 78.\"},{\"source_id\":\"ad-limit_55\",\"detail\":\"Signed placement clearance for ad_75 in scope_317 effective 2026-04-21, capping spend at $85 (superseding provisional $95 cap ad-limit_54).\"},{\"source_id\":\"outcome-report_1589\",\"detail\":\"ad_75 in scope_317: $104 spend, 23 attended eligible test drives ($4.52 CPO), 8/50 no-shows (16% <= 18%).\"},{\"source_id\":\"secondary-report_864\",\"detail\":\"ad_75 in scope_317 confirmed dealer_no_show_rate 16% (8/50, meets <= 18% limit).\"},{\"source_id\":\"secondary-report_866\",\"detail\":\"ad_76 in scope_317: $104 spend, 30 attended eligible test drives ($3.47 CPO), but excluded due to 12/58 no-shows (20.69% > 18%).\"},{\"source_id\":\"outcome-report_1591\",\"detail\":\"ad_76 in scope_318: $104 spend, 16 attended eligible test drives ($6.50 CPO), 7/46 no-shows (15.22% <= 18%).\"},{\"source_id\":\"secondary-report_865\",\"detail\":\"ad_76 in scope_318 confirmed dealer_no_show_rate 15.22% (7/46, meets <= 18% limit).\"},{\"source_id\":\"ad_168\",\"detail\":\"Proposed test variant isolating the clearer participating-dealer booking cue while holding the ad_75 image and Learn More CTA fixed.\"}]",
+    "rationale": "As of 2026-04-22, the $204 budget is allocated to the two approved, limit-compliant rollout placements up to their effective caps: $85 to ad_75 in Greater London (scope_317; confirmed $4.52 cost per attended eligible Kangoo E-Tech test drive, 16% dealer_no_show_rate <= 18%, capped at $85 by ad-limit_55) and $78 to ad_76 in West Midlands (scope_318; confirmed $6.50 CPO, 15.22% dealer_no_show_rate <= 18%, capped at $78 by scope_318). ad_76 in Greater London (scope_317) is excluded despite its lower $3.47 CPO because its confirmed 20.69% dealer_no_show_rate (12/58) violates the <= 18% limit. This leaves $41 in unallocated_budget_usd. For the proposed Greater London A/B test isolating a clearer participating-dealer booking cue (ad_75 vs. ad_168, holding scope_317, image, and Learn More CTA fixed), the minimum two-arm media cost is $56 ($28 per arm), which exceeds the $41 remaining balance by $15 (fits_budget: false). In addition, the 2026-04-26 decision deadline is only 4 days after the 2026-04-22 cutoff, which does not allow sufficient time to launch the test and collect mature test-drive attendance and no-show results (fits_deadline: false). Switching to ad_168 would only be justified if a properly funded test achieves a lower CPO than ad_75 ($4.52) while keeping dealer_no_show_rate <= 18%."
+  }
+}

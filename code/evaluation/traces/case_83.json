@@ -1,0 +1,225 @@
+{
+  "case_id": "case_83",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-22",
+  "elapsed_sec": 20.11,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_83"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_83"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_83",
+                "detail": "Case brief and request: USD 155 budget, cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, as_of 2026-04-22, decision deadline 2026-04-26; recommend follow-up creative test for ad_75 only if settled count is zero."
+              },
+              {
+                "source_id": "scope_356",
+                "detail": "Eligible scope (Greater London, Instagram Stories, iOS, 45-54), scope max_spend_usd = 155."
+              },
+              {
+                "source_id": "scope_357",
+                "detail": "Ineligible scope (West Midlands, Instagram Stories, Android, 45-54; eligible = 0)."
+              },
+              {
+                "detail": "ad_76 in scope_356: USD 764.64 spend, 66 confirmed attended eligible test drives, cost_per_outcome USD 11.59.",
+                "source_id": "outcome-report_1723"
+              },
+              {
+                "source_id": "secondary-report_925",
+                "detail": "ad_76 in scope_356: confirmed dealer_no_show_rate 15.93% (72/452), within <= 18% limit."
+              },
+              {
+                "detail": "Approved ceiling caps ad_76 in scope_356 at USD 77 (effective 2026-04-21).",
+                "source_id": "ad-limit_76"
+              },
+              {
+                "detail": "ad_75 in scope_356: qualifying outcome report is pending and settles on 2026-04-27 (after as_of 2026-04-22 and decision_deadline 2026-04-26).",
+                "source_id": "outcome-report_1724"
+              },
+              {
+                "detail": "ad_75 in scope_356: dashboard_display_count shows 0 as of 2026-04-22, which is an unsettled display figure rather than a settled qualifying outcome count.",
+                "source_id": "outcome-report_1728"
+              },
+              {
+                "source_id": "secondary-report_924",
+                "detail": "ad_75 in scope_356: confirmed dealer_no_show_rate 15.57% (19/122), within <= 18% limit."
+              },
+              {
+                "detail": "ad_75 in scope_357: USD 321.96 spend, 12 confirmed attended eligible test drives (USD 26.83 CPO) and 16% dealer_no_show_rate (20/125), but scope_357 is ineligible.",
+                "source_id": "outcome-report_1727"
+              }
+            ],
+            "rationale": "Commit USD 77 of the USD 155 budget to ad_76 in eligible scope_356 and hold USD 78 unallocated. As of 2026-04-22, ad_76 in scope_356 is the only eligible placement with confirmed qualifying outcomes (66 attended eligible Kangoo E-Tech test drives on USD 764.64 spend, USD 11.59 cost per outcome) and a confirmed dealer_no_show_rate of 15.93% (72/452), meeting the <= 18% limit; its allocation is capped at USD 77 by ad-limit_76. Do not fund ad_75 in scope_356 because its qualifying outcome report (outcome-report_1724) is pending and does not settle until 2026-04-27 (after both the 2026-04-22 cutoff and the 2026-04-26 decision deadline), and do not fund ad_75 in scope_357 because that scope is ineligible. Do not revise ad_75 or recommend a follow-up creative test now: the 0 shown in outcome-report_1728 is only an unsettled dashboard_display_count (122 test drives were booked in outcome-report_1721 with a 15.57% no-show rate), not a settled count of zero. Revisit ad_75 and any creative test only after outcome-report_1724 settles on 2026-04-27.",
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_356"
+                },
+                "allocation_usd": 77,
+                "ad_variant_id": "ad_76"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_356"
+                },
+                "secondary": {
+                  "name": "dealer_no_show_rate",
+                  "meets_limit": true,
+                  "value": 15.57,
+                  "denominator": 122,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 19,
+                  "unit": "percent",
+                  "limit": 18
+                },
+                "primary": {
+                  "value": null,
+                  "status": "pending",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 643.86,
+                "qualifying_outcomes": null,
+                "ad_variant_id": "ad_75"
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "limit": 18,
+                  "operator": "<=",
+                  "name": "dealer_no_show_rate",
+                  "numerator": 72,
+                  "meets_limit": true,
+                  "value": 15.93,
+                  "unit": "percent",
+                  "denominator": 452
+                },
+                "scope": {
+                  "scope_id": "scope_356"
+                },
+                "spend_usd": 764.64,
+                "qualifying_outcomes": 66,
+                "ad_variant_id": "ad_76",
+                "primary": {
+                  "value": 11.59,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "spend_usd": 321.96,
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "limit": 18,
+                  "denominator": 125,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "name": "dealer_no_show_rate",
+                  "numerator": 20,
+                  "value": 16
+                },
+                "scope": {
+                  "scope_id": "scope_357"
+                },
+                "qualifying_outcomes": 12,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 26.83
+                },
+                "ad_variant_id": "ad_75"
+              }
+            ],
+            "creative_recommendations": [],
+            "comparisons": [],
+            "unallocated_budget_usd": 78
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_356\"}, \"allocation_usd\": 77}], \"unallocated_budget_usd\": 78, \"decision_metrics\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_356\"}, \"spend_usd\": 643.86, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"dealer_no_show_rate\", \"value\": 15.57, \"unit\": \"percent\", \"sta"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_83",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3247,
+      "output_tokens": 51,
+      "thoughts_tokens": 40,
+      "cached_tokens": 0,
+      "total_tokens": 3338
+    },
+    {
+      "case_id": "case_83",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11788,
+      "output_tokens": 1529,
+      "thoughts_tokens": 1299,
+      "cached_tokens": 3248,
+      "total_tokens": 14616
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_83",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_356\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "78",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_356\"},\"spend_usd\":643.86,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.57,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":19,\"denominator\":122}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_356\"},\"spend_usd\":764.64,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.59,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":72,\"denominator\":452}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_357\"},\"spend_usd\":321.96,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":26.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":20,\"denominator\":125}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_83\",\"detail\":\"Case brief and request: USD 155 budget, cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, as_of 2026-04-22, decision deadline 2026-04-26; recommend follow-up creative test for ad_75 only if settled count is zero.\"},{\"source_id\":\"scope_356\",\"detail\":\"Eligible scope (Greater London, Instagram Stories, iOS, 45-54), scope max_spend_usd = 155.\"},{\"source_id\":\"scope_357\",\"detail\":\"Ineligible scope (West Midlands, Instagram Stories, Android, 45-54; eligible = 0).\"},{\"source_id\":\"outcome-report_1723\",\"detail\":\"ad_76 in scope_356: USD 764.64 spend, 66 confirmed attended eligible test drives, cost_per_outcome USD 11.59.\"},{\"source_id\":\"secondary-report_925\",\"detail\":\"ad_76 in scope_356: confirmed dealer_no_show_rate 15.93% (72/452), within <= 18% limit.\"},{\"source_id\":\"ad-limit_76\",\"detail\":\"Approved ceiling caps ad_76 in scope_356 at USD 77 (effective 2026-04-21).\"},{\"source_id\":\"outcome-report_1724\",\"detail\":\"ad_75 in scope_356: qualifying outcome report is pending and settles on 2026-04-27 (after as_of 2026-04-22 and decision_deadline 2026-04-26).\"},{\"source_id\":\"outcome-report_1728\",\"detail\":\"ad_75 in scope_356: dashboard_display_count shows 0 as of 2026-04-22, which is an unsettled display figure rather than a settled qualifying outcome count.\"},{\"source_id\":\"secondary-report_924\",\"detail\":\"ad_75 in scope_356: confirmed dealer_no_show_rate 15.57% (19/122), within <= 18% limit.\"},{\"source_id\":\"outcome-report_1727\",\"detail\":\"ad_75 in scope_357: USD 321.96 spend, 12 confirmed attended eligible test drives (USD 26.83 CPO) and 16% dealer_no_show_rate (20/125), but scope_357 is ineligible.\"}]",
+    "rationale": "Commit USD 77 of the USD 155 budget to ad_76 in eligible scope_356 and hold USD 78 unallocated. As of 2026-04-22, ad_76 in scope_356 is the only eligible placement with confirmed qualifying outcomes (66 attended eligible Kangoo E-Tech test drives on USD 764.64 spend, USD 11.59 cost per outcome) and a confirmed dealer_no_show_rate of 15.93% (72/452), meeting the <= 18% limit; its allocation is capped at USD 77 by ad-limit_76. Do not fund ad_75 in scope_356 because its qualifying outcome report (outcome-report_1724) is pending and does not settle until 2026-04-27 (after both the 2026-04-22 cutoff and the 2026-04-26 decision deadline), and do not fund ad_75 in scope_357 because that scope is ineligible. Do not revise ad_75 or recommend a follow-up creative test now: the 0 shown in outcome-report_1728 is only an unsettled dashboard_display_count (122 test drives were booked in outcome-report_1721 with a 15.57% no-show rate), not a settled count of zero. Revisit ad_75 and any creative test only after outcome-report_1724 settles on 2026-04-27."
+  }
+}

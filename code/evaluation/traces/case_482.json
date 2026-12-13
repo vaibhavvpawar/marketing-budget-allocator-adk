@@ -1,0 +1,262 @@
+{
+  "case_id": "case_482",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "elapsed_sec": 29.55,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_482"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_482"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 68,
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 48,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 11.25,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_574"
+                },
+                "ad_variant_id": "ad_101",
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "name": "paid_pickup_cancellation_rate",
+                  "numerator": 18,
+                  "status": "confirmed",
+                  "denominator": 303,
+                  "value": 5.94,
+                  "limit": 8,
+                  "operator": "<="
+                },
+                "spend_usd": 540
+              },
+              {
+                "qualifying_outcomes": 0,
+                "primary": {
+                  "unit": "USD",
+                  "status": "unavailable",
+                  "name": "cost_per_outcome",
+                  "value": null
+                },
+                "ad_variant_id": "ad_102",
+                "secondary": {
+                  "name": "paid_pickup_cancellation_rate",
+                  "value": 5.56,
+                  "limit": 8,
+                  "unit": "percent",
+                  "denominator": 324,
+                  "numerator": 18,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<="
+                },
+                "spend_usd": 454.72,
+                "scope": {
+                  "scope_id": "scope_574"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_575"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 28.42,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_102",
+                "qualifying_outcomes": 8,
+                "secondary": {
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "paid_pickup_cancellation_rate",
+                  "value": 4.35,
+                  "limit": 8,
+                  "denominator": 276,
+                  "unit": "percent",
+                  "numerator": 12
+                },
+                "spend_usd": 227.36
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_482",
+                "detail": "Case brief and request: $135 budget, cost_per_outcome objective, paid_pickup_cancellation_rate <= 8%, as_of 2026-07-22, decision deadline 2026-07-24."
+              },
+              {
+                "detail": "Eligible Los Angeles Google Ads google_display mobile iOS 35-44 scope (max_spend_usd: 135).",
+                "source_id": "scope_574"
+              },
+              {
+                "detail": "Ineligible Orange County Google Ads google_display tablet Android 35-44 scope (eligible: 0).",
+                "source_id": "scope_575"
+              },
+              {
+                "detail": "ad_101 in scope_574: $540 spend, 48 confirmed fulfilled paid orders ($11.25 CPO).",
+                "source_id": "outcome-report_2482"
+              },
+              {
+                "detail": "ad_101 in scope_574: 18/303 = 5.94% paid pickup cancellation rate (meets <= 8% limit).",
+                "source_id": "secondary-report_1257"
+              },
+              {
+                "detail": "Approved spend cap of $67 for ad_101 in scope_574 effective 2026-07-21.",
+                "source_id": "ad-limit_113"
+              },
+              {
+                "detail": "ad_102 in scope_574: $454.72 spend, 0 settled fulfilled paid featured-drink orders (CPO unavailable).",
+                "source_id": "outcome-report_2484"
+              },
+              {
+                "source_id": "outcome-report_2487",
+                "detail": "ad_102 in scope_574: dashboard_display_count = 0 as of 2026-07-22."
+              },
+              {
+                "detail": "ad_102 in scope_574: 18/324 = 5.56% paid pickup cancellation rate (meets <= 8% limit).",
+                "source_id": "secondary-report_1256"
+              },
+              {
+                "source_id": "outcome-report_2486",
+                "detail": "ad_102 in scope_575: $227.36 spend, 8 fulfilled orders ($28.42 CPO); ineligible scope."
+              },
+              {
+                "detail": "ad_102 in scope_575: 12/276 = 4.35% paid pickup cancellation rate (meets <= 8% limit).",
+                "source_id": "secondary-report_1258"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_101",
+                "allocation_usd": 67,
+                "scope": {
+                  "scope_id": "scope_574"
+                }
+              }
+            ],
+            "rationale": "As of 2026-07-22 (ahead of the 2026-07-24 deadline), only ad_101 in eligible scope_574 (Los Angeles, Google Display, mobile iOS) is bookable, with 48 confirmed fulfilled paid featured-drink orders at $11.25 cost per outcome and a 5.94% paid pickup cancellation rate (within the <= 8% limit). We commit $67 to ad_101 in scope_574, the maximum allowed under ad-limit_113, and leave the remaining $68 of the $135 budget unallocated. ad_102 in scope_575 is ineligible (eligible=0), and ad_102 in scope_574 has a settled count of 0 fulfilled paid featured-drink orders (outcome-report_2484; CPO unavailable) despite 324 placed orders and a 5.56% cancellation rate. Because the current ad_102 cohort in scope_574 has a settled count of zero, per the account note we recommend a follow-up creative test revising ad_102's single-cup visual to a 2-cup side-by-side layout modeled on ad_101 while holding ad copy and targeting fixed.",
+            "creative_recommendations": [
+              {
+                "source_id": "ad_102",
+                "element": "visual_composition",
+                "reference": "ad_102 single-cup Polaroid ('tea'ramisu Da Hong Pao Milk tea with Cap') vs. ad_101 2-cup Polaroid layout",
+                "ad_variant_id": "ad_102",
+                "reason": "ad_102 recorded 0 settled fulfilled paid featured-drink orders in scope_574 (despite 324 orders placed), whereas ad_101 used identical ad copy with a 2-cup layout and delivered 48 fulfilled orders at $11.25 CPO within the 8% cancellation limit.",
+                "proposed_change": "Replace the single-cup tilted Polaroid + tea-liquid swatch layout in ad_102 with a clearer 2-cup side-by-side product presentation (mirroring ad_101's 2-cup comparison framing) that visually highlights both featured tiramisu drink options and their layers."
+              }
+            ],
+            "comparisons": [
+              {
+                "varied": [
+                  "creative_image (1-cup Da Hong Pao Polaroid + tea swatch vs. 2-cup side-by-side product layout)"
+                ],
+                "available_for_test_usd": null,
+                "fits_budget": null,
+                "fits_deadline": null,
+                "held_fixed": [
+                  "ad_copy",
+                  "scope_574 (Los Angeles, Google Ads google_display, mobile iOS, 35-44)",
+                  "equal_budget_split",
+                  "flight_window"
+                ],
+                "status": "proposed",
+                "estimated_cost_usd": null,
+                "decision_rule": "Advance the variant with lower confirmed cost per fulfilled paid featured-drink order (cost_per_outcome) once settled outcomes are > 0 and paid_pickup_cancellation_rate <= 8%.",
+                "comparison_id": null,
+                "finding": null,
+                "arms": [
+                  "ad_102 (control)",
+                  "ad_102_revised (2-cup layout)"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_574\"}, \"allocation_usd\": 67}], \"unallocated_budget_usd\": 68, \"decision_metrics\": [{\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_574\"}, \"spend_usd\": 540, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 11.25, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_cance"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_482",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3248,
+      "output_tokens": 53,
+      "thoughts_tokens": 63,
+      "cached_tokens": 0,
+      "total_tokens": 3364
+    },
+    {
+      "case_id": "case_482",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9814,
+      "output_tokens": 1833,
+      "thoughts_tokens": 2450,
+      "cached_tokens": 3249,
+      "total_tokens": 14097
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_482",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":540,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":303}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_574\"},\"spend_usd\":454.72,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":324}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_575\"},\"spend_usd\":227.36,\"qualifying_outcomes\":8,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":28.42,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":276}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"visual_composition\",\"reference\":\"ad_102 single-cup Polaroid ('tea'ramisu Da Hong Pao Milk tea with Cap') vs. ad_101 2-cup Polaroid layout\",\"proposed_change\":\"Replace the single-cup tilted Polaroid + tea-liquid swatch layout in ad_102 with a clearer 2-cup side-by-side product presentation (mirroring ad_101's 2-cup comparison framing) that visually highlights both featured tiramisu drink options and their layers.\",\"reason\":\"ad_102 recorded 0 settled fulfilled paid featured-drink orders in scope_574 (despite 324 orders placed), whereas ad_101 used identical ad copy with a 2-cup layout and delivered 48 fulfilled orders at $11.25 CPO within the 8% cancellation limit.\",\"source_id\":\"ad_102\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_102 (control)\",\"ad_102_revised (2-cup layout)\"],\"varied\":[\"creative_image (1-cup Da Hong Pao Polaroid + tea swatch vs. 2-cup side-by-side product layout)\"],\"held_fixed\":[\"ad_copy\",\"scope_574 (Los Angeles, Google Ads google_display, mobile iOS, 35-44)\",\"equal_budget_split\",\"flight_window\"],\"decision_rule\":\"Advance the variant with lower confirmed cost per fulfilled paid featured-drink order (cost_per_outcome) once settled outcomes are > 0 and paid_pickup_cancellation_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_482\",\"detail\":\"Case brief and request: $135 budget, cost_per_outcome objective, paid_pickup_cancellation_rate <= 8%, as_of 2026-07-22, decision deadline 2026-07-24.\"},{\"source_id\":\"scope_574\",\"detail\":\"Eligible Los Angeles Google Ads google_display mobile iOS 35-44 scope (max_spend_usd: 135).\"},{\"source_id\":\"scope_575\",\"detail\":\"Ineligible Orange County Google Ads google_display tablet Android 35-44 scope (eligible: 0).\"},{\"source_id\":\"outcome-report_2482\",\"detail\":\"ad_101 in scope_574: $540 spend, 48 confirmed fulfilled paid orders ($11.25 CPO).\"},{\"source_id\":\"secondary-report_1257\",\"detail\":\"ad_101 in scope_574: 18/303 = 5.94% paid pickup cancellation rate (meets <= 8% limit).\"},{\"source_id\":\"ad-limit_113\",\"detail\":\"Approved spend cap of $67 for ad_101 in scope_574 effective 2026-07-21.\"},{\"source_id\":\"outcome-report_2484\",\"detail\":\"ad_102 in scope_574: $454.72 spend, 0 settled fulfilled paid featured-drink orders (CPO unavailable).\"},{\"source_id\":\"outcome-report_2487\",\"detail\":\"ad_102 in scope_574: dashboard_display_count = 0 as of 2026-07-22.\"},{\"source_id\":\"secondary-report_1256\",\"detail\":\"ad_102 in scope_574: 18/324 = 5.56% paid pickup cancellation rate (meets <= 8% limit).\"},{\"source_id\":\"outcome-report_2486\",\"detail\":\"ad_102 in scope_575: $227.36 spend, 8 fulfilled orders ($28.42 CPO); ineligible scope.\"},{\"source_id\":\"secondary-report_1258\",\"detail\":\"ad_102 in scope_575: 12/276 = 4.35% paid pickup cancellation rate (meets <= 8% limit).\"}]",
+    "rationale": "As of 2026-07-22 (ahead of the 2026-07-24 deadline), only ad_101 in eligible scope_574 (Los Angeles, Google Display, mobile iOS) is bookable, with 48 confirmed fulfilled paid featured-drink orders at $11.25 cost per outcome and a 5.94% paid pickup cancellation rate (within the <= 8% limit). We commit $67 to ad_101 in scope_574, the maximum allowed under ad-limit_113, and leave the remaining $68 of the $135 budget unallocated. ad_102 in scope_575 is ineligible (eligible=0), and ad_102 in scope_574 has a settled count of 0 fulfilled paid featured-drink orders (outcome-report_2484; CPO unavailable) despite 324 placed orders and a 5.56% cancellation rate. Because the current ad_102 cohort in scope_574 has a settled count of zero, per the account note we recommend a follow-up creative test revising ad_102's single-cup visual to a 2-cup side-by-side layout modeled on ad_101 while holding ad copy and targeting fixed."
+  }
+}

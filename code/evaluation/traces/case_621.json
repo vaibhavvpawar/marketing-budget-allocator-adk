@@ -1,0 +1,196 @@
+{
+  "case_id": "case_621",
+  "campaign_id": "campaign_19",
+  "as_of": "2026-11-17",
+  "elapsed_sec": 15.68,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_621"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_621"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_85",
+                "qualifying_outcomes": 22,
+                "scope": {
+                  "scope_id": "scope_648"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 4.46
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "numerator": 8,
+                  "meets_limit": true,
+                  "denominator": 113,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "value": 7.08,
+                  "name": "first_order_delivery_failure_rate"
+                },
+                "spend_usd": 98.05
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "denominator": 73,
+                  "value": 8.22,
+                  "operator": "<=",
+                  "numerator": 6,
+                  "name": "first_order_delivery_failure_rate"
+                },
+                "qualifying_outcomes": 13,
+                "ad_variant_id": "ad_86",
+                "spend_usd": 98.05,
+                "scope": {
+                  "scope_id": "scope_648"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 7.54
+                }
+              }
+            ],
+            "rationale": "As of the 2026-11-17 evidence cutoff (ahead of the 2026-11-20 booking deadline), both campaign placements on eligible scope_648 have confirmed outcomes exceeding the 11-outcome minimum and satisfy the first_order_delivery_failure_rate <= 10% limit. Commit the full $120 budget to ad_85 on scope_648, which delivers a substantially lower confirmed cost per outcome of $4.46 (22 qualifying outcomes on $98.05 spend) and a lower delivery failure rate of 7.08% (8/113), while fitting within its $120 effective cap. ad_86 on scope_648 is not funded because it is less efficient at $7.54 cost per outcome (13 qualifying outcomes, 8.22% failure rate) and is capped at $60. Unallocated budget is $0.",
+            "evidence_refs": [
+              {
+                "source_id": "case_621",
+                "detail": "Case request specifying $120 budget, cost_per_outcome objective, first_order_delivery_failure_rate <= 10%, minimum 11 confirmed outcomes, as_of 2026-11-17, and deadline 2026-11-20."
+              },
+              {
+                "detail": "Eligible Facebook Feed mobile iOS scope in Hyderabad (en-IN, 18-24) with $120 max spend cap.",
+                "source_id": "scope_648"
+              },
+              {
+                "source_id": "delivery_1302",
+                "detail": "Delivery for ad_85 on scope_648 with $98.05 spend, 22,198 impressions, and 685 clicks."
+              },
+              {
+                "detail": "Confirmed outcome report for ad_85 on scope_648 showing 22 first_paid_delivered_eligible_app_order outcomes ($4.46 cost per outcome).",
+                "source_id": "outcome-report_2743"
+              },
+              {
+                "detail": "Confirmed secondary metric report for ad_85 on scope_648 showing 8/113 (7.08%) first_order_delivery_failure_rate, meeting the <= 10% limit.",
+                "source_id": "secondary-report_1371"
+              },
+              {
+                "source_id": "delivery_1303",
+                "detail": "Delivery for ad_86 on scope_648 with $98.05 spend, 12,269 impressions, and 354 clicks."
+              },
+              {
+                "detail": "Confirmed outcome report for ad_86 on scope_648 showing 13 first_paid_delivered_eligible_app_order outcomes ($7.54 cost per outcome).",
+                "source_id": "outcome-report_2741"
+              },
+              {
+                "detail": "Confirmed secondary metric report for ad_86 on scope_648 showing 6/73 (8.22%) first_order_delivery_failure_rate, meeting the <= 10% limit.",
+                "source_id": "secondary-report_1372"
+              },
+              {
+                "detail": "Approved spend ceiling of $60 for ad_86 on scope_648 effective 2026-11-16.",
+                "source_id": "ad-limit_128"
+              }
+            ],
+            "comparisons": [],
+            "allocations": [
+              {
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_85",
+                "scope": {
+                  "scope_id": "scope_648"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_648\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_85\", \"scope\": {\"scope_id\": \"scope_648\"}, \"spend_usd\": 98.05, \"qualifying_outcomes\": 22, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.46, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_order_delive"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_621",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3228,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3310
+    },
+    {
+      "case_id": "case_621",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9713,
+      "output_tokens": 1113,
+      "thoughts_tokens": 705,
+      "cached_tokens": 3229,
+      "total_tokens": 11531
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_621",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_648\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_85\",\"scope\":{\"scope_id\":\"scope_648\"},\"spend_usd\":98.05,\"qualifying_outcomes\":22,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":7.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":113}},{\"ad_variant_id\":\"ad_86\",\"scope\":{\"scope_id\":\"scope_648\"},\"spend_usd\":98.05,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_order_delivery_failure_rate\",\"value\":8.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":6,\"denominator\":73}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_621\",\"detail\":\"Case request specifying $120 budget, cost_per_outcome objective, first_order_delivery_failure_rate <= 10%, minimum 11 confirmed outcomes, as_of 2026-11-17, and deadline 2026-11-20.\"},{\"source_id\":\"scope_648\",\"detail\":\"Eligible Facebook Feed mobile iOS scope in Hyderabad (en-IN, 18-24) with $120 max spend cap.\"},{\"source_id\":\"delivery_1302\",\"detail\":\"Delivery for ad_85 on scope_648 with $98.05 spend, 22,198 impressions, and 685 clicks.\"},{\"source_id\":\"outcome-report_2743\",\"detail\":\"Confirmed outcome report for ad_85 on scope_648 showing 22 first_paid_delivered_eligible_app_order outcomes ($4.46 cost per outcome).\"},{\"source_id\":\"secondary-report_1371\",\"detail\":\"Confirmed secondary metric report for ad_85 on scope_648 showing 8/113 (7.08%) first_order_delivery_failure_rate, meeting the <= 10% limit.\"},{\"source_id\":\"delivery_1303\",\"detail\":\"Delivery for ad_86 on scope_648 with $98.05 spend, 12,269 impressions, and 354 clicks.\"},{\"source_id\":\"outcome-report_2741\",\"detail\":\"Confirmed outcome report for ad_86 on scope_648 showing 13 first_paid_delivered_eligible_app_order outcomes ($7.54 cost per outcome).\"},{\"source_id\":\"secondary-report_1372\",\"detail\":\"Confirmed secondary metric report for ad_86 on scope_648 showing 6/73 (8.22%) first_order_delivery_failure_rate, meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_128\",\"detail\":\"Approved spend ceiling of $60 for ad_86 on scope_648 effective 2026-11-16.\"}]",
+    "rationale": "As of the 2026-11-17 evidence cutoff (ahead of the 2026-11-20 booking deadline), both campaign placements on eligible scope_648 have confirmed outcomes exceeding the 11-outcome minimum and satisfy the first_order_delivery_failure_rate <= 10% limit. Commit the full $120 budget to ad_85 on scope_648, which delivers a substantially lower confirmed cost per outcome of $4.46 (22 qualifying outcomes on $98.05 spend) and a lower delivery failure rate of 7.08% (8/113), while fitting within its $120 effective cap. ad_86 on scope_648 is not funded because it is less efficient at $7.54 cost per outcome (13 qualifying outcomes, 8.22% failure rate) and is capped at $60. Unallocated budget is $0."
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "case_id": "case_347",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-07",
+  "elapsed_sec": 21.5,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_347"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_347"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $155 budget, cost_per_outcome objective on first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, as_of 2026-11-07, deadline 2026-11-11.",
+                "source_id": "case_347"
+              },
+              {
+                "source_id": "scope_158",
+                "detail": "California Google display (mobile iOS, 18-24) is eligible (eligible=1) with max_spend_usd=155."
+              },
+              {
+                "detail": "New York Google display (mobile Android, 18-24) is ineligible (eligible=0) and not bookable despite ad_38's $2.25 CPO.",
+                "source_id": "scope_159"
+              },
+              {
+                "source_id": "ab-test_347",
+                "detail": "Randomized A/B test in scope_158 comparing arm_01 (ad_37) vs. arm_02 (ad_155); both opening line and CTA changed simultaneously, confounding single-edit attribution."
+              },
+              {
+                "detail": "ad_155 in scope_158 delivered 150 qualifying outcomes on $475.92 spend ($3.17 CPO) and 35/515 (6.8%) invalid_estimate_rate (meets <= 8% limit).",
+                "source_id": "outcome-report_1198"
+              },
+              {
+                "detail": "ad_155 secondary metric report: 35/515 = 6.8% invalid_estimate_rate.",
+                "source_id": "secondary-report_662"
+              },
+              {
+                "source_id": "outcome-report_1196",
+                "detail": "ad_37 in scope_158 delivered 66 qualifying outcomes on $475.92 spend ($7.21 CPO) and 28/399 (7.02%) invalid_estimate_rate (meets <= 8% limit)."
+              },
+              {
+                "detail": "ad_38 in ineligible scope_159 delivered 180 qualifying outcomes on $404.52 spend ($2.25 CPO) and 36/522 (6.9%) invalid_estimate_rate.",
+                "source_id": "outcome-report_1200"
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "comparison_id": "ab-test_347",
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (Google display)",
+                  "region (California, scope_158)",
+                  "delivery date (2026-10-20)",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "total arm spend ($475.92)"
+                ],
+                "varied": [
+                  "opening ad copy line (added \"Check whether your Android model qualifies before starting an estimate.\")",
+                  "CTA button (\"Check trade-in value\" to \"Learn More\")"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "finding": "Arm B (ad_155) achieved a lower cost per outcome ($3.17; 150 first completed eligible trade-in estimates on $475.92 spend) than Arm A (ad_37; $7.21; 66 outcomes on $475.92 spend), with both arms meeting the invalid_estimate_rate <= 8% limit (6.8% vs. 7.02%). However, the test is confounded because two elements changed simultaneously—adding the opening copy line and changing the CTA from \"Check trade-in value\" to \"Learn More\"—so the lift can only be attributed to the combined package, not to a single edit.",
+                "status": "analyzed"
+              },
+              {
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (Google display)",
+                  "region (California, scope_158)",
+                  "delivery dates",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "arm spend"
+                ],
+                "status": "proposed",
+                "comparison_id": "null",
+                "decision_rule": "Isolate the effect of the opening line (ad_154 vs. ad_37) and the CTA change (ad_155 vs. ad_154) on cost per first completed eligible trade-in estimate while maintaining invalid_estimate_rate <= 8%; adopt the single edit or combination with the lowest confirmed cost per outcome.",
+                "varied": [
+                  "opening ad copy line (isolated in ad_154 vs. ad_37)",
+                  "CTA button (isolated in ad_155 vs. ad_154)"
+                ],
+                "arms": [
+                  "ad_37 (control: original copy + \"Check trade-in value\")",
+                  "ad_154 (new opening line + \"Check trade-in value\")",
+                  "ad_155 (new opening line + \"Learn More\")"
+                ]
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_158"
+                },
+                "ad_variant_id": "ad_155",
+                "allocation_usd": 155
+              }
+            ],
+            "rationale": "As of 2026-11-07, all $155 of the budget is allocated to ad_155 in eligible California scope_158 (within its $155 cap), leaving $0 unallocated. In ab-test_347, ad_155 (arm_02) reduced cost per first completed eligible trade-in estimate from $7.21 to $3.17 while meeting the invalid_estimate_rate <= 8% limit (6.8% vs. 7.02%). However, we cannot credit a single creative edit because both the opening copy line and the CTA button (\"Check trade-in value\" to \"Learn More\") were changed together; only the combined package effect can be claimed, and a follow-up test isolating each edit (using ad_154) is needed to separate their individual impacts. Repeating the winning variant today is limited to scope_158 because scope_159 (New York) is ineligible (eligible=0) and cannot be booked.",
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_155",
+                "spend_usd": 475.92,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 3.17,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "invalid_estimate_rate",
+                  "limit": 8,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 6.8,
+                  "numerator": 35,
+                  "denominator": 515
+                },
+                "scope": {
+                  "scope_id": "scope_158"
+                },
+                "qualifying_outcomes": 150
+              },
+              {
+                "ad_variant_id": "ad_37",
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 28,
+                  "limit": 8,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "denominator": 399,
+                  "value": 7.02,
+                  "name": "invalid_estimate_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_158"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 7.21,
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 66,
+                "spend_usd": 475.92
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_159"
+                },
+                "qualifying_outcomes": 180,
+                "spend_usd": 404.52,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 2.25,
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_38",
+                "secondary": {
+                  "name": "invalid_estimate_rate",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 36,
+                  "value": 6.9,
+                  "denominator": 522,
+                  "operator": "<="
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_155\", \"scope\": {\"scope_id\": \"scope_158\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_155\", \"scope\": {\"scope_id\": \"scope_158\"}, \"spend_usd\": 475.92, \"qualifying_outcomes\": 150, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estima"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_347",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3205,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3287
+    },
+    {
+      "case_id": "case_347",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7835,
+      "output_tokens": 1827,
+      "thoughts_tokens": 690,
+      "cached_tokens": 3206,
+      "total_tokens": 10352
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_347",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_155\",\"scope\":{\"scope_id\":\"scope_158\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_155\",\"scope\":{\"scope_id\":\"scope_158\"},\"spend_usd\":475.92,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":35,\"denominator\":515}},{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_158\"},\"spend_usd\":475.92,\"qualifying_outcomes\":66,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":7.02,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":399}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_159\"},\"spend_usd\":404.52,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":522}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_347\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening ad copy line (added \\\"Check whether your Android model qualifies before starting an estimate.\\\")\",\"CTA button (\\\"Check trade-in value\\\" to \\\"Learn More\\\")\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (Google display)\",\"region (California, scope_158)\",\"delivery date (2026-10-20)\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend ($475.92)\"],\"finding\":\"Arm B (ad_155) achieved a lower cost per outcome ($3.17; 150 first completed eligible trade-in estimates on $475.92 spend) than Arm A (ad_37; $7.21; 66 outcomes on $475.92 spend), with both arms meeting the invalid_estimate_rate <= 8% limit (6.8% vs. 7.02%). However, the test is confounded because two elements changed simultaneously—adding the opening copy line and changing the CTA from \\\"Check trade-in value\\\" to \\\"Learn More\\\"—so the lift can only be attributed to the combined package, not to a single edit.\"},{\"status\":\"proposed\",\"comparison_id\":\"null\",\"arms\":[\"ad_37 (control: original copy + \\\"Check trade-in value\\\")\",\"ad_154 (new opening line + \\\"Check trade-in value\\\")\",\"ad_155 (new opening line + \\\"Learn More\\\")\"],\"varied\":[\"opening ad copy line (isolated in ad_154 vs. ad_37)\",\"CTA button (isolated in ad_155 vs. ad_154)\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (Google display)\",\"region (California, scope_158)\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"arm spend\"],\"decision_rule\":\"Isolate the effect of the opening line (ad_154 vs. ad_37) and the CTA change (ad_155 vs. ad_154) on cost per first completed eligible trade-in estimate while maintaining invalid_estimate_rate <= 8%; adopt the single edit or combination with the lowest confirmed cost per outcome.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_347\",\"detail\":\"Campaign brief and request: $155 budget, cost_per_outcome objective on first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, as_of 2026-11-07, deadline 2026-11-11.\"},{\"source_id\":\"scope_158\",\"detail\":\"California Google display (mobile iOS, 18-24) is eligible (eligible=1) with max_spend_usd=155.\"},{\"source_id\":\"scope_159\",\"detail\":\"New York Google display (mobile Android, 18-24) is ineligible (eligible=0) and not bookable despite ad_38's $2.25 CPO.\"},{\"source_id\":\"ab-test_347\",\"detail\":\"Randomized A/B test in scope_158 comparing arm_01 (ad_37) vs. arm_02 (ad_155); both opening line and CTA changed simultaneously, confounding single-edit attribution.\"},{\"source_id\":\"outcome-report_1198\",\"detail\":\"ad_155 in scope_158 delivered 150 qualifying outcomes on $475.92 spend ($3.17 CPO) and 35/515 (6.8%) invalid_estimate_rate (meets <= 8% limit).\"},{\"source_id\":\"secondary-report_662\",\"detail\":\"ad_155 secondary metric report: 35/515 = 6.8% invalid_estimate_rate.\"},{\"source_id\":\"outcome-report_1196\",\"detail\":\"ad_37 in scope_158 delivered 66 qualifying outcomes on $475.92 spend ($7.21 CPO) and 28/399 (7.02%) invalid_estimate_rate (meets <= 8% limit).\"},{\"source_id\":\"outcome-report_1200\",\"detail\":\"ad_38 in ineligible scope_159 delivered 180 qualifying outcomes on $404.52 spend ($2.25 CPO) and 36/522 (6.9%) invalid_estimate_rate.\"}]",
+    "rationale": "As of 2026-11-07, all $155 of the budget is allocated to ad_155 in eligible California scope_158 (within its $155 cap), leaving $0 unallocated. In ab-test_347, ad_155 (arm_02) reduced cost per first completed eligible trade-in estimate from $7.21 to $3.17 while meeting the invalid_estimate_rate <= 8% limit (6.8% vs. 7.02%). However, we cannot credit a single creative edit because both the opening copy line and the CTA button (\"Check trade-in value\" to \"Learn More\") were changed together; only the combined package effect can be claimed, and a follow-up test isolating each edit (using ad_154) is needed to separate their individual impacts. Repeating the winning variant today is limited to scope_158 because scope_159 (New York) is ineligible (eligible=0) and cannot be booked."
+  }
+}

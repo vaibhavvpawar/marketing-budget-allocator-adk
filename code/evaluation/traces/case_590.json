@@ -1,0 +1,231 @@
+{
+  "case_id": "case_590",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "elapsed_sec": 16.96,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_590"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_590"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-08-29, only scope_640 (Texas, LinkedIn Feed desktop, $120 cap) is eligible for the $120 budget; scope_641 (New York) is marked ineligible and cannot be funded. Within scope_640, both ad_131 and ad_132 have confirmed outcomes and comply with the first_sandbox_publish_failure_rate <= 10% limit (ad_131 at 10% [21/210], ad_132 at 8% [32/400]). ad_131 achieves a significantly lower confirmed cost per verified first sandbox campaign published ($4.96 on 80 outcomes vs. $6.62 on 60 outcomes for ad_132). Therefore, the full $120 is allocated to ad_131 in scope_640, leaving $0 unallocated.",
+            "evidence_refs": [
+              {
+                "source_id": "case_590",
+                "detail": "Case brief and request: $120 budget, cost_per_outcome objective for verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-29."
+              },
+              {
+                "detail": "Eligible Texas LinkedIn Feed desktop scope with max_spend_usd of $120.",
+                "source_id": "scope_640"
+              },
+              {
+                "detail": "Ineligible New York LinkedIn Feed desktop scope (eligible=0); excluded from funding despite $4.77 CPO.",
+                "source_id": "scope_641"
+              },
+              {
+                "detail": "ad_131 in scope_640: $397.12 spend, 80 verified first sandbox campaigns published ($4.96 CPO).",
+                "source_id": "outcome-report_2712"
+              },
+              {
+                "source_id": "secondary-report_1359",
+                "detail": "ad_131 in scope_640: 21/210 (10%) first sandbox publish failure rate, meeting the <= 10% cap."
+              },
+              {
+                "source_id": "outcome-report_2714",
+                "detail": "ad_132 in scope_640: $397.12 spend, 60 verified first sandbox campaigns published ($6.62 CPO)."
+              },
+              {
+                "source_id": "secondary-report_1360",
+                "detail": "ad_132 in scope_640: 32/400 (8%) first sandbox publish failure rate, meeting the <= 10% cap."
+              },
+              {
+                "source_id": "outcome-report_2716",
+                "detail": "ad_131 in ineligible scope_641: $496.40 spend, 104 verified outcomes ($4.77 CPO)."
+              },
+              {
+                "detail": "ad_131 in ineligible scope_641: 18/200 (9%) first sandbox publish failure rate.",
+                "source_id": "secondary-report_1361"
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_131",
+                "spend_usd": 397.12,
+                "qualifying_outcomes": 80,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 4.96,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 210,
+                  "value": 10,
+                  "operator": "<=",
+                  "limit": 10,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "numerator": 21,
+                  "name": "first_sandbox_publish_failure_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_640"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_640"
+                },
+                "secondary": {
+                  "value": 8,
+                  "limit": 10,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "numerator": 32,
+                  "denominator": 400,
+                  "operator": "<=",
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 6.62
+                },
+                "spend_usd": 397.12,
+                "qualifying_outcomes": 60,
+                "ad_variant_id": "ad_132"
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": 4.77,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_641"
+                },
+                "spend_usd": 496.4,
+                "secondary": {
+                  "denominator": 200,
+                  "status": "confirmed",
+                  "name": "first_sandbox_publish_failure_rate",
+                  "numerator": 18,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "value": 9,
+                  "operator": "<=",
+                  "unit": "percent"
+                },
+                "qualifying_outcomes": 104,
+                "ad_variant_id": "ad_131"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_131",
+                "allocation_usd": 120,
+                "scope": {
+                  "scope_id": "scope_640"
+                }
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_640\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_640\"}, \"spend_usd\": 397.12, \"qualifying_outcomes\": 80, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.96, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_p"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_590",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3212,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3308
+    },
+    {
+      "case_id": "case_103",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1319,
+      "output_tokens": 1242,
+      "thoughts_tokens": 1683,
+      "cached_tokens": 0,
+      "total_tokens": 4244
+    },
+    {
+      "case_id": "case_590",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6740,
+      "output_tokens": 1200,
+      "thoughts_tokens": 738,
+      "cached_tokens": 3213,
+      "total_tokens": 8678
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_590",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_640\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_640\"},\"spend_usd\":397.12,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.96,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":21,\"denominator\":210}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_640\"},\"spend_usd\":397.12,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":400}},{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_641\"},\"spend_usd\":496.4,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":18,\"denominator\":200}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_590\",\"detail\":\"Case brief and request: $120 budget, cost_per_outcome objective for verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-29.\"},{\"source_id\":\"scope_640\",\"detail\":\"Eligible Texas LinkedIn Feed desktop scope with max_spend_usd of $120.\"},{\"source_id\":\"scope_641\",\"detail\":\"Ineligible New York LinkedIn Feed desktop scope (eligible=0); excluded from funding despite $4.77 CPO.\"},{\"source_id\":\"outcome-report_2712\",\"detail\":\"ad_131 in scope_640: $397.12 spend, 80 verified first sandbox campaigns published ($4.96 CPO).\"},{\"source_id\":\"secondary-report_1359\",\"detail\":\"ad_131 in scope_640: 21/210 (10%) first sandbox publish failure rate, meeting the <= 10% cap.\"},{\"source_id\":\"outcome-report_2714\",\"detail\":\"ad_132 in scope_640: $397.12 spend, 60 verified first sandbox campaigns published ($6.62 CPO).\"},{\"source_id\":\"secondary-report_1360\",\"detail\":\"ad_132 in scope_640: 32/400 (8%) first sandbox publish failure rate, meeting the <= 10% cap.\"},{\"source_id\":\"outcome-report_2716\",\"detail\":\"ad_131 in ineligible scope_641: $496.40 spend, 104 verified outcomes ($4.77 CPO).\"},{\"source_id\":\"secondary-report_1361\",\"detail\":\"ad_131 in ineligible scope_641: 18/200 (9%) first sandbox publish failure rate.\"}]",
+    "rationale": "As of 2026-08-29, only scope_640 (Texas, LinkedIn Feed desktop, $120 cap) is eligible for the $120 budget; scope_641 (New York) is marked ineligible and cannot be funded. Within scope_640, both ad_131 and ad_132 have confirmed outcomes and comply with the first_sandbox_publish_failure_rate <= 10% limit (ad_131 at 10% [21/210], ad_132 at 8% [32/400]). ad_131 achieves a significantly lower confirmed cost per verified first sandbox campaign published ($4.96 on 80 outcomes vs. $6.62 on 60 outcomes for ad_132). Therefore, the full $120 is allocated to ad_131 in scope_640, leaving $0 unallocated."
+  }
+}

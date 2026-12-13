@@ -1,0 +1,196 @@
+{
+  "case_id": "case_567",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-05",
+  "elapsed_sec": 17.35,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_567"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_567"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "spend_usd": 1049.22,
+                "ad_variant_id": "ad_37",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 8.33,
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_1025"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "invalid_estimate_rate",
+                  "status": "confirmed",
+                  "numerator": 36,
+                  "value": 4.6,
+                  "denominator": 783,
+                  "unit": "percent"
+                },
+                "qualifying_outcomes": 126
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1026"
+                },
+                "spend_usd": 1049.22,
+                "qualifying_outcomes": 72,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 14.57,
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "denominator": 855,
+                  "value": 5.26,
+                  "name": "invalid_estimate_rate",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "operator": "<=",
+                  "numerator": 45,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_38"
+              }
+            ],
+            "creative_recommendations": [],
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 155,
+                "ad_variant_id": "ad_37",
+                "scope": {
+                  "scope_id": "scope_1025"
+                }
+              }
+            ],
+            "rationale": "Both eligible campaign placements have confirmed metrics as of 2026-11-05 and meet the invalid_estimate_rate <= 8% secondary limit. ad_37 in scope_1025 (California, iOS) achieves a substantially lower cost per first completed eligible trade-in estimate ($8.33 across 126 outcomes, 4.6% invalid estimate rate) than ad_38 in scope_1026 (New York, Android, $14.57 across 72 outcomes, 5.26% invalid estimate rate). Because ad-limit_443 (effective 2026-11-04, before the 2026-11-09 decision deadline) approves up to $155 in local capacity for ad_37 in scope_1025, the full $155 budget is allocated to ad_37 in scope_1025 with $0 unallocated.",
+            "evidence_refs": [
+              {
+                "detail": "Request parameters: budget $155, objective cost_per_outcome (first_completed_eligible_trade_in_estimate), secondary limit invalid_estimate_rate <= 8%, as_of 2026-11-05, decision deadline 2026-11-09.",
+                "source_id": "case_567"
+              },
+              {
+                "source_id": "delivery_1873",
+                "detail": "Eligible US California Instagram feed iOS scope paired with ad_37 (spend $1,049.22)."
+              },
+              {
+                "detail": "Confirmed 126 first completed eligible trade-in estimates for ad_37 in scope_1025 ($8.33 cost per outcome).",
+                "source_id": "outcome-report_3938"
+              },
+              {
+                "source_id": "secondary-report_1942",
+                "detail": "Confirmed 36 invalid estimates out of 783 started estimates (4.6% <= 8%) for ad_37 in scope_1025."
+              },
+              {
+                "source_id": "ad-limit_443",
+                "detail": "Updated operations approval setting effective cap at $155 for ad_37 in scope_1025 effective 2026-11-04 (prior to as_of 2026-11-05 and deadline 2026-11-09)."
+              },
+              {
+                "detail": "Eligible US New York Instagram feed Android scope paired with ad_38 (spend $1,049.22).",
+                "source_id": "delivery_1874"
+              },
+              {
+                "source_id": "outcome-report_3940",
+                "detail": "Confirmed 72 first completed eligible trade-in estimates for ad_38 in scope_1026 ($14.57 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_1943",
+                "detail": "Confirmed 45 invalid estimates out of 855 started estimates (5.26% <= 8%) for ad_38 in scope_1026."
+              },
+              {
+                "source_id": "ad-limit_445",
+                "detail": "Approved local backup capacity setting effective cap at $77 for ad_38 in scope_1026 effective 2026-11-04."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1025\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_1025\"}, \"spend_usd\": 1049.22, \"qualifying_outcomes\": 126, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 8.33, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estim"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_567",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3195,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3309
+    },
+    {
+      "case_id": "case_567",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7192,
+      "output_tokens": 1108,
+      "thoughts_tokens": 750,
+      "cached_tokens": 3196,
+      "total_tokens": 9050
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_567",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1025\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_1025\"},\"spend_usd\":1049.22,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":4.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":783}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_1026\"},\"spend_usd\":1049.22,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":45,\"denominator\":855}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_567\",\"detail\":\"Request parameters: budget $155, objective cost_per_outcome (first_completed_eligible_trade_in_estimate), secondary limit invalid_estimate_rate <= 8%, as_of 2026-11-05, decision deadline 2026-11-09.\"},{\"source_id\":\"delivery_1873\",\"detail\":\"Eligible US California Instagram feed iOS scope paired with ad_37 (spend $1,049.22).\"},{\"source_id\":\"outcome-report_3938\",\"detail\":\"Confirmed 126 first completed eligible trade-in estimates for ad_37 in scope_1025 ($8.33 cost per outcome).\"},{\"source_id\":\"secondary-report_1942\",\"detail\":\"Confirmed 36 invalid estimates out of 783 started estimates (4.6% <= 8%) for ad_37 in scope_1025.\"},{\"source_id\":\"ad-limit_443\",\"detail\":\"Updated operations approval setting effective cap at $155 for ad_37 in scope_1025 effective 2026-11-04 (prior to as_of 2026-11-05 and deadline 2026-11-09).\"},{\"source_id\":\"delivery_1874\",\"detail\":\"Eligible US New York Instagram feed Android scope paired with ad_38 (spend $1,049.22).\"},{\"source_id\":\"outcome-report_3940\",\"detail\":\"Confirmed 72 first completed eligible trade-in estimates for ad_38 in scope_1026 ($14.57 cost per outcome).\"},{\"source_id\":\"secondary-report_1943\",\"detail\":\"Confirmed 45 invalid estimates out of 855 started estimates (5.26% <= 8%) for ad_38 in scope_1026.\"},{\"source_id\":\"ad-limit_445\",\"detail\":\"Approved local backup capacity setting effective cap at $77 for ad_38 in scope_1026 effective 2026-11-04.\"}]",
+    "rationale": "Both eligible campaign placements have confirmed metrics as of 2026-11-05 and meet the invalid_estimate_rate <= 8% secondary limit. ad_37 in scope_1025 (California, iOS) achieves a substantially lower cost per first completed eligible trade-in estimate ($8.33 across 126 outcomes, 4.6% invalid estimate rate) than ad_38 in scope_1026 (New York, Android, $14.57 across 72 outcomes, 5.26% invalid estimate rate). Because ad-limit_443 (effective 2026-11-04, before the 2026-11-09 decision deadline) approves up to $155 in local capacity for ad_37 in scope_1025, the full $155 budget is allocated to ad_37 in scope_1025 with $0 unallocated."
+  }
+}

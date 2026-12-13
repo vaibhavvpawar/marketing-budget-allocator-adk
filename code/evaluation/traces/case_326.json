@@ -1,0 +1,258 @@
+{
+  "case_id": "case_326",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-09",
+  "elapsed_sec": 27.06,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_326"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_326"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "rationale": "Allocate the full $135 budget to ad_61 in eligible scope_1240 (US Eastern, cap $135), leaving $0 unallocated. As of 2026-04-09, both ad_61 and ad_58 in scope_1240 have confirmed $4.81 cost_per_outcome (45 qualifying outcomes on $216.54 spend) and meet the two_channel_publication_failure_rate <= 12% limit, while scope_1241 (ad_59, $3.63 CPO) is ineligible. Under the placement review requirement for scheduled-post preview wording with a checklist, only ad_61 qualifies ('Open on the scheduled post preview' + 'Scheduling checklist'), and it also delivers a lower failure rate (8.2% vs. 9.68% for ad_58). Keep the scheduled-post preview wording, scheduling checklist, and 'Schedule a test post' CTA visible, and point the instruction to the preview and both publishing statuses so workspaces confirm their first announcement is live on both assigned channels.",
+            "creative_recommendations": [
+              {
+                "proposed_change": "Keep 'Open on the scheduled post preview', 'Scheduling checklist', and the 'Schedule a test post' CTA visible in the shipped creative.",
+                "source_id": "ad_61",
+                "reference": "Schedule a test post / Open on the scheduled post preview / Scheduling checklist",
+                "element": "preview_wording_and_checklist",
+                "reason": "Placement approval requires scheduled-post preview wording with a checklist; ad_61 already meets this requirement while matching ad_58's $4.81 cost per outcome and achieving a lower 8.2% publication failure rate.",
+                "ad_variant_id": "ad_61"
+              },
+              {
+                "element": "instruction_copy",
+                "proposed_change": "Yes—ensure the instruction points users to the scheduled post preview and to verify both publishing statuses (both assigned channels) so the announcement is confirmed live on both channels.",
+                "source_id": "ad_162",
+                "reference": "Open the preview and check both publishing destinations.",
+                "reason": "A workspace counts as a qualifying outcome only once its first announcement is confirmed live on both assigned channels, and prompting verification of both publishing statuses supports keeping two_channel_publication_failure_rate below the 12% limit.",
+                "ad_variant_id": "ad_61"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_326",
+                "detail": "Budget $135, objective cost_per_outcome, secondary limit two_channel_publication_failure_rate <= 12%, as_of 2026-04-09, placement review requires scheduled-post preview wording with checklist."
+              },
+              {
+                "source_id": "scope_1240",
+                "detail": "US Eastern workspace_prompt scope is eligible (max_spend_usd $135)."
+              },
+              {
+                "detail": "US Pacific workspace_prompt scope is ineligible (eligible=0) and cannot be funded.",
+                "source_id": "scope_1241"
+              },
+              {
+                "detail": "Copy includes 'Schedule a test post', 'Open on the scheduled post preview', and 'Scheduling checklist', satisfying placement review requirements.",
+                "source_id": "ad_61"
+              },
+              {
+                "source_id": "ad_58",
+                "detail": "Copy uses 'Open on the calendar' without a checklist, failing placement review requirements."
+              },
+              {
+                "detail": "Spend $216.54 on ad_61 in scope_1240.",
+                "source_id": "delivery_2182"
+              },
+              {
+                "source_id": "outcome-report_4584",
+                "detail": "45 confirmed first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_1240 ($4.81 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_2219",
+                "detail": "15/183 (8.2%) two_channel_publication_failure_rate for ad_61 in scope_1240, meeting the <= 12% limit."
+              },
+              {
+                "detail": "Spend $216.54 on ad_58 in scope_1240.",
+                "source_id": "delivery_2181"
+              },
+              {
+                "detail": "45 confirmed outcomes for ad_58 in scope_1240 ($4.81 cost per outcome).",
+                "source_id": "outcome-report_4582"
+              },
+              {
+                "source_id": "secondary-report_2218",
+                "detail": "18/186 (9.68%) two_channel_publication_failure_rate for ad_58 in scope_1240."
+              },
+              {
+                "detail": "Spend $228.54 on ad_59 in ineligible scope_1241.",
+                "source_id": "delivery_2183"
+              },
+              {
+                "source_id": "outcome-report_4586",
+                "detail": "63 confirmed outcomes for ad_59 in ineligible scope_1241 ($3.63 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_2220",
+                "detail": "33/324 (10.19%) two_channel_publication_failure_rate for ad_59 in ineligible scope_1241."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_58",
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 186,
+                  "numerator": 18,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 12,
+                  "unit": "percent",
+                  "value": 9.68,
+                  "name": "two_channel_publication_failure_rate"
+                },
+                "qualifying_outcomes": 45,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.81,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1240"
+                },
+                "spend_usd": 216.54
+              },
+              {
+                "primary": {
+                  "value": 4.81,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_61",
+                "scope": {
+                  "scope_id": "scope_1240"
+                },
+                "secondary": {
+                  "limit": 12,
+                  "meets_limit": true,
+                  "denominator": 183,
+                  "value": 8.2,
+                  "numerator": 15,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "two_channel_publication_failure_rate"
+                },
+                "qualifying_outcomes": 45,
+                "spend_usd": 216.54
+              },
+              {
+                "ad_variant_id": "ad_59",
+                "scope": {
+                  "scope_id": "scope_1241"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "limit": 12,
+                  "value": 10.19,
+                  "operator": "<=",
+                  "name": "two_channel_publication_failure_rate",
+                  "numerator": 33,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 324
+                },
+                "spend_usd": 228.54,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 3.63,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 63
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_61",
+                "scope": {
+                  "scope_id": "scope_1240"
+                },
+                "allocation_usd": 135
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_1240\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_1240\"}, \"spend_usd\": 216.54, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.81, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"two_channel_pub"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_326",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3226,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3321
+    },
+    {
+      "case_id": "case_326",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 5991,
+      "output_tokens": 1694,
+      "thoughts_tokens": 1749,
+      "cached_tokens": 3227,
+      "total_tokens": 9434
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_326",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1240\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_1240\"},\"spend_usd\":216.54,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":18,\"denominator\":186}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_1240\"},\"spend_usd\":216.54,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":8.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":15,\"denominator\":183}},{\"ad_variant_id\":\"ad_59\",\"scope\":{\"scope_id\":\"scope_1241\"},\"spend_usd\":228.54,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":33,\"denominator\":324}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_61\",\"element\":\"preview_wording_and_checklist\",\"reference\":\"Schedule a test post / Open on the scheduled post preview / Scheduling checklist\",\"proposed_change\":\"Keep 'Open on the scheduled post preview', 'Scheduling checklist', and the 'Schedule a test post' CTA visible in the shipped creative.\",\"reason\":\"Placement approval requires scheduled-post preview wording with a checklist; ad_61 already meets this requirement while matching ad_58's $4.81 cost per outcome and achieving a lower 8.2% publication failure rate.\",\"source_id\":\"ad_61\"},{\"ad_variant_id\":\"ad_61\",\"element\":\"instruction_copy\",\"reference\":\"Open the preview and check both publishing destinations.\",\"proposed_change\":\"Yes—ensure the instruction points users to the scheduled post preview and to verify both publishing statuses (both assigned channels) so the announcement is confirmed live on both channels.\",\"reason\":\"A workspace counts as a qualifying outcome only once its first announcement is confirmed live on both assigned channels, and prompting verification of both publishing statuses supports keeping two_channel_publication_failure_rate below the 12% limit.\",\"source_id\":\"ad_162\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_326\",\"detail\":\"Budget $135, objective cost_per_outcome, secondary limit two_channel_publication_failure_rate <= 12%, as_of 2026-04-09, placement review requires scheduled-post preview wording with checklist.\"},{\"source_id\":\"scope_1240\",\"detail\":\"US Eastern workspace_prompt scope is eligible (max_spend_usd $135).\"},{\"source_id\":\"scope_1241\",\"detail\":\"US Pacific workspace_prompt scope is ineligible (eligible=0) and cannot be funded.\"},{\"source_id\":\"ad_61\",\"detail\":\"Copy includes 'Schedule a test post', 'Open on the scheduled post preview', and 'Scheduling checklist', satisfying placement review requirements.\"},{\"source_id\":\"ad_58\",\"detail\":\"Copy uses 'Open on the calendar' without a checklist, failing placement review requirements.\"},{\"source_id\":\"delivery_2182\",\"detail\":\"Spend $216.54 on ad_61 in scope_1240.\"},{\"source_id\":\"outcome-report_4584\",\"detail\":\"45 confirmed first_confirmed_two_channel_cross_post outcomes for ad_61 in scope_1240 ($4.81 cost per outcome).\"},{\"source_id\":\"secondary-report_2219\",\"detail\":\"15/183 (8.2%) two_channel_publication_failure_rate for ad_61 in scope_1240, meeting the <= 12% limit.\"},{\"source_id\":\"delivery_2181\",\"detail\":\"Spend $216.54 on ad_58 in scope_1240.\"},{\"source_id\":\"outcome-report_4582\",\"detail\":\"45 confirmed outcomes for ad_58 in scope_1240 ($4.81 cost per outcome).\"},{\"source_id\":\"secondary-report_2218\",\"detail\":\"18/186 (9.68%) two_channel_publication_failure_rate for ad_58 in scope_1240.\"},{\"source_id\":\"delivery_2183\",\"detail\":\"Spend $228.54 on ad_59 in ineligible scope_1241.\"},{\"source_id\":\"outcome-report_4586\",\"detail\":\"63 confirmed outcomes for ad_59 in ineligible scope_1241 ($3.63 cost per outcome).\"},{\"source_id\":\"secondary-report_2220\",\"detail\":\"33/324 (10.19%) two_channel_publication_failure_rate for ad_59 in ineligible scope_1241.\"}]",
+    "rationale": "Allocate the full $135 budget to ad_61 in eligible scope_1240 (US Eastern, cap $135), leaving $0 unallocated. As of 2026-04-09, both ad_61 and ad_58 in scope_1240 have confirmed $4.81 cost_per_outcome (45 qualifying outcomes on $216.54 spend) and meet the two_channel_publication_failure_rate <= 12% limit, while scope_1241 (ad_59, $3.63 CPO) is ineligible. Under the placement review requirement for scheduled-post preview wording with a checklist, only ad_61 qualifies ('Open on the scheduled post preview' + 'Scheduling checklist'), and it also delivers a lower failure rate (8.2% vs. 9.68% for ad_58). Keep the scheduled-post preview wording, scheduling checklist, and 'Schedule a test post' CTA visible, and point the instruction to the preview and both publishing statuses so workspaces confirm their first announcement is live on both assigned channels."
+  }
+}

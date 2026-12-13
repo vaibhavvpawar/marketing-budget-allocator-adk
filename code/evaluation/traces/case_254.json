@@ -1,0 +1,196 @@
+{
+  "case_id": "case_254",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "elapsed_sec": 15.85,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_254"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_254"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_254",
+                "detail": "Campaign request: $160 budget, as_of 2026-05-05, decision deadline 2026-05-09, objective cost_per_outcome for retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%, minimum 11 confirmed outcomes."
+              },
+              {
+                "source_id": "scope_454",
+                "detail": "Eligible US Northeast Instagram Feed mobile iOS 18-24 scope."
+              },
+              {
+                "detail": "ad_127 delivery in scope_454: $81.74 spend, 4,844 impressions, 142 clicks.",
+                "source_id": "delivery_1005"
+              },
+              {
+                "detail": "ad_127 qualifying outcome report is pending as of 2026-05-05 and settles on 2026-05-10 (after the 2026-05-09 booking deadline).",
+                "source_id": "outcome-report_2070"
+              },
+              {
+                "detail": "ad_127 secondary metric confirmed: 4/55 = 7.27% featured_bar_substitution_rate (<= 10%).",
+                "source_id": "secondary-report_1074"
+              },
+              {
+                "source_id": "delivery_1006",
+                "detail": "ad_128 delivery in scope_454: $81.74 spend, 5,237 impressions, 147 clicks."
+              },
+              {
+                "source_id": "outcome-report_2069",
+                "detail": "ad_128 qualifying outcome report confirmed: 13 retained orders ($6.29 cost per outcome), meeting the >= 11 confirmed outcomes requirement."
+              },
+              {
+                "detail": "ad_128 secondary metric confirmed: 6/74 = 8.11% featured_bar_substitution_rate (<= 10%).",
+                "source_id": "secondary-report_1075"
+              },
+              {
+                "source_id": "ad-limit_97",
+                "detail": "Approved spend cap of $80 for ad_128 in scope_454, effective 2026-05-04."
+              }
+            ],
+            "rationale": "We can commit $80 of the $160 budget today (as_of 2026-05-05) and must hold the remaining $80 unallocated. In eligible scope_454, ad_128 is the only bookable placement: it has 13 confirmed retained orders containing a featured Creme Bar ($6.29 cost per outcome), exceeding the 11-outcome minimum, and a confirmed featured_bar_substitution_rate of 8.11% (6/74), which satisfies the <= 10% secondary limit. However, ad-limit_97 caps ad_128 in scope_454 at $80. The other evaluated placement, ad_127 in scope_454, meets the secondary limit (7.27%, 4/55) but cannot be funded because its qualifying retained-order outcome report (outcome-report_2070) is pending as of 2026-05-05 and will not settle until 2026-05-10, after the 2026-05-09 booking deadline.",
+            "comparisons": [],
+            "unallocated_budget_usd": 80,
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_127",
+                "spend_usd": 81.74,
+                "scope": {
+                  "scope_id": "scope_454"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "pending",
+                  "value": null,
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": null,
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "value": 7.27,
+                  "numerator": 4,
+                  "name": "featured_bar_substitution_rate",
+                  "denominator": 55,
+                  "unit": "percent",
+                  "limit": 10
+                }
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "name": "featured_bar_substitution_rate",
+                  "numerator": 6,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 8.11,
+                  "denominator": 74,
+                  "operator": "<=",
+                  "limit": 10
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 6.29,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 13,
+                "ad_variant_id": "ad_128",
+                "spend_usd": 81.74,
+                "scope": {
+                  "scope_id": "scope_454"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 80,
+                "ad_variant_id": "ad_128",
+                "scope": {
+                  "scope_id": "scope_454"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_454\"}, \"allocation_usd\": 80}], \"unallocated_budget_usd\": 80, \"decision_metrics\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_454\"}, \"spend_usd\": 81.74, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"featured_bar_substitution_rate\", \"value\": 7.27, \"unit\": \"per"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_254",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3226,
+      "output_tokens": 53,
+      "thoughts_tokens": 66,
+      "cached_tokens": 0,
+      "total_tokens": 3345
+    },
+    {
+      "case_id": "case_254",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 5973,
+      "output_tokens": 1131,
+      "thoughts_tokens": 854,
+      "cached_tokens": 3227,
+      "total_tokens": 7958
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_254",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_454\"},\"allocation_usd\":80}]",
+    "unallocated_budget_usd": "80",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":55}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_454\"},\"spend_usd\":81.74,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":6,\"denominator\":74}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_254\",\"detail\":\"Campaign request: $160 budget, as_of 2026-05-05, decision deadline 2026-05-09, objective cost_per_outcome for retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%, minimum 11 confirmed outcomes.\"},{\"source_id\":\"scope_454\",\"detail\":\"Eligible US Northeast Instagram Feed mobile iOS 18-24 scope.\"},{\"source_id\":\"delivery_1005\",\"detail\":\"ad_127 delivery in scope_454: $81.74 spend, 4,844 impressions, 142 clicks.\"},{\"source_id\":\"outcome-report_2070\",\"detail\":\"ad_127 qualifying outcome report is pending as of 2026-05-05 and settles on 2026-05-10 (after the 2026-05-09 booking deadline).\"},{\"source_id\":\"secondary-report_1074\",\"detail\":\"ad_127 secondary metric confirmed: 4/55 = 7.27% featured_bar_substitution_rate (<= 10%).\"},{\"source_id\":\"delivery_1006\",\"detail\":\"ad_128 delivery in scope_454: $81.74 spend, 5,237 impressions, 147 clicks.\"},{\"source_id\":\"outcome-report_2069\",\"detail\":\"ad_128 qualifying outcome report confirmed: 13 retained orders ($6.29 cost per outcome), meeting the >= 11 confirmed outcomes requirement.\"},{\"source_id\":\"secondary-report_1075\",\"detail\":\"ad_128 secondary metric confirmed: 6/74 = 8.11% featured_bar_substitution_rate (<= 10%).\"},{\"source_id\":\"ad-limit_97\",\"detail\":\"Approved spend cap of $80 for ad_128 in scope_454, effective 2026-05-04.\"}]",
+    "rationale": "We can commit $80 of the $160 budget today (as_of 2026-05-05) and must hold the remaining $80 unallocated. In eligible scope_454, ad_128 is the only bookable placement: it has 13 confirmed retained orders containing a featured Creme Bar ($6.29 cost per outcome), exceeding the 11-outcome minimum, and a confirmed featured_bar_substitution_rate of 8.11% (6/74), which satisfies the <= 10% secondary limit. However, ad-limit_97 caps ad_128 in scope_454 at $80. The other evaluated placement, ad_127 in scope_454, meets the secondary limit (7.27%, 4/55) but cannot be funded because its qualifying retained-order outcome report (outcome-report_2070) is pending as of 2026-05-05 and will not settle until 2026-05-10, after the 2026-05-09 booking deadline."
+  }
+}

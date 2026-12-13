@@ -1,0 +1,270 @@
+{
+  "case_id": "case_606",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-20",
+  "elapsed_sec": 21.84,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_606"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_606"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Campaign_11 brief and request: $125 budget, objective net_value ($26/retained_eligible_playset_order), secondary limit late_gift_delivery_rate <= 8%, as_of 2026-12-20, deadline 2026-12-23.",
+                "source_id": "case_606"
+              },
+              {
+                "source_id": "scope_1364",
+                "detail": "Eligible, bookable scope (Northeast, iOS, Facebook Feed) with max_spend_usd = $125."
+              },
+              {
+                "detail": "ad_50 on scope_1364: $1,320.50 spend, 180 retained eligible playset orders, $3,359.50 net value ($2.54/dollar).",
+                "source_id": "delivery_2349"
+              },
+              {
+                "detail": "Confirmed 180 retained_eligible_playset_order outcomes for ad_50 on scope_1364.",
+                "source_id": "outcome-report_4933"
+              },
+              {
+                "source_id": "secondary-report_2362",
+                "detail": "Confirmed late_gift_delivery_rate of 4.44% (12/270) for ad_50 on scope_1364, meeting <= 8% limit."
+              },
+              {
+                "detail": "ad_51 on scope_1364: $1,320.50 spend, 140 retained eligible playset orders, $2,319.50 net value ($1.76/dollar).",
+                "source_id": "delivery_2350"
+              },
+              {
+                "detail": "Confirmed 140 retained_eligible_playset_order outcomes for ad_51 on scope_1364.",
+                "source_id": "outcome-report_4935"
+              },
+              {
+                "detail": "Confirmed late_gift_delivery_rate of 6.52% (27/414) for ad_51 on scope_1364, meeting <= 8% limit.",
+                "source_id": "secondary-report_2363"
+              },
+              {
+                "source_id": "scope_1363",
+                "detail": "Ineligible past scope (Northeast, iOS) for reference extract delivery_2352."
+              },
+              {
+                "detail": "Reference extract (ad_50, 2026-11-18, $1,247.20 spend) reports only 2,130 outbound clicks with no retained-order or late-delivery data.",
+                "source_id": "delivery_2352"
+              },
+              {
+                "detail": "Outbound click report (2,130 clicks) for delivery_2352; does not measure retained_eligible_playset_order.",
+                "source_id": "outcome-report_4939"
+              },
+              {
+                "source_id": "scope_1365",
+                "detail": "Ineligible past scope (Midwest, Android) with stronger historical delivery_2351 ($5,724.80 net value, 5.51% late delivery) that cannot be booked and differs in region/OS."
+              },
+              {
+                "source_id": "delivery_2351",
+                "detail": "Past delivery for ad_51 on ineligible scope_1365: $1,555.20 spend, 280 retained orders, $5,724.80 net value."
+              },
+              {
+                "source_id": "outcome-report_4937",
+                "detail": "Confirmed 280 retained_eligible_playset_order outcomes for ad_51 on ineligible scope_1365."
+              },
+              {
+                "detail": "Confirmed late_gift_delivery_rate of 5.51% (49/889) for ad_51 on ineligible scope_1365.",
+                "source_id": "secondary-report_2364"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_50",
+                "scope": {
+                  "scope_id": "scope_1364"
+                },
+                "allocation_usd": 125
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": null,
+                "spend_usd": 1247.2,
+                "primary": {
+                  "value": null,
+                  "name": "net_value",
+                  "unit": "USD",
+                  "status": "unavailable"
+                },
+                "ad_variant_id": "ad_50",
+                "scope": {
+                  "scope_id": "scope_1363"
+                },
+                "secondary": {
+                  "meets_limit": null,
+                  "name": "late_gift_delivery_rate",
+                  "numerator": null,
+                  "denominator": null,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "unavailable",
+                  "limit": 8,
+                  "value": null
+                }
+              },
+              {
+                "primary": {
+                  "value": 3359.5,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "net_value"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "numerator": 12,
+                  "operator": "<=",
+                  "value": 4.44,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "late_gift_delivery_rate",
+                  "denominator": 270,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 180,
+                "scope": {
+                  "scope_id": "scope_1364"
+                },
+                "spend_usd": 1320.5,
+                "ad_variant_id": "ad_50"
+              },
+              {
+                "qualifying_outcomes": 140,
+                "spend_usd": 1320.5,
+                "primary": {
+                  "value": 2319.5,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "net_value"
+                },
+                "scope": {
+                  "scope_id": "scope_1364"
+                },
+                "ad_variant_id": "ad_51",
+                "secondary": {
+                  "denominator": 414,
+                  "name": "late_gift_delivery_rate",
+                  "numerator": 27,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 8,
+                  "unit": "percent",
+                  "value": 6.52
+                }
+              },
+              {
+                "primary": {
+                  "value": 5724.8,
+                  "unit": "USD",
+                  "name": "net_value",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "name": "late_gift_delivery_rate",
+                  "numerator": 49,
+                  "limit": 8,
+                  "denominator": 889,
+                  "value": 5.51,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_51",
+                "spend_usd": 1555.2,
+                "qualifying_outcomes": 280,
+                "scope": {
+                  "scope_id": "scope_1365"
+                }
+              }
+            ],
+            "rationale": "Allocate the full $125 budget to ad_50 on eligible scope_1364 (US Northeast, iOS, Facebook Feed), leaving $0 unallocated. As of 2026-12-20, scope_1364 is the only eligible, bookable placement (cap $125). On scope_1364, both ads satisfy the late_gift_delivery_rate <= 8% limit, but ad_50 outperforms ad_51 on net contribution from retained eligible playset orders ($3,359.50 net value and 180 retained orders on $1,320.50 spend, or $2.54/dollar, with 4.44% late delivery vs. ad_51's $2,319.50 net value, 140 retained orders, $1.76/dollar, and 6.52% late delivery). Neither past report provides a usable benchmark for this allocation: reference extract delivery_2352 (ad_50 on ineligible scope_1363) only tracks outbound clicks (2,130) with unavailable retained-order and late-delivery metrics, while stronger-looking delivery_2351 (ad_51 on ineligible scope_1365, $5,724.80 net value, 5.51% late delivery) is non-bookable and reflects a different region and OS (Midwest Android vs. Northeast iOS).",
+            "comparisons": [],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1364\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_1363\"}, \"spend_usd\": 1247.2, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"unit\": \"percent\", \"status\": \"unavai"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_606",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3222,
+      "output_tokens": 52,
+      "thoughts_tokens": 31,
+      "cached_tokens": 0,
+      "total_tokens": 3305
+    },
+    {
+      "case_id": "case_606",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11162,
+      "output_tokens": 1851,
+      "thoughts_tokens": 996,
+      "cached_tokens": 3223,
+      "total_tokens": 14009
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_606",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1364\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1363\"},\"spend_usd\":1247.2,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_1364\"},\"spend_usd\":1320.5,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"net_value\",\"value\":3359.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":4.44,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":270}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1364\"},\"spend_usd\":1320.5,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"net_value\",\"value\":2319.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":414}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_1365\"},\"spend_usd\":1555.2,\"qualifying_outcomes\":280,\"primary\":{\"name\":\"net_value\",\"value\":5724.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":889}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_606\",\"detail\":\"Campaign_11 brief and request: $125 budget, objective net_value ($26/retained_eligible_playset_order), secondary limit late_gift_delivery_rate <= 8%, as_of 2026-12-20, deadline 2026-12-23.\"},{\"source_id\":\"scope_1364\",\"detail\":\"Eligible, bookable scope (Northeast, iOS, Facebook Feed) with max_spend_usd = $125.\"},{\"source_id\":\"delivery_2349\",\"detail\":\"ad_50 on scope_1364: $1,320.50 spend, 180 retained eligible playset orders, $3,359.50 net value ($2.54/dollar).\"},{\"source_id\":\"outcome-report_4933\",\"detail\":\"Confirmed 180 retained_eligible_playset_order outcomes for ad_50 on scope_1364.\"},{\"source_id\":\"secondary-report_2362\",\"detail\":\"Confirmed late_gift_delivery_rate of 4.44% (12/270) for ad_50 on scope_1364, meeting <= 8% limit.\"},{\"source_id\":\"delivery_2350\",\"detail\":\"ad_51 on scope_1364: $1,320.50 spend, 140 retained eligible playset orders, $2,319.50 net value ($1.76/dollar).\"},{\"source_id\":\"outcome-report_4935\",\"detail\":\"Confirmed 140 retained_eligible_playset_order outcomes for ad_51 on scope_1364.\"},{\"source_id\":\"secondary-report_2363\",\"detail\":\"Confirmed late_gift_delivery_rate of 6.52% (27/414) for ad_51 on scope_1364, meeting <= 8% limit.\"},{\"source_id\":\"scope_1363\",\"detail\":\"Ineligible past scope (Northeast, iOS) for reference extract delivery_2352.\"},{\"source_id\":\"delivery_2352\",\"detail\":\"Reference extract (ad_50, 2026-11-18, $1,247.20 spend) reports only 2,130 outbound clicks with no retained-order or late-delivery data.\"},{\"source_id\":\"outcome-report_4939\",\"detail\":\"Outbound click report (2,130 clicks) for delivery_2352; does not measure retained_eligible_playset_order.\"},{\"source_id\":\"scope_1365\",\"detail\":\"Ineligible past scope (Midwest, Android) with stronger historical delivery_2351 ($5,724.80 net value, 5.51% late delivery) that cannot be booked and differs in region/OS.\"},{\"source_id\":\"delivery_2351\",\"detail\":\"Past delivery for ad_51 on ineligible scope_1365: $1,555.20 spend, 280 retained orders, $5,724.80 net value.\"},{\"source_id\":\"outcome-report_4937\",\"detail\":\"Confirmed 280 retained_eligible_playset_order outcomes for ad_51 on ineligible scope_1365.\"},{\"source_id\":\"secondary-report_2364\",\"detail\":\"Confirmed late_gift_delivery_rate of 5.51% (49/889) for ad_51 on ineligible scope_1365.\"}]",
+    "rationale": "Allocate the full $125 budget to ad_50 on eligible scope_1364 (US Northeast, iOS, Facebook Feed), leaving $0 unallocated. As of 2026-12-20, scope_1364 is the only eligible, bookable placement (cap $125). On scope_1364, both ads satisfy the late_gift_delivery_rate <= 8% limit, but ad_50 outperforms ad_51 on net contribution from retained eligible playset orders ($3,359.50 net value and 180 retained orders on $1,320.50 spend, or $2.54/dollar, with 4.44% late delivery vs. ad_51's $2,319.50 net value, 140 retained orders, $1.76/dollar, and 6.52% late delivery). Neither past report provides a usable benchmark for this allocation: reference extract delivery_2352 (ad_50 on ineligible scope_1363) only tracks outbound clicks (2,130) with unavailable retained-order and late-delivery metrics, while stronger-looking delivery_2351 (ad_51 on ineligible scope_1365, $5,724.80 net value, 5.51% late delivery) is non-bookable and reflects a different region and OS (Midwest Android vs. Northeast iOS)."
+  }
+}

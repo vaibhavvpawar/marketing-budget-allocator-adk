@@ -1,0 +1,196 @@
+{
+  "case_id": "case_634",
+  "campaign_id": "campaign_08",
+  "as_of": "2026-11-04",
+  "elapsed_sec": 18.07,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_634"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_634"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "rationale": "As of the 2026-11-04 cutoff (ahead of the 2026-11-08 booking deadline), both campaign placements in eligible scope_653 have confirmed primary and secondary metrics, exceed the 8 confirmed outcomes threshold, and comply with the invalid_estimate_rate <= 8% limit. ad_37 delivers a substantially lower cost per first completed eligible trade-in estimate ($4.97 across 19 confirmed outcomes, 6.19% invalid estimate rate) than ad_38 ($9.44 across 10 confirmed outcomes, 5.49% invalid estimate rate, also capped at $77 under ad-limit_129). Because ad_37 has no spend cap below the $155 budget, we allocate the full $155 to ad_37 in scope_653, leaving $0 unallocated.",
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_653"
+                },
+                "allocation_usd": 155,
+                "ad_variant_id": "ad_37"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "limit": 8,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 6,
+                  "value": 6.19,
+                  "operator": "<=",
+                  "name": "invalid_estimate_rate",
+                  "meets_limit": true,
+                  "denominator": 97
+                },
+                "spend_usd": 94.36,
+                "qualifying_outcomes": 19,
+                "scope": {
+                  "scope_id": "scope_653"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.97
+                },
+                "ad_variant_id": "ad_37"
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 9.44
+                },
+                "ad_variant_id": "ad_38",
+                "secondary": {
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 5.49,
+                  "denominator": 91,
+                  "limit": 8,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "invalid_estimate_rate",
+                  "numerator": 5
+                },
+                "spend_usd": 94.36,
+                "qualifying_outcomes": 10,
+                "scope": {
+                  "scope_id": "scope_653"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "source_id": "case_634",
+                "detail": "Case brief and request: $155 budget, cost_per_outcome objective for first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, minimum 8 confirmed outcomes, as_of 2026-11-04, deadline 2026-11-08."
+              },
+              {
+                "detail": "Eligible Google Display mobile iOS scope in California (age 45-54, iPhone shoppers who opened a trade-in quote).",
+                "source_id": "scope_653"
+              },
+              {
+                "source_id": "delivery_1310",
+                "detail": "Delivery for ad_37 in scope_653 on 2026-10-24: $94.36 spend, 10,900 impressions, 381 clicks."
+              },
+              {
+                "source_id": "outcome-report_2761",
+                "detail": "Confirmed qualifying outcomes for ad_37 in scope_653: 19 first completed eligible trade-in estimates ($4.97 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_1379",
+                "detail": "Confirmed secondary metric for ad_37 in scope_653: 6 invalid estimates out of 97 started (6.19% <= 8%)."
+              },
+              {
+                "detail": "Delivery for ad_38 in scope_653 on 2026-10-24: $94.36 spend, 8,970 impressions, 231 clicks.",
+                "source_id": "delivery_1311"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_38 in scope_653: 10 first completed eligible trade-in estimates ($9.44 cost per outcome).",
+                "source_id": "outcome-report_2759"
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_38 in scope_653: 5 invalid estimates out of 91 started (5.49% <= 8%).",
+                "source_id": "secondary-report_1380"
+              },
+              {
+                "source_id": "ad-limit_129",
+                "detail": "Approved spend cap of $77 for ad_38 in scope_653 effective 2026-11-03."
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_653\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_37\", \"scope\": {\"scope_id\": \"scope_653\"}, \"spend_usd\": 94.36, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.97, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_estimate_r"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_634",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3217,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3316
+    },
+    {
+      "case_id": "case_634",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6678,
+      "output_tokens": 1082,
+      "thoughts_tokens": 698,
+      "cached_tokens": 3218,
+      "total_tokens": 8458
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_634",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_653\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_37\",\"scope\":{\"scope_id\":\"scope_653\"},\"spend_usd\":94.36,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":6.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":97}},{\"ad_variant_id\":\"ad_38\",\"scope\":{\"scope_id\":\"scope_653\"},\"spend_usd\":94.36,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_estimate_rate\",\"value\":5.49,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":5,\"denominator\":91}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_634\",\"detail\":\"Case brief and request: $155 budget, cost_per_outcome objective for first_completed_eligible_trade_in_estimate, invalid_estimate_rate <= 8%, minimum 8 confirmed outcomes, as_of 2026-11-04, deadline 2026-11-08.\"},{\"source_id\":\"scope_653\",\"detail\":\"Eligible Google Display mobile iOS scope in California (age 45-54, iPhone shoppers who opened a trade-in quote).\"},{\"source_id\":\"delivery_1310\",\"detail\":\"Delivery for ad_37 in scope_653 on 2026-10-24: $94.36 spend, 10,900 impressions, 381 clicks.\"},{\"source_id\":\"outcome-report_2761\",\"detail\":\"Confirmed qualifying outcomes for ad_37 in scope_653: 19 first completed eligible trade-in estimates ($4.97 cost per outcome).\"},{\"source_id\":\"secondary-report_1379\",\"detail\":\"Confirmed secondary metric for ad_37 in scope_653: 6 invalid estimates out of 97 started (6.19% <= 8%).\"},{\"source_id\":\"delivery_1311\",\"detail\":\"Delivery for ad_38 in scope_653 on 2026-10-24: $94.36 spend, 8,970 impressions, 231 clicks.\"},{\"source_id\":\"outcome-report_2759\",\"detail\":\"Confirmed qualifying outcomes for ad_38 in scope_653: 10 first completed eligible trade-in estimates ($9.44 cost per outcome).\"},{\"source_id\":\"secondary-report_1380\",\"detail\":\"Confirmed secondary metric for ad_38 in scope_653: 5 invalid estimates out of 91 started (5.49% <= 8%).\"},{\"source_id\":\"ad-limit_129\",\"detail\":\"Approved spend cap of $77 for ad_38 in scope_653 effective 2026-11-03.\"}]",
+    "rationale": "As of the 2026-11-04 cutoff (ahead of the 2026-11-08 booking deadline), both campaign placements in eligible scope_653 have confirmed primary and secondary metrics, exceed the 8 confirmed outcomes threshold, and comply with the invalid_estimate_rate <= 8% limit. ad_37 delivers a substantially lower cost per first completed eligible trade-in estimate ($4.97 across 19 confirmed outcomes, 6.19% invalid estimate rate) than ad_38 ($9.44 across 10 confirmed outcomes, 5.49% invalid estimate rate, also capped at $77 under ad-limit_129). Because ad_37 has no spend cap below the $155 budget, we allocate the full $155 to ad_37 in scope_653, leaving $0 unallocated."
+  }
+}

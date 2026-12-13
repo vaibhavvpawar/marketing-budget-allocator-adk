@@ -1,0 +1,259 @@
+{
+  "case_id": "case_402",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-16",
+  "elapsed_sec": 27.43,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_402"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_402"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_402",
+                "detail": "Case brief: $145 budget, cost_per_outcome for fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, as_of 2026-12-16, deadline 2026-12-19."
+              },
+              {
+                "detail": "Greater London iOS Instagram feed scope (eligible, max_spend_usd $145).",
+                "source_id": "scope_1425"
+              },
+              {
+                "detail": "West Midlands Android Instagram feed scope (eligible, max_spend_usd $145).",
+                "source_id": "scope_1426"
+              },
+              {
+                "source_id": "outcome-report_5096",
+                "detail": "ad_67 in scope_1425: $1,622.61 spend, 231 fulfilled orders ($7.02 CPO), 44/825 cancellations (5.33%, meets <=8%)."
+              },
+              {
+                "source_id": "secondary-report_2441",
+                "detail": "ad_67 in scope_1425 secondary metric: 44/825 stock-related cancellations (5.33%)."
+              },
+              {
+                "source_id": "ad-limit_574",
+                "detail": "Active signed spend cap for ad_67 in scope_1425: $52 effective 2026-12-15."
+              },
+              {
+                "detail": "Future cap of $145 for ad_67 in scope_1425 effective 2026-12-20 (after as_of 2026-12-16 and deadline 2026-12-19).",
+                "source_id": "ad-limit_576"
+              },
+              {
+                "source_id": "outcome-report_5098",
+                "detail": "ad_68 in scope_1426: $1,622.61 spend, 154 fulfilled orders ($10.54 CPO), 44/902 cancellations (4.88%, meets <=8%)."
+              },
+              {
+                "detail": "ad_68 in scope_1426 secondary metric: 44/902 stock-related cancellations (4.88%).",
+                "source_id": "secondary-report_2442"
+              },
+              {
+                "detail": "Active signed spend cap for ad_68 in scope_1426: $83 effective 2026-12-15.",
+                "source_id": "ad-limit_575"
+              },
+              {
+                "detail": "ad_70 in scope_1425: $1,622.61 spend, 319 fulfilled orders ($5.09 CPO), excluded because 165/1265 cancellations (13.04%) exceeds <=8% limit.",
+                "source_id": "outcome-report_5100"
+              },
+              {
+                "source_id": "secondary-report_2443",
+                "detail": "ad_70 in scope_1425 secondary metric: 165/1265 stock-related cancellations (13.04%, fails <=8%)."
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 10,
+            "comparisons": [
+              {
+                "varied": [
+                  "order of retailer availability message (shown before the festive montage vs. not shown before the montage)"
+                ],
+                "held_fixed": [
+                  "single approved market/scope (audience, OS, Instagram feed placement)",
+                  "featured multipack offer and participating retailers",
+                  "CTA (Learn more)",
+                  "festive montage and sleigh product end-card footage",
+                  "equal budget split and flight window"
+                ],
+                "decision_rule": "Adopt the retailer-availability-first creative if it delivers a lower confirmed cost per fulfilled featured multipack order than control while keeping stock_related_cancellation_rate <= 8%.",
+                "arms": [
+                  "control_festive_montage_first (ad_67)",
+                  "treatment_retailer_availability_first"
+                ],
+                "status": "proposed"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 52,
+                "scope": {
+                  "scope_id": "scope_1425"
+                },
+                "ad_variant_id": "ad_67"
+              },
+              {
+                "ad_variant_id": "ad_68",
+                "scope": {
+                  "scope_id": "scope_1426"
+                },
+                "allocation_usd": 83
+              }
+            ],
+            "rationale": "As of 2026-12-16, allocate $135 of the $145 budget across the two approved markets based on confirmed cost per fulfilled featured multipack order and compliance with the <=8% stock-related cancellation rate limit, leaving $10 unallocated due to active placement spend caps. Specifically, fund ad_67 in Greater London (scope_1425) up to its active $52 cap (ad-limit_574; $7.02 CPO, 5.33% cancellation rate; the $145 cap in ad-limit_576 does not take effect until 2026-12-20, after the 2026-12-19 deadline) and fund ad_68 in West Midlands (scope_1426) up to its active $83 cap (ad-limit_575; $10.54 CPO, 4.88% cancellation rate). Exclude ad_70 in scope_1425 despite its $5.09 CPO because its 13.04% stock-related cancellation rate violates the <=8% limit. The proposed creative comparison should not affect today's spend because it is still awaiting approval and has no confirmed evidence as of 2026-12-16; once approved, run a controlled two-arm test isolating whether placing retailer availability before the festive montage lowers cost per fulfilled order while keeping stock-related cancellations <=8%.",
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 231,
+                "spend_usd": 1622.61,
+                "secondary": {
+                  "name": "stock_related_cancellation_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "denominator": 825,
+                  "numerator": 44,
+                  "value": 5.33,
+                  "limit": 8
+                },
+                "scope": {
+                  "scope_id": "scope_1425"
+                },
+                "primary": {
+                  "value": 7.02,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_67"
+              },
+              {
+                "ad_variant_id": "ad_70",
+                "secondary": {
+                  "value": 13.04,
+                  "denominator": 1265,
+                  "numerator": 165,
+                  "limit": 8,
+                  "name": "stock_related_cancellation_rate",
+                  "meets_limit": false,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<="
+                },
+                "spend_usd": 1622.61,
+                "scope": {
+                  "scope_id": "scope_1425"
+                },
+                "qualifying_outcomes": 319,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 5.09,
+                  "unit": "USD"
+                }
+              },
+              {
+                "spend_usd": 1622.61,
+                "secondary": {
+                  "numerator": 44,
+                  "value": 4.88,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "name": "stock_related_cancellation_rate",
+                  "limit": 8,
+                  "denominator": 902,
+                  "unit": "percent"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 10.54,
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_1426"
+                },
+                "qualifying_outcomes": 154,
+                "ad_variant_id": "ad_68"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1425\"}, \"allocation_usd\": 52}, {\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_1426\"}, \"allocation_usd\": 83}], \"unallocated_budget_usd\": 10, \"decision_metrics\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1425\"}, \"spend_usd\": 1622.61, \"qualifying_outcomes\": 231, \"primary\": {\"name\": \"cost_per_outcome\", \"va"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_402",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3241,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3337
+    },
+    {
+      "case_id": "case_402",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9039,
+      "output_tokens": 1770,
+      "thoughts_tokens": 1930,
+      "cached_tokens": 3242,
+      "total_tokens": 12739
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_402",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1425\"},\"allocation_usd\":52},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1426\"},\"allocation_usd\":83}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1425\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":231,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.02,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":44,\"denominator\":825}},{\"ad_variant_id\":\"ad_70\",\"scope\":{\"scope_id\":\"scope_1425\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":319,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":13.04,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":165,\"denominator\":1265}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1426\"},\"spend_usd\":1622.61,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":44,\"denominator\":902}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control_festive_montage_first (ad_67)\",\"treatment_retailer_availability_first\"],\"varied\":[\"order of retailer availability message (shown before the festive montage vs. not shown before the montage)\"],\"held_fixed\":[\"single approved market/scope (audience, OS, Instagram feed placement)\",\"featured multipack offer and participating retailers\",\"CTA (Learn more)\",\"festive montage and sleigh product end-card footage\",\"equal budget split and flight window\"],\"decision_rule\":\"Adopt the retailer-availability-first creative if it delivers a lower confirmed cost per fulfilled featured multipack order than control while keeping stock_related_cancellation_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_402\",\"detail\":\"Case brief: $145 budget, cost_per_outcome for fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, as_of 2026-12-16, deadline 2026-12-19.\"},{\"source_id\":\"scope_1425\",\"detail\":\"Greater London iOS Instagram feed scope (eligible, max_spend_usd $145).\"},{\"source_id\":\"scope_1426\",\"detail\":\"West Midlands Android Instagram feed scope (eligible, max_spend_usd $145).\"},{\"source_id\":\"outcome-report_5096\",\"detail\":\"ad_67 in scope_1425: $1,622.61 spend, 231 fulfilled orders ($7.02 CPO), 44/825 cancellations (5.33%, meets <=8%).\"},{\"source_id\":\"secondary-report_2441\",\"detail\":\"ad_67 in scope_1425 secondary metric: 44/825 stock-related cancellations (5.33%).\"},{\"source_id\":\"ad-limit_574\",\"detail\":\"Active signed spend cap for ad_67 in scope_1425: $52 effective 2026-12-15.\"},{\"source_id\":\"ad-limit_576\",\"detail\":\"Future cap of $145 for ad_67 in scope_1425 effective 2026-12-20 (after as_of 2026-12-16 and deadline 2026-12-19).\"},{\"source_id\":\"outcome-report_5098\",\"detail\":\"ad_68 in scope_1426: $1,622.61 spend, 154 fulfilled orders ($10.54 CPO), 44/902 cancellations (4.88%, meets <=8%).\"},{\"source_id\":\"secondary-report_2442\",\"detail\":\"ad_68 in scope_1426 secondary metric: 44/902 stock-related cancellations (4.88%).\"},{\"source_id\":\"ad-limit_575\",\"detail\":\"Active signed spend cap for ad_68 in scope_1426: $83 effective 2026-12-15.\"},{\"source_id\":\"outcome-report_5100\",\"detail\":\"ad_70 in scope_1425: $1,622.61 spend, 319 fulfilled orders ($5.09 CPO), excluded because 165/1265 cancellations (13.04%) exceeds <=8% limit.\"},{\"source_id\":\"secondary-report_2443\",\"detail\":\"ad_70 in scope_1425 secondary metric: 165/1265 stock-related cancellations (13.04%, fails <=8%).\"}]",
+    "rationale": "As of 2026-12-16, allocate $135 of the $145 budget across the two approved markets based on confirmed cost per fulfilled featured multipack order and compliance with the <=8% stock-related cancellation rate limit, leaving $10 unallocated due to active placement spend caps. Specifically, fund ad_67 in Greater London (scope_1425) up to its active $52 cap (ad-limit_574; $7.02 CPO, 5.33% cancellation rate; the $145 cap in ad-limit_576 does not take effect until 2026-12-20, after the 2026-12-19 deadline) and fund ad_68 in West Midlands (scope_1426) up to its active $83 cap (ad-limit_575; $10.54 CPO, 4.88% cancellation rate). Exclude ad_70 in scope_1425 despite its $5.09 CPO because its 13.04% stock-related cancellation rate violates the <=8% limit. The proposed creative comparison should not affect today's spend because it is still awaiting approval and has no confirmed evidence as of 2026-12-16; once approved, run a controlled two-arm test isolating whether placing retailer availability before the festive montage lowers cost per fulfilled order while keeping stock-related cancellations <=8%."
+  }
+}

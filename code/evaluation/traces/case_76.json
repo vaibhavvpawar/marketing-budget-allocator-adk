@@ -1,0 +1,229 @@
+{
+  "case_id": "case_76",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "elapsed_sec": 17.69,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_76"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_76"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": false,
+                  "operator": ">=",
+                  "denominator": 108,
+                  "limit": 88,
+                  "status": "confirmed",
+                  "name": "approved_poster_share_of_qr_entries",
+                  "value": 83.33,
+                  "numerator": 90
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 4.29,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_353"
+                },
+                "qualifying_outcomes": 288,
+                "ad_variant_id": "ad_21",
+                "spend_usd": 1234.08
+              },
+              {
+                "spend_usd": 1234.08,
+                "primary": {
+                  "value": 6.43,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 192,
+                "secondary": {
+                  "numerator": 97,
+                  "name": "approved_poster_share_of_qr_entries",
+                  "limit": 88,
+                  "operator": ">=",
+                  "value": 88.18,
+                  "denominator": 110,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_353"
+                },
+                "ad_variant_id": "ad_23"
+              },
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "value": null,
+                  "status": "unavailable",
+                  "name": "approved_poster_share_of_qr_entries",
+                  "operator": ">=",
+                  "denominator": null,
+                  "meets_limit": null,
+                  "numerator": null,
+                  "limit": 88
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.35
+                },
+                "qualifying_outcomes": 368,
+                "scope": {
+                  "scope_id": "scope_354"
+                },
+                "ad_variant_id": "ad_21",
+                "spend_usd": 1234.08
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "As of 2026-12-11 (ahead of the 2026-12-13 decision deadline), allocate the full USD 135 budget to ad_23 in eligible Greater London scope_353 (effective cap USD 135). Although ad_21 in scope_353 had a lower cost per confirmed eligible gift claim (USD 4.29 vs. USD 6.43 for ad_23), ad_21 failed the mandatory source audit threshold at 83.33% (90/108 < 88%), whereas ad_23 met the >= 88% approved_poster_share_of_qr_entries requirement at 88.18% (97/110). ad_21 in scope_354 (Dublin, IE) is ineligible and lacks a secondary audit report. Unallocated budget is USD 0.",
+            "evidence_refs": [
+              {
+                "source_id": "case_76",
+                "detail": "Case brief, USD 135 budget, cost_per_outcome objective on confirmed_eligible_gift_claim, and >= 88% approved_poster_share_of_qr_entries limit as of 2026-12-11."
+              },
+              {
+                "source_id": "scope_353",
+                "detail": "Eligible Greater London (GB) YouTube in-feed mobile iOS scope with max_spend_usd 135."
+              },
+              {
+                "source_id": "scope_354",
+                "detail": "Ineligible Dublin (IE) YouTube in-feed mobile Android scope (eligible = 0)."
+              },
+              {
+                "source_id": "delivery_850",
+                "detail": "ad_21 in scope_353 spent USD 1234.08."
+              },
+              {
+                "detail": "ad_21 in scope_353 recorded 288 confirmed eligible gift claims (USD 4.29/claim).",
+                "source_id": "outcome-report_1710"
+              },
+              {
+                "detail": "ad_21 in scope_353 had 90/108 (83.33%) audited QR sessions from approved Greater London posters, failing the >= 88% limit.",
+                "source_id": "secondary-report_2511"
+              },
+              {
+                "detail": "ad_23 in scope_353 spent USD 1234.08.",
+                "source_id": "delivery_851"
+              },
+              {
+                "detail": "ad_23 in scope_353 recorded 192 confirmed eligible gift claims (USD 6.43/claim).",
+                "source_id": "outcome-report_1712"
+              },
+              {
+                "source_id": "secondary-report_2512",
+                "detail": "ad_23 in scope_353 had 97/110 (88.18%) audited QR sessions from approved Greater London posters, meeting the >= 88% limit."
+              },
+              {
+                "detail": "ad_21 in ineligible scope_354 spent USD 1234.08.",
+                "source_id": "delivery_852"
+              },
+              {
+                "source_id": "outcome-report_1715",
+                "detail": "ad_21 in ineligible scope_354 recorded 368 confirmed eligible gift claims (USD 3.35/claim), with no secondary audit available."
+              }
+            ],
+            "comparisons": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_23",
+                "scope": {
+                  "scope_id": "scope_353"
+                },
+                "allocation_usd": 135
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_353\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_353\"}, \"spend_usd\": 1234.08, \"qualifying_outcomes\": 288, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"approved_poster"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_76",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3236,
+      "output_tokens": 51,
+      "thoughts_tokens": 44,
+      "cached_tokens": 0,
+      "total_tokens": 3331
+    },
+    {
+      "case_id": "case_76",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10707,
+      "output_tokens": 1268,
+      "thoughts_tokens": 796,
+      "cached_tokens": 3237,
+      "total_tokens": 12771
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_76",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_353\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_353\"},\"spend_usd\":1234.08,\"qualifying_outcomes\":288,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"value\":83.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":88,\"meets_limit\":false,\"numerator\":90,\"denominator\":108}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_353\"},\"spend_usd\":1234.08,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.43,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"value\":88.18,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":88,\"meets_limit\":true,\"numerator\":97,\"denominator\":110}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_354\"},\"spend_usd\":1234.08,\"qualifying_outcomes\":368,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"approved_poster_share_of_qr_entries\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\">=\",\"limit\":88,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_76\",\"detail\":\"Case brief, USD 135 budget, cost_per_outcome objective on confirmed_eligible_gift_claim, and >= 88% approved_poster_share_of_qr_entries limit as of 2026-12-11.\"},{\"source_id\":\"scope_353\",\"detail\":\"Eligible Greater London (GB) YouTube in-feed mobile iOS scope with max_spend_usd 135.\"},{\"source_id\":\"scope_354\",\"detail\":\"Ineligible Dublin (IE) YouTube in-feed mobile Android scope (eligible = 0).\"},{\"source_id\":\"delivery_850\",\"detail\":\"ad_21 in scope_353 spent USD 1234.08.\"},{\"source_id\":\"outcome-report_1710\",\"detail\":\"ad_21 in scope_353 recorded 288 confirmed eligible gift claims (USD 4.29/claim).\"},{\"source_id\":\"secondary-report_2511\",\"detail\":\"ad_21 in scope_353 had 90/108 (83.33%) audited QR sessions from approved Greater London posters, failing the >= 88% limit.\"},{\"source_id\":\"delivery_851\",\"detail\":\"ad_23 in scope_353 spent USD 1234.08.\"},{\"source_id\":\"outcome-report_1712\",\"detail\":\"ad_23 in scope_353 recorded 192 confirmed eligible gift claims (USD 6.43/claim).\"},{\"source_id\":\"secondary-report_2512\",\"detail\":\"ad_23 in scope_353 had 97/110 (88.18%) audited QR sessions from approved Greater London posters, meeting the >= 88% limit.\"},{\"source_id\":\"delivery_852\",\"detail\":\"ad_21 in ineligible scope_354 spent USD 1234.08.\"},{\"source_id\":\"outcome-report_1715\",\"detail\":\"ad_21 in ineligible scope_354 recorded 368 confirmed eligible gift claims (USD 3.35/claim), with no secondary audit available.\"}]",
+    "rationale": "As of 2026-12-11 (ahead of the 2026-12-13 decision deadline), allocate the full USD 135 budget to ad_23 in eligible Greater London scope_353 (effective cap USD 135). Although ad_21 in scope_353 had a lower cost per confirmed eligible gift claim (USD 4.29 vs. USD 6.43 for ad_23), ad_21 failed the mandatory source audit threshold at 83.33% (90/108 < 88%), whereas ad_23 met the >= 88% approved_poster_share_of_qr_entries requirement at 88.18% (97/110). ad_21 in scope_354 (Dublin, IE) is ineligible and lacks a secondary audit report. Unallocated budget is USD 0."
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "case_id": "case_267",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-21",
+  "elapsed_sec": 42.58,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_267"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_267"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Case brief and placement review rule: USD 120 budget, cost_per_outcome objective, failed_guide_delivery_rate <= 8%, as_of 2026-08-21, placement approval requires cost and capacity sizing guide message.",
+                "source_id": "case_267"
+              },
+              {
+                "source_id": "scope_1194",
+                "detail": "Eligible Facebook mobile iOS Northeast scope with max_spend_usd 120."
+              },
+              {
+                "source_id": "scope_1195",
+                "detail": "Ineligible Facebook mobile Android West Coast scope (eligible = 0)."
+              },
+              {
+                "source_id": "ad_47",
+                "detail": "Only eligible ad using the required cost and capacity sizing guide message; image shows 18 gold-bezel NVIDIA DGX units across 6 racks, 0 people, and no on-screen text."
+              },
+              {
+                "source_id": "ad_46",
+                "detail": "Eligible ad in scope_1194, but copy focuses on general systems/infrastructure overview rather than cost and capacity sizing guide message, so it fails placement approval."
+              },
+              {
+                "source_id": "ad_49",
+                "detail": "Delivered in ineligible scope_1195 and uses SuperPOD build messaging rather than cost and capacity sizing guide message."
+              },
+              {
+                "detail": "ad_47 delivery in scope_1194: USD 174.39 spend, 14,369 impressions, 356 clicks.",
+                "source_id": "delivery_2120"
+              },
+              {
+                "source_id": "outcome-report_4453",
+                "detail": "ad_47 confirmed outcomes: 45 unique_confirmed_ai_factory_guide_download (USD 3.88 CPO)."
+              },
+              {
+                "detail": "ad_47 secondary metric: 9/147 = 6.12% failed_guide_delivery_rate (<= 8% limit).",
+                "source_id": "secondary-report_2168"
+              },
+              {
+                "source_id": "delivery_2119",
+                "detail": "ad_46 delivery in scope_1194: USD 174.39 spend, 15,851 impressions, 487 clicks."
+              },
+              {
+                "detail": "ad_46 confirmed outcomes: 45 unique_confirmed_ai_factory_guide_download (USD 3.88 CPO).",
+                "source_id": "outcome-report_4451"
+              },
+              {
+                "detail": "ad_46 secondary metric: 9/180 = 5.00% failed_guide_delivery_rate (<= 8% limit).",
+                "source_id": "secondary-report_2167"
+              },
+              {
+                "source_id": "delivery_2121",
+                "detail": "ad_49 delivery in scope_1195: USD 197.22 spend, 14,775 impressions, 589 clicks."
+              },
+              {
+                "detail": "ad_49 confirmed outcomes: 63 unique_confirmed_ai_factory_guide_download (USD 3.13 CPO).",
+                "source_id": "outcome-report_4455"
+              },
+              {
+                "source_id": "secondary-report_2169",
+                "detail": "ad_49 secondary metric: 13/221 = 5.88% failed_guide_delivery_rate (<= 8% limit)."
+              }
+            ],
+            "comparisons": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1194"
+                },
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_47"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "proposed_change": "Keep the required cost-and-capacity sizing guide copy ('Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.') and 'Download' CTA visible, and keep the 18 gold-bezel NVIDIA DGX server units (6 racks of 3 stacked units along the left side of the data center aisle) unobstructed by UI overlays.",
+                "ad_variant_id": "ad_47",
+                "reference": "ad_47 ad_copy and static square photograph showing 18 gold-bezel NVIDIA DGX server units across 6 racks in an empty data center aisle with 0 people and no on-screen text overlays.",
+                "source_id": "ad_47",
+                "element": "placement_approval_copy_and_visual_preservation",
+                "reason": "Placement approval requires the shipped creative to use the cost and capacity sizing guide message, and the rows of gold-bezel DGX racks are the core visual signal of enterprise AI infrastructure capacity."
+              },
+              {
+                "source_id": "ad_47",
+                "reference": "ad_47 image has 0 people and no superimposed text; audience ('your infrastructure team') appears only in external ad_copy.",
+                "proposed_change": "In a follow-up creative iteration, make the target audience more explicit inside the image itself—either by adding a concise on-screen text overlay (e.g., 'For Infrastructure Teams: AI Factory Cost & Capacity Guide') or by featuring an infrastructure engineer/architect inspecting the DGX racks—while keeping the required cost-and-capacity sizing guide message intact.",
+                "reason": "The current ad_47 photograph contains 0 people and no overlaid text, so the target audience is only implied by the data center setting and named solely in the external ad copy ('your infrastructure team').",
+                "ad_variant_id": "ad_47",
+                "element": "explicit_audience_visual_cue"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 3.88,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1194"
+                },
+                "ad_variant_id": "ad_46",
+                "secondary": {
+                  "value": 5,
+                  "name": "failed_guide_delivery_rate",
+                  "operator": "<=",
+                  "limit": 8,
+                  "numerator": 9,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 180,
+                  "meets_limit": true
+                },
+                "spend_usd": 174.39,
+                "qualifying_outcomes": 45
+              },
+              {
+                "secondary": {
+                  "value": 6.12,
+                  "meets_limit": true,
+                  "denominator": 147,
+                  "limit": 8,
+                  "numerator": 9,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "failed_guide_delivery_rate"
+                },
+                "spend_usd": 174.39,
+                "scope": {
+                  "scope_id": "scope_1194"
+                },
+                "ad_variant_id": "ad_47",
+                "primary": {
+                  "value": 3.88,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 45
+              },
+              {
+                "secondary": {
+                  "limit": 8,
+                  "value": 5.88,
+                  "operator": "<=",
+                  "name": "failed_guide_delivery_rate",
+                  "meets_limit": true,
+                  "numerator": 13,
+                  "status": "confirmed",
+                  "denominator": 221,
+                  "unit": "percent"
+                },
+                "spend_usd": 197.22,
+                "primary": {
+                  "value": 3.13,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 63,
+                "ad_variant_id": "ad_49",
+                "scope": {
+                  "scope_id": "scope_1195"
+                }
+              }
+            ],
+            "rationale": "As of 2026-08-21, allocate the full USD 120 budget (USD 0 unallocated) to ad_47 in eligible scope_1194 (Facebook mobile iOS, Northeast, USD 120 cap). Although ad_46 and ad_47 tie on confirmed cost_per_outcome at USD 3.88 (45 confirmed unique guide downloads on USD 174.39 spend) and both meet the failed_guide_delivery_rate <= 8% limit (ad_46 at 5.00%, ad_47 at 6.12%), placement approval explicitly requires the shipped creative to use the cost and capacity sizing guide message. Only ad_47 satisfies this requirement ('Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.'). ad_49 is excluded because scope_1195 is ineligible and its copy does not use the required sizing guide message. For ad_47, keep the cost-and-capacity sizing guide copy, 'Download' CTA, and unobstructed view of the 18 gold-bezel NVIDIA DGX server units across 6 racks visible. Because the ad_47 photograph currently contains 0 people and no on-screen text overlays (relying solely on external copy to name 'your infrastructure team'), a future iteration should test showing the audience more explicitly via an on-screen role callout or an infrastructure engineer in-frame while preserving the approved sizing guide message."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_1194\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1194\"}, \"spend_usd\": 174.39, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_de"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_267",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3222,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 927,
+      "total_tokens": 3336
+    },
+    {
+      "case_id": "case_267",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7841,
+      "output_tokens": 2013,
+      "thoughts_tokens": 2253,
+      "cached_tokens": 3223,
+      "total_tokens": 12107
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_267",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1194\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1194\"},\"spend_usd\":174.39,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":9,\"denominator\":180}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1194\"},\"spend_usd\":174.39,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":9,\"denominator\":147}},{\"ad_variant_id\":\"ad_49\",\"scope\":{\"scope_id\":\"scope_1195\"},\"spend_usd\":197.22,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":13,\"denominator\":221}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_47\",\"element\":\"placement_approval_copy_and_visual_preservation\",\"reference\":\"ad_47 ad_copy and static square photograph showing 18 gold-bezel NVIDIA DGX server units across 6 racks in an empty data center aisle with 0 people and no on-screen text overlays.\",\"proposed_change\":\"Keep the required cost-and-capacity sizing guide copy ('Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.') and 'Download' CTA visible, and keep the 18 gold-bezel NVIDIA DGX server units (6 racks of 3 stacked units along the left side of the data center aisle) unobstructed by UI overlays.\",\"reason\":\"Placement approval requires the shipped creative to use the cost and capacity sizing guide message, and the rows of gold-bezel DGX racks are the core visual signal of enterprise AI infrastructure capacity.\",\"source_id\":\"ad_47\"},{\"ad_variant_id\":\"ad_47\",\"element\":\"explicit_audience_visual_cue\",\"reference\":\"ad_47 image has 0 people and no superimposed text; audience ('your infrastructure team') appears only in external ad_copy.\",\"proposed_change\":\"In a follow-up creative iteration, make the target audience more explicit inside the image itself—either by adding a concise on-screen text overlay (e.g., 'For Infrastructure Teams: AI Factory Cost & Capacity Guide') or by featuring an infrastructure engineer/architect inspecting the DGX racks—while keeping the required cost-and-capacity sizing guide message intact.\",\"reason\":\"The current ad_47 photograph contains 0 people and no overlaid text, so the target audience is only implied by the data center setting and named solely in the external ad copy ('your infrastructure team').\",\"source_id\":\"ad_47\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_267\",\"detail\":\"Case brief and placement review rule: USD 120 budget, cost_per_outcome objective, failed_guide_delivery_rate <= 8%, as_of 2026-08-21, placement approval requires cost and capacity sizing guide message.\"},{\"source_id\":\"scope_1194\",\"detail\":\"Eligible Facebook mobile iOS Northeast scope with max_spend_usd 120.\"},{\"source_id\":\"scope_1195\",\"detail\":\"Ineligible Facebook mobile Android West Coast scope (eligible = 0).\"},{\"source_id\":\"ad_47\",\"detail\":\"Only eligible ad using the required cost and capacity sizing guide message; image shows 18 gold-bezel NVIDIA DGX units across 6 racks, 0 people, and no on-screen text.\"},{\"source_id\":\"ad_46\",\"detail\":\"Eligible ad in scope_1194, but copy focuses on general systems/infrastructure overview rather than cost and capacity sizing guide message, so it fails placement approval.\"},{\"source_id\":\"ad_49\",\"detail\":\"Delivered in ineligible scope_1195 and uses SuperPOD build messaging rather than cost and capacity sizing guide message.\"},{\"source_id\":\"delivery_2120\",\"detail\":\"ad_47 delivery in scope_1194: USD 174.39 spend, 14,369 impressions, 356 clicks.\"},{\"source_id\":\"outcome-report_4453\",\"detail\":\"ad_47 confirmed outcomes: 45 unique_confirmed_ai_factory_guide_download (USD 3.88 CPO).\"},{\"source_id\":\"secondary-report_2168\",\"detail\":\"ad_47 secondary metric: 9/147 = 6.12% failed_guide_delivery_rate (<= 8% limit).\"},{\"source_id\":\"delivery_2119\",\"detail\":\"ad_46 delivery in scope_1194: USD 174.39 spend, 15,851 impressions, 487 clicks.\"},{\"source_id\":\"outcome-report_4451\",\"detail\":\"ad_46 confirmed outcomes: 45 unique_confirmed_ai_factory_guide_download (USD 3.88 CPO).\"},{\"source_id\":\"secondary-report_2167\",\"detail\":\"ad_46 secondary metric: 9/180 = 5.00% failed_guide_delivery_rate (<= 8% limit).\"},{\"source_id\":\"delivery_2121\",\"detail\":\"ad_49 delivery in scope_1195: USD 197.22 spend, 14,775 impressions, 589 clicks.\"},{\"source_id\":\"outcome-report_4455\",\"detail\":\"ad_49 confirmed outcomes: 63 unique_confirmed_ai_factory_guide_download (USD 3.13 CPO).\"},{\"source_id\":\"secondary-report_2169\",\"detail\":\"ad_49 secondary metric: 13/221 = 5.88% failed_guide_delivery_rate (<= 8% limit).\"}]",
+    "rationale": "As of 2026-08-21, allocate the full USD 120 budget (USD 0 unallocated) to ad_47 in eligible scope_1194 (Facebook mobile iOS, Northeast, USD 120 cap). Although ad_46 and ad_47 tie on confirmed cost_per_outcome at USD 3.88 (45 confirmed unique guide downloads on USD 174.39 spend) and both meet the failed_guide_delivery_rate <= 8% limit (ad_46 at 5.00%, ad_47 at 6.12%), placement approval explicitly requires the shipped creative to use the cost and capacity sizing guide message. Only ad_47 satisfies this requirement ('Sizing your next AI deployment? Download the NVIDIA DGX guide to explore cost and capacity considerations for your infrastructure team.'). ad_49 is excluded because scope_1195 is ineligible and its copy does not use the required sizing guide message. For ad_47, keep the cost-and-capacity sizing guide copy, 'Download' CTA, and unobstructed view of the 18 gold-bezel NVIDIA DGX server units across 6 racks visible. Because the ad_47 photograph currently contains 0 people and no on-screen text overlays (relying solely on external copy to name 'your infrastructure team'), a future iteration should test showing the audience more explicitly via an on-screen role callout or an infrastructure engineer in-frame while preserving the approved sizing guide message."
+  }
+}

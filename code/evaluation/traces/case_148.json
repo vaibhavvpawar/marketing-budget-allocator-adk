@@ -1,0 +1,200 @@
+{
+  "case_id": "case_148",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-20",
+  "elapsed_sec": 21.98,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_148"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_148"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_722"
+                },
+                "ad_variant_id": "ad_47",
+                "allocation_usd": 60
+              }
+            ],
+            "decision_metrics": [
+              {
+                "spend_usd": 496.85,
+                "ad_variant_id": "ad_46",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 5.52,
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 90,
+                "secondary": {
+                  "name": "failed_guide_delivery_rate",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "numerator": 18,
+                  "value": 5.56,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 324
+                },
+                "scope": {
+                  "scope_id": "scope_721"
+                }
+              },
+              {
+                "primary": {
+                  "value": 8.28,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 60,
+                "ad_variant_id": "ad_47",
+                "secondary": {
+                  "name": "failed_guide_delivery_rate",
+                  "denominator": 384,
+                  "limit": 8,
+                  "value": 5.73,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 22
+                },
+                "scope": {
+                  "scope_id": "scope_722"
+                },
+                "spend_usd": 496.85
+              }
+            ],
+            "rationale": "As of 2026-08-20, both campaign placements meet the secondary limit (failed_guide_delivery_rate <= 8%) with confirmed outcomes for unique_confirmed_ai_factory_guide_download. Although ad_46 in scope_721 has a lower confirmed cost per outcome ($5.52 vs. $8.28 for ad_47 in scope_722), its verified response capacity was reduced to $0 effective 2026-08-19 (ad-limit_181), and its next $120 release (ad-limit_182) does not take effect until 2026-08-24—after the 2026-08-23 decision deadline. Therefore, ad_46 in scope_721 is unbookable before the cutoff and receives $0. Only ad_47 in scope_722 is currently bookable, up to its $60 approved local backup capacity cap (ad-limit_183). We allocate $60 to ad_47 in scope_722 and leave the remaining $60 unallocated from the $120 budget.",
+            "unallocated_budget_usd": 60,
+            "creative_recommendations": [],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_148",
+                "detail": "Campaign request for case_148: $120 budget, cost_per_outcome objective for unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, as_of 2026-08-20, decision deadline 2026-08-23."
+              },
+              {
+                "source_id": "delivery_1412",
+                "detail": "ad_46 in scope_721: $496.85 spend, 90 confirmed downloads ($5.52 CPO), 5.56% failed_guide_delivery_rate (18/324 <= 8%)."
+              },
+              {
+                "detail": "90 unique_confirmed_ai_factory_guide_download outcomes for ad_46 in scope_721.",
+                "source_id": "outcome-report_2973"
+              },
+              {
+                "source_id": "secondary-report_1481",
+                "detail": "18 failed guide deliveries out of 324 guide_form_submitted (5.56%) for ad_46 in scope_721."
+              },
+              {
+                "source_id": "ad-limit_181",
+                "detail": "Effective 2026-08-19, ad_46 in scope_721 has max_spend_usd = 0 (remaining_capacity = 0, local and non-transferable), making it unbookable as of 2026-08-20."
+              },
+              {
+                "detail": "Next capacity release of $120 for ad_46 in scope_721 is effective 2026-08-24, after the 2026-08-23 operating cutoff/decision deadline.",
+                "source_id": "ad-limit_182"
+              },
+              {
+                "source_id": "delivery_1413",
+                "detail": "ad_47 in scope_722: $496.85 spend, 60 confirmed downloads ($8.28 CPO), 5.73% failed_guide_delivery_rate (22/384 <= 8%)."
+              },
+              {
+                "detail": "60 unique_confirmed_ai_factory_guide_download outcomes for ad_47 in scope_722.",
+                "source_id": "outcome-report_2975"
+              },
+              {
+                "detail": "22 failed guide deliveries out of 384 guide_form_submitted (5.73%) for ad_47 in scope_722.",
+                "source_id": "secondary-report_1482"
+              },
+              {
+                "detail": "Effective 2026-08-19, ad_47 in scope_722 has approved local backup capacity capped at $60 (below the $95 scope cap).",
+                "source_id": "ad-limit_183"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_47\", \"scope\": {\"scope_id\": \"scope_722\"}, \"allocation_usd\": 60}], \"unallocated_budget_usd\": 60, \"decision_metrics\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_721\"}, \"spend_usd\": 496.85, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.52, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_deli"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_148",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3198,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3312
+    },
+    {
+      "case_id": "case_148",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8007,
+      "output_tokens": 1282,
+      "thoughts_tokens": 1069,
+      "cached_tokens": 3199,
+      "total_tokens": 10358
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_148",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"allocation_usd\":60}]",
+    "unallocated_budget_usd": "60",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_721\"},\"spend_usd\":496.85,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.52,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":324}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_722\"},\"spend_usd\":496.85,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":22,\"denominator\":384}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_148\",\"detail\":\"Campaign request for case_148: $120 budget, cost_per_outcome objective for unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, as_of 2026-08-20, decision deadline 2026-08-23.\"},{\"source_id\":\"delivery_1412\",\"detail\":\"ad_46 in scope_721: $496.85 spend, 90 confirmed downloads ($5.52 CPO), 5.56% failed_guide_delivery_rate (18/324 <= 8%).\"},{\"source_id\":\"outcome-report_2973\",\"detail\":\"90 unique_confirmed_ai_factory_guide_download outcomes for ad_46 in scope_721.\"},{\"source_id\":\"secondary-report_1481\",\"detail\":\"18 failed guide deliveries out of 324 guide_form_submitted (5.56%) for ad_46 in scope_721.\"},{\"source_id\":\"ad-limit_181\",\"detail\":\"Effective 2026-08-19, ad_46 in scope_721 has max_spend_usd = 0 (remaining_capacity = 0, local and non-transferable), making it unbookable as of 2026-08-20.\"},{\"source_id\":\"ad-limit_182\",\"detail\":\"Next capacity release of $120 for ad_46 in scope_721 is effective 2026-08-24, after the 2026-08-23 operating cutoff/decision deadline.\"},{\"source_id\":\"delivery_1413\",\"detail\":\"ad_47 in scope_722: $496.85 spend, 60 confirmed downloads ($8.28 CPO), 5.73% failed_guide_delivery_rate (22/384 <= 8%).\"},{\"source_id\":\"outcome-report_2975\",\"detail\":\"60 unique_confirmed_ai_factory_guide_download outcomes for ad_47 in scope_722.\"},{\"source_id\":\"secondary-report_1482\",\"detail\":\"22 failed guide deliveries out of 384 guide_form_submitted (5.73%) for ad_47 in scope_722.\"},{\"source_id\":\"ad-limit_183\",\"detail\":\"Effective 2026-08-19, ad_47 in scope_722 has approved local backup capacity capped at $60 (below the $95 scope cap).\"}]",
+    "rationale": "As of 2026-08-20, both campaign placements meet the secondary limit (failed_guide_delivery_rate <= 8%) with confirmed outcomes for unique_confirmed_ai_factory_guide_download. Although ad_46 in scope_721 has a lower confirmed cost per outcome ($5.52 vs. $8.28 for ad_47 in scope_722), its verified response capacity was reduced to $0 effective 2026-08-19 (ad-limit_181), and its next $120 release (ad-limit_182) does not take effect until 2026-08-24—after the 2026-08-23 decision deadline. Therefore, ad_46 in scope_721 is unbookable before the cutoff and receives $0. Only ad_47 in scope_722 is currently bookable, up to its $60 approved local backup capacity cap (ad-limit_183). We allocate $60 to ad_47 in scope_722 and leave the remaining $60 unallocated from the $120 budget."
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "case_id": "case_534",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-29",
+  "elapsed_sec": 18.42,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_534"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_534"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_534",
+                "detail": "Case brief and request parameters: $120 budget, cost_per_outcome on verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-29."
+              },
+              {
+                "detail": "Reference extract delivery_2308 (ad_131, scope_1330, eligible=0, spend $641.20) lacks verified_first_sandbox_campaign_published and secondary failure-rate reports.",
+                "source_id": "delivery_2308"
+              },
+              {
+                "source_id": "outcome-report_4848",
+                "detail": "Upper-funnel landing_engaged_session (185) and landing_page_session (5,315) reports for delivery_2308; not equivalent to verified first sandbox campaigns published."
+              },
+              {
+                "source_id": "scope_1331",
+                "detail": "Eligible bookable Texas desktop Facebook Feed scope with max_spend_usd=$120."
+              },
+              {
+                "detail": "ad_131 in scope_1331: $678.90 spend, 90 verified first sandbox campaigns published ($7.54 CPO), 8.33% failure rate (20/240 <= 10%).",
+                "source_id": "delivery_2305"
+              },
+              {
+                "source_id": "outcome-report_4842",
+                "detail": "Confirmed 90 verified_first_sandbox_campaign_published outcomes for ad_131 in scope_1331."
+              },
+              {
+                "source_id": "secondary-report_2323",
+                "detail": "Confirmed 8.33% (20/240) first_sandbox_publish_failure_rate for ad_131 in scope_1331."
+              },
+              {
+                "source_id": "delivery_2306",
+                "detail": "ad_132 in scope_1331: $678.90 spend, 70 verified first sandbox campaigns published ($9.70 CPO), 7.69% failure rate (20/260 <= 10%)."
+              },
+              {
+                "detail": "Confirmed 70 verified_first_sandbox_campaign_published outcomes for ad_132 in scope_1331.",
+                "source_id": "outcome-report_4844"
+              },
+              {
+                "detail": "Confirmed 7.69% (20/260) first_sandbox_publish_failure_rate for ad_132 in scope_1331.",
+                "source_id": "secondary-report_2324"
+              },
+              {
+                "source_id": "scope_1332",
+                "detail": "Ineligible New York scope (eligible=0) for delivery_2307 (ad_132, $5.71 CPO, 8% failure rate); cannot receive budget."
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "spend_usd": 641.2,
+                "scope": {
+                  "scope_id": "scope_1330"
+                },
+                "secondary": {
+                  "status": "unavailable",
+                  "name": "first_sandbox_publish_failure_rate",
+                  "numerator": null,
+                  "operator": "<=",
+                  "value": null,
+                  "unit": "percent",
+                  "limit": 10,
+                  "meets_limit": null,
+                  "denominator": null
+                },
+                "ad_variant_id": "ad_131",
+                "qualifying_outcomes": null,
+                "primary": {
+                  "value": null,
+                  "name": "cost_per_outcome",
+                  "status": "unavailable",
+                  "unit": "USD"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1331"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 7.54,
+                  "unit": "USD"
+                },
+                "spend_usd": 678.9,
+                "ad_variant_id": "ad_131",
+                "secondary": {
+                  "unit": "percent",
+                  "name": "first_sandbox_publish_failure_rate",
+                  "status": "confirmed",
+                  "value": 8.33,
+                  "numerator": 20,
+                  "meets_limit": true,
+                  "denominator": 240,
+                  "limit": 10,
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 90
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 9.7,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_132",
+                "secondary": {
+                  "value": 7.69,
+                  "meets_limit": true,
+                  "denominator": 260,
+                  "numerator": 20,
+                  "status": "confirmed",
+                  "limit": 10,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "operator": "<=",
+                  "unit": "percent"
+                },
+                "qualifying_outcomes": 70,
+                "spend_usd": 678.9,
+                "scope": {
+                  "scope_id": "scope_1331"
+                }
+              },
+              {
+                "ad_variant_id": "ad_132",
+                "primary": {
+                  "unit": "USD",
+                  "value": 5.71,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 140,
+                "scope": {
+                  "scope_id": "scope_1332"
+                },
+                "spend_usd": 799.6,
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 8,
+                  "meets_limit": true,
+                  "denominator": 475,
+                  "limit": 10,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "numerator": 38,
+                  "unit": "percent"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1331"
+                },
+                "ad_variant_id": "ad_131",
+                "allocation_usd": 120
+              }
+            ],
+            "rationale": "The past campaign reference extract (delivery_2308, ad_131 in ineligible scope_1330) does not provide a usable benchmark for this client: as of 2026-08-29 it only reports upper-funnel landing page sessions (5,315 landing_page_session and 185 landing_engaged_session) and has unavailable primary (verified_first_sandbox_campaign_published) and secondary (first_sandbox_publish_failure_rate) metrics. Similarly, delivery_2307 (ad_132 in scope_1332, New York) is ineligible for booking despite a $5.71 cost per outcome. Within the only eligible, bookable scope (scope_1331, Texas desktop Facebook Feed, max_spend_usd = $120), both ads meet the <= 10% publish failure rate limit, and ad_131 achieves a lower confirmed cost per verified first sandbox campaign published ($7.54 across 90 outcomes, 8.33% failure rate) than ad_132 ($9.70 across 70 outcomes, 7.69% failure rate). Allocate the full $120 budget to ad_131 in scope_1331 with $0 unallocated."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1331\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1330\"}, \"spend_usd\": 641.2, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"first_sandbox_publish_failure_rate\", \"unit\": \"percent\""
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_534",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3224,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 927,
+      "total_tokens": 3306
+    },
+    {
+      "case_id": "case_534",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7282,
+      "output_tokens": 1594,
+      "thoughts_tokens": 936,
+      "cached_tokens": 3225,
+      "total_tokens": 9812
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_534",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1331\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1330\"},\"spend_usd\":641.2,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1331\"},\"spend_usd\":678.9,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":240}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1331\"},\"spend_usd\":678.9,\"qualifying_outcomes\":70,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":260}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1332\"},\"spend_usd\":799.6,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":38,\"denominator\":475}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_534\",\"detail\":\"Case brief and request parameters: $120 budget, cost_per_outcome on verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-29.\"},{\"source_id\":\"delivery_2308\",\"detail\":\"Reference extract delivery_2308 (ad_131, scope_1330, eligible=0, spend $641.20) lacks verified_first_sandbox_campaign_published and secondary failure-rate reports.\"},{\"source_id\":\"outcome-report_4848\",\"detail\":\"Upper-funnel landing_engaged_session (185) and landing_page_session (5,315) reports for delivery_2308; not equivalent to verified first sandbox campaigns published.\"},{\"source_id\":\"scope_1331\",\"detail\":\"Eligible bookable Texas desktop Facebook Feed scope with max_spend_usd=$120.\"},{\"source_id\":\"delivery_2305\",\"detail\":\"ad_131 in scope_1331: $678.90 spend, 90 verified first sandbox campaigns published ($7.54 CPO), 8.33% failure rate (20/240 <= 10%).\"},{\"source_id\":\"outcome-report_4842\",\"detail\":\"Confirmed 90 verified_first_sandbox_campaign_published outcomes for ad_131 in scope_1331.\"},{\"source_id\":\"secondary-report_2323\",\"detail\":\"Confirmed 8.33% (20/240) first_sandbox_publish_failure_rate for ad_131 in scope_1331.\"},{\"source_id\":\"delivery_2306\",\"detail\":\"ad_132 in scope_1331: $678.90 spend, 70 verified first sandbox campaigns published ($9.70 CPO), 7.69% failure rate (20/260 <= 10%).\"},{\"source_id\":\"outcome-report_4844\",\"detail\":\"Confirmed 70 verified_first_sandbox_campaign_published outcomes for ad_132 in scope_1331.\"},{\"source_id\":\"secondary-report_2324\",\"detail\":\"Confirmed 7.69% (20/260) first_sandbox_publish_failure_rate for ad_132 in scope_1331.\"},{\"source_id\":\"scope_1332\",\"detail\":\"Ineligible New York scope (eligible=0) for delivery_2307 (ad_132, $5.71 CPO, 8% failure rate); cannot receive budget.\"}]",
+    "rationale": "The past campaign reference extract (delivery_2308, ad_131 in ineligible scope_1330) does not provide a usable benchmark for this client: as of 2026-08-29 it only reports upper-funnel landing page sessions (5,315 landing_page_session and 185 landing_engaged_session) and has unavailable primary (verified_first_sandbox_campaign_published) and secondary (first_sandbox_publish_failure_rate) metrics. Similarly, delivery_2307 (ad_132 in scope_1332, New York) is ineligible for booking despite a $5.71 cost per outcome. Within the only eligible, bookable scope (scope_1331, Texas desktop Facebook Feed, max_spend_usd = $120), both ads meet the <= 10% publish failure rate limit, and ad_131 achieves a lower confirmed cost per verified first sandbox campaign published ($7.54 across 90 outcomes, 8.33% failure rate) than ad_132 ($9.70 across 70 outcomes, 7.69% failure rate). Allocate the full $120 budget to ad_131 in scope_1331 with $0 unallocated."
+  }
+}

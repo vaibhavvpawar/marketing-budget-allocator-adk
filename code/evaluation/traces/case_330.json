@@ -1,0 +1,248 @@
+{
+  "case_id": "case_330",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-10",
+  "elapsed_sec": 20.41,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_330"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_330"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "allocation_usd": 67,
+                "scope": {
+                  "scope_id": "scope_848"
+                },
+                "ad_variant_id": "ad_21"
+              },
+              {
+                "allocation_usd": 35,
+                "ad_variant_id": "ad_23",
+                "scope": {
+                  "scope_id": "scope_849"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 33,
+            "rationale": "As of the 2026-12-10 cutoff, delivery-level confirmed free-gift claim reports show that the performance deck's 140-claim credit to ad_23 in Greater London (scope_848) is inaccurate: ad_21 actually delivered 140 confirmed_eligible_gift_claim outcomes on $905.50 spend ($6.47 cost per outcome; 4.08% rejected_eligible_area_claim_rate <= 8%), whereas ad_23 delivered only 80 confirmed outcomes on $905.50 spend ($11.32 cost per outcome; 5.26% <= 8%). We therefore allocate the full $67 scope_848 cap to ad_21. In West Midlands (scope_849), ad_23 is the only creative with delivery-level evidence and meets the secondary limit (50 confirmed outcomes on $962.10 spend, $19.24 cost per outcome, 6.12% <= 8%), so we allocate the full $35 scope_849 cap to ad_23. Total allocated spend is $102, leaving $33 unallocated because both approved markets are at their maximum spend caps ($67 + $35 = $102 out of $135).",
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 6.47,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 140,
+                "ad_variant_id": "ad_21",
+                "scope": {
+                  "scope_id": "scope_848"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "status": "confirmed",
+                  "value": 4.08,
+                  "numerator": 20,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "denominator": 490,
+                  "unit": "percent"
+                },
+                "spend_usd": 905.5
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 11.32,
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_848"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "value": 5.26,
+                  "limit": 8,
+                  "operator": "<=",
+                  "denominator": 760,
+                  "status": "confirmed",
+                  "numerator": 40,
+                  "unit": "percent"
+                },
+                "spend_usd": 905.5,
+                "qualifying_outcomes": 80,
+                "ad_variant_id": "ad_23"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_849"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 19.24,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 50,
+                "secondary": {
+                  "denominator": 490,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "limit": 8,
+                  "value": 6.12,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "numerator": 30,
+                  "name": "rejected_eligible_area_claim_rate"
+                },
+                "spend_usd": 962.1,
+                "ad_variant_id": "ad_23"
+              }
+            ],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $135 budget, cost_per_outcome objective on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-10.",
+                "source_id": "case_330"
+              },
+              {
+                "source_id": "scope_848",
+                "detail": "Greater London Instagram Reels (iOS) approved market with $67 max spend cap."
+              },
+              {
+                "detail": "West Midlands Instagram Reels (Android) approved market with $35 max spend cap.",
+                "source_id": "scope_849"
+              },
+              {
+                "source_id": "delivery_1613",
+                "detail": "ad_21 in scope_848: $905.50 spend."
+              },
+              {
+                "detail": "ad_21 in scope_848: 140 confirmed_eligible_gift_claim outcomes ($6.47 cost per outcome).",
+                "source_id": "outcome-report_3392"
+              },
+              {
+                "source_id": "secondary-report_1682",
+                "detail": "ad_21 in scope_848: 20/490 (4.08%) rejected_eligible_area_claim_rate, meeting the <= 8% limit."
+              },
+              {
+                "detail": "ad_21 in scope_848 placement approval cap of $67.",
+                "source_id": "ad-limit_278"
+              },
+              {
+                "detail": "ad_23 in scope_848: $905.50 spend.",
+                "source_id": "delivery_1614"
+              },
+              {
+                "source_id": "outcome-report_3394",
+                "detail": "ad_23 in scope_848: 80 confirmed_eligible_gift_claim outcomes ($11.32 cost per outcome)."
+              },
+              {
+                "source_id": "outcome-report_3397",
+                "detail": "Planning deck credited 140 outcomes to ad_23 in scope_848, which conflicts with the delivery-level confirmed outcome report (80 for ad_23 vs 140 for ad_21)."
+              },
+              {
+                "source_id": "secondary-report_1683",
+                "detail": "ad_23 in scope_848: 40/760 (5.26%) rejected_eligible_area_claim_rate, meeting the <= 8% limit."
+              },
+              {
+                "source_id": "delivery_1615",
+                "detail": "ad_23 in scope_849: $962.10 spend."
+              },
+              {
+                "detail": "ad_23 in scope_849: 50 confirmed_eligible_gift_claim outcomes ($19.24 cost per outcome).",
+                "source_id": "outcome-report_3396"
+              },
+              {
+                "detail": "ad_23 in scope_849: 30/490 (6.12%) rejected_eligible_area_claim_rate, meeting the <= 8% limit.",
+                "source_id": "secondary-report_1684"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_848\"}, \"allocation_usd\": 67}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_849\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 33, \"decision_metrics\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_848\"}, \"spend_usd\": 905.5, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"cost_per_outcome\", \"value\":"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_330",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3222,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3336
+    },
+    {
+      "case_id": "case_330",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8139,
+      "output_tokens": 1540,
+      "thoughts_tokens": 1096,
+      "cached_tokens": 3223,
+      "total_tokens": 10775
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_330",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_848\"},\"allocation_usd\":67},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_849\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "33",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_848\"},\"spend_usd\":905.5,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":20,\"denominator\":490}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_848\"},\"spend_usd\":905.5,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":760}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_849\"},\"spend_usd\":962.1,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":19.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":490}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_330\",\"detail\":\"Campaign brief and request: $135 budget, cost_per_outcome objective on confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-10.\"},{\"source_id\":\"scope_848\",\"detail\":\"Greater London Instagram Reels (iOS) approved market with $67 max spend cap.\"},{\"source_id\":\"scope_849\",\"detail\":\"West Midlands Instagram Reels (Android) approved market with $35 max spend cap.\"},{\"source_id\":\"delivery_1613\",\"detail\":\"ad_21 in scope_848: $905.50 spend.\"},{\"source_id\":\"outcome-report_3392\",\"detail\":\"ad_21 in scope_848: 140 confirmed_eligible_gift_claim outcomes ($6.47 cost per outcome).\"},{\"source_id\":\"secondary-report_1682\",\"detail\":\"ad_21 in scope_848: 20/490 (4.08%) rejected_eligible_area_claim_rate, meeting the <= 8% limit.\"},{\"source_id\":\"ad-limit_278\",\"detail\":\"ad_21 in scope_848 placement approval cap of $67.\"},{\"source_id\":\"delivery_1614\",\"detail\":\"ad_23 in scope_848: $905.50 spend.\"},{\"source_id\":\"outcome-report_3394\",\"detail\":\"ad_23 in scope_848: 80 confirmed_eligible_gift_claim outcomes ($11.32 cost per outcome).\"},{\"source_id\":\"outcome-report_3397\",\"detail\":\"Planning deck credited 140 outcomes to ad_23 in scope_848, which conflicts with the delivery-level confirmed outcome report (80 for ad_23 vs 140 for ad_21).\"},{\"source_id\":\"secondary-report_1683\",\"detail\":\"ad_23 in scope_848: 40/760 (5.26%) rejected_eligible_area_claim_rate, meeting the <= 8% limit.\"},{\"source_id\":\"delivery_1615\",\"detail\":\"ad_23 in scope_849: $962.10 spend.\"},{\"source_id\":\"outcome-report_3396\",\"detail\":\"ad_23 in scope_849: 50 confirmed_eligible_gift_claim outcomes ($19.24 cost per outcome).\"},{\"source_id\":\"secondary-report_1684\",\"detail\":\"ad_23 in scope_849: 30/490 (6.12%) rejected_eligible_area_claim_rate, meeting the <= 8% limit.\"}]",
+    "rationale": "As of the 2026-12-10 cutoff, delivery-level confirmed free-gift claim reports show that the performance deck's 140-claim credit to ad_23 in Greater London (scope_848) is inaccurate: ad_21 actually delivered 140 confirmed_eligible_gift_claim outcomes on $905.50 spend ($6.47 cost per outcome; 4.08% rejected_eligible_area_claim_rate <= 8%), whereas ad_23 delivered only 80 confirmed outcomes on $905.50 spend ($11.32 cost per outcome; 5.26% <= 8%). We therefore allocate the full $67 scope_848 cap to ad_21. In West Midlands (scope_849), ad_23 is the only creative with delivery-level evidence and meets the secondary limit (50 confirmed outcomes on $962.10 spend, $19.24 cost per outcome, 6.12% <= 8%), so we allocate the full $35 scope_849 cap to ad_23. Total allocated spend is $102, leaving $33 unallocated because both approved markets are at their maximum spend caps ($67 + $35 = $102 out of $135)."
+  }
+}

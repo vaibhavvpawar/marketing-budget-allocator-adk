@@ -1,0 +1,274 @@
+{
+  "case_id": "case_503",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-09",
+  "elapsed_sec": 24.15,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_503"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_503"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "media_asset",
+                  "offer",
+                  "original_body_copy",
+                  "total_arm_spend"
+                ],
+                "finding": "Arm 02 (ad_186) reduced confirmed cost_per_outcome to $3.12 (104 qualifying outcomes on $324.68 spend) versus $6.76 for Arm 01 (ad_135; 48 qualifying outcomes on $324.68 spend), with both arms meeting the <= 12% first_exercise_test_failure_rate limit (11.46% [44/384] vs. 10.68% [33/309]). However, because Arm 02 changed both the opening copy line and the CTA simultaneously, the two edits are confounded; we can only credit the combined package, not a single creative edit.",
+                "status": "analyzed",
+                "comparison_id": "ab-test_503",
+                "varied": [
+                  "opening_copy_line",
+                  "cta"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ]
+              },
+              {
+                "decision_rule": "Select the arm with lower confirmed cost_per_outcome on first_submitted_review_of_passing_agent_change while keeping first_exercise_test_failure_rate <= 12%.",
+                "status": "proposed",
+                "held_fixed": [
+                  "opening_copy_line",
+                  "original_body_copy",
+                  "media_asset",
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "offer",
+                  "total_arm_spend"
+                ],
+                "varied": [
+                  "cta"
+                ],
+                "comparison_id": null,
+                "arms": [
+                  "ad_185 (opening line + Open the starter exercise CTA)",
+                  "ad_186 (opening line + Learn More CTA)"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: $125 budget, cost_per_outcome objective on first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12%, as_of 2026-10-09.",
+                "source_id": "case_503"
+              },
+              {
+                "detail": "Eligible US Northeast LinkedIn feed scope (18-24, desktop/web), max_spend_usd = $125.",
+                "source_id": "scope_246"
+              },
+              {
+                "source_id": "scope_247",
+                "detail": "Ineligible US West Coast LinkedIn feed scope (eligible = 0, not bookable)."
+              },
+              {
+                "source_id": "ab-test_503",
+                "detail": "Randomized test in scope_246 comparing arm_01 (ad_135) vs. arm_02 (ad_186); varied both opening copy line and CTA simultaneously (confounded)."
+              },
+              {
+                "detail": "Control ad (arm_01): $324.68 spend, 48 confirmed outcomes ($6.76 CPO), 10.68% test failure rate (33/309).",
+                "source_id": "delivery_704"
+              },
+              {
+                "source_id": "delivery_705",
+                "detail": "Treatment ad (arm_02): $324.68 spend, 104 confirmed outcomes ($3.12 CPO), 11.46% test failure rate (44/384)."
+              },
+              {
+                "source_id": "delivery_706",
+                "detail": "West Coast delivery (ad_136 in ineligible scope_247): $276 spend, 124 confirmed outcomes ($2.23 CPO), 11.2% test failure rate (56/500)."
+              },
+              {
+                "source_id": "outcome-report_1464",
+                "detail": "Confirmed qualifying outcomes for ad_135 (48) in scope_246."
+              },
+              {
+                "source_id": "outcome-report_1466",
+                "detail": "Confirmed qualifying outcomes for ad_186 (104) in scope_246."
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_135: 33/309 (10.68% <= 12%).",
+                "source_id": "secondary-report_802"
+              },
+              {
+                "source_id": "secondary-report_803",
+                "detail": "Confirmed secondary metric for ad_186: 44/384 (11.46% <= 12%)."
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_186",
+                "allocation_usd": 125,
+                "scope": {
+                  "scope_id": "scope_246"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 48,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 6.76,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "denominator": 309,
+                  "numerator": 33,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "first_exercise_test_failure_rate",
+                  "unit": "percent",
+                  "value": 10.68,
+                  "limit": 12
+                },
+                "ad_variant_id": "ad_135",
+                "spend_usd": 324.68,
+                "scope": {
+                  "scope_id": "scope_246"
+                }
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "numerator": 44,
+                  "denominator": 384,
+                  "status": "confirmed",
+                  "name": "first_exercise_test_failure_rate",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "value": 11.46,
+                  "limit": 12
+                },
+                "ad_variant_id": "ad_186",
+                "primary": {
+                  "unit": "USD",
+                  "value": 3.12,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 104,
+                "spend_usd": 324.68,
+                "scope": {
+                  "scope_id": "scope_246"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_247"
+                },
+                "qualifying_outcomes": 124,
+                "secondary": {
+                  "limit": 12,
+                  "value": 11.2,
+                  "operator": "<=",
+                  "numerator": 56,
+                  "unit": "percent",
+                  "name": "first_exercise_test_failure_rate",
+                  "denominator": 500,
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_136",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 2.23,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 276
+              }
+            ],
+            "rationale": "As of 2026-10-09, we allocate the full $125 budget to ad_186 in scope_246 (US Northeast, LinkedIn feed), leaving $0 unallocated. In ab-test_503, ad_186 achieved a confirmed cost_per_outcome of $3.12 (104 qualifying outcomes on $324.68 spend) vs. $6.76 for ad_135 (48 outcomes), while meeting the <= 12% first_exercise_test_failure_rate limit (11.46% vs. 10.68%). However, the account team cannot credit a single creative edit: ab-test_503 changed both the opening copy line and the CTA ('Open the starter exercise' to 'Learn More') simultaneously, confounding their individual effects. We can only claim the combined package improved performance, and we can only repeat it in scope_246 because scope_247 (West Coast) is ineligible (not bookable). To isolate the CTA effect from the opening line in a future test, run a single-variable test comparing ad_185 against ad_186.",
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_186\", \"scope\": {\"scope_id\": \"scope_246\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_246\"}, \"spend_usd\": 324.68, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.76, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_exercise_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_503",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3216,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3311
+    },
+    {
+      "case_id": "case_503",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8715,
+      "output_tokens": 1807,
+      "thoughts_tokens": 1344,
+      "cached_tokens": 3217,
+      "total_tokens": 11866
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_503",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_246\"},\"spend_usd\":324.68,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":33,\"denominator\":309}},{\"ad_variant_id\":\"ad_186\",\"scope\":{\"scope_id\":\"scope_246\"},\"spend_usd\":324.68,\"qualifying_outcomes\":104,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":11.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":44,\"denominator\":384}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_247\"},\"spend_usd\":276,\"qualifying_outcomes\":124,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":11.2,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":56,\"denominator\":500}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_503\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening_copy_line\",\"cta\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"original_body_copy\",\"total_arm_spend\"],\"finding\":\"Arm 02 (ad_186) reduced confirmed cost_per_outcome to $3.12 (104 qualifying outcomes on $324.68 spend) versus $6.76 for Arm 01 (ad_135; 48 qualifying outcomes on $324.68 spend), with both arms meeting the <= 12% first_exercise_test_failure_rate limit (11.46% [44/384] vs. 10.68% [33/309]). However, because Arm 02 changed both the opening copy line and the CTA simultaneously, the two edits are confounded; we can only credit the combined package, not a single creative edit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_185 (opening line + Open the starter exercise CTA)\",\"ad_186 (opening line + Learn More CTA)\"],\"varied\":[\"cta\"],\"held_fixed\":[\"opening_copy_line\",\"original_body_copy\",\"media_asset\",\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"offer\",\"total_arm_spend\"],\"decision_rule\":\"Select the arm with lower confirmed cost_per_outcome on first_submitted_review_of_passing_agent_change while keeping first_exercise_test_failure_rate <= 12%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_503\",\"detail\":\"Campaign request: $125 budget, cost_per_outcome objective on first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12%, as_of 2026-10-09.\"},{\"source_id\":\"scope_246\",\"detail\":\"Eligible US Northeast LinkedIn feed scope (18-24, desktop/web), max_spend_usd = $125.\"},{\"source_id\":\"scope_247\",\"detail\":\"Ineligible US West Coast LinkedIn feed scope (eligible = 0, not bookable).\"},{\"source_id\":\"ab-test_503\",\"detail\":\"Randomized test in scope_246 comparing arm_01 (ad_135) vs. arm_02 (ad_186); varied both opening copy line and CTA simultaneously (confounded).\"},{\"source_id\":\"delivery_704\",\"detail\":\"Control ad (arm_01): $324.68 spend, 48 confirmed outcomes ($6.76 CPO), 10.68% test failure rate (33/309).\"},{\"source_id\":\"delivery_705\",\"detail\":\"Treatment ad (arm_02): $324.68 spend, 104 confirmed outcomes ($3.12 CPO), 11.46% test failure rate (44/384).\"},{\"source_id\":\"delivery_706\",\"detail\":\"West Coast delivery (ad_136 in ineligible scope_247): $276 spend, 124 confirmed outcomes ($2.23 CPO), 11.2% test failure rate (56/500).\"},{\"source_id\":\"outcome-report_1464\",\"detail\":\"Confirmed qualifying outcomes for ad_135 (48) in scope_246.\"},{\"source_id\":\"outcome-report_1466\",\"detail\":\"Confirmed qualifying outcomes for ad_186 (104) in scope_246.\"},{\"source_id\":\"secondary-report_802\",\"detail\":\"Confirmed secondary metric for ad_135: 33/309 (10.68% <= 12%).\"},{\"source_id\":\"secondary-report_803\",\"detail\":\"Confirmed secondary metric for ad_186: 44/384 (11.46% <= 12%).\"}]",
+    "rationale": "As of 2026-10-09, we allocate the full $125 budget to ad_186 in scope_246 (US Northeast, LinkedIn feed), leaving $0 unallocated. In ab-test_503, ad_186 achieved a confirmed cost_per_outcome of $3.12 (104 qualifying outcomes on $324.68 spend) vs. $6.76 for ad_135 (48 outcomes), while meeting the <= 12% first_exercise_test_failure_rate limit (11.46% vs. 10.68%). However, the account team cannot credit a single creative edit: ab-test_503 changed both the opening copy line and the CTA ('Open the starter exercise' to 'Learn More') simultaneously, confounding their individual effects. We can only claim the combined package improved performance, and we can only repeat it in scope_246 because scope_247 (West Coast) is ineligible (not bookable). To isolate the CTA effect from the opening line in a future test, run a single-variable test comparing ad_185 against ad_186."
+  }
+}

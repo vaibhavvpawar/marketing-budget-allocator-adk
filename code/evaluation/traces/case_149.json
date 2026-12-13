@@ -1,0 +1,196 @@
+{
+  "case_id": "case_149",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "elapsed_sec": 13.93,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_149"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_149"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $120 budget, cost_per_outcome objective for verified_first_sandbox_campaign_published, secondary limit <= 10%, minimum 8 confirmed outcomes, as_of 2026-08-25, deadline 2026-08-28.",
+                "source_id": "case_149"
+              },
+              {
+                "source_id": "scope_393",
+                "detail": "Eligible LinkedIn feed desktop US/Texas scope with max_spend_usd of $120."
+              },
+              {
+                "detail": "ad_131 delivery on 2026-08-14 in scope_393: $110.51 spend, 6,752 impressions, 186 clicks.",
+                "source_id": "delivery_912"
+              },
+              {
+                "source_id": "outcome-report_1857",
+                "detail": "Confirmed 19 verified_first_sandbox_campaign_published outcomes for ad_131 in scope_393 ($5.82 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_981",
+                "detail": "Confirmed first_sandbox_publish_failure_rate of 7.28% (11/151) for ad_131 in scope_393, meeting <= 10% limit."
+              },
+              {
+                "detail": "ad_132 delivery on 2026-08-14 in scope_393: $110.51 spend, 9,554 impressions, 272 clicks.",
+                "source_id": "delivery_913"
+              },
+              {
+                "detail": "Confirmed 10 verified_first_sandbox_campaign_published outcomes for ad_132 in scope_393 ($11.05 cost per outcome).",
+                "source_id": "outcome-report_1855"
+              },
+              {
+                "source_id": "secondary-report_982",
+                "detail": "Confirmed first_sandbox_publish_failure_rate of 8.14% (7/86) for ad_132 in scope_393, meeting <= 10% limit."
+              },
+              {
+                "detail": "Approved spend ceiling of $60 for ad_132 in scope_393 effective 2026-08-24.",
+                "source_id": "ad-limit_86"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_393"
+                },
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_131"
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_393"
+                },
+                "spend_usd": 110.51,
+                "secondary": {
+                  "unit": "percent",
+                  "operator": "<=",
+                  "denominator": 151,
+                  "value": 7.28,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "numerator": 11,
+                  "limit": 10
+                },
+                "ad_variant_id": "ad_131",
+                "qualifying_outcomes": 19,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.82,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "ad_variant_id": "ad_132",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 11.05
+                },
+                "qualifying_outcomes": 10,
+                "scope": {
+                  "scope_id": "scope_393"
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 10,
+                  "numerator": 7,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 86,
+                  "value": 8.14,
+                  "status": "confirmed",
+                  "name": "first_sandbox_publish_failure_rate"
+                },
+                "spend_usd": 110.51
+              }
+            ],
+            "rationale": "Yes, we can commit the full $120 today (as of 2026-08-25, ahead of the 2026-08-28 booking deadline) to ad_131 in scope_393, leaving $0 unallocated. Both ad_131 and ad_132 have confirmed outcomes as of the cutoff, exceed the 8-outcome minimum (19 and 10 verified first sandbox campaigns published, respectively), and meet the <= 10% first_sandbox_publish_failure_rate limit (7.28% and 8.14%). However, ad_131 delivers a substantially lower confirmed cost per outcome ($5.82 vs. $11.05 for ad_132) and has an effective spend cap of $120 (whereas ad_132 is capped at $60 under ad-limit_86), so allocating the entire $120 to ad_131 in scope_393 maximizes expected verified first sandbox campaigns published."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_393\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_393\"}, \"spend_usd\": 110.51, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.82, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_sandbox_p"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_149",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3220,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3315
+    },
+    {
+      "case_id": "case_149",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6436,
+      "output_tokens": 1142,
+      "thoughts_tokens": 723,
+      "cached_tokens": 3221,
+      "total_tokens": 8301
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_149",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_393\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_393\"},\"spend_usd\":110.51,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.82,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.28,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":11,\"denominator\":151}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_393\"},\"spend_usd\":110.51,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":11.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":7,\"denominator\":86}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_149\",\"detail\":\"Campaign brief and request: $120 budget, cost_per_outcome objective for verified_first_sandbox_campaign_published, secondary limit <= 10%, minimum 8 confirmed outcomes, as_of 2026-08-25, deadline 2026-08-28.\"},{\"source_id\":\"scope_393\",\"detail\":\"Eligible LinkedIn feed desktop US/Texas scope with max_spend_usd of $120.\"},{\"source_id\":\"delivery_912\",\"detail\":\"ad_131 delivery on 2026-08-14 in scope_393: $110.51 spend, 6,752 impressions, 186 clicks.\"},{\"source_id\":\"outcome-report_1857\",\"detail\":\"Confirmed 19 verified_first_sandbox_campaign_published outcomes for ad_131 in scope_393 ($5.82 cost per outcome).\"},{\"source_id\":\"secondary-report_981\",\"detail\":\"Confirmed first_sandbox_publish_failure_rate of 7.28% (11/151) for ad_131 in scope_393, meeting <= 10% limit.\"},{\"source_id\":\"delivery_913\",\"detail\":\"ad_132 delivery on 2026-08-14 in scope_393: $110.51 spend, 9,554 impressions, 272 clicks.\"},{\"source_id\":\"outcome-report_1855\",\"detail\":\"Confirmed 10 verified_first_sandbox_campaign_published outcomes for ad_132 in scope_393 ($11.05 cost per outcome).\"},{\"source_id\":\"secondary-report_982\",\"detail\":\"Confirmed first_sandbox_publish_failure_rate of 8.14% (7/86) for ad_132 in scope_393, meeting <= 10% limit.\"},{\"source_id\":\"ad-limit_86\",\"detail\":\"Approved spend ceiling of $60 for ad_132 in scope_393 effective 2026-08-24.\"}]",
+    "rationale": "Yes, we can commit the full $120 today (as of 2026-08-25, ahead of the 2026-08-28 booking deadline) to ad_131 in scope_393, leaving $0 unallocated. Both ad_131 and ad_132 have confirmed outcomes as of the cutoff, exceed the 8-outcome minimum (19 and 10 verified first sandbox campaigns published, respectively), and meet the <= 10% first_sandbox_publish_failure_rate limit (7.28% and 8.14%). However, ad_131 delivers a substantially lower confirmed cost per outcome ($5.82 vs. $11.05 for ad_132) and has an effective spend cap of $120 (whereas ad_132 is capped at $60 under ad-limit_86), so allocating the entire $120 to ad_131 in scope_393 maximizes expected verified first sandbox campaigns published."
+  }
+}

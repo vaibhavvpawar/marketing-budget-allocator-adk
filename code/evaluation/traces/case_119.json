@@ -1,0 +1,249 @@
+{
+  "case_id": "case_119",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "elapsed_sec": 35.26,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_119"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_119"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "scope_377 (US Northeast, desktop, Facebook Feed, age 35-44, Finance teams reviewing AI vendor bills)",
+                  "artwork (AI costs. Clearer ownership.)",
+                  "equal_budget_split",
+                  "flight_window"
+                ],
+                "decision_rule": "Promote the arm with lower confirmed cost per attended qualified demo (counting one attended Token Spend Management demo per qualifying company) provided qualified_demo_no_show_rate <= 20%.",
+                "varied": [
+                  "cta ('Learn More' vs 'Request a demo') and explicit demo framing in body copy"
+                ],
+                "comparison_id": null,
+                "arms": [
+                  "ad_54_control",
+                  "ad_54_revised_demo_cta"
+                ],
+                "status": "proposed"
+              }
+            ],
+            "rationale": "As of 2026-01-13, out of the $130 budget for minimizing cost per attended qualified Token Spend Management demo (with qualified_demo_no_show_rate <= 20%), we commit $65 to ad_55 in eligible scope_377—the only bookable placement with confirmed performance ($10.63 CPO across 30 attended qualified demos; 18.06% no-show rate)—capped at its approved $65 ceiling (ad-limit_82). The remaining $65 is held unallocated because ad_54 in scope_377 has a settled count of 0 attended qualified demos (primary CPO unavailable) and ad_54 in scope_378 is ineligible. Because ad_54's current cohort in scope_377 has a settled count of zero, the account note condition is met: we recommend revising ad_54's CTA and demo framing and running a controlled follow-up creative test in scope_377.",
+            "unallocated_budget_usd": 65,
+            "decision_metrics": [
+              {
+                "spend_usd": 268.44,
+                "scope": {
+                  "scope_id": "scope_377"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "numerator": 27,
+                  "value": 17.65,
+                  "limit": 20,
+                  "operator": "<=",
+                  "denominator": 153,
+                  "meets_limit": true,
+                  "name": "qualified_demo_no_show_rate",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_54",
+                "qualifying_outcomes": 0,
+                "primary": {
+                  "status": "unavailable",
+                  "value": null,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "denominator": 216,
+                  "name": "qualified_demo_no_show_rate",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 18.06,
+                  "limit": 20,
+                  "numerator": 39,
+                  "operator": "<="
+                },
+                "primary": {
+                  "value": 10.63,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 30,
+                "spend_usd": 318.78,
+                "scope": {
+                  "scope_id": "scope_377"
+                },
+                "ad_variant_id": "ad_55"
+              },
+              {
+                "qualifying_outcomes": 6,
+                "spend_usd": 134.22,
+                "ad_variant_id": "ad_54",
+                "primary": {
+                  "value": 22.37,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_378"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "name": "qualified_demo_no_show_rate",
+                  "denominator": 106,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "numerator": 18,
+                  "limit": 20,
+                  "value": 16.98,
+                  "operator": "<="
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case 119 brief: $130 budget, as_of 2026-01-13, deadline 2026-01-17, objective cost_per_outcome for attended_qualified_token_spend_demo, secondary limit qualified_demo_no_show_rate <= 20%.",
+                "source_id": "case_119"
+              },
+              {
+                "source_id": "scope_377",
+                "detail": "Eligible Northeast desktop Facebook Feed scope for Finance teams reviewing AI vendor bills."
+              },
+              {
+                "source_id": "scope_378",
+                "detail": "Ineligible West Coast scope (eligible=0); excluded from new budget allocation."
+              },
+              {
+                "source_id": "outcome-report_1797",
+                "detail": "ad_55 in scope_377: $318.78 spend, 30 attended qualified demos ($10.63 CPO), 18.06% no-show rate (39/216 <= 20%)."
+              },
+              {
+                "source_id": "secondary-report_957",
+                "detail": "ad_55 in scope_377 confirmed no-show rate 18.06% (39/216)."
+              },
+              {
+                "detail": "Approved spend ceiling of $65 for ad_55 in scope_377 effective 2026-01-12.",
+                "source_id": "ad-limit_82"
+              },
+              {
+                "source_id": "outcome-report_1799",
+                "detail": "ad_54 in scope_377: settled count of 0 attended qualified demos on $268.44 spend (primary CPO unavailable)."
+              },
+              {
+                "detail": "ad_54 in scope_377 confirmed no-show rate 17.65% (27/153 <= 20%).",
+                "source_id": "secondary-report_956"
+              },
+              {
+                "detail": "ad_54 in scope_378 (ineligible): 6 attended qualified demos on $134.22 spend ($22.37 CPO).",
+                "source_id": "outcome-report_1801"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_55",
+                "allocation_usd": 65,
+                "scope": {
+                  "scope_id": "scope_377"
+                }
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reason": "In scope_377, ad_54 generated 153 booked demos but a settled count of 0 attended qualified demos on $268.44 spend, whereas ad_55—using 'Request a demo' and explicit demo framing—achieved 30 attended qualified demos at $10.63 CPO while meeting the <=20% no-show limit.",
+                "element": "cta_and_body_copy",
+                "proposed_change": "Revise ad_54 to replace the 'Learn More' CTA with 'Request a demo' and add explicit demo framing in the body copy (e.g., 'Explore it in a demo.'), while keeping the 'AI costs. Clearer ownership.' artwork fixed in a follow-up test.",
+                "reference": "ad_54 CTA 'Learn More' vs ad_55 CTA 'Request a demo' and copy 'Explore it in a demo.'",
+                "ad_variant_id": "ad_54",
+                "source_id": "ad_54"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_377\"}, \"allocation_usd\": 65}], \"unallocated_budget_usd\": 65, \"decision_metrics\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_377\"}, \"spend_usd\": 268.44, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \""
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_119",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3232,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3327
+    },
+    {
+      "case_id": "case_119",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8541,
+      "output_tokens": 1617,
+      "thoughts_tokens": 3011,
+      "cached_tokens": 3233,
+      "total_tokens": 13169
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_119",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_377\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_377\"},\"spend_usd\":268.44,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":27,\"denominator\":153}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_377\"},\"spend_usd\":318.78,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":39,\"denominator\":216}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_378\"},\"spend_usd\":134.22,\"qualifying_outcomes\":6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":22.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":16.98,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":18,\"denominator\":106}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_54\",\"element\":\"cta_and_body_copy\",\"reference\":\"ad_54 CTA 'Learn More' vs ad_55 CTA 'Request a demo' and copy 'Explore it in a demo.'\",\"proposed_change\":\"Revise ad_54 to replace the 'Learn More' CTA with 'Request a demo' and add explicit demo framing in the body copy (e.g., 'Explore it in a demo.'), while keeping the 'AI costs. Clearer ownership.' artwork fixed in a follow-up test.\",\"reason\":\"In scope_377, ad_54 generated 153 booked demos but a settled count of 0 attended qualified demos on $268.44 spend, whereas ad_55—using 'Request a demo' and explicit demo framing—achieved 30 attended qualified demos at $10.63 CPO while meeting the <=20% no-show limit.\",\"source_id\":\"ad_54\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_54_control\",\"ad_54_revised_demo_cta\"],\"varied\":[\"cta ('Learn More' vs 'Request a demo') and explicit demo framing in body copy\"],\"held_fixed\":[\"scope_377 (US Northeast, desktop, Facebook Feed, age 35-44, Finance teams reviewing AI vendor bills)\",\"artwork (AI costs. Clearer ownership.)\",\"equal_budget_split\",\"flight_window\"],\"decision_rule\":\"Promote the arm with lower confirmed cost per attended qualified demo (counting one attended Token Spend Management demo per qualifying company) provided qualified_demo_no_show_rate <= 20%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_119\",\"detail\":\"Case 119 brief: $130 budget, as_of 2026-01-13, deadline 2026-01-17, objective cost_per_outcome for attended_qualified_token_spend_demo, secondary limit qualified_demo_no_show_rate <= 20%.\"},{\"source_id\":\"scope_377\",\"detail\":\"Eligible Northeast desktop Facebook Feed scope for Finance teams reviewing AI vendor bills.\"},{\"source_id\":\"scope_378\",\"detail\":\"Ineligible West Coast scope (eligible=0); excluded from new budget allocation.\"},{\"source_id\":\"outcome-report_1797\",\"detail\":\"ad_55 in scope_377: $318.78 spend, 30 attended qualified demos ($10.63 CPO), 18.06% no-show rate (39/216 <= 20%).\"},{\"source_id\":\"secondary-report_957\",\"detail\":\"ad_55 in scope_377 confirmed no-show rate 18.06% (39/216).\"},{\"source_id\":\"ad-limit_82\",\"detail\":\"Approved spend ceiling of $65 for ad_55 in scope_377 effective 2026-01-12.\"},{\"source_id\":\"outcome-report_1799\",\"detail\":\"ad_54 in scope_377: settled count of 0 attended qualified demos on $268.44 spend (primary CPO unavailable).\"},{\"source_id\":\"secondary-report_956\",\"detail\":\"ad_54 in scope_377 confirmed no-show rate 17.65% (27/153 <= 20%).\"},{\"source_id\":\"outcome-report_1801\",\"detail\":\"ad_54 in scope_378 (ineligible): 6 attended qualified demos on $134.22 spend ($22.37 CPO).\"}]",
+    "rationale": "As of 2026-01-13, out of the $130 budget for minimizing cost per attended qualified Token Spend Management demo (with qualified_demo_no_show_rate <= 20%), we commit $65 to ad_55 in eligible scope_377—the only bookable placement with confirmed performance ($10.63 CPO across 30 attended qualified demos; 18.06% no-show rate)—capped at its approved $65 ceiling (ad-limit_82). The remaining $65 is held unallocated because ad_54 in scope_377 has a settled count of 0 attended qualified demos (primary CPO unavailable) and ad_54 in scope_378 is ineligible. Because ad_54's current cohort in scope_377 has a settled count of zero, the account note condition is met: we recommend revising ad_54's CTA and demo framing and running a controlled follow-up creative test in scope_377."
+  }
+}

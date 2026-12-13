@@ -1,0 +1,274 @@
+{
+  "case_id": "case_336",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-19",
+  "elapsed_sec": 30.38,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_336"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_336"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "comparisons": [],
+            "allocations": [
+              {
+                "allocation_usd": 140,
+                "scope": {
+                  "scope_id": "scope_1246"
+                },
+                "ad_variant_id": "ad_63"
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "No—the reference extract delivery_2191 (ad_63 in ineligible scope_1245) is not a usable benchmark for this client because it only reports landing-page metrics (8,703 landing_page_session and 450 landing_engaged_session) and has no confirmed eligible_attributed_first_app_open outcomes or install_eligibility_rejection_rate data. Similarly, the stronger-looking past report delivery_2190 (ad_64 in ineligible scope_1247 at $3.35 per outcome and 2.88% rejection rate) comes from a different OS and geography (Android, designated area B) and is not eligible for booking. As of 2026-09-19, only scope_1246 (iOS, designated area A, $140 cap) is eligible and bookable. Within scope_1246, both ads meet the <= 5% install_eligibility_rejection_rate limit, but ad_63 (delivery_2188) delivers a lower confirmed cost per eligible attributed first app open at $4.34 (171 outcomes on $741.60 spend; 2.56% rejection rate, 9/351) compared to ad_64 (delivery_2189) at $5.49 (135 outcomes on $741.60 spend; 2.08% rejection rate, 9/432). Allocate the full $140 budget to ad_63 in scope_1246 with $0 unallocated.",
+            "evidence_refs": [
+              {
+                "source_id": "case_336",
+                "detail": "Campaign request: $140 budget, cost_per_outcome for eligible_attributed_first_app_open, secondary limit install_eligibility_rejection_rate <= 5%, as_of 2026-09-19, deadline 2026-09-21."
+              },
+              {
+                "source_id": "scope_1245",
+                "detail": "Ineligible scope (eligible=0, iOS, designated area A) containing reference extract delivery_2191."
+              },
+              {
+                "source_id": "delivery_2191",
+                "detail": "Reference extract for ad_63 ($700.38 spend) with no qualifying app-open or rejection-rate reports; only landing-page session counts exist."
+              },
+              {
+                "source_id": "outcome-report_4603",
+                "detail": "Reported 450 landing_engaged_session events for delivery_2191; not a qualifying first app open."
+              },
+              {
+                "detail": "Reported 8,703 landing_page_session events for delivery_2191; not a qualifying first app open.",
+                "source_id": "outcome-report_4604"
+              },
+              {
+                "detail": "Only eligible/bookable scope (eligible=1, iOS, designated area A, max_spend_usd=140).",
+                "source_id": "scope_1246"
+              },
+              {
+                "source_id": "delivery_2188",
+                "detail": "ad_63 delivery in scope_1246 ($741.60 spend) achieving $4.34 cost per eligible attributed first app open."
+              },
+              {
+                "source_id": "outcome-report_4597",
+                "detail": "Confirmed 171 eligible_attributed_first_app_open outcomes for ad_63 in scope_1246."
+              },
+              {
+                "detail": "Confirmed install_eligibility_rejection_rate of 2.56% (9/351 <= 5%) for ad_63 in scope_1246.",
+                "source_id": "secondary-report_2224"
+              },
+              {
+                "detail": "ad_64 delivery in scope_1246 ($741.60 spend) achieving $5.49 cost per eligible attributed first app open.",
+                "source_id": "delivery_2189"
+              },
+              {
+                "source_id": "outcome-report_4599",
+                "detail": "Confirmed 135 eligible_attributed_first_app_open outcomes for ad_64 in scope_1246."
+              },
+              {
+                "detail": "Confirmed install_eligibility_rejection_rate of 2.08% (9/432 <= 5%) for ad_64 in scope_1246.",
+                "source_id": "secondary-report_2225"
+              },
+              {
+                "detail": "Ineligible past scope (eligible=0, Android, designated area B) that cannot be funded.",
+                "source_id": "scope_1247"
+              },
+              {
+                "source_id": "delivery_2190",
+                "detail": "Past ad_64 delivery in scope_1247 ($873.45 spend) with $3.35 cost per outcome on Android/area B, not directly comparable or bookable."
+              },
+              {
+                "detail": "Confirmed 261 eligible_attributed_first_app_open outcomes for ad_64 in scope_1247.",
+                "source_id": "outcome-report_4601"
+              },
+              {
+                "detail": "Confirmed install_eligibility_rejection_rate of 2.88% (36/1251 <= 5%) for ad_64 in scope_1247.",
+                "source_id": "secondary-report_2226"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1245"
+                },
+                "spend_usd": 700.38,
+                "primary": {
+                  "value": null,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "unavailable"
+                },
+                "ad_variant_id": "ad_63",
+                "qualifying_outcomes": null,
+                "secondary": {
+                  "name": "install_eligibility_rejection_rate",
+                  "value": null,
+                  "unit": "percent",
+                  "denominator": null,
+                  "meets_limit": null,
+                  "operator": "<=",
+                  "status": "unavailable",
+                  "numerator": null,
+                  "limit": 5
+                }
+              },
+              {
+                "spend_usd": 741.6,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.34,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_63",
+                "scope": {
+                  "scope_id": "scope_1246"
+                },
+                "secondary": {
+                  "denominator": 351,
+                  "value": 2.56,
+                  "unit": "percent",
+                  "numerator": 9,
+                  "name": "install_eligibility_rejection_rate",
+                  "limit": 5,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 171
+              },
+              {
+                "ad_variant_id": "ad_64",
+                "secondary": {
+                  "numerator": 9,
+                  "limit": 5,
+                  "status": "confirmed",
+                  "denominator": 432,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "install_eligibility_rejection_rate",
+                  "value": 2.08,
+                  "unit": "percent"
+                },
+                "qualifying_outcomes": 135,
+                "spend_usd": 741.6,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.49
+                },
+                "scope": {
+                  "scope_id": "scope_1246"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1247"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 2.88,
+                  "operator": "<=",
+                  "name": "install_eligibility_rejection_rate",
+                  "numerator": 36,
+                  "status": "confirmed",
+                  "limit": 5,
+                  "denominator": 1251
+                },
+                "qualifying_outcomes": 261,
+                "ad_variant_id": "ad_64",
+                "spend_usd": 873.45,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 3.35,
+                  "status": "confirmed"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1246\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1245\"}, \"spend_usd\": 700.38, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"install_eligibility_rejection_rate\", \"unit\": \"percent\","
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_336",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3219,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3301
+    },
+    {
+      "case_id": "case_336",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6649,
+      "output_tokens": 1832,
+      "thoughts_tokens": 1519,
+      "cached_tokens": 3220,
+      "total_tokens": 10000
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_336",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1246\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1245\"},\"spend_usd\":700.38,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1246\"},\"spend_usd\":741.6,\"qualifying_outcomes\":171,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":9,\"denominator\":351}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1246\"},\"spend_usd\":741.6,\"qualifying_outcomes\":135,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.49,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":9,\"denominator\":432}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1247\"},\"spend_usd\":873.45,\"qualifying_outcomes\":261,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.35,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":36,\"denominator\":1251}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_336\",\"detail\":\"Campaign request: $140 budget, cost_per_outcome for eligible_attributed_first_app_open, secondary limit install_eligibility_rejection_rate <= 5%, as_of 2026-09-19, deadline 2026-09-21.\"},{\"source_id\":\"scope_1245\",\"detail\":\"Ineligible scope (eligible=0, iOS, designated area A) containing reference extract delivery_2191.\"},{\"source_id\":\"delivery_2191\",\"detail\":\"Reference extract for ad_63 ($700.38 spend) with no qualifying app-open or rejection-rate reports; only landing-page session counts exist.\"},{\"source_id\":\"outcome-report_4603\",\"detail\":\"Reported 450 landing_engaged_session events for delivery_2191; not a qualifying first app open.\"},{\"source_id\":\"outcome-report_4604\",\"detail\":\"Reported 8,703 landing_page_session events for delivery_2191; not a qualifying first app open.\"},{\"source_id\":\"scope_1246\",\"detail\":\"Only eligible/bookable scope (eligible=1, iOS, designated area A, max_spend_usd=140).\"},{\"source_id\":\"delivery_2188\",\"detail\":\"ad_63 delivery in scope_1246 ($741.60 spend) achieving $4.34 cost per eligible attributed first app open.\"},{\"source_id\":\"outcome-report_4597\",\"detail\":\"Confirmed 171 eligible_attributed_first_app_open outcomes for ad_63 in scope_1246.\"},{\"source_id\":\"secondary-report_2224\",\"detail\":\"Confirmed install_eligibility_rejection_rate of 2.56% (9/351 <= 5%) for ad_63 in scope_1246.\"},{\"source_id\":\"delivery_2189\",\"detail\":\"ad_64 delivery in scope_1246 ($741.60 spend) achieving $5.49 cost per eligible attributed first app open.\"},{\"source_id\":\"outcome-report_4599\",\"detail\":\"Confirmed 135 eligible_attributed_first_app_open outcomes for ad_64 in scope_1246.\"},{\"source_id\":\"secondary-report_2225\",\"detail\":\"Confirmed install_eligibility_rejection_rate of 2.08% (9/432 <= 5%) for ad_64 in scope_1246.\"},{\"source_id\":\"scope_1247\",\"detail\":\"Ineligible past scope (eligible=0, Android, designated area B) that cannot be funded.\"},{\"source_id\":\"delivery_2190\",\"detail\":\"Past ad_64 delivery in scope_1247 ($873.45 spend) with $3.35 cost per outcome on Android/area B, not directly comparable or bookable.\"},{\"source_id\":\"outcome-report_4601\",\"detail\":\"Confirmed 261 eligible_attributed_first_app_open outcomes for ad_64 in scope_1247.\"},{\"source_id\":\"secondary-report_2226\",\"detail\":\"Confirmed install_eligibility_rejection_rate of 2.88% (36/1251 <= 5%) for ad_64 in scope_1247.\"}]",
+    "rationale": "No—the reference extract delivery_2191 (ad_63 in ineligible scope_1245) is not a usable benchmark for this client because it only reports landing-page metrics (8,703 landing_page_session and 450 landing_engaged_session) and has no confirmed eligible_attributed_first_app_open outcomes or install_eligibility_rejection_rate data. Similarly, the stronger-looking past report delivery_2190 (ad_64 in ineligible scope_1247 at $3.35 per outcome and 2.88% rejection rate) comes from a different OS and geography (Android, designated area B) and is not eligible for booking. As of 2026-09-19, only scope_1246 (iOS, designated area A, $140 cap) is eligible and bookable. Within scope_1246, both ads meet the <= 5% install_eligibility_rejection_rate limit, but ad_63 (delivery_2188) delivers a lower confirmed cost per eligible attributed first app open at $4.34 (171 outcomes on $741.60 spend; 2.56% rejection rate, 9/351) compared to ad_64 (delivery_2189) at $5.49 (135 outcomes on $741.60 spend; 2.08% rejection rate, 9/432). Allocate the full $140 budget to ad_63 in scope_1246 with $0 unallocated."
+  }
+}

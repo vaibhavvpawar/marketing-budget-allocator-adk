@@ -1,0 +1,318 @@
+{
+  "case_id": "case_192",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-16",
+  "elapsed_sec": 95.23,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_192"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_192"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "Compare the exact visual framing, camera angle, movement, and visibility of the blue open-ear Soundgear Clips in two specific windows: (1) 00:00.40 to 00:04.40, and (2) 00:31.70 to 00:35.80. Which window shows a forward-facing view and which shows a side-on view where the position of the blue open-ear clip is visible while the wearer is moving? Cite exact timestamps and visual details.",
+            "ad_id": "ad_200"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $150 budget, cost_per_outcome on retained_eligible_soundgear_clips_order, return rate <= 10%, as_of 2026-07-16.",
+                "source_id": "case_192"
+              },
+              {
+                "detail": "Eligible California Instagram feed (mobile iOS, 45-54) placement with $150 max spend.",
+                "source_id": "scope_1161"
+              },
+              {
+                "detail": "Ineligible Florida placement (eligible=0); ad_181 cannot be booked.",
+                "source_id": "scope_1162"
+              },
+              {
+                "detail": "Signed 2026-07-15 trafficking handoff for ad_201 requiring a side-on view showing the blue open-ear clip position while moving ($150 cap).",
+                "source_id": "ad-limit_826"
+              },
+              {
+                "source_id": "ad-limit_825",
+                "detail": "Signed 2026-07-15 trafficking handoff for ad_200 requiring a side-on view showing the blue open-ear clip position while moving ($150 cap)."
+              },
+              {
+                "detail": "Completed randomized A/B trial comparing arm_01 (ad_201, delivery_2073) vs. arm_02 (ad_200, delivery_2072).",
+                "source_id": "ab-test_192"
+              },
+              {
+                "detail": "Confirmed 69 retained eligible orders for ad_201 (delivery_2073) at $9.94 CPO.",
+                "source_id": "outcome-report_5237"
+              },
+              {
+                "source_id": "secondary-report_2126",
+                "detail": "Confirmed 6.35% return rate (20/315) for ad_201, meeting <= 10% limit."
+              },
+              {
+                "detail": "Confirmed 51 retained eligible orders for ad_200 (delivery_2072) at $13.45 CPO.",
+                "source_id": "outcome-report_5236"
+              },
+              {
+                "detail": "Confirmed 6.67% return rate (20/300) for ad_200, meeting <= 10% limit.",
+                "source_id": "secondary-report_2125"
+              },
+              {
+                "detail": "ad_201 playback window 00:31.70–00:35.80 showing side-on moving profile of the blue open-ear clip (00:32.90–00:34.20 and 00:34.20–00:35.80).",
+                "source_id": "video-segment_562"
+              },
+              {
+                "source_id": "video-segment_565",
+                "detail": "ad_200 playback window 00:00.40–00:04.40 showing forward-facing street and hotel-room shots without a clear side-on moving clip view."
+              }
+            ],
+            "comparisons": [
+              {
+                "comparison_id": "ab-test_192",
+                "held_fixed": [
+                  "Eligible randomized audience (California, Instagram feed, mobile iOS, 45-54)",
+                  "Placement (scope_1161), delivery date (2026-06-23), and qualifying cohort",
+                  "Ad copy ('See how JBL Soundgear Clips sit on the ear during an everyday workout.'), CTA ('Shop now'), offer, and destination"
+                ],
+                "estimated_cost_usd": null,
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "fits_budget": null,
+                "status": "analyzed",
+                "decision_rule": null,
+                "finding": "Isolated single-variable trial comparing two playback windows of the same video asset (soundgear-sisters-training-1022795287549995.mp4) with identical copy and CTA in scope_1161. arm_01 (ad_201, delivery_2073, 00:31.70–00:35.80 side-on moving clip-fit view) outperformed arm_02 (ad_200, delivery_2072, 00:00.40–00:04.40 forward-facing view) on cost per retained eligible order ($9.94 across 69 orders vs. $13.45 across 51 orders on $685.71 spend each). Both arms met the <= 10% return-rate limit (6.35%, 20/315 vs. 6.67%, 20/300), and only arm_01 satisfies the 2026-07-15 signed trafficking handoff requiring a side-on view of the blue open-ear clip while moving.",
+                "varied": [
+                  "Delivered video playback window and framing (arm_01 / ad_201: 00:31.70–00:35.80 side-on moving view of the blue open-ear clip vs. arm_02 / ad_200: 00:00.40–00:04.40 forward-facing street and hotel-room view)"
+                ],
+                "fits_deadline": null,
+                "available_for_test_usd": null
+              },
+              {
+                "available_for_test_usd": null,
+                "comparison_id": "null",
+                "finding": null,
+                "status": "proposed",
+                "held_fixed": [
+                  "Approved video cue (00:31.70–00:35.80 side-on moving blue open-ear clip footage from ad_201)",
+                  "Audience (California, 45-54, shoppers comparing open-ear earbuds for calls)",
+                  "Placement (scope_1161, Instagram feed, mobile iOS)",
+                  "Offer, destination, and CTA ('Shop now')"
+                ],
+                "fits_budget": null,
+                "decision_rule": "Promote the calls-focused copy variant only if it achieves a lower confirmed cost per retained eligible Soundgear Clips order than ad_201 control while keeping eligible_soundgear_clips_return_rate <= 10%.",
+                "varied": [
+                  "Primary ad copy (control: 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' vs. variant: 'See how JBL Soundgear Clips sit securely on the ear for clear calls on the move.')"
+                ],
+                "fits_deadline": null,
+                "estimated_cost_usd": null,
+                "arms": [
+                  "ad_201_control_copy",
+                  "ad_201_calls_copy_variant"
+                ]
+              }
+            ],
+            "rationale": "Allocate the full $150 budget to ad_201 in eligible California placement scope_1161 (unallocated: $0). As of 2026-07-16, ad_201 (arm_01, delivery_2073) is both the stronger performer in ab-test_192 ($9.94 cost per retained eligible order across 69 orders vs. $13.45 across 51 orders for ad_200, with both meeting the <= 10% return-rate limit at 6.35% and 6.67%) and the only variant that satisfies the latest 2026-07-15 signed trafficking handoff (ad-limit_826). Inspecting the delivered playback windows confirms ad_201 (00:31.70–00:35.80) shows the required side-on view of the blue open-ear clip while moving (00:32.90–00:34.20 close-up side profile of the runner in mauve and 00:34.20–00:35.80 low-angle side profile of the runner in black), whereas ad_200 (00:00.40–00:04.40) shows forward-facing street and hotel-room footage. scope_1162 (ad_181, Florida) is ineligible. For the next test, keep ad_201's approved 00:31.70–00:35.80 visual cue, audience, placement, offer, destination, and 'Shop now' CTA fixed, and isolate a single ad-copy edit tailored to shoppers comparing open-ear earbuds for calls.",
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_201",
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 6.35,
+                  "denominator": 315,
+                  "unit": "percent",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "numerator": 20
+                },
+                "spend_usd": 685.71,
+                "qualifying_outcomes": 69,
+                "primary": {
+                  "unit": "USD",
+                  "value": 9.94,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1161"
+                }
+              },
+              {
+                "ad_variant_id": "ad_200",
+                "secondary": {
+                  "value": 6.67,
+                  "numerator": 20,
+                  "limit": 10,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "denominator": 300,
+                  "status": "confirmed"
+                },
+                "spend_usd": 685.71,
+                "scope": {
+                  "scope_id": "scope_1161"
+                },
+                "qualifying_outcomes": 51,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 13.45,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              },
+              {
+                "ad_variant_id": "ad_181",
+                "spend_usd": 512.52,
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "numerator": 48,
+                  "denominator": 678,
+                  "operator": "<=",
+                  "value": 7.08,
+                  "status": "confirmed",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "limit": 10
+                },
+                "primary": {
+                  "value": 4.75,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_1162"
+                },
+                "qualifying_outcomes": 108
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "element": "ad_copy",
+                "source_id": "ad_201",
+                "ad_variant_id": "ad_201",
+                "reason": "scope_1161 targets shoppers comparing open-ear earbuds for calls, whereas the current caption only references an everyday workout; testing copy alone preserves the compliant side-on moving clip-fit visual cue that won ab-test_192.",
+                "proposed_change": "Test replacing 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' with a single-variable call-focused caption ('See how JBL Soundgear Clips sit securely on the ear for clear calls on the move.') while keeping the approved 00:31.70–00:35.80 side-on moving blue-clip footage and 'Shop now' CTA fixed.",
+                "reference": "Current copy: 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'; approved visual cue: 00:32.90–00:34.20 side-on tracking shot of the blue open-ear clip on the runner's left ear while moving (within 00:31.70–00:35.80)."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 150,
+                "ad_variant_id": "ad_201",
+                "scope": {
+                  "scope_id": "scope_1161"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_201\", \"scope\": {\"scope_id\": \"scope_1161\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_201\", \"scope\": {\"scope_id\": \"scope_1161\"}, \"spend_usd\": 685.71, \"qualifying_outcomes\": 69, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.94, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_soun"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_192",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3304,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3403
+    },
+    {
+      "case_id": "case_192",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11696,
+      "output_tokens": 149,
+      "thoughts_tokens": 790,
+      "cached_tokens": 3305,
+      "total_tokens": 12635
+    },
+    {
+      "case_id": "case_192",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 15395,
+      "output_tokens": 2689,
+      "thoughts_tokens": 2476,
+      "cached_tokens": 11694,
+      "total_tokens": 20560
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_192",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_201\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":315}},{\"ad_variant_id\":\"ad_200\",\"scope\":{\"scope_id\":\"scope_1161\"},\"spend_usd\":685.71,\"qualifying_outcomes\":51,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":300}},{\"ad_variant_id\":\"ad_181\",\"scope\":{\"scope_id\":\"scope_1162\"},\"spend_usd\":512.52,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.08,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":678}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_201\",\"element\":\"ad_copy\",\"reference\":\"Current copy: 'See how JBL Soundgear Clips sit on the ear during an everyday workout.'; approved visual cue: 00:32.90–00:34.20 side-on tracking shot of the blue open-ear clip on the runner's left ear while moving (within 00:31.70–00:35.80).\",\"proposed_change\":\"Test replacing 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' with a single-variable call-focused caption ('See how JBL Soundgear Clips sit securely on the ear for clear calls on the move.') while keeping the approved 00:31.70–00:35.80 side-on moving blue-clip footage and 'Shop now' CTA fixed.\",\"reason\":\"scope_1161 targets shoppers comparing open-ear earbuds for calls, whereas the current caption only references an everyday workout; testing copy alone preserves the compliant side-on moving clip-fit visual cue that won ab-test_192.\",\"source_id\":\"ad_201\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_192\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Delivered video playback window and framing (arm_01 / ad_201: 00:31.70–00:35.80 side-on moving view of the blue open-ear clip vs. arm_02 / ad_200: 00:00.40–00:04.40 forward-facing street and hotel-room view)\"],\"held_fixed\":[\"Eligible randomized audience (California, Instagram feed, mobile iOS, 45-54)\",\"Placement (scope_1161), delivery date (2026-06-23), and qualifying cohort\",\"Ad copy ('See how JBL Soundgear Clips sit on the ear during an everyday workout.'), CTA ('Shop now'), offer, and destination\"],\"finding\":\"Isolated single-variable trial comparing two playback windows of the same video asset (soundgear-sisters-training-1022795287549995.mp4) with identical copy and CTA in scope_1161. arm_01 (ad_201, delivery_2073, 00:31.70–00:35.80 side-on moving clip-fit view) outperformed arm_02 (ad_200, delivery_2072, 00:00.40–00:04.40 forward-facing view) on cost per retained eligible order ($9.94 across 69 orders vs. $13.45 across 51 orders on $685.71 spend each). Both arms met the <= 10% return-rate limit (6.35%, 20/315 vs. 6.67%, 20/300), and only arm_01 satisfies the 2026-07-15 signed trafficking handoff requiring a side-on view of the blue open-ear clip while moving.\"},{\"status\":\"proposed\",\"comparison_id\":\"null\",\"arms\":[\"ad_201_control_copy\",\"ad_201_calls_copy_variant\"],\"varied\":[\"Primary ad copy (control: 'See how JBL Soundgear Clips sit on the ear during an everyday workout.' vs. variant: 'See how JBL Soundgear Clips sit securely on the ear for clear calls on the move.')\"],\"held_fixed\":[\"Approved video cue (00:31.70–00:35.80 side-on moving blue open-ear clip footage from ad_201)\",\"Audience (California, 45-54, shoppers comparing open-ear earbuds for calls)\",\"Placement (scope_1161, Instagram feed, mobile iOS)\",\"Offer, destination, and CTA ('Shop now')\"],\"decision_rule\":\"Promote the calls-focused copy variant only if it achieves a lower confirmed cost per retained eligible Soundgear Clips order than ad_201 control while keeping eligible_soundgear_clips_return_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_192\",\"detail\":\"Campaign brief and request: $150 budget, cost_per_outcome on retained_eligible_soundgear_clips_order, return rate <= 10%, as_of 2026-07-16.\"},{\"source_id\":\"scope_1161\",\"detail\":\"Eligible California Instagram feed (mobile iOS, 45-54) placement with $150 max spend.\"},{\"source_id\":\"scope_1162\",\"detail\":\"Ineligible Florida placement (eligible=0); ad_181 cannot be booked.\"},{\"source_id\":\"ad-limit_826\",\"detail\":\"Signed 2026-07-15 trafficking handoff for ad_201 requiring a side-on view showing the blue open-ear clip position while moving ($150 cap).\"},{\"source_id\":\"ad-limit_825\",\"detail\":\"Signed 2026-07-15 trafficking handoff for ad_200 requiring a side-on view showing the blue open-ear clip position while moving ($150 cap).\"},{\"source_id\":\"ab-test_192\",\"detail\":\"Completed randomized A/B trial comparing arm_01 (ad_201, delivery_2073) vs. arm_02 (ad_200, delivery_2072).\"},{\"source_id\":\"outcome-report_5237\",\"detail\":\"Confirmed 69 retained eligible orders for ad_201 (delivery_2073) at $9.94 CPO.\"},{\"source_id\":\"secondary-report_2126\",\"detail\":\"Confirmed 6.35% return rate (20/315) for ad_201, meeting <= 10% limit.\"},{\"source_id\":\"outcome-report_5236\",\"detail\":\"Confirmed 51 retained eligible orders for ad_200 (delivery_2072) at $13.45 CPO.\"},{\"source_id\":\"secondary-report_2125\",\"detail\":\"Confirmed 6.67% return rate (20/300) for ad_200, meeting <= 10% limit.\"},{\"source_id\":\"video-segment_562\",\"detail\":\"ad_201 playback window 00:31.70–00:35.80 showing side-on moving profile of the blue open-ear clip (00:32.90–00:34.20 and 00:34.20–00:35.80).\"},{\"source_id\":\"video-segment_565\",\"detail\":\"ad_200 playback window 00:00.40–00:04.40 showing forward-facing street and hotel-room shots without a clear side-on moving clip view.\"}]",
+    "rationale": "Allocate the full $150 budget to ad_201 in eligible California placement scope_1161 (unallocated: $0). As of 2026-07-16, ad_201 (arm_01, delivery_2073) is both the stronger performer in ab-test_192 ($9.94 cost per retained eligible order across 69 orders vs. $13.45 across 51 orders for ad_200, with both meeting the <= 10% return-rate limit at 6.35% and 6.67%) and the only variant that satisfies the latest 2026-07-15 signed trafficking handoff (ad-limit_826). Inspecting the delivered playback windows confirms ad_201 (00:31.70–00:35.80) shows the required side-on view of the blue open-ear clip while moving (00:32.90–00:34.20 close-up side profile of the runner in mauve and 00:34.20–00:35.80 low-angle side profile of the runner in black), whereas ad_200 (00:00.40–00:04.40) shows forward-facing street and hotel-room footage. scope_1162 (ad_181, Florida) is ineligible. For the next test, keep ad_201's approved 00:31.70–00:35.80 visual cue, audience, placement, offer, destination, and 'Shop now' CTA fixed, and isolate a single ad-copy edit tailored to shoppers comparing open-ear earbuds for calls."
+  }
+}

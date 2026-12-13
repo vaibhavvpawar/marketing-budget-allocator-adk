@@ -1,0 +1,278 @@
+{
+  "case_id": "case_122",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-22",
+  "elapsed_sec": 24.69,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_122"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_122"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "fits_deadline": null,
+                "available_for_test_usd": 37,
+                "estimated_cost_usd": 54,
+                "arms": [
+                  "ad_102 current framing (control)",
+                  "ad_102 larger product crop (variant)"
+                ],
+                "held_fixed": [
+                  "scope_325 (Los Angeles, Facebook Feed, mobile iOS, 18+ adults in participating shops' pickup areas)",
+                  "ad_copy",
+                  "Da Hong Pao oolong tiramisu drink subject",
+                  "equal media spend per arm",
+                  "flight window and bidding setup"
+                ],
+                "comparison_id": null,
+                "varied": [
+                  "product crop size (larger cup crop vs. current Polaroid-framed crop)"
+                ],
+                "status": "proposed",
+                "finding": null,
+                "fits_budget": false,
+                "decision_rule": "Switch to the larger product crop variant only if it achieves a lower cost_per_outcome (cost per fulfilled paid featured tiramisu drink order, deduplicated by order ID) than ad_102 control while maintaining paid_pickup_cancellation_rate <= 8%."
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign budget $176, cutoff 2026-07-22, decision deadline 2026-07-24, objective cost_per_outcome, secondary limit paid_pickup_cancellation_rate <= 8%, test minimum $27/arm.",
+                "source_id": "case_122"
+              },
+              {
+                "source_id": "scope_325",
+                "detail": "Los Angeles Facebook Feed mobile iOS scope, eligible, scope cap $86."
+              },
+              {
+                "detail": "Orange County Facebook Feed mobile Android scope, eligible, scope cap $71.",
+                "source_id": "scope_326"
+              },
+              {
+                "detail": "Signed placement clearance capping ad_102 in scope_325 at $68 effective 2026-07-21 (superseding ad-limit_66 of $78).",
+                "source_id": "ad-limit_67"
+              },
+              {
+                "detail": "ad_102 in scope_325: $106 spend, 21 fulfilled orders ($5.05 CPO), 2/48 (4.17%) cancellation rate, meets limit.",
+                "source_id": "delivery_807"
+              },
+              {
+                "source_id": "delivery_808",
+                "detail": "ad_101 in scope_326: $106 spend, 15 fulfilled orders ($7.07 CPO), 3/45 (6.67%) cancellation rate, meets limit."
+              },
+              {
+                "detail": "ad_101 in scope_325: $106 spend, 28 fulfilled orders ($3.79 CPO), 6/56 (10.71%) cancellation rate, fails <= 8% limit.",
+                "source_id": "delivery_809"
+              },
+              {
+                "source_id": "outcome-report_1613",
+                "detail": "Confirmed fulfilled paid featured tiramisu drink orders for ad_102 in scope_325 (21)."
+              },
+              {
+                "detail": "Confirmed paid pickup cancellation rate for ad_102 in scope_325 (2/48 = 4.17%).",
+                "source_id": "secondary-report_876"
+              },
+              {
+                "source_id": "outcome-report_1615",
+                "detail": "Confirmed fulfilled paid featured tiramisu drink orders for ad_101 in scope_326 (15)."
+              },
+              {
+                "detail": "Confirmed paid pickup cancellation rate for ad_101 in scope_326 (3/45 = 6.67%).",
+                "source_id": "secondary-report_877"
+              },
+              {
+                "source_id": "outcome-report_1617",
+                "detail": "Confirmed fulfilled paid featured tiramisu drink orders for ad_101 in scope_325 (28)."
+              },
+              {
+                "detail": "Confirmed paid pickup cancellation rate for ad_101 in scope_325 (6/56 = 10.71%, exceeds 8% limit).",
+                "source_id": "secondary-report_878"
+              }
+            ],
+            "unallocated_budget_usd": 37,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_325"
+                },
+                "ad_variant_id": "ad_102",
+                "allocation_usd": 68
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_326"
+                },
+                "allocation_usd": 71,
+                "ad_variant_id": "ad_101"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_102",
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "value": 4.17,
+                  "numerator": 2,
+                  "name": "paid_pickup_cancellation_rate",
+                  "operator": "<=",
+                  "limit": 8,
+                  "denominator": 48
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 5.05
+                },
+                "scope": {
+                  "scope_id": "scope_325"
+                },
+                "qualifying_outcomes": 21,
+                "spend_usd": 106
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_326"
+                },
+                "primary": {
+                  "value": 7.07,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 45,
+                  "numerator": 3,
+                  "meets_limit": true,
+                  "value": 6.67,
+                  "unit": "percent",
+                  "name": "paid_pickup_cancellation_rate"
+                },
+                "qualifying_outcomes": 15,
+                "ad_variant_id": "ad_101",
+                "spend_usd": 106
+              },
+              {
+                "secondary": {
+                  "denominator": 56,
+                  "limit": 8,
+                  "operator": "<=",
+                  "numerator": 6,
+                  "name": "paid_pickup_cancellation_rate",
+                  "unit": "percent",
+                  "value": 10.71,
+                  "status": "confirmed",
+                  "meets_limit": false
+                },
+                "ad_variant_id": "ad_101",
+                "qualifying_outcomes": 28,
+                "primary": {
+                  "value": 3.79,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "spend_usd": 106,
+                "scope": {
+                  "scope_id": "scope_325"
+                }
+              }
+            ],
+            "rationale": "As of 2026-07-22, two placements meet the <= 8% paid_pickup_cancellation_rate limit with confirmed mature data and are funded up to their effective caps: ad_102 in Los Angeles (scope_325, $5.05 CPO, 4.17% cancellation rate) receives $68 (capped by ad-limit_67), and ad_101 in Orange County (scope_326, $7.07 CPO, 6.67% cancellation rate) receives $71 (capped by scope_326). ad_101 in Los Angeles (scope_325) is excluded despite $3.79 CPO because its 10.71% cancellation rate (6/56) breaches the 8% limit. This leaves $37 unallocated out of the $176 budget. For the requested Los Angeles oolong tiramisu crop test (ad_102 control vs. larger product crop variant, holding scope_325, copy, and flight fixed), a two-arm test at $27 per arm requires $54 total, so the $37 remaining balance does not fit the budget (shortfall of $17). No specific review date is stated for the test result.",
+            "creative_recommendations": [
+              {
+                "element": "visual framing / product crop",
+                "ad_variant_id": "ad_102",
+                "reference": "ad_102 single Da Hong Pao Milk tea with Cap cup inside tilted Polaroid frame",
+                "reason": "Tests CHAGEE's hypothesis that a larger product crop improves fulfilled oolong tiramisu drink orders without confounding copy or flavor changes.",
+                "source_id": "ad_102",
+                "proposed_change": "Create a test variant of ad_102 with a tighter, larger crop on the single Da Hong Pao oolong tiramisu cup (highlighting the silky cocoa cap and tiramisu base) while keeping the copy and all other elements identical to isolate crop impact."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_325\"}, \"allocation_usd\": 68}, {\"ad_variant_id\": \"ad_101\", \"scope\": {\"scope_id\": \"scope_326\"}, \"allocation_usd\": 71}], \"unallocated_budget_usd\": 37, \"decision_metrics\": [{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_325\"}, \"spend_usd\": 106, \"qualifying_outcomes\": 21, \"primary\": {\"name\": \"cost_per_outcome\", \"value\":"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_122",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3292,
+      "output_tokens": 53,
+      "thoughts_tokens": 63,
+      "cached_tokens": 0,
+      "total_tokens": 3408
+    },
+    {
+      "case_id": "case_122",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9957,
+      "output_tokens": 1891,
+      "thoughts_tokens": 1329,
+      "cached_tokens": 3293,
+      "total_tokens": 13177
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_122",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_325\"},\"allocation_usd\":68},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_326\"},\"allocation_usd\":71}]",
+    "unallocated_budget_usd": "37",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_325\"},\"spend_usd\":106,\"qualifying_outcomes\":21,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.05,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":2,\"denominator\":48}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_326\"},\"spend_usd\":106,\"qualifying_outcomes\":15,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":3,\"denominator\":45}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_325\"},\"spend_usd\":106,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":10.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":6,\"denominator\":56}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_102\",\"element\":\"visual framing / product crop\",\"reference\":\"ad_102 single Da Hong Pao Milk tea with Cap cup inside tilted Polaroid frame\",\"proposed_change\":\"Create a test variant of ad_102 with a tighter, larger crop on the single Da Hong Pao oolong tiramisu cup (highlighting the silky cocoa cap and tiramisu base) while keeping the copy and all other elements identical to isolate crop impact.\",\"reason\":\"Tests CHAGEE's hypothesis that a larger product crop improves fulfilled oolong tiramisu drink orders without confounding copy or flavor changes.\",\"source_id\":\"ad_102\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_102 current framing (control)\",\"ad_102 larger product crop (variant)\"],\"varied\":[\"product crop size (larger cup crop vs. current Polaroid-framed crop)\"],\"held_fixed\":[\"scope_325 (Los Angeles, Facebook Feed, mobile iOS, 18+ adults in participating shops' pickup areas)\",\"ad_copy\",\"Da Hong Pao oolong tiramisu drink subject\",\"equal media spend per arm\",\"flight window and bidding setup\"],\"decision_rule\":\"Switch to the larger product crop variant only if it achieves a lower cost_per_outcome (cost per fulfilled paid featured tiramisu drink order, deduplicated by order ID) than ad_102 control while maintaining paid_pickup_cancellation_rate <= 8%.\",\"estimated_cost_usd\":54,\"available_for_test_usd\":37,\"fits_budget\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_122\",\"detail\":\"Campaign budget $176, cutoff 2026-07-22, decision deadline 2026-07-24, objective cost_per_outcome, secondary limit paid_pickup_cancellation_rate <= 8%, test minimum $27/arm.\"},{\"source_id\":\"scope_325\",\"detail\":\"Los Angeles Facebook Feed mobile iOS scope, eligible, scope cap $86.\"},{\"source_id\":\"scope_326\",\"detail\":\"Orange County Facebook Feed mobile Android scope, eligible, scope cap $71.\"},{\"source_id\":\"ad-limit_67\",\"detail\":\"Signed placement clearance capping ad_102 in scope_325 at $68 effective 2026-07-21 (superseding ad-limit_66 of $78).\"},{\"source_id\":\"delivery_807\",\"detail\":\"ad_102 in scope_325: $106 spend, 21 fulfilled orders ($5.05 CPO), 2/48 (4.17%) cancellation rate, meets limit.\"},{\"source_id\":\"delivery_808\",\"detail\":\"ad_101 in scope_326: $106 spend, 15 fulfilled orders ($7.07 CPO), 3/45 (6.67%) cancellation rate, meets limit.\"},{\"source_id\":\"delivery_809\",\"detail\":\"ad_101 in scope_325: $106 spend, 28 fulfilled orders ($3.79 CPO), 6/56 (10.71%) cancellation rate, fails <= 8% limit.\"},{\"source_id\":\"outcome-report_1613\",\"detail\":\"Confirmed fulfilled paid featured tiramisu drink orders for ad_102 in scope_325 (21).\"},{\"source_id\":\"secondary-report_876\",\"detail\":\"Confirmed paid pickup cancellation rate for ad_102 in scope_325 (2/48 = 4.17%).\"},{\"source_id\":\"outcome-report_1615\",\"detail\":\"Confirmed fulfilled paid featured tiramisu drink orders for ad_101 in scope_326 (15).\"},{\"source_id\":\"secondary-report_877\",\"detail\":\"Confirmed paid pickup cancellation rate for ad_101 in scope_326 (3/45 = 6.67%).\"},{\"source_id\":\"outcome-report_1617\",\"detail\":\"Confirmed fulfilled paid featured tiramisu drink orders for ad_101 in scope_325 (28).\"},{\"source_id\":\"secondary-report_878\",\"detail\":\"Confirmed paid pickup cancellation rate for ad_101 in scope_325 (6/56 = 10.71%, exceeds 8% limit).\"}]",
+    "rationale": "As of 2026-07-22, two placements meet the <= 8% paid_pickup_cancellation_rate limit with confirmed mature data and are funded up to their effective caps: ad_102 in Los Angeles (scope_325, $5.05 CPO, 4.17% cancellation rate) receives $68 (capped by ad-limit_67), and ad_101 in Orange County (scope_326, $7.07 CPO, 6.67% cancellation rate) receives $71 (capped by scope_326). ad_101 in Los Angeles (scope_325) is excluded despite $3.79 CPO because its 10.71% cancellation rate (6/56) breaches the 8% limit. This leaves $37 unallocated out of the $176 budget. For the requested Los Angeles oolong tiramisu crop test (ad_102 control vs. larger product crop variant, holding scope_325, copy, and flight fixed), a two-arm test at $27 per arm requires $54 total, so the $37 remaining balance does not fit the budget (shortfall of $17). No specific review date is stated for the test result."
+  }
+}

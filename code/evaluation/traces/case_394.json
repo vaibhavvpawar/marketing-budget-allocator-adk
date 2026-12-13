@@ -1,0 +1,346 @@
+{
+  "case_id": "case_394",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-05",
+  "elapsed_sec": 41.0,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_394"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_394"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "status": "analyzed",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "video playback duration and presentation (10.01s full cut showing the working pickup-time selector at 00:03-00:07 in delivery_1690 vs 3.90s truncated cut in delivery_1689)",
+                  "CTA button ('Install Now' in ad_193 vs 'Learn More' in ad_192)"
+                ],
+                "comparison_id": "ab-test_394",
+                "held_fixed": [
+                  "eligible randomized audience (Seattle iPhone users 35-44 who viewed the pickup menu near work)",
+                  "placement (scope_896, Instagram feed)",
+                  "delivery date (2026-05-18) and qualifying cohort",
+                  "ad copy ('Order in the Starbucks app and choose a pickup time at a participating store.')",
+                  "base video asset (scheduled-pickup-1094349916323568.mp4)",
+                  "offer and destination"
+                ],
+                "finding": "arm_01 (ad_193, delivery_1690) outperformed arm_02 (ad_192, delivery_1689) on cost per first fulfilled attributed app order ($15.62 vs $21.19; 38 vs 28 outcomes on $593.44 spend each), and both arms met the <= 10% seven-day uninstall rate limit (6.54% [35/535] vs 5.13% [16/312]). However, the comparison is confounded: two variables changed simultaneously between arms—video playback length/presentation (arm_01 played the full 10.01s video including the working pickup-time selector at 00:03–00:07 and closing frame, whereas arm_02 was truncated at 3.90s) and CTA button ('Install Now' in arm_01 vs 'Learn More' in arm_02). Therefore, the test established that the combined arm_01 package performed better, but did not isolate the individual effect of the full-length video vs the 'Install Now' CTA."
+              },
+              {
+                "comparison_id": "null",
+                "decision_rule": "Adopt the variant CTA only if it achieves a lower confirmed cost per first fulfilled attributed app order than the 'Install Now' control while maintaining seven_day_uninstall_rate <= 10% on the same settled cohort; otherwise keep 'Install Now'.",
+                "status": "proposed",
+                "arms": [
+                  "Control: ad_193 (full 10.01s video + 'Install Now' CTA)",
+                  "Variant: ad_193_cta_learn_more (full 10.01s video + 'Learn More' CTA)"
+                ],
+                "varied": [
+                  "CTA button ('Install Now' vs 'Learn More')"
+                ],
+                "held_fixed": [
+                  "approved full-length 10.01s video asset with visible working pickup-time selector (00:03-00:07)",
+                  "ad copy ('Order in the Starbucks app and choose a pickup time at a participating store.')",
+                  "audience (Seattle iPhone users 35-44 who viewed the pickup menu near work)",
+                  "placement (scope_896, Instagram feed)",
+                  "offer and destination"
+                ]
+              }
+            ],
+            "rationale": "As of the 2026-06-05 cutoff, only scope_896 (Seattle Instagram feed, cap $130) is eligible for booking; scope_895 and scope_897 are ineligible. Allocate the full $130.00 budget ($0 unallocated) to ad_193 in scope_896, which delivered a confirmed $15.62 cost per first fulfilled attributed app order (38 outcomes on $593.44 spend) and a 6.54% seven-day uninstall rate (35/535, meeting the <= 10% limit), outperforming ad_192 ($21.19 cost per outcome; 5.13% uninstall rate). Under the signed 2026-06-04 trafficking handoff (ad-limit_778), full-length playback is approved and a visible working pickup-time selector is required; ad_193 (delivery_1690) played the full 10.01s asset showing the interactive pickup-time selector at 00:03–00:07 (video-segment_514), whereas ad_192 (delivery_1689) truncated at 3.90s (video-segment_518). Because ab-test_394 varied both video duration (10.01s vs 3.90s) and CTA ('Install Now' vs 'Learn More'), the completed test is confounded; a single-variable follow-up A/B test isolating the CTA ('Install Now' vs 'Learn More') on the approved full-length 10.01s video is proposed.",
+            "decision_metrics": [
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": 15.62,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 38,
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 35,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 6.54,
+                  "denominator": 535,
+                  "name": "seven_day_uninstall_rate",
+                  "limit": 10,
+                  "operator": "<="
+                },
+                "spend_usd": 593.44,
+                "scope": {
+                  "scope_id": "scope_896"
+                },
+                "ad_variant_id": "ad_193"
+              },
+              {
+                "spend_usd": 593.44,
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "seven_day_uninstall_rate",
+                  "status": "confirmed",
+                  "denominator": 312,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 5.13,
+                  "limit": 10,
+                  "numerator": 16
+                },
+                "ad_variant_id": "ad_192",
+                "scope": {
+                  "scope_id": "scope_896"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 21.19,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 28
+              },
+              {
+                "secondary": {
+                  "numerator": 8,
+                  "value": 5.13,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "name": "seven_day_uninstall_rate",
+                  "denominator": 156
+                },
+                "spend_usd": 312.12,
+                "ad_variant_id": "ad_13",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.11
+                },
+                "scope": {
+                  "scope_id": "scope_895"
+                },
+                "qualifying_outcomes": 76
+              },
+              {
+                "spend_usd": 312.12,
+                "primary": {
+                  "unit": "USD",
+                  "value": 7.09,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 44,
+                "ad_variant_id": "ad_12",
+                "scope": {
+                  "scope_id": "scope_895"
+                },
+                "secondary": {
+                  "denominator": 321,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 10,
+                  "value": 6.54,
+                  "numerator": 21,
+                  "name": "seven_day_uninstall_rate"
+                }
+              },
+              {
+                "spend_usd": 589.56,
+                "scope": {
+                  "scope_id": "scope_897"
+                },
+                "secondary": {
+                  "denominator": 200,
+                  "name": "seven_day_uninstall_rate",
+                  "numerator": 12,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 6,
+                  "limit": 10,
+                  "operator": "<="
+                },
+                "ad_variant_id": "ad_12",
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 4.75
+                },
+                "qualifying_outcomes": 124
+              },
+              {
+                "spend_usd": 832.32,
+                "ad_variant_id": "ad_13",
+                "secondary": {
+                  "name": "seven_day_uninstall_rate",
+                  "denominator": 380,
+                  "numerator": 28,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "value": 7.37,
+                  "unit": "percent",
+                  "limit": 10
+                },
+                "scope": {
+                  "scope_id": "scope_897"
+                },
+                "qualifying_outcomes": 88,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 9.46,
+                  "unit": "USD"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Only eligible bookable scope (Seattle Instagram feed, iPhone 35-44 pickup menu viewers) with $130 max_spend_usd; scope_895 and scope_897 are ineligible (eligible=0).",
+                "source_id": "scope_896"
+              },
+              {
+                "detail": "Signed trafficking handoff (effective 2026-06-04) superseding the preliminary 4-second slot spec, requiring a visible working pickup-time selector and approving full-length playback up to $130.",
+                "source_id": "ad-limit_778"
+              },
+              {
+                "detail": "Confirmed 38 first_fulfilled_attributed_app_order outcomes on $593.44 spend ($15.62 cost_per_outcome) for ad_193 in scope_896.",
+                "source_id": "outcome-report_5221"
+              },
+              {
+                "source_id": "secondary-report_1759",
+                "detail": "Confirmed seven_day_uninstall_rate of 6.54% (35/535 <= 10%) for ad_193 in scope_896."
+              },
+              {
+                "detail": "Confirmed 28 first_fulfilled_attributed_app_order outcomes on $593.44 spend ($21.19 cost_per_outcome) for ad_192 in scope_896.",
+                "source_id": "outcome-report_5220"
+              },
+              {
+                "source_id": "secondary-report_1758",
+                "detail": "Confirmed seven_day_uninstall_rate of 5.13% (16/312 <= 10%) for ad_192 in scope_896."
+              },
+              {
+                "source_id": "ab-test_394",
+                "detail": "Completed randomized comparison between arm_01 (ad_193, delivery_1690) and arm_02 (ad_192, delivery_1689), confounded by simultaneous changes in playback length and CTA."
+              },
+              {
+                "source_id": "video-segment_514",
+                "detail": "Playback segment 3.20s–7.10s for delivery_1690 (ad_193) showing the working pickup-time selector (00:03–00:07) with 78 CTA clicks (0.94 per 100 playbacks); full delivery ran to 10.01s (video-segment_515)."
+              },
+              {
+                "source_id": "video-segment_518",
+                "detail": "Final playback segment 2.77s–3.90s for delivery_1689 (ad_192), confirming playback truncated at 3.90s before the pickup-time selector completed."
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reason": "The signed trafficking handoff (ad-limit_778) requires a visible working pickup-time selector and approves the full-length presentation. In delivery_1690, the 00:03–00:07 segment (video-segment_514) displays the interactive 'Pickup time' dropdown ('3–6 mins or schedule', 'ASAP in 3-6 mins', '11:10-11:15', '11:15-11:20') and generated the highest CTA click volume (78 clicks; 0.94 per 100 playbacks), whereas ad_192 cut off at 3.90s (video-segment_518).",
+                "reference": "00:03–00:07 ('Pick the time that works for you' with green 'Pickup time' selector UI) and 00:07–00:10.01 ('Download the app and join'); CTA 'Install Now'",
+                "source_id": "video-segment_514",
+                "element": "video_playback_and_cta_package",
+                "proposed_change": "Traffic ad_193 as delivered with the full 10.01-second cut and 'Install Now' CTA in scope_896; do not truncate playback to 3.90 seconds as occurred in ad_192 (delivery_1689).",
+                "ad_variant_id": "ad_193"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 130,
+                "ad_variant_id": "ad_193",
+                "scope": {
+                  "scope_id": "scope_896"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_193\", \"scope\": {\"scope_id\": \"scope_896\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_193\", \"scope\": {\"scope_id\": \"scope_896\"}, \"spend_usd\": 593.44, \"qualifying_outcomes\": 38, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 15.62, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_unin"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_394",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3289,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3386
+    },
+    {
+      "case_id": "case_394",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12980,
+      "output_tokens": 3037,
+      "thoughts_tokens": 2823,
+      "cached_tokens": 3290,
+      "total_tokens": 18840
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_394",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_193\",\"scope\":{\"scope_id\":\"scope_896\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_193\",\"scope\":{\"scope_id\":\"scope_896\"},\"spend_usd\":593.44,\"qualifying_outcomes\":38,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":35,\"denominator\":535}},{\"ad_variant_id\":\"ad_192\",\"scope\":{\"scope_id\":\"scope_896\"},\"spend_usd\":593.44,\"qualifying_outcomes\":28,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":21.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":312}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_895\"},\"spend_usd\":312.12,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.11,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":5.13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":156}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_895\"},\"spend_usd\":312.12,\"qualifying_outcomes\":44,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":21,\"denominator\":321}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_897\"},\"spend_usd\":589.56,\"qualifying_outcomes\":124,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":200}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_897\"},\"spend_usd\":832.32,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.37,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":28,\"denominator\":380}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_193\",\"element\":\"video_playback_and_cta_package\",\"reference\":\"00:03–00:07 ('Pick the time that works for you' with green 'Pickup time' selector UI) and 00:07–00:10.01 ('Download the app and join'); CTA 'Install Now'\",\"proposed_change\":\"Traffic ad_193 as delivered with the full 10.01-second cut and 'Install Now' CTA in scope_896; do not truncate playback to 3.90 seconds as occurred in ad_192 (delivery_1689).\",\"reason\":\"The signed trafficking handoff (ad-limit_778) requires a visible working pickup-time selector and approves the full-length presentation. In delivery_1690, the 00:03–00:07 segment (video-segment_514) displays the interactive 'Pickup time' dropdown ('3–6 mins or schedule', 'ASAP in 3-6 mins', '11:10-11:15', '11:15-11:20') and generated the highest CTA click volume (78 clicks; 0.94 per 100 playbacks), whereas ad_192 cut off at 3.90s (video-segment_518).\",\"source_id\":\"video-segment_514\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_394\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video playback duration and presentation (10.01s full cut showing the working pickup-time selector at 00:03-00:07 in delivery_1690 vs 3.90s truncated cut in delivery_1689)\",\"CTA button ('Install Now' in ad_193 vs 'Learn More' in ad_192)\"],\"held_fixed\":[\"eligible randomized audience (Seattle iPhone users 35-44 who viewed the pickup menu near work)\",\"placement (scope_896, Instagram feed)\",\"delivery date (2026-05-18) and qualifying cohort\",\"ad copy ('Order in the Starbucks app and choose a pickup time at a participating store.')\",\"base video asset (scheduled-pickup-1094349916323568.mp4)\",\"offer and destination\"],\"finding\":\"arm_01 (ad_193, delivery_1690) outperformed arm_02 (ad_192, delivery_1689) on cost per first fulfilled attributed app order ($15.62 vs $21.19; 38 vs 28 outcomes on $593.44 spend each), and both arms met the <= 10% seven-day uninstall rate limit (6.54% [35/535] vs 5.13% [16/312]). However, the comparison is confounded: two variables changed simultaneously between arms—video playback length/presentation (arm_01 played the full 10.01s video including the working pickup-time selector at 00:03–00:07 and closing frame, whereas arm_02 was truncated at 3.90s) and CTA button ('Install Now' in arm_01 vs 'Learn More' in arm_02). Therefore, the test established that the combined arm_01 package performed better, but did not isolate the individual effect of the full-length video vs the 'Install Now' CTA.\"},{\"status\":\"proposed\",\"comparison_id\":\"null\",\"arms\":[\"Control: ad_193 (full 10.01s video + 'Install Now' CTA)\",\"Variant: ad_193_cta_learn_more (full 10.01s video + 'Learn More' CTA)\"],\"varied\":[\"CTA button ('Install Now' vs 'Learn More')\"],\"held_fixed\":[\"approved full-length 10.01s video asset with visible working pickup-time selector (00:03-00:07)\",\"ad copy ('Order in the Starbucks app and choose a pickup time at a participating store.')\",\"audience (Seattle iPhone users 35-44 who viewed the pickup menu near work)\",\"placement (scope_896, Instagram feed)\",\"offer and destination\"],\"decision_rule\":\"Adopt the variant CTA only if it achieves a lower confirmed cost per first fulfilled attributed app order than the 'Install Now' control while maintaining seven_day_uninstall_rate <= 10% on the same settled cohort; otherwise keep 'Install Now'.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_896\",\"detail\":\"Only eligible bookable scope (Seattle Instagram feed, iPhone 35-44 pickup menu viewers) with $130 max_spend_usd; scope_895 and scope_897 are ineligible (eligible=0).\"},{\"source_id\":\"ad-limit_778\",\"detail\":\"Signed trafficking handoff (effective 2026-06-04) superseding the preliminary 4-second slot spec, requiring a visible working pickup-time selector and approving full-length playback up to $130.\"},{\"source_id\":\"outcome-report_5221\",\"detail\":\"Confirmed 38 first_fulfilled_attributed_app_order outcomes on $593.44 spend ($15.62 cost_per_outcome) for ad_193 in scope_896.\"},{\"source_id\":\"secondary-report_1759\",\"detail\":\"Confirmed seven_day_uninstall_rate of 6.54% (35/535 <= 10%) for ad_193 in scope_896.\"},{\"source_id\":\"outcome-report_5220\",\"detail\":\"Confirmed 28 first_fulfilled_attributed_app_order outcomes on $593.44 spend ($21.19 cost_per_outcome) for ad_192 in scope_896.\"},{\"source_id\":\"secondary-report_1758\",\"detail\":\"Confirmed seven_day_uninstall_rate of 5.13% (16/312 <= 10%) for ad_192 in scope_896.\"},{\"source_id\":\"ab-test_394\",\"detail\":\"Completed randomized comparison between arm_01 (ad_193, delivery_1690) and arm_02 (ad_192, delivery_1689), confounded by simultaneous changes in playback length and CTA.\"},{\"source_id\":\"video-segment_514\",\"detail\":\"Playback segment 3.20s–7.10s for delivery_1690 (ad_193) showing the working pickup-time selector (00:03–00:07) with 78 CTA clicks (0.94 per 100 playbacks); full delivery ran to 10.01s (video-segment_515).\"},{\"source_id\":\"video-segment_518\",\"detail\":\"Final playback segment 2.77s–3.90s for delivery_1689 (ad_192), confirming playback truncated at 3.90s before the pickup-time selector completed.\"}]",
+    "rationale": "As of the 2026-06-05 cutoff, only scope_896 (Seattle Instagram feed, cap $130) is eligible for booking; scope_895 and scope_897 are ineligible. Allocate the full $130.00 budget ($0 unallocated) to ad_193 in scope_896, which delivered a confirmed $15.62 cost per first fulfilled attributed app order (38 outcomes on $593.44 spend) and a 6.54% seven-day uninstall rate (35/535, meeting the <= 10% limit), outperforming ad_192 ($21.19 cost per outcome; 5.13% uninstall rate). Under the signed 2026-06-04 trafficking handoff (ad-limit_778), full-length playback is approved and a visible working pickup-time selector is required; ad_193 (delivery_1690) played the full 10.01s asset showing the interactive pickup-time selector at 00:03–00:07 (video-segment_514), whereas ad_192 (delivery_1689) truncated at 3.90s (video-segment_518). Because ab-test_394 varied both video duration (10.01s vs 3.90s) and CTA ('Install Now' vs 'Learn More'), the completed test is confounded; a single-variable follow-up A/B test isolating the CTA ('Install Now' vs 'Learn More') on the approved full-length 10.01s video is proposed."
+  }
+}

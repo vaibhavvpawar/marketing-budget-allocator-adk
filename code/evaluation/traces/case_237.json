@@ -1,0 +1,290 @@
+{
+  "case_id": "case_237",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-11",
+  "elapsed_sec": 57.2,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_237"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_237"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "Describe what is visible in the first seconds (especially 00:00-00:01 and 00:00-00:04): is it a silent graphic cut or a live performer? List all verbatim on-screen text, including any gift promise and any Cadbury Secret Santa search line, with exact timestamps.",
+            "ad_id": "ad_23"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_237",
+                "detail": "Budget USD 135, objective cost_per_outcome (confirmed_eligible_gift_claim), secondary limit rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-11, deadline 2026-12-13."
+              },
+              {
+                "detail": "Eligible Greater London Instagram Reels 18-24 iOS scope with max_spend_usd 135.",
+                "source_id": "scope_1181"
+              },
+              {
+                "source_id": "scope_1182",
+                "detail": "Ineligible West Midlands Android scope (eligible=0); ad_18 cannot be booked despite $4.25 CPO."
+              },
+              {
+                "detail": "2026-12-10 signed production note for ad_23/scope_1181 (superseding 2026-12-07): requires silent graphic cut showing the gift promise and Cadbury Secret Santa search line in the first second; live performer opening is outside this booking.",
+                "source_id": "ad-limit_674"
+              },
+              {
+                "detail": "2026-12-10 signed production note for ad_21/scope_1181 confirming the same silent graphic cut requirement and excluding live performer openings.",
+                "source_id": "ad-limit_677"
+              },
+              {
+                "detail": "Visual inspection of ad_23 confirms it is a silent 2D animated graphic cut (no live performer, no spoken audio) displaying \"Send a free gift secretly to someone special.\" and \"Search Cadbury Secret Santa\" from 00:00–00:01 through 00:09.",
+                "source_id": "ad_23"
+              },
+              {
+                "source_id": "ad_21",
+                "detail": "Visual inspection of ad_21 confirms it opens with a live postal worker pulling up a roller blind (00:00–00:01) with spoken audio and no search line, making it non-compliant with the 2026-12-10 sign-off."
+              },
+              {
+                "detail": "Confirmed 108 eligible gift claims on $554.64 spend ($5.14 CPO) for ad_23 in scope_1181.",
+                "source_id": "outcome-report_4414"
+              },
+              {
+                "source_id": "secondary-report_2150",
+                "detail": "Confirmed 4.55% rejected_eligible_area_claim_rate (12/264 <= 8%) for ad_23 in scope_1181."
+              },
+              {
+                "detail": "Confirmed 108 eligible gift claims on $554.64 spend ($5.14 CPO) for ad_21 in scope_1181.",
+                "source_id": "outcome-report_4412"
+              },
+              {
+                "source_id": "secondary-report_2149",
+                "detail": "Confirmed 5.0% rejected_eligible_area_claim_rate (18/360 <= 8%) for ad_21 in scope_1181."
+              },
+              {
+                "detail": "ad_23 opening segment (0.0–1.2s) achieved 86.39% retention and 1.28 CTA clicks per 100 playbacks.",
+                "source_id": "video-segment_455"
+              }
+            ],
+            "rationale": "Allocate the full USD 135 budget to ad_23 in scope_1181 (Greater London, Instagram Reels, 18-24, iOS), leaving USD 0 unallocated. As of the 2026-12-11 cutoff, ad_18 in scope_1182 (West Midlands) is ineligible (eligible=0). In eligible scope_1181, both ad_21 and ad_23 have confirmed $5.14 cost per confirmed eligible gift claim (108 claims on $554.64 spend) and meet the <= 8% rejected_eligible_area_claim_rate limit (ad_23: 4.55%, 12/264; ad_21: 5.0%, 18/360). However, the 2026-12-10 signed production note (ad-limit_674, ad-limit_677, superseding the 2026-12-07 note) requires the silent graphic cut showing both the gift promise and the Cadbury Secret Santa search line during the first second, and explicitly excludes a live performer opening. Visual inspection confirms ad_21 opens with a live postal worker in a booth (outside this booking), whereas ad_23 is the silent animated graphic cut displaying both required lines from 00:00–00:01 through 00:09. Therefore, ad_23 is the only bookable version, and it must retain the exact on-screen wording \"Send a free gift secretly to someone special.\" and \"Search Cadbury Secret Santa\".",
+            "creative_recommendations": [
+              {
+                "reference": "00:00–00:01 (held through 00:09): \"Send a free gift secretly to someone special.\"",
+                "source_id": "ad_23",
+                "reason": "Required by the 2026-12-10 signed production note (ad-limit_674) to show the gift promise during the first second of the silent graphic cut.",
+                "element": "opening_gift_promise_headline",
+                "proposed_change": "Retain the verbatim top on-screen gift promise wording: \"Send a free gift secretly to someone special.\" visible from the first second (00:00–00:01) through the end card (00:09) so the placement works without sound.",
+                "ad_variant_id": "ad_23"
+              },
+              {
+                "reason": "Required by the 2026-12-10 signed production note (ad-limit_674) to display the Cadbury Secret Santa search line during the first second of the silent graphic cut.",
+                "source_id": "ad_23",
+                "element": "opening_search_line_cta",
+                "reference": "00:00–00:01 (held through 00:09): \"Search Cadbury Secret Santa\"",
+                "ad_variant_id": "ad_23",
+                "proposed_change": "Retain the verbatim on-screen search line: \"Search Cadbury Secret Santa\" beneath the \"Cadbury Secret Santa\" logo from 00:00–00:01 through 00:09."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_23",
+                "spend_usd": 554.64,
+                "qualifying_outcomes": 108,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 5.14
+                },
+                "scope": {
+                  "scope_id": "scope_1181"
+                },
+                "secondary": {
+                  "numerator": 12,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 264,
+                  "value": 4.55,
+                  "unit": "percent"
+                }
+              },
+              {
+                "ad_variant_id": "ad_21",
+                "scope": {
+                  "scope_id": "scope_1181"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "limit": 8,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 5,
+                  "denominator": 360,
+                  "operator": "<=",
+                  "numerator": 18
+                },
+                "spend_usd": 554.64,
+                "qualifying_outcomes": 108,
+                "primary": {
+                  "value": 5.14,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "spend_usd": 612.72,
+                "qualifying_outcomes": 144,
+                "scope": {
+                  "scope_id": "scope_1182"
+                },
+                "ad_variant_id": "ad_18",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.25
+                },
+                "secondary": {
+                  "denominator": 816,
+                  "limit": 8,
+                  "numerator": 48,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "value": 5.88,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1181"
+                },
+                "allocation_usd": 135,
+                "ad_variant_id": "ad_23"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_1181\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_1181\"}, \"spend_usd\": 554.64, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.14, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"rejected_eligi"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_237",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3220,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3315
+    },
+    {
+      "case_id": "case_237",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11824,
+      "output_tokens": 104,
+      "thoughts_tokens": 437,
+      "cached_tokens": 3221,
+      "total_tokens": 12365
+    },
+    {
+      "case_id": "case_237",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 13537,
+      "output_tokens": 1994,
+      "thoughts_tokens": 1628,
+      "cached_tokens": 9775,
+      "total_tokens": 17159
+    },
+    {
+      "case_id": "case_257",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1339,
+      "output_tokens": 975,
+      "thoughts_tokens": 1304,
+      "cached_tokens": 0,
+      "total_tokens": 3618
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_237",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1181\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_1181\"},\"spend_usd\":554.64,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":12,\"denominator\":264}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_1181\"},\"spend_usd\":554.64,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":360}},{\"ad_variant_id\":\"ad_18\",\"scope\":{\"scope_id\":\"scope_1182\"},\"spend_usd\":612.72,\"qualifying_outcomes\":144,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.25,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":816}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_23\",\"element\":\"opening_gift_promise_headline\",\"reference\":\"00:00–00:01 (held through 00:09): \\\"Send a free gift secretly to someone special.\\\"\",\"proposed_change\":\"Retain the verbatim top on-screen gift promise wording: \\\"Send a free gift secretly to someone special.\\\" visible from the first second (00:00–00:01) through the end card (00:09) so the placement works without sound.\",\"reason\":\"Required by the 2026-12-10 signed production note (ad-limit_674) to show the gift promise during the first second of the silent graphic cut.\",\"source_id\":\"ad_23\"},{\"ad_variant_id\":\"ad_23\",\"element\":\"opening_search_line_cta\",\"reference\":\"00:00–00:01 (held through 00:09): \\\"Search Cadbury Secret Santa\\\"\",\"proposed_change\":\"Retain the verbatim on-screen search line: \\\"Search Cadbury Secret Santa\\\" beneath the \\\"Cadbury Secret Santa\\\" logo from 00:00–00:01 through 00:09.\",\"reason\":\"Required by the 2026-12-10 signed production note (ad-limit_674) to display the Cadbury Secret Santa search line during the first second of the silent graphic cut.\",\"source_id\":\"ad_23\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_237\",\"detail\":\"Budget USD 135, objective cost_per_outcome (confirmed_eligible_gift_claim), secondary limit rejected_eligible_area_claim_rate <= 8%, cutoff 2026-12-11, deadline 2026-12-13.\"},{\"source_id\":\"scope_1181\",\"detail\":\"Eligible Greater London Instagram Reels 18-24 iOS scope with max_spend_usd 135.\"},{\"source_id\":\"scope_1182\",\"detail\":\"Ineligible West Midlands Android scope (eligible=0); ad_18 cannot be booked despite $4.25 CPO.\"},{\"source_id\":\"ad-limit_674\",\"detail\":\"2026-12-10 signed production note for ad_23/scope_1181 (superseding 2026-12-07): requires silent graphic cut showing the gift promise and Cadbury Secret Santa search line in the first second; live performer opening is outside this booking.\"},{\"source_id\":\"ad-limit_677\",\"detail\":\"2026-12-10 signed production note for ad_21/scope_1181 confirming the same silent graphic cut requirement and excluding live performer openings.\"},{\"source_id\":\"ad_23\",\"detail\":\"Visual inspection of ad_23 confirms it is a silent 2D animated graphic cut (no live performer, no spoken audio) displaying \\\"Send a free gift secretly to someone special.\\\" and \\\"Search Cadbury Secret Santa\\\" from 00:00–00:01 through 00:09.\"},{\"source_id\":\"ad_21\",\"detail\":\"Visual inspection of ad_21 confirms it opens with a live postal worker pulling up a roller blind (00:00–00:01) with spoken audio and no search line, making it non-compliant with the 2026-12-10 sign-off.\"},{\"source_id\":\"outcome-report_4414\",\"detail\":\"Confirmed 108 eligible gift claims on $554.64 spend ($5.14 CPO) for ad_23 in scope_1181.\"},{\"source_id\":\"secondary-report_2150\",\"detail\":\"Confirmed 4.55% rejected_eligible_area_claim_rate (12/264 <= 8%) for ad_23 in scope_1181.\"},{\"source_id\":\"outcome-report_4412\",\"detail\":\"Confirmed 108 eligible gift claims on $554.64 spend ($5.14 CPO) for ad_21 in scope_1181.\"},{\"source_id\":\"secondary-report_2149\",\"detail\":\"Confirmed 5.0% rejected_eligible_area_claim_rate (18/360 <= 8%) for ad_21 in scope_1181.\"},{\"source_id\":\"video-segment_455\",\"detail\":\"ad_23 opening segment (0.0–1.2s) achieved 86.39% retention and 1.28 CTA clicks per 100 playbacks.\"}]",
+    "rationale": "Allocate the full USD 135 budget to ad_23 in scope_1181 (Greater London, Instagram Reels, 18-24, iOS), leaving USD 0 unallocated. As of the 2026-12-11 cutoff, ad_18 in scope_1182 (West Midlands) is ineligible (eligible=0). In eligible scope_1181, both ad_21 and ad_23 have confirmed $5.14 cost per confirmed eligible gift claim (108 claims on $554.64 spend) and meet the <= 8% rejected_eligible_area_claim_rate limit (ad_23: 4.55%, 12/264; ad_21: 5.0%, 18/360). However, the 2026-12-10 signed production note (ad-limit_674, ad-limit_677, superseding the 2026-12-07 note) requires the silent graphic cut showing both the gift promise and the Cadbury Secret Santa search line during the first second, and explicitly excludes a live performer opening. Visual inspection confirms ad_21 opens with a live postal worker in a booth (outside this booking), whereas ad_23 is the silent animated graphic cut displaying both required lines from 00:00–00:01 through 00:09. Therefore, ad_23 is the only bookable version, and it must retain the exact on-screen wording \"Send a free gift secretly to someone special.\" and \"Search Cadbury Secret Santa\"."
+  }
+}

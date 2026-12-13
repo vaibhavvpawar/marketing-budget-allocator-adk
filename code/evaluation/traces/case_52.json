@@ -1,0 +1,292 @@
+{
+  "case_id": "case_52",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-22",
+  "elapsed_sec": 30.35,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_52"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_52"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "Offer and CTA ('Learn more')",
+                  "Same storefront media (full uncropped image historically) and original body copy",
+                  "Same market (Nashik), channel (facebook_feed), and delivery dates (2026-03-19)"
+                ],
+                "comparison_id": "ab-test_52",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "Opening sentence: arm_02 (ad_167) adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence; arm_01 (ad_71) retains the original first sentence",
+                  "Confounded in dashboard rollup by adding open-prospecting refill delivery_623 (scope_193) to arm_02"
+                ],
+                "finding": "The dashboard pooled arm_02 across delivery_622 (scope_191: $211.32, 24 outcomes, $8.80 CPO, 15/180 = 8.33% invalid codes) and refill delivery_623 (ineligible scope_193: $140.91, 57 outcomes, $2.47 CPO, 12/141 = 8.51% invalid codes) to show $4.35 CPO and 8.41% invalid codes vs arm_01 delivery_621 ($352.23, 48 outcomes, $7.34 CPO, 30/327 = 9.17% invalid codes). Because delivery_623 came from an open countertop QR list with repeat shoppers and no cross-list deduplication key, the pooled result is confounded. On the comparable assigned cohort (scope_191), ad_167 underperformed ad_71 on CPO ($8.80 vs $7.34), so no CPO lift can be credited to the new opening line.",
+                "status": "analyzed"
+              },
+              {
+                "decision_rule": "Adopt ad_167 only if it achieves a lower confirmed cost_per_outcome than ad_71 within the randomized scope_191 cohort while keeping invalid_campaign_code_rate <= 10%.",
+                "varied": [
+                  "Opening sentence ('Visit the Panchvati parlour in Nashik for this campaign.' prepended in ad_167 vs omitted in ad_71)"
+                ],
+                "arms": [
+                  "ad_71 (control)",
+                  "ad_167 (new opening line)"
+                ],
+                "held_fixed": [
+                  "Cleared top 76% cropped storefront image (excluding the Sambhajinagar address)",
+                  "Original body copy and 'Learn more' CTA",
+                  "Single randomized Nashik eligible cohort (scope_191) with deduplicated receipt/shopper keys and no open-QR refill mixing",
+                  "Delivery dates, channel, and offer"
+                ],
+                "comparison_id": null,
+                "status": "proposed"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_191"
+                },
+                "ad_variant_id": "ad_71"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_71",
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 30,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "name": "invalid_campaign_code_rate",
+                  "denominator": 327,
+                  "value": 9.17
+                },
+                "spend_usd": 352.23,
+                "scope": {
+                  "scope_id": "scope_191"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 7.34
+                },
+                "qualifying_outcomes": 48
+              },
+              {
+                "ad_variant_id": "ad_167",
+                "scope": {
+                  "scope_id": "scope_191"
+                },
+                "secondary": {
+                  "numerator": 15,
+                  "meets_limit": true,
+                  "name": "invalid_campaign_code_rate",
+                  "limit": 10,
+                  "operator": "<=",
+                  "value": 8.33,
+                  "status": "confirmed",
+                  "denominator": 180,
+                  "unit": "percent"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 8.8
+                },
+                "spend_usd": 211.32,
+                "qualifying_outcomes": 24
+              },
+              {
+                "ad_variant_id": "ad_167",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 2.47,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 57,
+                "scope": {
+                  "scope_id": "scope_193"
+                },
+                "spend_usd": 140.91,
+                "secondary": {
+                  "name": "invalid_campaign_code_rate",
+                  "meets_limit": true,
+                  "numerator": 12,
+                  "operator": "<=",
+                  "limit": 10,
+                  "denominator": 141,
+                  "unit": "percent",
+                  "value": 8.51,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_192"
+                },
+                "secondary": {
+                  "value": 8.87,
+                  "unit": "percent",
+                  "limit": 10,
+                  "denominator": 372,
+                  "status": "confirmed",
+                  "name": "invalid_campaign_code_rate",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "numerator": 33
+                },
+                "qualifying_outcomes": 96,
+                "spend_usd": 299.37,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 3.12,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_72"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Request brief: $150 budget, cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-22.",
+                "source_id": "case_52"
+              },
+              {
+                "detail": "Only eligible/bookable scope (Nashik, Android, 18-24, max_spend_usd $150). scope_192 (Parbhani) and scope_193 (Nashik open prospecting) are ineligible.",
+                "source_id": "scope_191"
+              },
+              {
+                "source_id": "delivery_621",
+                "detail": "Control arm_01 (ad_71, scope_191): $352.23 spend, 48 verified purchases ($7.34 CPO), 30/327 (9.17%) invalid codes (meets <= 10% limit)."
+              },
+              {
+                "source_id": "delivery_622",
+                "detail": "First treatment delivery (ad_167, scope_191): $211.32 spend, 24 verified purchases ($8.80 CPO), 15/180 (8.33%) invalid codes (meets <= 10% limit)."
+              },
+              {
+                "detail": "Refill treatment delivery (ad_167, ineligible scope_193): $140.91 spend, 57 verified purchases ($2.47 CPO), 12/141 (8.51%) invalid codes; open countertop QR list with repeat shoppers and no cross-list deduplication key.",
+                "source_id": "delivery_623"
+              },
+              {
+                "detail": "Assignment audit showing arm_02 pooled delivery_622 and delivery_623; receipt counts reconcile within each delivery only.",
+                "source_id": "ab-test_52"
+              },
+              {
+                "source_id": "ad-limit_703",
+                "detail": "Signed storefront artwork clearance for ad_71 (and ad-limit_704 for ad_167): max $150 spend in scope_191, only top 76% of storefront image height is cleared (excluding Sambhajinagar address in bottom 24%), supplied Nashik caption and 'Learn more' CTA unchanged."
+              },
+              {
+                "source_id": "outcome-report_1298",
+                "detail": "Confirmed verified_eligible_in_store_purchase and invalid_campaign_code_rate reports for ad_71 in scope_191."
+              },
+              {
+                "detail": "Confirmed invalid_campaign_code_rate report (30/327 = 9.17%) for ad_71 in scope_191.",
+                "source_id": "secondary-report_714"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "proposed_change": "Crop nashik-scooping-parlour-1931441694681199.jpg to the cleared top 76% of its height so the display retains the Amul logo ('Real Milk. Real Ice Cream.'), vegetarian symbol, storefront photo ('Amul / अमूल Ice-cream Parlour'), side circular icons, and 'YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.' headline while removing the bottom 24% containing the wrong Sambhajinagar address ('PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136'). Keep the supplied Nashik caption and 'Learn more' CTA unchanged. (Same clearance requirement applies if ad_167 is funded.)",
+                "source_id": "ad-limit_703",
+                "ad_variant_id": "ad_71",
+                "element": "Storefront image crop and caption/CTA clearance",
+                "reference": "Top 76% height (~0%-76%) cleared; bottom 24% (~76%-100%) contains the Waluj Mahanagar, Sambhajinagar address",
+                "reason": "Signed storefront artwork clearance (ad-limit_703 and ad-limit_704) excludes artwork showing another store address; both historical arms ran the uncropped image."
+              }
+            ],
+            "rationale": "Allocate the full $150 budget to incumbent ad_71 in eligible Nashik scope_191 ($0 unallocated), as of 2026-05-22. The dashboard's apparent advantage for treatment arm_02 ($4.35 CPO vs $7.34) is an artifact of pooling assigned-panel delivery_622 ($211.32, 24 outcomes, $8.80 CPO, 8.33% invalid codes) with ineligible open-QR refill delivery_623 ($140.91, 57 outcomes, $2.47 CPO, 8.51% invalid codes) that includes repeat shoppers without a cross-list deduplication key. Reconciled on the comparable eligible cohort (scope_191), ad_71 beats ad_167 on cost_per_outcome ($7.34 vs $8.80) while meeting the invalid_campaign_code_rate <= 10% limit (9.17% <= 10%), so no CPO lift can be credited to the new opening line. Per ad-limit_703/ad-limit_704, the next booking must display only the cleared top 76% crop of the storefront photo (removing the Sambhajinagar store address in the bottom 24%) with the supplied Nashik caption and 'Learn more' CTA unchanged. A clean randomized re-test in scope_191 is proposed if the client still wants to evaluate the opening line."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_191\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_191\"}, \"spend_usd\": 352.23, \"qualifying_outcomes\": 48, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.34, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_52",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3246,
+      "output_tokens": 51,
+      "thoughts_tokens": 41,
+      "cached_tokens": 0,
+      "total_tokens": 3338
+    },
+    {
+      "case_id": "case_52",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10513,
+      "output_tokens": 2582,
+      "thoughts_tokens": 1679,
+      "cached_tokens": 3247,
+      "total_tokens": 14774
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_52",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_191\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_191\"},\"spend_usd\":352.23,\"qualifying_outcomes\":48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":327}},{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_191\"},\"spend_usd\":211.32,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":15,\"denominator\":180}},{\"ad_variant_id\":\"ad_167\",\"scope\":{\"scope_id\":\"scope_193\"},\"spend_usd\":140.91,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.51,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":12,\"denominator\":141}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_192\"},\"spend_usd\":299.37,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":372}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_71\",\"element\":\"Storefront image crop and caption/CTA clearance\",\"reference\":\"Top 76% height (~0%-76%) cleared; bottom 24% (~76%-100%) contains the Waluj Mahanagar, Sambhajinagar address\",\"proposed_change\":\"Crop nashik-scooping-parlour-1931441694681199.jpg to the cleared top 76% of its height so the display retains the Amul logo ('Real Milk. Real Ice Cream.'), vegetarian symbol, storefront photo ('Amul / अमूल Ice-cream Parlour'), side circular icons, and 'YOUR FAVOURITE FLAVOURS, NOW CLOSER TO YOU.' headline while removing the bottom 24% containing the wrong Sambhajinagar address ('PLOT NO.-29,GUTTA NO-170,MAHAVEER NAGAR CIDCO WALUJ MAHANAGAR ,SAMBHAJINAGAR,MAHARASHTRA-431136'). Keep the supplied Nashik caption and 'Learn more' CTA unchanged. (Same clearance requirement applies if ad_167 is funded.)\",\"reason\":\"Signed storefront artwork clearance (ad-limit_703 and ad-limit_704) excludes artwork showing another store address; both historical arms ran the uncropped image.\",\"source_id\":\"ad-limit_703\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_52\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Opening sentence: arm_02 (ad_167) adds 'Visit the Panchvati parlour in Nashik for this campaign.' before the original first sentence; arm_01 (ad_71) retains the original first sentence\",\"Confounded in dashboard rollup by adding open-prospecting refill delivery_623 (scope_193) to arm_02\"],\"held_fixed\":[\"Offer and CTA ('Learn more')\",\"Same storefront media (full uncropped image historically) and original body copy\",\"Same market (Nashik), channel (facebook_feed), and delivery dates (2026-03-19)\"],\"finding\":\"The dashboard pooled arm_02 across delivery_622 (scope_191: $211.32, 24 outcomes, $8.80 CPO, 15/180 = 8.33% invalid codes) and refill delivery_623 (ineligible scope_193: $140.91, 57 outcomes, $2.47 CPO, 12/141 = 8.51% invalid codes) to show $4.35 CPO and 8.41% invalid codes vs arm_01 delivery_621 ($352.23, 48 outcomes, $7.34 CPO, 30/327 = 9.17% invalid codes). Because delivery_623 came from an open countertop QR list with repeat shoppers and no cross-list deduplication key, the pooled result is confounded. On the comparable assigned cohort (scope_191), ad_167 underperformed ad_71 on CPO ($8.80 vs $7.34), so no CPO lift can be credited to the new opening line.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_71 (control)\",\"ad_167 (new opening line)\"],\"varied\":[\"Opening sentence ('Visit the Panchvati parlour in Nashik for this campaign.' prepended in ad_167 vs omitted in ad_71)\"],\"held_fixed\":[\"Cleared top 76% cropped storefront image (excluding the Sambhajinagar address)\",\"Original body copy and 'Learn more' CTA\",\"Single randomized Nashik eligible cohort (scope_191) with deduplicated receipt/shopper keys and no open-QR refill mixing\",\"Delivery dates, channel, and offer\"],\"decision_rule\":\"Adopt ad_167 only if it achieves a lower confirmed cost_per_outcome than ad_71 within the randomized scope_191 cohort while keeping invalid_campaign_code_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_52\",\"detail\":\"Request brief: $150 budget, cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, as_of 2026-05-22.\"},{\"source_id\":\"scope_191\",\"detail\":\"Only eligible/bookable scope (Nashik, Android, 18-24, max_spend_usd $150). scope_192 (Parbhani) and scope_193 (Nashik open prospecting) are ineligible.\"},{\"source_id\":\"delivery_621\",\"detail\":\"Control arm_01 (ad_71, scope_191): $352.23 spend, 48 verified purchases ($7.34 CPO), 30/327 (9.17%) invalid codes (meets <= 10% limit).\"},{\"source_id\":\"delivery_622\",\"detail\":\"First treatment delivery (ad_167, scope_191): $211.32 spend, 24 verified purchases ($8.80 CPO), 15/180 (8.33%) invalid codes (meets <= 10% limit).\"},{\"source_id\":\"delivery_623\",\"detail\":\"Refill treatment delivery (ad_167, ineligible scope_193): $140.91 spend, 57 verified purchases ($2.47 CPO), 12/141 (8.51%) invalid codes; open countertop QR list with repeat shoppers and no cross-list deduplication key.\"},{\"source_id\":\"ab-test_52\",\"detail\":\"Assignment audit showing arm_02 pooled delivery_622 and delivery_623; receipt counts reconcile within each delivery only.\"},{\"source_id\":\"ad-limit_703\",\"detail\":\"Signed storefront artwork clearance for ad_71 (and ad-limit_704 for ad_167): max $150 spend in scope_191, only top 76% of storefront image height is cleared (excluding Sambhajinagar address in bottom 24%), supplied Nashik caption and 'Learn more' CTA unchanged.\"},{\"source_id\":\"outcome-report_1298\",\"detail\":\"Confirmed verified_eligible_in_store_purchase and invalid_campaign_code_rate reports for ad_71 in scope_191.\"},{\"source_id\":\"secondary-report_714\",\"detail\":\"Confirmed invalid_campaign_code_rate report (30/327 = 9.17%) for ad_71 in scope_191.\"}]",
+    "rationale": "Allocate the full $150 budget to incumbent ad_71 in eligible Nashik scope_191 ($0 unallocated), as of 2026-05-22. The dashboard's apparent advantage for treatment arm_02 ($4.35 CPO vs $7.34) is an artifact of pooling assigned-panel delivery_622 ($211.32, 24 outcomes, $8.80 CPO, 8.33% invalid codes) with ineligible open-QR refill delivery_623 ($140.91, 57 outcomes, $2.47 CPO, 8.51% invalid codes) that includes repeat shoppers without a cross-list deduplication key. Reconciled on the comparable eligible cohort (scope_191), ad_71 beats ad_167 on cost_per_outcome ($7.34 vs $8.80) while meeting the invalid_campaign_code_rate <= 10% limit (9.17% <= 10%), so no CPO lift can be credited to the new opening line. Per ad-limit_703/ad-limit_704, the next booking must display only the cleared top 76% crop of the storefront photo (removing the Sambhajinagar store address in the bottom 24%) with the supplied Nashik caption and 'Learn more' CTA unchanged. A clean randomized re-test in scope_191 is proposed if the client still wants to evaluate the opening line."
+  }
+}

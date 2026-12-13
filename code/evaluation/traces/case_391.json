@@ -1,0 +1,290 @@
+{
+  "case_id": "case_391",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-03",
+  "elapsed_sec": 40.9,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_391"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_391"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "comparison_id": "ab-test_391",
+                "finding": "Isolated comparison of the served 00:04.9–00:10.5 video scene and dialogue (shared family meal table in arm_01/ad_221 vs. solo woman at table and solo husband at kitchen prep counter in arm_02/ad_220), holding caption, CTA, offer, destination, audience, and placement fixed. Both arms met the substitution_rate <= 10% limit: arm_02 (ad_220) achieved lower cost_per_outcome at $6.04 (110 fulfilled orders on $664.08 spend; 7.41% substitution rate, 32/432) vs. arm_01 (ad_221) at $8.10 (82 fulfilled orders on $664.08 spend; 6.38% substitution rate, 24/376). However, under the 2026-07-02 signed handoff (ad-limit_939, ad-limit_940), only arm_01 (ad_221) is cleared for the meal-planning placement because its served playback window visibly shows the shared meal table.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "served 00:04.9–00:10.5 video scene and dialogue (shared family meal table in ad_221 vs. solo kitchen-counter/table sequence in ad_220)"
+                ],
+                "held_fixed": [
+                  "eligible randomized Atlanta Instagram feed tablet audience (scope_1275)",
+                  "placement and delivery date (2026-04-08)",
+                  "qualifying cohort",
+                  "offer and destination",
+                  "ad copy (\"Check delivery for your ZIP code before building your first Amazon Grocery basket.\")",
+                  "CTA (\"Shop Now\")"
+                ],
+                "status": "analyzed"
+              },
+              {
+                "varied": [
+                  "ad copy / caption (\"Check delivery for your ZIP code before building your first Amazon Grocery basket.\" vs. \"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\")"
+                ],
+                "arms": [
+                  "ad_221_control_caption",
+                  "ad_221_meal_planning_caption"
+                ],
+                "decision_rule": "Ship the variant with the lower confirmed cost per fulfilled eligible first grocery order (cost_per_outcome) after order settlement, provided substitution_rate <= 10%.",
+                "held_fixed": [
+                  "approved shared meal table video playback window (00:04.9–00:10.5 of ad_221)",
+                  "audience (scope_1275: Atlanta 25-34 shoppers checking slots)",
+                  "placement (Instagram feed, tablet, iPadOS)",
+                  "offer and destination",
+                  "CTA (\"Shop Now\")"
+                ],
+                "status": "proposed",
+                "comparison_id": "null"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1275"
+                },
+                "allocation_usd": 160,
+                "ad_variant_id": "ad_221"
+              }
+            ],
+            "rationale": "Allocate the full $160 budget ($0 unallocated) to ad_221 in scope_1275 (Atlanta, Instagram feed, tablet, 25-34). As of 2026-07-03, the 2026-07-02 signed trafficking handoff (ad-limit_939, ad-limit_940) supersedes the 2026-06-30 preliminary spec and clears this meal-planning placement only for footage with the shared meal table visibly on screen during the served playback window (00:04.9–00:10.5). In ab-test_391, both arms ran identical copy (\"Check delivery for your ZIP code before building your first Amazon Grocery basket.\") and CTA (\"Shop Now\") and met the substitution_rate <= 10% limit; arm_02 (ad_220) achieved lower cost_per_outcome ($6.04 vs. $8.10; 110 vs. 82 fulfilled orders; 7.41% vs. 6.38% substitution rate), but ad_220's served 00:04.9–00:10.5 window shows only solo shots (woman alone at a table and husband alone at a kitchen prep counter) and is therefore not cleared. Only ad_221 (arm_01, $8.10 CPO, 6.38% substitution rate) shows the shared family meal table during 00:04.9–00:10.5 and can go live today. scope_1276 (ad_83, Chicago) is ineligible. For the next test on ad_221, hold the approved shared meal table video, audience, placement, offer, destination, and CTA fixed and isolate a single caption change testing a meal-planning headline against the current ZIP-check caption.",
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $160 budget, cost_per_outcome objective, substitution_rate <= 10%, as_of 2026-07-03, deadline 2026-07-07.",
+                "source_id": "case_391"
+              },
+              {
+                "detail": "Eligible Atlanta Instagram feed tablet scope (25-34, iPadOS, max_spend_usd $160).",
+                "source_id": "scope_1275"
+              },
+              {
+                "source_id": "scope_1276",
+                "detail": "Ineligible Chicago Instagram feed mobile scope (eligible=0)."
+              },
+              {
+                "source_id": "ad-limit_939",
+                "detail": "Signed 2026-07-02 trafficking handoff clearing scope_1275 meal-planning placement only for playback windows with the shared meal table visibly on screen (superseding 2026-06-30 preliminary spec ad-limit_935)."
+              },
+              {
+                "source_id": "ad-limit_940",
+                "detail": "Signed 2026-07-02 trafficking handoff applying the shared meal table requirement to ad_220 in scope_1275 (superseding ad-limit_937)."
+              },
+              {
+                "source_id": "ad_221",
+                "detail": "ad_221 video shows the shared family meal table with children in soccer jerseys throughout served playback window 00:04.9–00:10.5."
+              },
+              {
+                "detail": "ad_220 video shows only solo shots (woman at table, husband at kitchen prep counter with green juice) during 00:04.9–00:10.5, with no shared meal table.",
+                "source_id": "ad_220"
+              },
+              {
+                "source_id": "ab-test_391",
+                "detail": "ab-test_391 arm_01 (delivery_2229, ad_221): $664.08 spend, 82 fulfilled orders ($8.10 CPO), 24/376 (6.38%) substitution rate."
+              },
+              {
+                "detail": "Confirmed fulfilled first grocery orders for delivery_2229 (ad_221): 82 outcomes.",
+                "source_id": "outcome-report_5274"
+              },
+              {
+                "source_id": "secondary-report_2257",
+                "detail": "Confirmed substitution rate for delivery_2229 (ad_221): 24/376 (6.38% <= 10%)."
+              },
+              {
+                "source_id": "outcome-report_5275",
+                "detail": "Confirmed fulfilled first grocery orders for delivery_2230 (ad_220): 110 outcomes."
+              },
+              {
+                "source_id": "secondary-report_2258",
+                "detail": "Confirmed substitution rate for delivery_2230 (ad_220): 32/432 (7.41% <= 10%)."
+              },
+              {
+                "detail": "Served playback window for delivery_2229 (ad_221): 4.9s–6.7s, 6.7s–8.895s, 8.895s–10.5s.",
+                "source_id": "video-segment_615"
+              },
+              {
+                "detail": "Served playback window for delivery_2230 (ad_220): 4.9s–6.7s, 6.7s–8.895s, 8.895s–10.5s.",
+                "source_id": "video-segment_618"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "proposed_change": "Keep the cleared shared meal table playback window (00:04.9–00:10.5) live and test a meal-planning caption (\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\") against the current ZIP-check caption (\"Check delivery for your ZIP code before building your first Amazon Grocery basket.\") while holding the video, CTA (\"Shop Now\"), offer, destination, audience, and placement fixed.",
+                "source_id": "ad_221",
+                "ad_variant_id": "ad_221",
+                "element": "ad_copy",
+                "reason": "ad_221 is the only variant cleared under the 2026-07-02 signed handoff (shared meal table visibly on screen during 00:04.9–00:10.5), and aligning the caption with the meal-planning placement isolates a single copy variable to improve cost per fulfilled first order.",
+                "reference": "00:04.9–00:10.5 shared family meal table scene; caption \"Check delivery for your ZIP code before building your first Amazon Grocery basket.\""
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_220",
+                "primary": {
+                  "value": 6.04,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "spend_usd": 664.08,
+                "scope": {
+                  "scope_id": "scope_1275"
+                },
+                "secondary": {
+                  "value": 7.41,
+                  "denominator": 432,
+                  "name": "substitution_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "numerator": 32,
+                  "limit": 10,
+                  "unit": "percent",
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 110
+              },
+              {
+                "ad_variant_id": "ad_221",
+                "scope": {
+                  "scope_id": "scope_1275"
+                },
+                "qualifying_outcomes": 82,
+                "secondary": {
+                  "numerator": 24,
+                  "meets_limit": true,
+                  "name": "substitution_rate",
+                  "denominator": 376,
+                  "value": 6.38,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "limit": 10
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 8.1
+                },
+                "spend_usd": 664.08
+              },
+              {
+                "spend_usd": 733.6,
+                "scope": {
+                  "scope_id": "scope_1276"
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 10,
+                  "name": "substitution_rate",
+                  "meets_limit": true,
+                  "value": 7.75,
+                  "denominator": 1032,
+                  "unit": "percent",
+                  "numerator": 80,
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 3.67
+                },
+                "qualifying_outcomes": 200,
+                "ad_variant_id": "ad_83"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_221\", \"scope\": {\"scope_id\": \"scope_1275\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_220\", \"scope\": {\"scope_id\": \"scope_1275\"}, \"spend_usd\": 664.08, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_391",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3290,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3372
+    },
+    {
+      "case_id": "case_391",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12127,
+      "output_tokens": 2688,
+      "thoughts_tokens": 2257,
+      "cached_tokens": 3291,
+      "total_tokens": 17072
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_391",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_221\",\"scope\":{\"scope_id\":\"scope_1275\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_220\",\"scope\":{\"scope_id\":\"scope_1275\"},\"spend_usd\":664.08,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":432}},{\"ad_variant_id\":\"ad_221\",\"scope\":{\"scope_id\":\"scope_1275\"},\"spend_usd\":664.08,\"qualifying_outcomes\":82,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":376}},{\"ad_variant_id\":\"ad_83\",\"scope\":{\"scope_id\":\"scope_1276\"},\"spend_usd\":733.6,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":7.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":80,\"denominator\":1032}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_221\",\"element\":\"ad_copy\",\"reference\":\"00:04.9–00:10.5 shared family meal table scene; caption \\\"Check delivery for your ZIP code before building your first Amazon Grocery basket.\\\"\",\"proposed_change\":\"Keep the cleared shared meal table playback window (00:04.9–00:10.5) live and test a meal-planning caption (\\\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\\\") against the current ZIP-check caption (\\\"Check delivery for your ZIP code before building your first Amazon Grocery basket.\\\") while holding the video, CTA (\\\"Shop Now\\\"), offer, destination, audience, and placement fixed.\",\"reason\":\"ad_221 is the only variant cleared under the 2026-07-02 signed handoff (shared meal table visibly on screen during 00:04.9–00:10.5), and aligning the caption with the meal-planning placement isolates a single copy variable to improve cost per fulfilled first order.\",\"source_id\":\"ad_221\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_391\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"served 00:04.9–00:10.5 video scene and dialogue (shared family meal table in ad_221 vs. solo kitchen-counter/table sequence in ad_220)\"],\"held_fixed\":[\"eligible randomized Atlanta Instagram feed tablet audience (scope_1275)\",\"placement and delivery date (2026-04-08)\",\"qualifying cohort\",\"offer and destination\",\"ad copy (\\\"Check delivery for your ZIP code before building your first Amazon Grocery basket.\\\")\",\"CTA (\\\"Shop Now\\\")\"],\"finding\":\"Isolated comparison of the served 00:04.9–00:10.5 video scene and dialogue (shared family meal table in arm_01/ad_221 vs. solo woman at table and solo husband at kitchen prep counter in arm_02/ad_220), holding caption, CTA, offer, destination, audience, and placement fixed. Both arms met the substitution_rate <= 10% limit: arm_02 (ad_220) achieved lower cost_per_outcome at $6.04 (110 fulfilled orders on $664.08 spend; 7.41% substitution rate, 32/432) vs. arm_01 (ad_221) at $8.10 (82 fulfilled orders on $664.08 spend; 6.38% substitution rate, 24/376). However, under the 2026-07-02 signed handoff (ad-limit_939, ad-limit_940), only arm_01 (ad_221) is cleared for the meal-planning placement because its served playback window visibly shows the shared meal table.\"},{\"status\":\"proposed\",\"comparison_id\":\"null\",\"arms\":[\"ad_221_control_caption\",\"ad_221_meal_planning_caption\"],\"varied\":[\"ad copy / caption (\\\"Check delivery for your ZIP code before building your first Amazon Grocery basket.\\\" vs. \\\"Planning dinners for the week? Build your first Amazon Grocery basket and check delivery for your ZIP code.\\\")\"],\"held_fixed\":[\"approved shared meal table video playback window (00:04.9–00:10.5 of ad_221)\",\"audience (scope_1275: Atlanta 25-34 shoppers checking slots)\",\"placement (Instagram feed, tablet, iPadOS)\",\"offer and destination\",\"CTA (\\\"Shop Now\\\")\"],\"decision_rule\":\"Ship the variant with the lower confirmed cost per fulfilled eligible first grocery order (cost_per_outcome) after order settlement, provided substitution_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_391\",\"detail\":\"Case brief and request: $160 budget, cost_per_outcome objective, substitution_rate <= 10%, as_of 2026-07-03, deadline 2026-07-07.\"},{\"source_id\":\"scope_1275\",\"detail\":\"Eligible Atlanta Instagram feed tablet scope (25-34, iPadOS, max_spend_usd $160).\"},{\"source_id\":\"scope_1276\",\"detail\":\"Ineligible Chicago Instagram feed mobile scope (eligible=0).\"},{\"source_id\":\"ad-limit_939\",\"detail\":\"Signed 2026-07-02 trafficking handoff clearing scope_1275 meal-planning placement only for playback windows with the shared meal table visibly on screen (superseding 2026-06-30 preliminary spec ad-limit_935).\"},{\"source_id\":\"ad-limit_940\",\"detail\":\"Signed 2026-07-02 trafficking handoff applying the shared meal table requirement to ad_220 in scope_1275 (superseding ad-limit_937).\"},{\"source_id\":\"ad_221\",\"detail\":\"ad_221 video shows the shared family meal table with children in soccer jerseys throughout served playback window 00:04.9–00:10.5.\"},{\"source_id\":\"ad_220\",\"detail\":\"ad_220 video shows only solo shots (woman at table, husband at kitchen prep counter with green juice) during 00:04.9–00:10.5, with no shared meal table.\"},{\"source_id\":\"ab-test_391\",\"detail\":\"ab-test_391 arm_01 (delivery_2229, ad_221): $664.08 spend, 82 fulfilled orders ($8.10 CPO), 24/376 (6.38%) substitution rate.\"},{\"source_id\":\"outcome-report_5274\",\"detail\":\"Confirmed fulfilled first grocery orders for delivery_2229 (ad_221): 82 outcomes.\"},{\"source_id\":\"secondary-report_2257\",\"detail\":\"Confirmed substitution rate for delivery_2229 (ad_221): 24/376 (6.38% <= 10%).\"},{\"source_id\":\"outcome-report_5275\",\"detail\":\"Confirmed fulfilled first grocery orders for delivery_2230 (ad_220): 110 outcomes.\"},{\"source_id\":\"secondary-report_2258\",\"detail\":\"Confirmed substitution rate for delivery_2230 (ad_220): 32/432 (7.41% <= 10%).\"},{\"source_id\":\"video-segment_615\",\"detail\":\"Served playback window for delivery_2229 (ad_221): 4.9s–6.7s, 6.7s–8.895s, 8.895s–10.5s.\"},{\"source_id\":\"video-segment_618\",\"detail\":\"Served playback window for delivery_2230 (ad_220): 4.9s–6.7s, 6.7s–8.895s, 8.895s–10.5s.\"}]",
+    "rationale": "Allocate the full $160 budget ($0 unallocated) to ad_221 in scope_1275 (Atlanta, Instagram feed, tablet, 25-34). As of 2026-07-03, the 2026-07-02 signed trafficking handoff (ad-limit_939, ad-limit_940) supersedes the 2026-06-30 preliminary spec and clears this meal-planning placement only for footage with the shared meal table visibly on screen during the served playback window (00:04.9–00:10.5). In ab-test_391, both arms ran identical copy (\"Check delivery for your ZIP code before building your first Amazon Grocery basket.\") and CTA (\"Shop Now\") and met the substitution_rate <= 10% limit; arm_02 (ad_220) achieved lower cost_per_outcome ($6.04 vs. $8.10; 110 vs. 82 fulfilled orders; 7.41% vs. 6.38% substitution rate), but ad_220's served 00:04.9–00:10.5 window shows only solo shots (woman alone at a table and husband alone at a kitchen prep counter) and is therefore not cleared. Only ad_221 (arm_01, $8.10 CPO, 6.38% substitution rate) shows the shared family meal table during 00:04.9–00:10.5 and can go live today. scope_1276 (ad_83, Chicago) is ineligible. For the next test on ad_221, hold the approved shared meal table video, audience, placement, offer, destination, and CTA fixed and isolate a single caption change testing a meal-planning headline against the current ZIP-check caption."
+  }
+}

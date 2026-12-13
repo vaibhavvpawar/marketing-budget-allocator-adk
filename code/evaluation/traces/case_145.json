@@ -1,0 +1,229 @@
+{
+  "case_id": "case_145",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-25",
+  "elapsed_sec": 18.88,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_145"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_145"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "rationale": "As of 2026-09-25, both ad_92 and ad_93 in eligible California scope_389 meet the <=10% eligible Air Monarch IV return rate limit (7.14% for ad_92 and 7.00% for ad_93). For the $125 full-budget reservation, ad_92 projects floor(125 * 221 / 1480.87) = 18 whole qualifying orders at $28.00 signed contribution minus the $2.00 incentive ($26.00 net per order), yielding $343 projected net value (18 * $26 - $125). ad_93 projects floor(125 * 289 / 1480.87) = 24 whole qualifying orders at $18.00 signed contribution minus the $2.00 incentive ($16.00 net per order), yielding $259 projected net value (24 * $16 - $125). Because at most one full-budget reservation may be selected, allocate the full $125 to ad_92 in scope_389 ($0 unallocated) for the higher positive net value. scope_390 (São Paulo, BR) is ineligible and excluded.",
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "allocation_usd": 125,
+                "scope": {
+                  "scope_id": "scope_389"
+                },
+                "ad_variant_id": "ad_92"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Request for $125 full-budget reservation alternative with $2.00 per-order incentive, net_value objective, <=10% return rate limit, as_of 2026-09-25.",
+                "source_id": "case_145"
+              },
+              {
+                "source_id": "scope_389",
+                "detail": "Eligible California mobile iOS Google Display scope with $125 max spend."
+              },
+              {
+                "source_id": "scope_390",
+                "detail": "Ineligible São Paulo Brazil scope (eligible=0, bookable=false)."
+              },
+              {
+                "source_id": "ad-limit_749",
+                "detail": "Signed finance terms for ad_92 in scope_389: $125 booking, $28.00 contribution per qualifying order before $2.00 incentive."
+              },
+              {
+                "source_id": "ad-limit_751",
+                "detail": "Signed finance terms for ad_93 in scope_389: $125 booking, $18.00 contribution per qualifying order before $2.00 incentive."
+              },
+              {
+                "source_id": "delivery_906",
+                "detail": "Historical ad_92 delivery in scope_389: $1,480.87 spend."
+              },
+              {
+                "source_id": "outcome-report_1844",
+                "detail": "Historical ad_92 qualifying outcomes in scope_389: 221 retained eligible orders."
+              },
+              {
+                "source_id": "secondary-report_975",
+                "detail": "Historical ad_92 return rate in scope_389: 102/1428 = 7.14% (<= 10%)."
+              },
+              {
+                "detail": "Historical ad_93 delivery in scope_389: $1,480.87 spend.",
+                "source_id": "delivery_907"
+              },
+              {
+                "detail": "Historical ad_93 qualifying outcomes in scope_389: 289 retained eligible orders.",
+                "source_id": "outcome-report_1843"
+              },
+              {
+                "source_id": "secondary-report_976",
+                "detail": "Historical ad_93 return rate in scope_389: 119/1700 = 7.00% (<= 10%)."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_389"
+                },
+                "ad_variant_id": "ad_92",
+                "secondary": {
+                  "numerator": 102,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "denominator": 1428,
+                  "status": "confirmed",
+                  "value": 7.14
+                },
+                "spend_usd": 1480.87,
+                "qualifying_outcomes": 221,
+                "primary": {
+                  "unit": "USD",
+                  "name": "net_value",
+                  "value": 4265.13,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "primary": {
+                  "value": 3143.13,
+                  "name": "net_value",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "spend_usd": 1480.87,
+                "ad_variant_id": "ad_93",
+                "qualifying_outcomes": 289,
+                "secondary": {
+                  "numerator": 119,
+                  "denominator": 1700,
+                  "operator": "<=",
+                  "limit": 10,
+                  "meets_limit": true,
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "value": 7,
+                  "status": "confirmed",
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_389"
+                }
+              },
+              {
+                "primary": {
+                  "name": "net_value",
+                  "value": null,
+                  "unit": "USD",
+                  "status": "unavailable"
+                },
+                "secondary": {
+                  "numerator": 170,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 2227,
+                  "limit": 10,
+                  "unit": "percent",
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "value": 7.63,
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 476,
+                "ad_variant_id": "ad_92",
+                "scope": {
+                  "scope_id": "scope_390"
+                },
+                "spend_usd": 1480.87
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_389\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_389\"}, \"spend_usd\": 1480.87, \"qualifying_outcomes\": 221, \"primary\": {\"name\": \"net_value\", \"value\": 4265.13, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monarc"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_145",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3310,
+      "output_tokens": 53,
+      "thoughts_tokens": 32,
+      "cached_tokens": 0,
+      "total_tokens": 3395
+    },
+    {
+      "case_id": "case_145",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8277,
+      "output_tokens": 1344,
+      "thoughts_tokens": 1157,
+      "cached_tokens": 3311,
+      "total_tokens": 10778
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_145",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_389\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_389\"},\"spend_usd\":1480.87,\"qualifying_outcomes\":221,\"primary\":{\"name\":\"net_value\",\"value\":4265.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":102,\"denominator\":1428}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_389\"},\"spend_usd\":1480.87,\"qualifying_outcomes\":289,\"primary\":{\"name\":\"net_value\",\"value\":3143.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":119,\"denominator\":1700}},{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_390\"},\"spend_usd\":1480.87,\"qualifying_outcomes\":476,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.63,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":170,\"denominator\":2227}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_145\",\"detail\":\"Request for $125 full-budget reservation alternative with $2.00 per-order incentive, net_value objective, <=10% return rate limit, as_of 2026-09-25.\"},{\"source_id\":\"scope_389\",\"detail\":\"Eligible California mobile iOS Google Display scope with $125 max spend.\"},{\"source_id\":\"scope_390\",\"detail\":\"Ineligible São Paulo Brazil scope (eligible=0, bookable=false).\"},{\"source_id\":\"ad-limit_749\",\"detail\":\"Signed finance terms for ad_92 in scope_389: $125 booking, $28.00 contribution per qualifying order before $2.00 incentive.\"},{\"source_id\":\"ad-limit_751\",\"detail\":\"Signed finance terms for ad_93 in scope_389: $125 booking, $18.00 contribution per qualifying order before $2.00 incentive.\"},{\"source_id\":\"delivery_906\",\"detail\":\"Historical ad_92 delivery in scope_389: $1,480.87 spend.\"},{\"source_id\":\"outcome-report_1844\",\"detail\":\"Historical ad_92 qualifying outcomes in scope_389: 221 retained eligible orders.\"},{\"source_id\":\"secondary-report_975\",\"detail\":\"Historical ad_92 return rate in scope_389: 102/1428 = 7.14% (<= 10%).\"},{\"source_id\":\"delivery_907\",\"detail\":\"Historical ad_93 delivery in scope_389: $1,480.87 spend.\"},{\"source_id\":\"outcome-report_1843\",\"detail\":\"Historical ad_93 qualifying outcomes in scope_389: 289 retained eligible orders.\"},{\"source_id\":\"secondary-report_976\",\"detail\":\"Historical ad_93 return rate in scope_389: 119/1700 = 7.00% (<= 10%).\"}]",
+    "rationale": "As of 2026-09-25, both ad_92 and ad_93 in eligible California scope_389 meet the <=10% eligible Air Monarch IV return rate limit (7.14% for ad_92 and 7.00% for ad_93). For the $125 full-budget reservation, ad_92 projects floor(125 * 221 / 1480.87) = 18 whole qualifying orders at $28.00 signed contribution minus the $2.00 incentive ($26.00 net per order), yielding $343 projected net value (18 * $26 - $125). ad_93 projects floor(125 * 289 / 1480.87) = 24 whole qualifying orders at $18.00 signed contribution minus the $2.00 incentive ($16.00 net per order), yielding $259 projected net value (24 * $16 - $125). Because at most one full-budget reservation may be selected, allocate the full $125 to ad_92 in scope_389 ($0 unallocated) for the higher positive net value. scope_390 (São Paulo, BR) is ineligible and excluded."
+  }
+}

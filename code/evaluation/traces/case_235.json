@@ -1,0 +1,241 @@
+{
+  "case_id": "case_235",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-13",
+  "elapsed_sec": 24.69,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_235"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_235"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "unallocated_budget_usd": 65,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_442"
+                },
+                "ad_variant_id": "ad_55",
+                "allocation_usd": 65
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 52,
+                  "name": "qualified_demo_no_show_rate",
+                  "value": 18.06,
+                  "denominator": 288,
+                  "limit": 20
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 9.86,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_442"
+                },
+                "spend_usd": 493.1,
+                "qualifying_outcomes": 50,
+                "ad_variant_id": "ad_55"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_442"
+                },
+                "spend_usd": 415.25,
+                "ad_variant_id": "ad_54",
+                "qualifying_outcomes": null,
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 30,
+                  "name": "qualified_demo_no_show_rate",
+                  "limit": 20,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 170,
+                  "value": 17.65
+                },
+                "primary": {
+                  "value": null,
+                  "status": "pending",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              },
+              {
+                "spend_usd": 207.6,
+                "ad_variant_id": "ad_54",
+                "scope": {
+                  "scope_id": "scope_443"
+                },
+                "secondary": {
+                  "denominator": 159,
+                  "operator": "<=",
+                  "limit": 20,
+                  "status": "confirmed",
+                  "name": "qualified_demo_no_show_rate",
+                  "numerator": 27,
+                  "value": 16.98,
+                  "unit": "percent",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 10,
+                "primary": {
+                  "value": 20.76,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "rationale": "As of 2026-01-13, we can commit $65 of the $130 budget to ad_55 in scope_442 (US Northeast), which has confirmed performance of $9.86 cost per attended qualified demo (50 outcomes on $493.10 spend) and meets the <= 20% qualified demo no-show rate limit at 18.06% (52/288). Spend on ad_55 in scope_442 is capped at $65 by ad-limit_94, leaving $65 unallocated. We cannot fund ad_54 in scope_442 because its primary outcome report (outcome-report_2026) is still pending and does not settle until 2026-01-18 (after both the 2026-01-13 cutoff and the 2026-01-17 decision deadline), and ad_54 in scope_443 (West Coast) is ineligible for this decision (eligible=0). Do not recommend a follow-up creative test or creative revision for ad_54 yet: per the account note, a follow-up test is only triggered if the current cohort has a settled count of zero, whereas the 0 shown in outcome-report_2030 is an unsettled dashboard_display_count while attendance records remain pending until 2026-01-18.",
+            "evidence_refs": [
+              {
+                "detail": "Budget USD 130, objective cost_per_outcome, secondary limit qualified_demo_no_show_rate <= 20%, as_of 2026-01-13, decision_deadline 2026-01-17.",
+                "source_id": "case_235"
+              },
+              {
+                "detail": "Eligible US Northeast desktop Facebook Feed scope for ad_55 and ad_54.",
+                "source_id": "scope_442"
+              },
+              {
+                "source_id": "scope_443",
+                "detail": "Ineligible (eligible=0) US West Coast desktop Facebook Feed scope for ad_54."
+              },
+              {
+                "source_id": "delivery_987",
+                "detail": "ad_55 in scope_442 spent $493.10 with 1,086 clicks and 35,158 impressions."
+              },
+              {
+                "detail": "Confirmed 50 attended_qualified_token_spend_demo outcomes for ad_55 in scope_442 ($9.86 CPO).",
+                "source_id": "outcome-report_2025"
+              },
+              {
+                "source_id": "secondary-report_1056",
+                "detail": "Confirmed 52/288 (18.06%) qualified_demo_no_show_rate for ad_55 in scope_442 (<= 20% limit)."
+              },
+              {
+                "detail": "Approved spend ceiling of $65 for ad_55 in scope_442 effective 2026-01-12.",
+                "source_id": "ad-limit_94"
+              },
+              {
+                "detail": "ad_54 in scope_442 spent $415.25 with 681 clicks and 31,153 impressions.",
+                "source_id": "delivery_986"
+              },
+              {
+                "source_id": "outcome-report_2026",
+                "detail": "Outcome report for ad_54 in scope_442 is pending and settles on 2026-01-18, after both as_of (2026-01-13) and decision_deadline (2026-01-17)."
+              },
+              {
+                "source_id": "outcome-report_2030",
+                "detail": "Shows dashboard_display_count of 0 on 2026-01-13 for ad_54 in scope_442, which is an unsettled display figure rather than a settled zero count."
+              },
+              {
+                "source_id": "secondary-report_1055",
+                "detail": "Confirmed 30/170 (17.65%) qualified_demo_no_show_rate for ad_54 in scope_442 (<= 20% limit)."
+              },
+              {
+                "detail": "ad_54 in scope_443 spent $207.60 with 589 clicks and 22,536 impressions.",
+                "source_id": "delivery_988"
+              },
+              {
+                "detail": "Confirmed 10 attended_qualified_token_spend_demo outcomes for ad_54 in scope_443 ($20.76 CPO).",
+                "source_id": "outcome-report_2029"
+              },
+              {
+                "source_id": "secondary-report_1057",
+                "detail": "Confirmed 27/159 (16.98%) qualified_demo_no_show_rate for ad_54 in scope_443 (<= 20% limit)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_442\"}, \"allocation_usd\": 65}], \"unallocated_budget_usd\": 65, \"decision_metrics\": [{\"ad_variant_id\": \"ad_55\", \"scope\": {\"scope_id\": \"scope_442\"}, \"spend_usd\": 493.1, \"qualifying_outcomes\": 50, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"qualified_demo_no_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_235",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3232,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3327
+    },
+    {
+      "case_id": "case_235",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8553,
+      "output_tokens": 1622,
+      "thoughts_tokens": 1805,
+      "cached_tokens": 3233,
+      "total_tokens": 11980
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_235",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_442\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_442\"},\"spend_usd\":493.1,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":52,\"denominator\":288}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_442\"},\"spend_usd\":415.25,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.65,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":30,\"denominator\":170}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_443\"},\"spend_usd\":207.6,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.76,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":16.98,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":27,\"denominator\":159}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_235\",\"detail\":\"Budget USD 130, objective cost_per_outcome, secondary limit qualified_demo_no_show_rate <= 20%, as_of 2026-01-13, decision_deadline 2026-01-17.\"},{\"source_id\":\"scope_442\",\"detail\":\"Eligible US Northeast desktop Facebook Feed scope for ad_55 and ad_54.\"},{\"source_id\":\"scope_443\",\"detail\":\"Ineligible (eligible=0) US West Coast desktop Facebook Feed scope for ad_54.\"},{\"source_id\":\"delivery_987\",\"detail\":\"ad_55 in scope_442 spent $493.10 with 1,086 clicks and 35,158 impressions.\"},{\"source_id\":\"outcome-report_2025\",\"detail\":\"Confirmed 50 attended_qualified_token_spend_demo outcomes for ad_55 in scope_442 ($9.86 CPO).\"},{\"source_id\":\"secondary-report_1056\",\"detail\":\"Confirmed 52/288 (18.06%) qualified_demo_no_show_rate for ad_55 in scope_442 (<= 20% limit).\"},{\"source_id\":\"ad-limit_94\",\"detail\":\"Approved spend ceiling of $65 for ad_55 in scope_442 effective 2026-01-12.\"},{\"source_id\":\"delivery_986\",\"detail\":\"ad_54 in scope_442 spent $415.25 with 681 clicks and 31,153 impressions.\"},{\"source_id\":\"outcome-report_2026\",\"detail\":\"Outcome report for ad_54 in scope_442 is pending and settles on 2026-01-18, after both as_of (2026-01-13) and decision_deadline (2026-01-17).\"},{\"source_id\":\"outcome-report_2030\",\"detail\":\"Shows dashboard_display_count of 0 on 2026-01-13 for ad_54 in scope_442, which is an unsettled display figure rather than a settled zero count.\"},{\"source_id\":\"secondary-report_1055\",\"detail\":\"Confirmed 30/170 (17.65%) qualified_demo_no_show_rate for ad_54 in scope_442 (<= 20% limit).\"},{\"source_id\":\"delivery_988\",\"detail\":\"ad_54 in scope_443 spent $207.60 with 589 clicks and 22,536 impressions.\"},{\"source_id\":\"outcome-report_2029\",\"detail\":\"Confirmed 10 attended_qualified_token_spend_demo outcomes for ad_54 in scope_443 ($20.76 CPO).\"},{\"source_id\":\"secondary-report_1057\",\"detail\":\"Confirmed 27/159 (16.98%) qualified_demo_no_show_rate for ad_54 in scope_443 (<= 20% limit).\"}]",
+    "rationale": "As of 2026-01-13, we can commit $65 of the $130 budget to ad_55 in scope_442 (US Northeast), which has confirmed performance of $9.86 cost per attended qualified demo (50 outcomes on $493.10 spend) and meets the <= 20% qualified demo no-show rate limit at 18.06% (52/288). Spend on ad_55 in scope_442 is capped at $65 by ad-limit_94, leaving $65 unallocated. We cannot fund ad_54 in scope_442 because its primary outcome report (outcome-report_2026) is still pending and does not settle until 2026-01-18 (after both the 2026-01-13 cutoff and the 2026-01-17 decision deadline), and ad_54 in scope_443 (West Coast) is ineligible for this decision (eligible=0). Do not recommend a follow-up creative test or creative revision for ad_54 yet: per the account note, a follow-up test is only triggered if the current cohort has a settled count of zero, whereas the 0 shown in outcome-report_2030 is an unsettled dashboard_display_count while attendance records remain pending until 2026-01-18."
+  }
+}

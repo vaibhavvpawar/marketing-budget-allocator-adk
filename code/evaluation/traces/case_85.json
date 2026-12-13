@@ -1,0 +1,260 @@
+{
+  "case_id": "case_85",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-17",
+  "elapsed_sec": 23.6,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_85"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_85"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_213"
+                },
+                "ad_variant_id": "ad_97",
+                "allocation_usd": 130
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "denominator": 665,
+                  "limit": 10,
+                  "name": "seven_day_uninstall_rate",
+                  "unit": "percent",
+                  "value": 9.47,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "numerator": 63
+                },
+                "qualifying_outcomes": 84,
+                "ad_variant_id": "ad_97",
+                "primary": {
+                  "value": 5.68,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_213"
+                },
+                "spend_usd": 476.84
+              },
+              {
+                "spend_usd": 476.84,
+                "qualifying_outcomes": 147,
+                "secondary": {
+                  "meets_limit": null,
+                  "limit": 10,
+                  "name": "seven_day_uninstall_rate",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "pending",
+                  "value": null,
+                  "numerator": null,
+                  "denominator": null
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 3.24,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_174",
+                "scope": {
+                  "scope_id": "scope_213"
+                }
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 2.23
+                },
+                "ad_variant_id": "ad_98",
+                "secondary": {
+                  "name": "seven_day_uninstall_rate",
+                  "value": 8.85,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 10,
+                  "denominator": 791,
+                  "unit": "percent",
+                  "numerator": 70
+                },
+                "spend_usd": 405.37,
+                "scope": {
+                  "scope_id": "scope_214"
+                },
+                "qualifying_outcomes": 182
+              }
+            ],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_85",
+                "detail": "Request brief: $130 budget, cost_per_outcome objective on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, as_of 2026-10-17, decision_deadline 2026-10-21."
+              },
+              {
+                "detail": "Colorado Instagram feed iOS scope, eligible=1, max_spend_usd=130.",
+                "source_id": "scope_213"
+              },
+              {
+                "detail": "Texas Instagram feed Android scope, eligible=0 (ineligible for allocation).",
+                "source_id": "scope_214"
+              },
+              {
+                "source_id": "ab-test_85",
+                "detail": "Randomized A/B test in Colorado comparing ad_97 (arm_01, control) vs ad_174 (arm_02, added opening line), reported 2026-10-15."
+              },
+              {
+                "source_id": "delivery_654",
+                "detail": "Control delivery for ad_97 in scope_213: $476.84 spend on 2026-10-02."
+              },
+              {
+                "detail": "Confirmed 84 fulfilled first app orders for ad_97 ($5.68 cost per outcome).",
+                "source_id": "outcome-report_1364"
+              },
+              {
+                "detail": "Confirmed seven_day_uninstall_rate for ad_97: 9.47% (63/665), meets <= 10% limit.",
+                "source_id": "secondary-report_748"
+              },
+              {
+                "detail": "Treatment delivery for ad_174 in scope_213: $476.84 spend on 2026-10-02.",
+                "source_id": "delivery_655"
+              },
+              {
+                "source_id": "outcome-report_1366",
+                "detail": "Confirmed 147 fulfilled first app orders for ad_174 ($3.24 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_749",
+                "detail": "Pending seven_day_uninstall_rate for ad_174; settles on 2026-10-22 (after cutoff and decision deadline)."
+              },
+              {
+                "detail": "Delivery for ad_98 in ineligible scope_214: $405.37 spend on 2026-10-02.",
+                "source_id": "delivery_656"
+              },
+              {
+                "detail": "Confirmed 182 fulfilled first app orders for ad_98 ($2.23 cost per outcome).",
+                "source_id": "outcome-report_1368"
+              },
+              {
+                "detail": "Confirmed seven_day_uninstall_rate for ad_98: 8.85% (70/791), meets <= 10% limit.",
+                "source_id": "secondary-report_751"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "opening line added to ad copy"
+                ],
+                "finding": "Cleanly isolated A/B test in Colorado (scope_213) varying only the opening line of the ad copy while holding audience eligibility, platform/placement, delivery dates, media asset, offer, original body copy, CTA label, and spend ($476.84 per arm) fixed. Arm B (arm_02, ad_174) achieved a lower confirmed cost per fulfilled first app order of $3.24 (147 outcomes) versus Arm A (arm_01, ad_97) at $5.68 (84 outcomes). However, Arm B's seven_day_uninstall_rate (limit <= 10%) is pending and settles on 2026-10-22—after both the 2026-10-17 cutoff and the 2026-10-21 decision deadline—whereas Arm A is confirmed compliant at 9.47% (63/665). Consequently, the team cannot apply the proposed creative edit (ad_174) in Colorado before the next flight.",
+                "comparison_id": "ab-test_85",
+                "status": "analyzed",
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement",
+                  "delivery dates",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "CTA label",
+                  "total arm spend"
+                ]
+              }
+            ],
+            "rationale": "No—the team cannot apply the proposed creative edit (ad_174) in Colorado before the next flight. Although ab-test_85 cleanly isolated the added opening line and showed a lower confirmed cost per fulfilled first app order for ad_174 ($3.24 across 147 outcomes) than control ad_97 ($5.68 across 84 outcomes), ad_174's seven_day_uninstall_rate (limit <= 10%) is still pending as of 2026-10-17 and will not settle until 2026-10-22, which is after the 2026-10-21 decision deadline. Scope_214 (Texas, ad_98) is ineligible. Therefore, the full $130 budget is allocated to ad_97 in scope_213 (Colorado), which is eligible, within the $130 scope cap, and confirmed compliant on both primary ($5.68) and secondary (9.47% <= 10%) metrics, leaving $0 unallocated."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_213\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_213\"}, \"spend_usd\": 476.84, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.68, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninsta"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_85",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3210,
+      "output_tokens": 51,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3290
+    },
+    {
+      "case_id": "case_85",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7742,
+      "output_tokens": 1751,
+      "thoughts_tokens": 1268,
+      "cached_tokens": 3211,
+      "total_tokens": 10761
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_85",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":9.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":63,\"denominator\":665}},{\"ad_variant_id\":\"ad_174\",\"scope\":{\"scope_id\":\"scope_213\"},\"spend_usd\":476.84,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.24,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_214\"},\"spend_usd\":405.37,\"qualifying_outcomes\":182,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":791}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_85\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to ad copy\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement\",\"delivery dates\",\"media asset\",\"offer\",\"original body copy\",\"CTA label\",\"total arm spend\"],\"finding\":\"Cleanly isolated A/B test in Colorado (scope_213) varying only the opening line of the ad copy while holding audience eligibility, platform/placement, delivery dates, media asset, offer, original body copy, CTA label, and spend ($476.84 per arm) fixed. Arm B (arm_02, ad_174) achieved a lower confirmed cost per fulfilled first app order of $3.24 (147 outcomes) versus Arm A (arm_01, ad_97) at $5.68 (84 outcomes). However, Arm B's seven_day_uninstall_rate (limit <= 10%) is pending and settles on 2026-10-22—after both the 2026-10-17 cutoff and the 2026-10-21 decision deadline—whereas Arm A is confirmed compliant at 9.47% (63/665). Consequently, the team cannot apply the proposed creative edit (ad_174) in Colorado before the next flight.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_85\",\"detail\":\"Request brief: $130 budget, cost_per_outcome objective on fulfilled_first_app_order_from_new_install, seven_day_uninstall_rate <= 10%, as_of 2026-10-17, decision_deadline 2026-10-21.\"},{\"source_id\":\"scope_213\",\"detail\":\"Colorado Instagram feed iOS scope, eligible=1, max_spend_usd=130.\"},{\"source_id\":\"scope_214\",\"detail\":\"Texas Instagram feed Android scope, eligible=0 (ineligible for allocation).\"},{\"source_id\":\"ab-test_85\",\"detail\":\"Randomized A/B test in Colorado comparing ad_97 (arm_01, control) vs ad_174 (arm_02, added opening line), reported 2026-10-15.\"},{\"source_id\":\"delivery_654\",\"detail\":\"Control delivery for ad_97 in scope_213: $476.84 spend on 2026-10-02.\"},{\"source_id\":\"outcome-report_1364\",\"detail\":\"Confirmed 84 fulfilled first app orders for ad_97 ($5.68 cost per outcome).\"},{\"source_id\":\"secondary-report_748\",\"detail\":\"Confirmed seven_day_uninstall_rate for ad_97: 9.47% (63/665), meets <= 10% limit.\"},{\"source_id\":\"delivery_655\",\"detail\":\"Treatment delivery for ad_174 in scope_213: $476.84 spend on 2026-10-02.\"},{\"source_id\":\"outcome-report_1366\",\"detail\":\"Confirmed 147 fulfilled first app orders for ad_174 ($3.24 cost per outcome).\"},{\"source_id\":\"secondary-report_749\",\"detail\":\"Pending seven_day_uninstall_rate for ad_174; settles on 2026-10-22 (after cutoff and decision deadline).\"},{\"source_id\":\"delivery_656\",\"detail\":\"Delivery for ad_98 in ineligible scope_214: $405.37 spend on 2026-10-02.\"},{\"source_id\":\"outcome-report_1368\",\"detail\":\"Confirmed 182 fulfilled first app orders for ad_98 ($2.23 cost per outcome).\"},{\"source_id\":\"secondary-report_751\",\"detail\":\"Confirmed seven_day_uninstall_rate for ad_98: 8.85% (70/791), meets <= 10% limit.\"}]",
+    "rationale": "No—the team cannot apply the proposed creative edit (ad_174) in Colorado before the next flight. Although ab-test_85 cleanly isolated the added opening line and showed a lower confirmed cost per fulfilled first app order for ad_174 ($3.24 across 147 outcomes) than control ad_97 ($5.68 across 84 outcomes), ad_174's seven_day_uninstall_rate (limit <= 10%) is still pending as of 2026-10-17 and will not settle until 2026-10-22, which is after the 2026-10-21 decision deadline. Scope_214 (Texas, ad_98) is ineligible. Therefore, the full $130 budget is allocated to ad_97 in scope_213 (Colorado), which is eligible, within the $130 scope cap, and confirmed compliant on both primary ($5.68) and secondary (9.47% <= 10%) metrics, leaving $0 unallocated."
+  }
+}

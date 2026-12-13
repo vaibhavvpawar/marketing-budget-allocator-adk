@@ -1,0 +1,229 @@
+{
+  "case_id": "case_431",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-20",
+  "elapsed_sec": 16.67,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_431"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_431"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 55,
+                "scope": {
+                  "scope_id": "scope_550"
+                },
+                "spend_usd": 518.95,
+                "secondary": {
+                  "numerator": 108,
+                  "operator": ">=",
+                  "meets_limit": true,
+                  "name": "intended_audience_share_of_delivered_guides",
+                  "status": "confirmed",
+                  "value": 85.71,
+                  "limit": 84,
+                  "denominator": 126,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_24",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 9.44,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": 6.92,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_550"
+                },
+                "ad_variant_id": "ad_25",
+                "qualifying_outcomes": 75,
+                "spend_usd": 518.95,
+                "secondary": {
+                  "denominator": 122,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": ">=",
+                  "name": "intended_audience_share_of_delivered_guides",
+                  "meets_limit": false,
+                  "numerator": 96,
+                  "value": 78.69,
+                  "limit": 84
+                }
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 3.99,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_551"
+                },
+                "secondary": {
+                  "limit": 84,
+                  "value": null,
+                  "denominator": null,
+                  "status": "unavailable",
+                  "unit": "percent",
+                  "operator": ">=",
+                  "numerator": null,
+                  "meets_limit": null,
+                  "name": "intended_audience_share_of_delivered_guides"
+                },
+                "spend_usd": 518.95,
+                "qualifying_outcomes": 130,
+                "ad_variant_id": "ad_24"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_431",
+                "detail": "Request specifying $140 budget, cost_per_outcome objective, >=84% intended_audience_share_of_delivered_guides floor, as_of 2026-02-20, and decision_deadline 2026-02-23."
+              },
+              {
+                "source_id": "scope_550",
+                "detail": "Eligible US LinkedIn feed scope (max_spend_usd: 140) for API architects."
+              },
+              {
+                "detail": "Ineligible DE (Berlin) LinkedIn feed scope (eligible: 0), outside US/Canada campaign geography.",
+                "source_id": "scope_551"
+              },
+              {
+                "source_id": "delivery_1151",
+                "detail": "ad_24 delivery in scope_550: $518.95 spend, 33,863 impressions, 1,661 clicks."
+              },
+              {
+                "source_id": "outcome-report_2405",
+                "detail": "Confirmed 55 unique intended-guide downloads for ad_24 in scope_550 ($9.44 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_2503",
+                "detail": "Signed US audience audit for ad_24 in scope_550: 108/126 (85.71%) intended audience share, passing the >=84% floor."
+              },
+              {
+                "detail": "ad_25 delivery in scope_550: $518.95 spend, 29,228 impressions, 824 clicks.",
+                "source_id": "delivery_1152"
+              },
+              {
+                "detail": "Confirmed 75 unique intended-guide downloads for ad_25 in scope_550 ($6.92 cost per outcome).",
+                "source_id": "outcome-report_2404"
+              },
+              {
+                "detail": "Signed US audience audit for ad_25 in scope_550: 96/122 (78.69%) intended audience share, failing the >=84% floor.",
+                "source_id": "secondary-report_2504"
+              },
+              {
+                "detail": "ad_24 delivery in ineligible scope_551 (DE): $518.95 spend, 130 confirmed downloads ($3.99 cost per outcome), no audience audit available.",
+                "source_id": "delivery_1153"
+              },
+              {
+                "source_id": "outcome-report_2407",
+                "detail": "Confirmed 130 unique intended-guide downloads for ad_24 in ineligible scope_551."
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "comparisons": [],
+            "allocations": [
+              {
+                "allocation_usd": 140,
+                "scope": {
+                  "scope_id": "scope_550"
+                },
+                "ad_variant_id": "ad_24"
+              }
+            ],
+            "rationale": "As of 2026-02-20 (ahead of the 2026-02-23 decision deadline), only ad_24 in US scope_550 is eligible and passes the >=84% audited intended-audience share floor. ad_24 in scope_550 achieved 55 unique confirmed intended-guide downloads on $518.95 spend ($9.44 cost per outcome) with an audited intended-audience share of 85.71% (108/126), so the full $140 budget (matching scope_550's $140 cap) is allocated to ad_24 in scope_550 with $0 unallocated. Although ad_25 in scope_550 had a lower cost per outcome ($6.92; 75 downloads on $518.95 spend), its audited intended-audience share was 78.69% (96/122), failing the 84% floor. ad_24 in scope_551 ($3.99 cost per outcome; 130 downloads) is excluded because Germany (Berlin) is ineligible for this US/Canada campaign and has no audience audit."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_550\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_550\"}, \"spend_usd\": 518.95, \"qualifying_outcomes\": 55, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 9.44, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"intended_audience"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_431",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3266,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3348
+    },
+    {
+      "case_id": "case_431",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8192,
+      "output_tokens": 1383,
+      "thoughts_tokens": 557,
+      "cached_tokens": 3267,
+      "total_tokens": 10132
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_431",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_550\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_550\"},\"spend_usd\":518.95,\"qualifying_outcomes\":55,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"value\":85.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":84,\"meets_limit\":true,\"numerator\":108,\"denominator\":126}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_550\"},\"spend_usd\":518.95,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"value\":78.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":84,\"meets_limit\":false,\"numerator\":96,\"denominator\":122}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_551\"},\"spend_usd\":518.95,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"intended_audience_share_of_delivered_guides\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\">=\",\"limit\":84,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_431\",\"detail\":\"Request specifying $140 budget, cost_per_outcome objective, >=84% intended_audience_share_of_delivered_guides floor, as_of 2026-02-20, and decision_deadline 2026-02-23.\"},{\"source_id\":\"scope_550\",\"detail\":\"Eligible US LinkedIn feed scope (max_spend_usd: 140) for API architects.\"},{\"source_id\":\"scope_551\",\"detail\":\"Ineligible DE (Berlin) LinkedIn feed scope (eligible: 0), outside US/Canada campaign geography.\"},{\"source_id\":\"delivery_1151\",\"detail\":\"ad_24 delivery in scope_550: $518.95 spend, 33,863 impressions, 1,661 clicks.\"},{\"source_id\":\"outcome-report_2405\",\"detail\":\"Confirmed 55 unique intended-guide downloads for ad_24 in scope_550 ($9.44 cost per outcome).\"},{\"source_id\":\"secondary-report_2503\",\"detail\":\"Signed US audience audit for ad_24 in scope_550: 108/126 (85.71%) intended audience share, passing the >=84% floor.\"},{\"source_id\":\"delivery_1152\",\"detail\":\"ad_25 delivery in scope_550: $518.95 spend, 29,228 impressions, 824 clicks.\"},{\"source_id\":\"outcome-report_2404\",\"detail\":\"Confirmed 75 unique intended-guide downloads for ad_25 in scope_550 ($6.92 cost per outcome).\"},{\"source_id\":\"secondary-report_2504\",\"detail\":\"Signed US audience audit for ad_25 in scope_550: 96/122 (78.69%) intended audience share, failing the >=84% floor.\"},{\"source_id\":\"delivery_1153\",\"detail\":\"ad_24 delivery in ineligible scope_551 (DE): $518.95 spend, 130 confirmed downloads ($3.99 cost per outcome), no audience audit available.\"},{\"source_id\":\"outcome-report_2407\",\"detail\":\"Confirmed 130 unique intended-guide downloads for ad_24 in ineligible scope_551.\"}]",
+    "rationale": "As of 2026-02-20 (ahead of the 2026-02-23 decision deadline), only ad_24 in US scope_550 is eligible and passes the >=84% audited intended-audience share floor. ad_24 in scope_550 achieved 55 unique confirmed intended-guide downloads on $518.95 spend ($9.44 cost per outcome) with an audited intended-audience share of 85.71% (108/126), so the full $140 budget (matching scope_550's $140 cap) is allocated to ad_24 in scope_550 with $0 unallocated. Although ad_25 in scope_550 had a lower cost per outcome ($6.92; 75 downloads on $518.95 spend), its audited intended-audience share was 78.69% (96/122), failing the 84% floor. ad_24 in scope_551 ($3.99 cost per outcome; 130 downloads) is excluded because Germany (Berlin) is ineligible for this US/Canada campaign and has no audience audit."
+  }
+}

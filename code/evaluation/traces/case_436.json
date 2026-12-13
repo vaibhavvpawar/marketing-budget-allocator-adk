@@ -1,0 +1,208 @@
+{
+  "case_id": "case_436",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-17",
+  "elapsed_sec": 18.87,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_436"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_436"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 73,
+            "evidence_refs": [
+              {
+                "source_id": "case_436",
+                "detail": "Case request: USD 145 budget, objective cost_per_outcome (fulfilled_featured_multipack_order), secondary limit stock_related_cancellation_rate <= 8%, as_of 2026-12-17, decision deadline 2026-12-20."
+              },
+              {
+                "source_id": "scope_919",
+                "detail": "Eligible Greater London iOS YouTube in-feed scope for ad_67."
+              },
+              {
+                "source_id": "delivery_1720",
+                "detail": "Delivery for ad_67 in scope_919: USD 1,344.72 spend, 137,419 impressions, 2,402 clicks."
+              },
+              {
+                "source_id": "outcome-report_3615",
+                "detail": "Confirmed 234 fulfilled featured multipack orders for ad_67 in scope_919 (USD 5.75 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_1789",
+                "detail": "Confirmed stock-related cancellation rate of 5.56% (41/738) for ad_67 in scope_919, meeting the <= 8% limit."
+              },
+              {
+                "detail": "Active operations limit effective 2026-12-16 sets ad_67 in scope_919 to USD 0 max spend (remaining capacity 0; non-transferable).",
+                "source_id": "ad-limit_341"
+              },
+              {
+                "detail": "Next capacity release of USD 145 for ad_67 in scope_919 does not take effect until 2026-12-21, after the 2026-12-20 operating cutoff.",
+                "source_id": "ad-limit_342"
+              },
+              {
+                "source_id": "scope_920",
+                "detail": "Eligible West Midlands Android YouTube in-feed scope for ad_68."
+              },
+              {
+                "source_id": "delivery_1721",
+                "detail": "Delivery for ad_68 in scope_920: USD 1,344.72 spend, 122,242 impressions, 4,086 clicks."
+              },
+              {
+                "source_id": "outcome-report_3617",
+                "detail": "Confirmed 156 fulfilled featured multipack orders for ad_68 in scope_920 (USD 8.62 cost per outcome)."
+              },
+              {
+                "detail": "Confirmed stock-related cancellation rate of 6.35% (52/819) for ad_68 in scope_920, meeting the <= 8% limit.",
+                "source_id": "secondary-report_1790"
+              },
+              {
+                "detail": "Active operations limit effective 2026-12-16 approves USD 72 local backup capacity for ad_68 in scope_920.",
+                "source_id": "ad-limit_343"
+              }
+            ],
+            "comparisons": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_68",
+                "scope": {
+                  "scope_id": "scope_920"
+                },
+                "allocation_usd": 72
+              }
+            ],
+            "rationale": "Of the USD 145 budget for fulfilled featured multipack orders (objective: cost_per_outcome; secondary limit: stock_related_cancellation_rate <= 8%) as of 2026-12-17, only USD 72 can be used before the 2026-12-20 decision deadline. Although ad_67 in scope_919 (Greater London) has a lower confirmed cost per fulfilled order (USD 5.75 across 234 orders; 5.56% cancellation rate), its active operations cap (ad-limit_341, effective 2026-12-16) is USD 0 with zero remaining capacity, and its next USD 145 release (ad-limit_342) does not take effect until 2026-12-21, after the operating cutoff. Therefore, ad_67 cannot be funded today. ad_68 in scope_920 (West Midlands) has confirmed performance (USD 8.62 cost per fulfilled order across 156 orders; 6.35% cancellation rate, meeting the <= 8% limit) and an approved local backup capacity cap of USD 72 (ad-limit_343, effective 2026-12-16). We allocate USD 72 to ad_68 in scope_920 and hold the remaining USD 73 unallocated.",
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_919"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "denominator": 738,
+                  "status": "confirmed",
+                  "name": "stock_related_cancellation_rate",
+                  "operator": "<=",
+                  "value": 5.56,
+                  "numerator": 41,
+                  "limit": 8
+                },
+                "spend_usd": 1344.72,
+                "primary": {
+                  "value": 5.75,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 234,
+                "ad_variant_id": "ad_67"
+              },
+              {
+                "ad_variant_id": "ad_68",
+                "secondary": {
+                  "operator": "<=",
+                  "unit": "percent",
+                  "value": 6.35,
+                  "denominator": 819,
+                  "meets_limit": true,
+                  "name": "stock_related_cancellation_rate",
+                  "status": "confirmed",
+                  "numerator": 52,
+                  "limit": 8
+                },
+                "spend_usd": 1344.72,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 8.62
+                },
+                "qualifying_outcomes": 156,
+                "scope": {
+                  "scope_id": "scope_920"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_68\", \"scope\": {\"scope_id\": \"scope_920\"}, \"allocation_usd\": 72}], \"unallocated_budget_usd\": 73, \"decision_metrics\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_919\"}, \"spend_usd\": 1344.72, \"qualifying_outcomes\": 234, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.75, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_c"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_436",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3191,
+      "output_tokens": 53,
+      "thoughts_tokens": 31,
+      "cached_tokens": 0,
+      "total_tokens": 3275
+    },
+    {
+      "case_id": "case_436",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8478,
+      "output_tokens": 1373,
+      "thoughts_tokens": 839,
+      "cached_tokens": 3192,
+      "total_tokens": 10690
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_436",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_920\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_919\"},\"spend_usd\":1344.72,\"qualifying_outcomes\":234,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":41,\"denominator\":738}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_920\"},\"spend_usd\":1344.72,\"qualifying_outcomes\":156,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":52,\"denominator\":819}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_436\",\"detail\":\"Case request: USD 145 budget, objective cost_per_outcome (fulfilled_featured_multipack_order), secondary limit stock_related_cancellation_rate <= 8%, as_of 2026-12-17, decision deadline 2026-12-20.\"},{\"source_id\":\"scope_919\",\"detail\":\"Eligible Greater London iOS YouTube in-feed scope for ad_67.\"},{\"source_id\":\"delivery_1720\",\"detail\":\"Delivery for ad_67 in scope_919: USD 1,344.72 spend, 137,419 impressions, 2,402 clicks.\"},{\"source_id\":\"outcome-report_3615\",\"detail\":\"Confirmed 234 fulfilled featured multipack orders for ad_67 in scope_919 (USD 5.75 cost per outcome).\"},{\"source_id\":\"secondary-report_1789\",\"detail\":\"Confirmed stock-related cancellation rate of 5.56% (41/738) for ad_67 in scope_919, meeting the <= 8% limit.\"},{\"source_id\":\"ad-limit_341\",\"detail\":\"Active operations limit effective 2026-12-16 sets ad_67 in scope_919 to USD 0 max spend (remaining capacity 0; non-transferable).\"},{\"source_id\":\"ad-limit_342\",\"detail\":\"Next capacity release of USD 145 for ad_67 in scope_919 does not take effect until 2026-12-21, after the 2026-12-20 operating cutoff.\"},{\"source_id\":\"scope_920\",\"detail\":\"Eligible West Midlands Android YouTube in-feed scope for ad_68.\"},{\"source_id\":\"delivery_1721\",\"detail\":\"Delivery for ad_68 in scope_920: USD 1,344.72 spend, 122,242 impressions, 4,086 clicks.\"},{\"source_id\":\"outcome-report_3617\",\"detail\":\"Confirmed 156 fulfilled featured multipack orders for ad_68 in scope_920 (USD 8.62 cost per outcome).\"},{\"source_id\":\"secondary-report_1790\",\"detail\":\"Confirmed stock-related cancellation rate of 6.35% (52/819) for ad_68 in scope_920, meeting the <= 8% limit.\"},{\"source_id\":\"ad-limit_343\",\"detail\":\"Active operations limit effective 2026-12-16 approves USD 72 local backup capacity for ad_68 in scope_920.\"}]",
+    "rationale": "Of the USD 145 budget for fulfilled featured multipack orders (objective: cost_per_outcome; secondary limit: stock_related_cancellation_rate <= 8%) as of 2026-12-17, only USD 72 can be used before the 2026-12-20 decision deadline. Although ad_67 in scope_919 (Greater London) has a lower confirmed cost per fulfilled order (USD 5.75 across 234 orders; 5.56% cancellation rate), its active operations cap (ad-limit_341, effective 2026-12-16) is USD 0 with zero remaining capacity, and its next USD 145 release (ad-limit_342) does not take effect until 2026-12-21, after the operating cutoff. Therefore, ad_67 cannot be funded today. ad_68 in scope_920 (West Midlands) has confirmed performance (USD 8.62 cost per fulfilled order across 156 orders; 6.35% cancellation rate, meeting the <= 8% limit) and an approved local backup capacity cap of USD 72 (ad-limit_343, effective 2026-12-16). We allocate USD 72 to ad_68 in scope_920 and hold the remaining USD 73 unallocated."
+  }
+}

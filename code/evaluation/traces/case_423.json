@@ -1,0 +1,200 @@
+{
+  "case_id": "case_423",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-16",
+  "elapsed_sec": 17.08,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_423"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_423"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-09-16 (decision deadline 2026-09-18), both campaign placements have confirmed cost_per_outcome for eligible_attributed_first_app_open and meet the install_eligibility_rejection_rate <= 5% limit: ad_63 in scope_908 achieved $3.86 CPO (126 outcomes on $486 spend) with 2.54% rejection (18/708), and ad_64 in scope_909 achieved $5.40 CPO (90 outcomes on $486 spend) with 1.92% rejection (12/624). However, ad-limit_335 (effective 2026-09-15) reduces ad_63 in scope_908 to $0 remaining capacity, and its next $140 release (ad-limit_336) does not take effect until 2026-09-19—after the 2026-09-18 operating cutoff. Therefore, only ad_64 in scope_909 is bookable before the cutoff, up to its $70 local backup capacity cap (ad-limit_337). We allocate $70 to ad_64 in scope_909 and leave the remaining $70 unallocated ($70 + $70 = $140).",
+            "creative_recommendations": [],
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 3.86,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 708,
+                  "numerator": 18,
+                  "limit": 5,
+                  "status": "confirmed",
+                  "name": "install_eligibility_rejection_rate",
+                  "operator": "<=",
+                  "value": 2.54
+                },
+                "ad_variant_id": "ad_63",
+                "qualifying_outcomes": 126,
+                "spend_usd": 486,
+                "scope": {
+                  "scope_id": "scope_908"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_909"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "denominator": 624,
+                  "limit": 5,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "install_eligibility_rejection_rate",
+                  "value": 1.92,
+                  "numerator": 12,
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_64",
+                "qualifying_outcomes": 90,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 5.4
+                },
+                "spend_usd": 486
+              }
+            ],
+            "unallocated_budget_usd": 70,
+            "evidence_refs": [
+              {
+                "source_id": "case_423",
+                "detail": "Budget $140, objective cost_per_outcome (eligible_attributed_first_app_open), secondary limit install_eligibility_rejection_rate <= 5%, as_of 2026-09-16, decision deadline 2026-09-18."
+              },
+              {
+                "source_id": "delivery_1705",
+                "detail": "ad_63 in scope_908 delivered $486 spend on 2026-09-03."
+              },
+              {
+                "detail": "ad_63 in scope_908 recorded 126 eligible attributed first app opens ($3.86 CPO).",
+                "source_id": "outcome-report_3584"
+              },
+              {
+                "source_id": "secondary-report_1774",
+                "detail": "ad_63 in scope_908 had 18/708 (2.54%) install eligibility rejection rate, meeting <= 5%."
+              },
+              {
+                "detail": "Updated operations approval effective 2026-09-15 sets ad_63 in scope_908 max_spend_usd to $0 (remaining_capacity 0; local availability cannot be transferred).",
+                "source_id": "ad-limit_335"
+              },
+              {
+                "detail": "Next $140 capacity release for ad_63 in scope_908 is effective 2026-09-19, after the 2026-09-18 decision deadline.",
+                "source_id": "ad-limit_336"
+              },
+              {
+                "detail": "ad_64 in scope_909 delivered $486 spend on 2026-09-03.",
+                "source_id": "delivery_1706"
+              },
+              {
+                "source_id": "outcome-report_3586",
+                "detail": "ad_64 in scope_909 recorded 90 eligible attributed first app opens ($5.40 CPO)."
+              },
+              {
+                "detail": "ad_64 in scope_909 had 12/624 (1.92%) install eligibility rejection rate, meeting <= 5%.",
+                "source_id": "secondary-report_1775"
+              },
+              {
+                "source_id": "ad-limit_337",
+                "detail": "Approved local backup capacity effective 2026-09-15 caps ad_64 in scope_909 at $70."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 70,
+                "ad_variant_id": "ad_64",
+                "scope": {
+                  "scope_id": "scope_909"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_64\", \"scope\": {\"scope_id\": \"scope_909\"}, \"allocation_usd\": 70}], \"unallocated_budget_usd\": 70, \"decision_metrics\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_908\"}, \"spend_usd\": 486, \"qualifying_outcomes\": 126, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.86, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibility"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_423",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3193,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3288
+    },
+    {
+      "case_id": "case_423",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9229,
+      "output_tokens": 1236,
+      "thoughts_tokens": 698,
+      "cached_tokens": 3194,
+      "total_tokens": 11163
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_423",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_909\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": "70",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_908\"},\"spend_usd\":486,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.86,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.54,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":18,\"denominator\":708}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_909\"},\"spend_usd\":486,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.4,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":12,\"denominator\":624}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_423\",\"detail\":\"Budget $140, objective cost_per_outcome (eligible_attributed_first_app_open), secondary limit install_eligibility_rejection_rate <= 5%, as_of 2026-09-16, decision deadline 2026-09-18.\"},{\"source_id\":\"delivery_1705\",\"detail\":\"ad_63 in scope_908 delivered $486 spend on 2026-09-03.\"},{\"source_id\":\"outcome-report_3584\",\"detail\":\"ad_63 in scope_908 recorded 126 eligible attributed first app opens ($3.86 CPO).\"},{\"source_id\":\"secondary-report_1774\",\"detail\":\"ad_63 in scope_908 had 18/708 (2.54%) install eligibility rejection rate, meeting <= 5%.\"},{\"source_id\":\"ad-limit_335\",\"detail\":\"Updated operations approval effective 2026-09-15 sets ad_63 in scope_908 max_spend_usd to $0 (remaining_capacity 0; local availability cannot be transferred).\"},{\"source_id\":\"ad-limit_336\",\"detail\":\"Next $140 capacity release for ad_63 in scope_908 is effective 2026-09-19, after the 2026-09-18 decision deadline.\"},{\"source_id\":\"delivery_1706\",\"detail\":\"ad_64 in scope_909 delivered $486 spend on 2026-09-03.\"},{\"source_id\":\"outcome-report_3586\",\"detail\":\"ad_64 in scope_909 recorded 90 eligible attributed first app opens ($5.40 CPO).\"},{\"source_id\":\"secondary-report_1775\",\"detail\":\"ad_64 in scope_909 had 12/624 (1.92%) install eligibility rejection rate, meeting <= 5%.\"},{\"source_id\":\"ad-limit_337\",\"detail\":\"Approved local backup capacity effective 2026-09-15 caps ad_64 in scope_909 at $70.\"}]",
+    "rationale": "As of 2026-09-16 (decision deadline 2026-09-18), both campaign placements have confirmed cost_per_outcome for eligible_attributed_first_app_open and meet the install_eligibility_rejection_rate <= 5% limit: ad_63 in scope_908 achieved $3.86 CPO (126 outcomes on $486 spend) with 2.54% rejection (18/708), and ad_64 in scope_909 achieved $5.40 CPO (90 outcomes on $486 spend) with 1.92% rejection (12/624). However, ad-limit_335 (effective 2026-09-15) reduces ad_63 in scope_908 to $0 remaining capacity, and its next $140 release (ad-limit_336) does not take effect until 2026-09-19—after the 2026-09-18 operating cutoff. Therefore, only ad_64 in scope_909 is bookable before the cutoff, up to its $70 local backup capacity cap (ad-limit_337). We allocate $70 to ad_64 in scope_909 and leave the remaining $70 unallocated ($70 + $70 = $140)."
+  }
+}

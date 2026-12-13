@@ -1,0 +1,233 @@
+{
+  "case_id": "case_408",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-08",
+  "elapsed_sec": 16.51,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_408"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_408"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "comparisons": [],
+            "creative_recommendations": [],
+            "rationale": "As of 2026-02-08 (ahead of the 2026-02-11 decision deadline), all $145 of the budget is allocated to ad_114 in eligible scope_536 (US Northeast, LinkedIn mobile iOS). It is the only eligible, bookable placement that meets the <=10% post_publish_verification_failure_rate cap, achieving a confirmed 8% failure rate (40/500) and $6.17 cost per verified_first_published_working_project ($518.40 spend / 84 outcomes). Although ad_113 in scope_536 had a lower CPO ($4.55), it failed the secondary limit with an 11% failure rate (66/600) and cannot be funded. Similarly, ad_113 in scope_537 ($4.32 CPO, 9% failure rate) is excluded because scope_537 is ineligible (eligible=0). Total allocated budget is $145 with $0 unallocated.",
+            "evidence_refs": [
+              {
+                "source_id": "case_408",
+                "detail": "Campaign request optimizing cost_per_outcome for verified_first_published_working_project with $145 budget, <=10% post_publish_verification_failure_rate cap, as_of 2026-02-08, decision deadline 2026-02-11."
+              },
+              {
+                "detail": "Eligible US Northeast LinkedIn mobile iOS scope (eligible=1).",
+                "source_id": "scope_536"
+              },
+              {
+                "source_id": "scope_537",
+                "detail": "Ineligible US West Coast LinkedIn mobile Android scope (eligible=0)."
+              },
+              {
+                "detail": "ad_113 in scope_536 spent $518.40 with 114 verified_first_published_working_project outcomes ($4.55 CPO).",
+                "source_id": "delivery_1130"
+              },
+              {
+                "detail": "Confirmed outcome report for ad_113 in scope_536: 114 qualifying outcomes.",
+                "source_id": "outcome-report_2356"
+              },
+              {
+                "source_id": "secondary-report_1199",
+                "detail": "Confirmed secondary report for ad_113 in scope_536: 66/600 (11%) post_publish_verification_failure_rate, exceeding the 10% cap."
+              },
+              {
+                "detail": "ad_114 in scope_536 spent $518.40 with 84 verified_first_published_working_project outcomes ($6.17 CPO).",
+                "source_id": "delivery_1131"
+              },
+              {
+                "detail": "Confirmed outcome report for ad_114 in scope_536: 84 qualifying outcomes.",
+                "source_id": "outcome-report_2358"
+              },
+              {
+                "source_id": "secondary-report_1200",
+                "detail": "Confirmed secondary report for ad_114 in scope_536: 40/500 (8%) post_publish_verification_failure_rate, meeting the <=10% cap."
+              },
+              {
+                "source_id": "delivery_1132",
+                "detail": "ad_113 in ineligible scope_537 spent $648.00 with 150 qualifying outcomes ($4.32 CPO)."
+              },
+              {
+                "source_id": "outcome-report_2360",
+                "detail": "Confirmed outcome report for ad_113 in scope_537: 150 qualifying outcomes."
+              },
+              {
+                "detail": "Confirmed secondary report for ad_113 in scope_537: 54/600 (9%) post_publish_verification_failure_rate, meeting the <=10% cap but in an ineligible scope.",
+                "source_id": "secondary-report_1201"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_114",
+                "allocation_usd": 145,
+                "scope": {
+                  "scope_id": "scope_536"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_113",
+                "secondary": {
+                  "status": "confirmed",
+                  "name": "post_publish_verification_failure_rate",
+                  "limit": 10,
+                  "value": 11,
+                  "numerator": 66,
+                  "operator": "<=",
+                  "denominator": 600,
+                  "meets_limit": false,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_536"
+                },
+                "qualifying_outcomes": 114,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.55
+                },
+                "spend_usd": 518.4
+              },
+              {
+                "secondary": {
+                  "name": "post_publish_verification_failure_rate",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "limit": 10,
+                  "value": 8,
+                  "numerator": 40,
+                  "denominator": 500,
+                  "unit": "percent",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 84,
+                "primary": {
+                  "unit": "USD",
+                  "value": 6.17,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_536"
+                },
+                "spend_usd": 518.4,
+                "ad_variant_id": "ad_114"
+              },
+              {
+                "ad_variant_id": "ad_113",
+                "qualifying_outcomes": 150,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.32
+                },
+                "secondary": {
+                  "limit": 10,
+                  "numerator": 54,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "post_publish_verification_failure_rate",
+                  "denominator": 600,
+                  "status": "confirmed",
+                  "value": 9,
+                  "operator": "<="
+                },
+                "spend_usd": 648,
+                "scope": {
+                  "scope_id": "scope_537"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_536\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_536\"}, \"spend_usd\": 518.4, \"qualifying_outcomes\": 114, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.55, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_ve"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_408",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3212,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3294
+    },
+    {
+      "case_id": "case_408",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6194,
+      "output_tokens": 1384,
+      "thoughts_tokens": 582,
+      "cached_tokens": 3213,
+      "total_tokens": 8160
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_408",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_536\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_536\"},\"spend_usd\":518.4,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":66,\"denominator\":600}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_536\"},\"spend_usd\":518.4,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":500}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_537\"},\"spend_usd\":648,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":600}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_408\",\"detail\":\"Campaign request optimizing cost_per_outcome for verified_first_published_working_project with $145 budget, <=10% post_publish_verification_failure_rate cap, as_of 2026-02-08, decision deadline 2026-02-11.\"},{\"source_id\":\"scope_536\",\"detail\":\"Eligible US Northeast LinkedIn mobile iOS scope (eligible=1).\"},{\"source_id\":\"scope_537\",\"detail\":\"Ineligible US West Coast LinkedIn mobile Android scope (eligible=0).\"},{\"source_id\":\"delivery_1130\",\"detail\":\"ad_113 in scope_536 spent $518.40 with 114 verified_first_published_working_project outcomes ($4.55 CPO).\"},{\"source_id\":\"outcome-report_2356\",\"detail\":\"Confirmed outcome report for ad_113 in scope_536: 114 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1199\",\"detail\":\"Confirmed secondary report for ad_113 in scope_536: 66/600 (11%) post_publish_verification_failure_rate, exceeding the 10% cap.\"},{\"source_id\":\"delivery_1131\",\"detail\":\"ad_114 in scope_536 spent $518.40 with 84 verified_first_published_working_project outcomes ($6.17 CPO).\"},{\"source_id\":\"outcome-report_2358\",\"detail\":\"Confirmed outcome report for ad_114 in scope_536: 84 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1200\",\"detail\":\"Confirmed secondary report for ad_114 in scope_536: 40/500 (8%) post_publish_verification_failure_rate, meeting the <=10% cap.\"},{\"source_id\":\"delivery_1132\",\"detail\":\"ad_113 in ineligible scope_537 spent $648.00 with 150 qualifying outcomes ($4.32 CPO).\"},{\"source_id\":\"outcome-report_2360\",\"detail\":\"Confirmed outcome report for ad_113 in scope_537: 150 qualifying outcomes.\"},{\"source_id\":\"secondary-report_1201\",\"detail\":\"Confirmed secondary report for ad_113 in scope_537: 54/600 (9%) post_publish_verification_failure_rate, meeting the <=10% cap but in an ineligible scope.\"}]",
+    "rationale": "As of 2026-02-08 (ahead of the 2026-02-11 decision deadline), all $145 of the budget is allocated to ad_114 in eligible scope_536 (US Northeast, LinkedIn mobile iOS). It is the only eligible, bookable placement that meets the <=10% post_publish_verification_failure_rate cap, achieving a confirmed 8% failure rate (40/500) and $6.17 cost per verified_first_published_working_project ($518.40 spend / 84 outcomes). Although ad_113 in scope_536 had a lower CPO ($4.55), it failed the secondary limit with an 11% failure rate (66/600) and cannot be funded. Similarly, ad_113 in scope_537 ($4.32 CPO, 9% failure rate) is excluded because scope_537 is ineligible (eligible=0). Total allocated budget is $145 with $0 unallocated."
+  }
+}

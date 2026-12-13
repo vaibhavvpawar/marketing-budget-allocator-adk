@@ -1,0 +1,265 @@
+{
+  "case_id": "case_437",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-08",
+  "elapsed_sec": 27.27,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_437"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_437"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_437",
+                "detail": "Case brief and request: $160 budget, objective cost_per_outcome on retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%, as_of 2026-05-08, decision_deadline 2026-05-12."
+              },
+              {
+                "source_id": "scope_237",
+                "detail": "Eligible Northeast Facebook feed iOS scope (max_spend_usd $160)."
+              },
+              {
+                "detail": "Ineligible Midwest Facebook feed Android scope (eligible = 0).",
+                "source_id": "scope_238"
+              },
+              {
+                "detail": "Randomized Northeast A/B test comparing control arm_01 (ad_127) vs. treatment arm_02 (ad_183) with opening copy line added.",
+                "source_id": "ab-test_437"
+              },
+              {
+                "detail": "Control arm_01 delivery for ad_127 in scope_237: $652.88 spend on 2026-04-25.",
+                "source_id": "delivery_690"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_127 in scope_237: 112 retained orders ($5.83 cost per outcome).",
+                "source_id": "outcome-report_1436"
+              },
+              {
+                "source_id": "secondary-report_787",
+                "detail": "Confirmed secondary metric for ad_127 in scope_237: 64/728 = 8.79% featured_bar_substitution_rate (<= 10% limit)."
+              },
+              {
+                "source_id": "delivery_691",
+                "detail": "Treatment arm_02 delivery for ad_183 in scope_237: $652.88 spend on 2026-04-25."
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_183 in scope_237: 184 retained orders ($3.55 cost per outcome).",
+                "source_id": "outcome-report_1438"
+              },
+              {
+                "detail": "Pending secondary metric for ad_183 in scope_237: settles 2026-05-13, after both the 2026-05-08 cutoff and 2026-05-12 decision deadline.",
+                "source_id": "secondary-report_788"
+              },
+              {
+                "detail": "Midwest delivery for ad_128 in ineligible scope_238: $554.96 spend, 224 retained orders ($2.48 CPO), 9.41% substitution rate (64/680).",
+                "source_id": "delivery_692"
+              },
+              {
+                "source_id": "outcome-report_1440",
+                "detail": "Confirmed qualifying outcomes for ad_128 in scope_238: 224 retained orders."
+              },
+              {
+                "detail": "Confirmed secondary metric for ad_128 in scope_238: 64/680 = 9.41% featured_bar_substitution_rate.",
+                "source_id": "secondary-report_790"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 160,
+                "ad_variant_id": "ad_127",
+                "scope": {
+                  "scope_id": "scope_237"
+                }
+              }
+            ],
+            "rationale": "No—the team cannot apply the proposed creative edit (ad_183) in Northeast before the next flight. Although ad_183 outperformed control ad_127 on confirmed cost per retained order ($3.55 across 184 retained orders vs. $5.83 across 112 retained orders in ab-test_437), its secondary metric (featured_bar_substitution_rate <= 10%) is still pending as of 2026-05-08 and will not settle until 2026-05-13 (secondary-report_788), which is after the 2026-05-12 decision deadline. Midwest placement ad_128 (scope_238) is ineligible for this flight. Therefore, the full $160 budget is allocated to the only eligible, confirmed-compliant Northeast placement, ad_127 in scope_237 (8.79% substitution rate, $160 cap), leaving $0 unallocated.",
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "numerator": 64,
+                  "value": 8.79,
+                  "status": "confirmed",
+                  "denominator": 728,
+                  "limit": 10,
+                  "operator": "<=",
+                  "name": "featured_bar_substitution_rate",
+                  "unit": "percent"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 5.83
+                },
+                "spend_usd": 652.88,
+                "scope": {
+                  "scope_id": "scope_237"
+                },
+                "ad_variant_id": "ad_127",
+                "qualifying_outcomes": 112
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": 3.55,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "spend_usd": 652.88,
+                "qualifying_outcomes": 184,
+                "scope": {
+                  "scope_id": "scope_237"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "value": null,
+                  "name": "featured_bar_substitution_rate",
+                  "operator": "<=",
+                  "denominator": null,
+                  "meets_limit": null,
+                  "status": "pending",
+                  "limit": 10,
+                  "numerator": null
+                },
+                "ad_variant_id": "ad_183"
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 2.48,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 224,
+                "secondary": {
+                  "limit": 10,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "denominator": 680,
+                  "numerator": 64,
+                  "value": 9.41,
+                  "name": "featured_bar_substitution_rate",
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_128",
+                "spend_usd": 554.96,
+                "scope": {
+                  "scope_id": "scope_238"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "available_for_test_usd": null,
+                "status": "analyzed",
+                "varied": [
+                  "Added opening line to ad copy in arm_02 (ad_183): 'Look for the Affogato Creme Bar in your retailer’s current stock.'"
+                ],
+                "finding": "Cleanly isolated randomized A/B test in Northeast (scope_237) on 2026-04-25. Treatment arm_02 (ad_183) outperformed control arm_01 (ad_127) on primary cost per retained order ($3.55 across 184 retained orders vs. $5.83 across 112 retained orders on equal $652.88 spend). However, arm_02's featured_bar_substitution_rate is still pending (secondary-report_788 settles 2026-05-13, after both the 2026-05-08 cutoff and 2026-05-12 decision deadline), whereas arm_01 is confirmed compliant at 8.79% (64/728, <= 10%). Because secondary-limit compliance is unconfirmed before the deadline, the team cannot apply the proposed creative edit before the next flight.",
+                "fits_budget": null,
+                "fits_deadline": null,
+                "held_fixed": [
+                  "Audience eligibility",
+                  "Platform and placement (Facebook feed, Northeast)",
+                  "Delivery date (2026-04-25)",
+                  "Media asset",
+                  "Offer",
+                  "Original body copy",
+                  "CTA label ('Shop Now')",
+                  "Total arm spend ($652.88)"
+                ],
+                "comparison_id": "ab-test_437",
+                "decision_rule": null,
+                "estimated_cost_usd": null
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_237\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_237\"}, \"spend_usd\": 652.88, \"qualifying_outcomes\": 112, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.83, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar_s"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_437",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3212,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3309
+    },
+    {
+      "case_id": "case_437",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9642,
+      "output_tokens": 1889,
+      "thoughts_tokens": 1544,
+      "cached_tokens": 3213,
+      "total_tokens": 13075
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_437",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_237\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":112,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":8.79,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":728}},{\"ad_variant_id\":\"ad_183\",\"scope\":{\"scope_id\":\"scope_237\"},\"spend_usd\":652.88,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_238\"},\"spend_usd\":554.96,\"qualifying_outcomes\":224,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.48,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":9.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":680}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_437\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Added opening line to ad copy in arm_02 (ad_183): 'Look for the Affogato Creme Bar in your retailer’s current stock.'\"],\"held_fixed\":[\"Audience eligibility\",\"Platform and placement (Facebook feed, Northeast)\",\"Delivery date (2026-04-25)\",\"Media asset\",\"Offer\",\"Original body copy\",\"CTA label ('Shop Now')\",\"Total arm spend ($652.88)\"],\"finding\":\"Cleanly isolated randomized A/B test in Northeast (scope_237) on 2026-04-25. Treatment arm_02 (ad_183) outperformed control arm_01 (ad_127) on primary cost per retained order ($3.55 across 184 retained orders vs. $5.83 across 112 retained orders on equal $652.88 spend). However, arm_02's featured_bar_substitution_rate is still pending (secondary-report_788 settles 2026-05-13, after both the 2026-05-08 cutoff and 2026-05-12 decision deadline), whereas arm_01 is confirmed compliant at 8.79% (64/728, <= 10%). Because secondary-limit compliance is unconfirmed before the deadline, the team cannot apply the proposed creative edit before the next flight.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_437\",\"detail\":\"Case brief and request: $160 budget, objective cost_per_outcome on retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%, as_of 2026-05-08, decision_deadline 2026-05-12.\"},{\"source_id\":\"scope_237\",\"detail\":\"Eligible Northeast Facebook feed iOS scope (max_spend_usd $160).\"},{\"source_id\":\"scope_238\",\"detail\":\"Ineligible Midwest Facebook feed Android scope (eligible = 0).\"},{\"source_id\":\"ab-test_437\",\"detail\":\"Randomized Northeast A/B test comparing control arm_01 (ad_127) vs. treatment arm_02 (ad_183) with opening copy line added.\"},{\"source_id\":\"delivery_690\",\"detail\":\"Control arm_01 delivery for ad_127 in scope_237: $652.88 spend on 2026-04-25.\"},{\"source_id\":\"outcome-report_1436\",\"detail\":\"Confirmed qualifying outcomes for ad_127 in scope_237: 112 retained orders ($5.83 cost per outcome).\"},{\"source_id\":\"secondary-report_787\",\"detail\":\"Confirmed secondary metric for ad_127 in scope_237: 64/728 = 8.79% featured_bar_substitution_rate (<= 10% limit).\"},{\"source_id\":\"delivery_691\",\"detail\":\"Treatment arm_02 delivery for ad_183 in scope_237: $652.88 spend on 2026-04-25.\"},{\"source_id\":\"outcome-report_1438\",\"detail\":\"Confirmed qualifying outcomes for ad_183 in scope_237: 184 retained orders ($3.55 cost per outcome).\"},{\"source_id\":\"secondary-report_788\",\"detail\":\"Pending secondary metric for ad_183 in scope_237: settles 2026-05-13, after both the 2026-05-08 cutoff and 2026-05-12 decision deadline.\"},{\"source_id\":\"delivery_692\",\"detail\":\"Midwest delivery for ad_128 in ineligible scope_238: $554.96 spend, 224 retained orders ($2.48 CPO), 9.41% substitution rate (64/680).\"},{\"source_id\":\"outcome-report_1440\",\"detail\":\"Confirmed qualifying outcomes for ad_128 in scope_238: 224 retained orders.\"},{\"source_id\":\"secondary-report_790\",\"detail\":\"Confirmed secondary metric for ad_128 in scope_238: 64/680 = 9.41% featured_bar_substitution_rate.\"}]",
+    "rationale": "No—the team cannot apply the proposed creative edit (ad_183) in Northeast before the next flight. Although ad_183 outperformed control ad_127 on confirmed cost per retained order ($3.55 across 184 retained orders vs. $5.83 across 112 retained orders in ab-test_437), its secondary metric (featured_bar_substitution_rate <= 10%) is still pending as of 2026-05-08 and will not settle until 2026-05-13 (secondary-report_788), which is after the 2026-05-12 decision deadline. Midwest placement ad_128 (scope_238) is ineligible for this flight. Therefore, the full $160 budget is allocated to the only eligible, confirmed-compliant Northeast placement, ad_127 in scope_237 (8.79% substitution rate, $160 cap), leaving $0 unallocated."
+  }
+}

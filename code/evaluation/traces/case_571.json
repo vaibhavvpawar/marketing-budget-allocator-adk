@@ -1,0 +1,263 @@
+{
+  "case_id": "case_571",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "elapsed_sec": 25.17,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_571"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_571"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Request brief: USD 135 budget, cost_per_outcome for confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-09.",
+                "source_id": "case_571"
+              },
+              {
+                "source_id": "scope_628",
+                "detail": "Eligible Greater London Facebook iOS scope; ad_23 is bookable here."
+              },
+              {
+                "detail": "Ineligible West Midlands Facebook Android scope (eligible=0).",
+                "source_id": "scope_629"
+              },
+              {
+                "source_id": "outcome-report_2672",
+                "detail": "ad_23 in scope_628 delivered USD 528 spend, 60 confirmed_eligible_gift_claim (USD 8.80 CPO)."
+              },
+              {
+                "source_id": "secondary-report_1342",
+                "detail": "ad_23 in scope_628 recorded 30/495 = 6.06% rejected_eligible_area_claim_rate (<= 8%)."
+              },
+              {
+                "source_id": "ad-limit_123",
+                "detail": "Approved spend ceiling of USD 67 for ad_23 in scope_628 effective 2026-12-08."
+              },
+              {
+                "source_id": "outcome-report_2674",
+                "detail": "ad_21 in scope_628 recorded a settled count of 0 confirmed_eligible_gift_claim on USD 444.60 spend."
+              },
+              {
+                "detail": "ad_21 in scope_628 recorded 670 gift_claim_started events despite 0 confirmed claims.",
+                "source_id": "outcome-report_2670"
+              },
+              {
+                "detail": "ad_21 in scope_628 recorded 40/670 = 5.97% rejected_eligible_area_claim_rate (<= 8%).",
+                "source_id": "secondary-report_1341"
+              },
+              {
+                "source_id": "ad_21",
+                "detail": "6-second video lacks any on-screen or spoken prompt to find a participating poster or scan a QR code."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 67,
+                "scope": {
+                  "scope_id": "scope_628"
+                },
+                "ad_variant_id": "ad_23"
+              }
+            ],
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "scope_628",
+                  "ad_copy",
+                  "cta",
+                  "video_length_6s"
+                ],
+                "decision_rule": "Promote the variant with lower confirmed cost_per_outcome for confirmed_eligible_gift_claim in scope_628, provided rejected_eligible_area_claim_rate remains <= 8%.",
+                "varied": [
+                  "on_screen_poster_and_qr_prompt"
+                ],
+                "status": "proposed",
+                "arms": [
+                  "ad_21_control",
+                  "ad_21_poster_qr_prompt"
+                ],
+                "comparison_id": null
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "unit": "percent",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 670,
+                  "value": 5.97,
+                  "numerator": 40
+                },
+                "primary": {
+                  "value": null,
+                  "name": "cost_per_outcome",
+                  "status": "unavailable",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_628"
+                },
+                "spend_usd": 444.6,
+                "qualifying_outcomes": 0,
+                "ad_variant_id": "ad_21"
+              },
+              {
+                "spend_usd": 528,
+                "ad_variant_id": "ad_23",
+                "secondary": {
+                  "value": 6.06,
+                  "limit": 8,
+                  "numerator": 30,
+                  "status": "confirmed",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "denominator": 495,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_628"
+                },
+                "primary": {
+                  "value": 8.8,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 60
+              },
+              {
+                "spend_usd": 222.3,
+                "ad_variant_id": "ad_21",
+                "scope": {
+                  "scope_id": "scope_629"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "denominator": 366,
+                  "limit": 8,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "unit": "percent",
+                  "numerator": 18,
+                  "operator": "<=",
+                  "value": 4.92,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 12,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 18.53
+                }
+              }
+            ],
+            "rationale": "As of 2026-12-09, we can commit USD 67 of the USD 135 budget to ad_23 in eligible scope_628, which achieved USD 8.80 cost per confirmed_eligible_gift_claim (60 confirmed claims on USD 528 spend) and meets the secondary limit at 6.06% rejected_eligible_area_claim_rate (<= 8%), capped at USD 67 by ad-limit_123. The remaining USD 68 stays unallocated because ad_21 in scope_628 has a settled count of 0 confirmed claims (unavailable CPO) and scope_629 is ineligible. Because ad_21's current cohort in scope_628 has a settled count of zero—satisfying the account note condition—we recommend revising ad_21 to add an explicit on-screen poster/QR-code prompt and running a controlled follow-up creative test against the current ad_21 control.",
+            "unallocated_budget_usd": 68,
+            "creative_recommendations": [
+              {
+                "proposed_change": "Add an explicit on-screen prompt instructing viewers to find a participating Secret Santa poster and scan the QR code to claim their free bar (on the placard or closing blind end frame).",
+                "ad_variant_id": "ad_21",
+                "reference": "00:01–00:06 (placard and closing blind)",
+                "element": "on_screen_text_and_end_frame",
+                "reason": "ad_21 in scope_628 generated 670 gift_claim_started events but a settled count of 0 confirmed_eligible_gift_claim; the 6-second video currently omits any visible or spoken poster/QR-code instruction outside tiny legal fine print.",
+                "source_id": "ad_21"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_628\"}, \"allocation_usd\": 67}], \"unallocated_budget_usd\": 68, \"decision_metrics\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_628\"}, \"spend_usd\": 444.6, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rat"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_571",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3237,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3351
+    },
+    {
+      "case_id": "case_571",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9850,
+      "output_tokens": 1520,
+      "thoughts_tokens": 1846,
+      "cached_tokens": 3238,
+      "total_tokens": 13216
+    },
+    {
+      "case_id": "case_126",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1893,
+      "output_tokens": 2883,
+      "thoughts_tokens": 3705,
+      "cached_tokens": 0,
+      "total_tokens": 8481
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_571",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_628\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_628\"},\"spend_usd\":444.6,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":670}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_628\"},\"spend_usd\":528,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.8,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":495}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_629\"},\"spend_usd\":222.3,\"qualifying_outcomes\":12,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":18.53,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":366}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"on_screen_text_and_end_frame\",\"reference\":\"00:01–00:06 (placard and closing blind)\",\"proposed_change\":\"Add an explicit on-screen prompt instructing viewers to find a participating Secret Santa poster and scan the QR code to claim their free bar (on the placard or closing blind end frame).\",\"reason\":\"ad_21 in scope_628 generated 670 gift_claim_started events but a settled count of 0 confirmed_eligible_gift_claim; the 6-second video currently omits any visible or spoken poster/QR-code instruction outside tiny legal fine print.\",\"source_id\":\"ad_21\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_21_control\",\"ad_21_poster_qr_prompt\"],\"varied\":[\"on_screen_poster_and_qr_prompt\"],\"held_fixed\":[\"scope_628\",\"ad_copy\",\"cta\",\"video_length_6s\"],\"decision_rule\":\"Promote the variant with lower confirmed cost_per_outcome for confirmed_eligible_gift_claim in scope_628, provided rejected_eligible_area_claim_rate remains <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_571\",\"detail\":\"Request brief: USD 135 budget, cost_per_outcome for confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-09.\"},{\"source_id\":\"scope_628\",\"detail\":\"Eligible Greater London Facebook iOS scope; ad_23 is bookable here.\"},{\"source_id\":\"scope_629\",\"detail\":\"Ineligible West Midlands Facebook Android scope (eligible=0).\"},{\"source_id\":\"outcome-report_2672\",\"detail\":\"ad_23 in scope_628 delivered USD 528 spend, 60 confirmed_eligible_gift_claim (USD 8.80 CPO).\"},{\"source_id\":\"secondary-report_1342\",\"detail\":\"ad_23 in scope_628 recorded 30/495 = 6.06% rejected_eligible_area_claim_rate (<= 8%).\"},{\"source_id\":\"ad-limit_123\",\"detail\":\"Approved spend ceiling of USD 67 for ad_23 in scope_628 effective 2026-12-08.\"},{\"source_id\":\"outcome-report_2674\",\"detail\":\"ad_21 in scope_628 recorded a settled count of 0 confirmed_eligible_gift_claim on USD 444.60 spend.\"},{\"source_id\":\"outcome-report_2670\",\"detail\":\"ad_21 in scope_628 recorded 670 gift_claim_started events despite 0 confirmed claims.\"},{\"source_id\":\"secondary-report_1341\",\"detail\":\"ad_21 in scope_628 recorded 40/670 = 5.97% rejected_eligible_area_claim_rate (<= 8%).\"},{\"source_id\":\"ad_21\",\"detail\":\"6-second video lacks any on-screen or spoken prompt to find a participating poster or scan a QR code.\"}]",
+    "rationale": "As of 2026-12-09, we can commit USD 67 of the USD 135 budget to ad_23 in eligible scope_628, which achieved USD 8.80 cost per confirmed_eligible_gift_claim (60 confirmed claims on USD 528 spend) and meets the secondary limit at 6.06% rejected_eligible_area_claim_rate (<= 8%), capped at USD 67 by ad-limit_123. The remaining USD 68 stays unallocated because ad_21 in scope_628 has a settled count of 0 confirmed claims (unavailable CPO) and scope_629 is ineligible. Because ad_21's current cohort in scope_628 has a settled count of zero—satisfying the account note condition—we recommend revising ad_21 to add an explicit on-screen poster/QR-code prompt and running a controlled follow-up creative test against the current ad_21 control."
+  }
+}

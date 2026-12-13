@@ -1,0 +1,283 @@
+{
+  "case_id": "case_228",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-06",
+  "elapsed_sec": 41.89,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_228"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_228"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1174"
+                },
+                "allocation_usd": 145,
+                "ad_variant_id": "ad_198"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reference": "00:06.30-00:11.50 (populated 'Damson & Rye Shifts' weekly schedule with shift reassignment, check-in, time-off approval, and headline 'One schedule the whole team can see') and current ad_copy: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'",
+                "proposed_change": "Keep the approved 00:06.30-00:11.50 video window showing the populated Damson & Rye Shifts weekly schedule unchanged, and test a single caption variant against the current line ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.') that ties the visible shift-schedule workflow result directly to verifying the starter workflow and published URL.",
+                "source_id": "video-segment_549",
+                "element": "ad_copy",
+                "ad_variant_id": "ad_198",
+                "reason": "ad_198 is the only creative that satisfies the 2026-02-05 signed handoff requirement to show the populated weekly shift schedule, so optimizing its caption in a clean single-variable A/B test is the safest way to improve cost per verified first published working project without violating slot compliance."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "source_id": "case_228",
+                "detail": "Northeast Lovable request: $145 budget, objective cost_per_outcome on verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06."
+              },
+              {
+                "source_id": "scope_1174",
+                "detail": "Eligible Northeast US iOS Facebook feed placement, max spend $145."
+              },
+              {
+                "source_id": "scope_1175",
+                "detail": "Ineligible West Coast Android placement (eligible=0, bookable=false)."
+              },
+              {
+                "detail": "Signed trafficking handoff (effective 2026-02-05, superseding 2026-02-03) requiring the workflow-results slot to show the populated weekly shift schedule in the footage that actually played.",
+                "source_id": "ad-limit_814"
+              },
+              {
+                "detail": "Same 2026-02-05 signed trafficking handoff applied to ad_199; prompt-only footage is insufficient.",
+                "source_id": "ad-limit_813"
+              },
+              {
+                "source_id": "ab-test_228",
+                "detail": "Completed randomized A/B test comparing arm_01 (ad_198, delivery_2091) vs. arm_02 (ad_199, delivery_2090) in scope_1174."
+              },
+              {
+                "detail": "ad_198 (delivery_2091) confirmed 39 verified first published working projects ($20.56 CPO on $801.90 spend).",
+                "source_id": "outcome-report_5233"
+              },
+              {
+                "detail": "ad_198 (delivery_2091) confirmed 7.35% post-publish verification failure rate (45/612 <= 10%).",
+                "source_id": "secondary-report_2141"
+              },
+              {
+                "detail": "ad_199 (delivery_2090) confirmed 53 verified first published working projects ($15.13 CPO on $801.90 spend).",
+                "source_id": "outcome-report_5232"
+              },
+              {
+                "source_id": "secondary-report_2140",
+                "detail": "ad_199 (delivery_2090) confirmed 6.45% post-publish verification failure rate (36/558 <= 10%)."
+              },
+              {
+                "detail": "delivery_2091 (ad_198) playback segments 00:06.30-00:11.50 showing the populated Damson & Rye Shifts weekly schedule (shift reassignment, check-in, time-off approval, and 'One schedule the whole team can see').",
+                "source_id": "video-segment_549"
+              },
+              {
+                "source_id": "video-segment_552",
+                "detail": "delivery_2090 (ad_199) playback segments 00:00.00-00:05.20 showing only the 'Damson & Rye crew · 10' group-chat problem and prompt entry ('Create a shared shift schedule with attendance and leave'), without the populated weekly shift schedule."
+              }
+            ],
+            "comparisons": [
+              {
+                "status": "analyzed",
+                "comparison_id": "ab-test_228",
+                "finding": "arm_02 (ad_199, delivery_2090, 00:00.00-00:05.20) achieved lower cost per verified first published working project ($15.13 on 53 outcomes, $801.90 spend) and lower post-publish verification failure rate (6.45%, 36/558) than arm_01 (ad_198, delivery_2091, 00:06.30-00:11.50; $20.56 on 39 outcomes, $801.90 spend; 7.35%, 45/612). Both arms met the <=10% failure-rate limit and cleanly isolated the delivered playback window from the same master asset. However, under the 2026-02-05 signed trafficking handoff (ad-limit_813, ad-limit_814), the workflow-results slot requires the populated weekly shift schedule to be visible; arm_02 only shows the group-chat problem and prompt entry and is ineligible to run today, making arm_01 (ad_198) the only rollout-ready creative.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "delivered video playback window from the same master asset: arm_01 (ad_198, 00:06.30-00:11.50) showed the populated Damson & Rye Shifts weekly schedule vs. arm_02 (ad_199, 00:00.00-00:05.20) showed the group-chat problem and prompt entry"
+                ],
+                "held_fixed": [
+                  "ad_copy ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.')",
+                  "CTA (none)",
+                  "eligible randomized Northeast US iOS Facebook feed audience (scope_1174)",
+                  "delivery date (2025-10-07)",
+                  "offer and destination",
+                  "qualifying cohort"
+                ]
+              },
+              {
+                "status": "proposed",
+                "arms": [
+                  "ad_198_control_copy",
+                  "ad_198_variant_copy"
+                ],
+                "decision_rule": "Adopt the variant caption only if it achieves a lower confirmed cost_per_outcome (verified_first_published_working_project) than the control caption while keeping post_publish_verification_failure_rate <= 10%.",
+                "comparison_id": null,
+                "varied": [
+                  "ad_copy caption text"
+                ],
+                "held_fixed": [
+                  "approved video playback window (00:06.30-00:11.50 showing the populated Damson & Rye Shifts weekly shift schedule)",
+                  "audience (scope_1174: Northeast US, iOS, 35-44 first-time Lovable users)",
+                  "placement (facebook_feed)",
+                  "offer",
+                  "destination",
+                  "CTA (none)"
+                ]
+              }
+            ],
+            "rationale": "As of 2026-02-06, allocate the full $145 Northeast budget to ad_198 in scope_1174 ($0 unallocated). Although ad_199 (arm_02, delivery_2090) outperformed ad_198 (arm_01, delivery_2091) in ab-test_228 on both cost per verified first published working project ($15.13 vs. $20.56) and post-publish verification failure rate (6.45% vs. 7.35%, both <=10%), the 2026-02-05 signed trafficking handoff (ad-limit_813, ad-limit_814) supersedes the earlier 2026-02-03 awareness spec and requires the workflow-results slot to show the populated weekly shift schedule in the footage that actually played. Playback logs confirm delivery_2090 (ad_199) only ran 00:00.00-00:05.20 (group-chat problem and prompt entry), whereas delivery_2091 (ad_198) ran 00:06.30-00:11.50 (populated 'Damson & Rye Shifts' weekly schedule with shift reassignment, Sam's check-in, Priya's time-off approval, and 'One schedule the whole team can see'). Thus ad_198 is the only rollout-ready creative in scope_1174 (scope_1175 / ad_116 is ineligible). A single-variable follow-up A/B test is proposed on ad_198 varying only the caption while holding the approved 00:06.30-00:11.50 schedule footage, audience, placement, offer, destination, and CTA fixed.",
+            "decision_metrics": [
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 20.56
+                },
+                "ad_variant_id": "ad_198",
+                "spend_usd": 801.9,
+                "scope": {
+                  "scope_id": "scope_1174"
+                },
+                "qualifying_outcomes": 39,
+                "secondary": {
+                  "value": 7.35,
+                  "denominator": 612,
+                  "meets_limit": true,
+                  "name": "post_publish_verification_failure_rate",
+                  "numerator": 45,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "limit": 10
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1174"
+                },
+                "ad_variant_id": "ad_199",
+                "spend_usd": 801.9,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 15.13
+                },
+                "qualifying_outcomes": 53,
+                "secondary": {
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "value": 6.45,
+                  "name": "post_publish_verification_failure_rate",
+                  "numerator": 36,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "denominator": 558
+                }
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 6.37,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_116",
+                "scope": {
+                  "scope_id": "scope_1175"
+                },
+                "secondary": {
+                  "limit": 10,
+                  "name": "post_publish_verification_failure_rate",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "numerator": 50,
+                  "denominator": 690,
+                  "value": 7.25
+                },
+                "qualifying_outcomes": 85,
+                "spend_usd": 541.75
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_198\", \"scope\": {\"scope_id\": \"scope_1174\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_198\", \"scope\": {\"scope_id\": \"scope_1174\"}, \"spend_usd\": 801.9, \"qualifying_outcomes\": 39, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 20.56, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"post_publish_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_228",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3302,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3399
+    },
+    {
+      "case_id": "case_228",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12137,
+      "output_tokens": 2667,
+      "thoughts_tokens": 3399,
+      "cached_tokens": 3303,
+      "total_tokens": 18203
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_228",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_198\",\"scope\":{\"scope_id\":\"scope_1174\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_198\",\"scope\":{\"scope_id\":\"scope_1174\"},\"spend_usd\":801.9,\"qualifying_outcomes\":39,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":20.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":45,\"denominator\":612}},{\"ad_variant_id\":\"ad_199\",\"scope\":{\"scope_id\":\"scope_1174\"},\"spend_usd\":801.9,\"qualifying_outcomes\":53,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":15.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":558}},{\"ad_variant_id\":\"ad_116\",\"scope\":{\"scope_id\":\"scope_1175\"},\"spend_usd\":541.75,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":690}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_198\",\"element\":\"ad_copy\",\"reference\":\"00:06.30-00:11.50 (populated 'Damson & Rye Shifts' weekly schedule with shift reassignment, check-in, time-off approval, and headline 'One schedule the whole team can see') and current ad_copy: 'Build the assigned starter workflow, check that it works, and verify the URL after you publish.'\",\"proposed_change\":\"Keep the approved 00:06.30-00:11.50 video window showing the populated Damson & Rye Shifts weekly schedule unchanged, and test a single caption variant against the current line ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.') that ties the visible shift-schedule workflow result directly to verifying the starter workflow and published URL.\",\"reason\":\"ad_198 is the only creative that satisfies the 2026-02-05 signed handoff requirement to show the populated weekly shift schedule, so optimizing its caption in a clean single-variable A/B test is the safest way to improve cost per verified first published working project without violating slot compliance.\",\"source_id\":\"video-segment_549\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_228\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"delivered video playback window from the same master asset: arm_01 (ad_198, 00:06.30-00:11.50) showed the populated Damson & Rye Shifts weekly schedule vs. arm_02 (ad_199, 00:00.00-00:05.20) showed the group-chat problem and prompt entry\"],\"held_fixed\":[\"ad_copy ('Build the assigned starter workflow, check that it works, and verify the URL after you publish.')\",\"CTA (none)\",\"eligible randomized Northeast US iOS Facebook feed audience (scope_1174)\",\"delivery date (2025-10-07)\",\"offer and destination\",\"qualifying cohort\"],\"finding\":\"arm_02 (ad_199, delivery_2090, 00:00.00-00:05.20) achieved lower cost per verified first published working project ($15.13 on 53 outcomes, $801.90 spend) and lower post-publish verification failure rate (6.45%, 36/558) than arm_01 (ad_198, delivery_2091, 00:06.30-00:11.50; $20.56 on 39 outcomes, $801.90 spend; 7.35%, 45/612). Both arms met the <=10% failure-rate limit and cleanly isolated the delivered playback window from the same master asset. However, under the 2026-02-05 signed trafficking handoff (ad-limit_813, ad-limit_814), the workflow-results slot requires the populated weekly shift schedule to be visible; arm_02 only shows the group-chat problem and prompt entry and is ineligible to run today, making arm_01 (ad_198) the only rollout-ready creative.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_198_control_copy\",\"ad_198_variant_copy\"],\"varied\":[\"ad_copy caption text\"],\"held_fixed\":[\"approved video playback window (00:06.30-00:11.50 showing the populated Damson & Rye Shifts weekly shift schedule)\",\"audience (scope_1174: Northeast US, iOS, 35-44 first-time Lovable users)\",\"placement (facebook_feed)\",\"offer\",\"destination\",\"CTA (none)\"],\"decision_rule\":\"Adopt the variant caption only if it achieves a lower confirmed cost_per_outcome (verified_first_published_working_project) than the control caption while keeping post_publish_verification_failure_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_228\",\"detail\":\"Northeast Lovable request: $145 budget, objective cost_per_outcome on verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, cutoff 2026-02-06.\"},{\"source_id\":\"scope_1174\",\"detail\":\"Eligible Northeast US iOS Facebook feed placement, max spend $145.\"},{\"source_id\":\"scope_1175\",\"detail\":\"Ineligible West Coast Android placement (eligible=0, bookable=false).\"},{\"source_id\":\"ad-limit_814\",\"detail\":\"Signed trafficking handoff (effective 2026-02-05, superseding 2026-02-03) requiring the workflow-results slot to show the populated weekly shift schedule in the footage that actually played.\"},{\"source_id\":\"ad-limit_813\",\"detail\":\"Same 2026-02-05 signed trafficking handoff applied to ad_199; prompt-only footage is insufficient.\"},{\"source_id\":\"ab-test_228\",\"detail\":\"Completed randomized A/B test comparing arm_01 (ad_198, delivery_2091) vs. arm_02 (ad_199, delivery_2090) in scope_1174.\"},{\"source_id\":\"outcome-report_5233\",\"detail\":\"ad_198 (delivery_2091) confirmed 39 verified first published working projects ($20.56 CPO on $801.90 spend).\"},{\"source_id\":\"secondary-report_2141\",\"detail\":\"ad_198 (delivery_2091) confirmed 7.35% post-publish verification failure rate (45/612 <= 10%).\"},{\"source_id\":\"outcome-report_5232\",\"detail\":\"ad_199 (delivery_2090) confirmed 53 verified first published working projects ($15.13 CPO on $801.90 spend).\"},{\"source_id\":\"secondary-report_2140\",\"detail\":\"ad_199 (delivery_2090) confirmed 6.45% post-publish verification failure rate (36/558 <= 10%).\"},{\"source_id\":\"video-segment_549\",\"detail\":\"delivery_2091 (ad_198) playback segments 00:06.30-00:11.50 showing the populated Damson & Rye Shifts weekly schedule (shift reassignment, check-in, time-off approval, and 'One schedule the whole team can see').\"},{\"source_id\":\"video-segment_552\",\"detail\":\"delivery_2090 (ad_199) playback segments 00:00.00-00:05.20 showing only the 'Damson & Rye crew · 10' group-chat problem and prompt entry ('Create a shared shift schedule with attendance and leave'), without the populated weekly shift schedule.\"}]",
+    "rationale": "As of 2026-02-06, allocate the full $145 Northeast budget to ad_198 in scope_1174 ($0 unallocated). Although ad_199 (arm_02, delivery_2090) outperformed ad_198 (arm_01, delivery_2091) in ab-test_228 on both cost per verified first published working project ($15.13 vs. $20.56) and post-publish verification failure rate (6.45% vs. 7.35%, both <=10%), the 2026-02-05 signed trafficking handoff (ad-limit_813, ad-limit_814) supersedes the earlier 2026-02-03 awareness spec and requires the workflow-results slot to show the populated weekly shift schedule in the footage that actually played. Playback logs confirm delivery_2090 (ad_199) only ran 00:00.00-00:05.20 (group-chat problem and prompt entry), whereas delivery_2091 (ad_198) ran 00:06.30-00:11.50 (populated 'Damson & Rye Shifts' weekly schedule with shift reassignment, Sam's check-in, Priya's time-off approval, and 'One schedule the whole team can see'). Thus ad_198 is the only rollout-ready creative in scope_1174 (scope_1175 / ad_116 is ineligible). A single-variable follow-up A/B test is proposed on ad_198 varying only the caption while holding the approved 00:06.30-00:11.50 schedule footage, audience, placement, offer, destination, and CTA fixed."
+  }
+}

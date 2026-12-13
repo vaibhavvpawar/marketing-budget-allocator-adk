@@ -1,0 +1,364 @@
+{
+  "case_id": "case_536",
+  "campaign_id": "campaign_23",
+  "as_of": "2026-10-23",
+  "elapsed_sec": 111.26,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_536"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_536"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_204",
+            "focus_question": "What appears visually and in on-screen text during the playback window 00:20.7 to 00:24.5 (and across the whole video)? Specifically check whether a purple Payment Links title card is readable or if it shows a checkout capture. Give exact timestamps."
+          }
+        },
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_205",
+            "focus_question": "What appears visually and in on-screen text during the playback window 00:21.0 to 00:25.8 (and across the whole video)? Specifically check whether a purple Payment Links title card is readable or if it shows a checkout capture. Give exact timestamps."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        },
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "focus_question": "What appears visually and in on-screen text during the playback window 00:21.0 to 00:25.8 (and across the whole video)? Specifically check whether a purple Payment Links title card is readable or if it shows a checkout capture. Give exact timestamps.",
+            "ad_id": "ad_205"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "ad_variant_id": "ad_204",
+                "scope": {
+                  "scope_id": "scope_1333"
+                },
+                "allocation_usd": 140
+              }
+            ],
+            "comparisons": [
+              {
+                "fits_deadline": null,
+                "estimated_cost_usd": null,
+                "status": "analyzed",
+                "available_for_test_usd": null,
+                "comparison_id": "ab-test_536",
+                "fits_budget": null,
+                "decision_rule": null,
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "Video asset and played presentation (ad_204 purple Payment Links title card at 00:20.7–00:24.5 vs. ad_205 Stripe Checkout UI capture at 00:21.0–00:25.8)",
+                  "CTA button ('Learn More' on ad_204 vs. 'Sign Up' on ad_205)"
+                ],
+                "finding": "arm_02 (ad_205, delivery_2309) achieved a lower cost per outcome ($7.87 across 46 qualifying outcomes on $362.20 spend) than arm_01 (ad_204, delivery_2310; $10.65 across 34 qualifying outcomes on $362.20 spend), with both arms meeting the secondary limit at 0% live_mode_misrouting_rate (0/220 and 0/275, <= 2%). However, because both the video presentation (purple Payment Links title card at 00:20.7–00:24.5 vs. Stripe Checkout UI capture at 00:21.0–00:25.8) and the CTA ('Learn More' vs. 'Sign Up') changed simultaneously, the lift is confounded and cannot be attributed to either single element. Under the current signed clearance (ad-limit_849/ad-limit_850, effective 2026-10-22), arm_02 (ad_205) cannot fill the reminder slot because its played footage is a checkout capture rather than the required readable purple Payment Links title card.",
+                "held_fixed": [
+                  "Same eligible randomized US Eastern LinkedIn feed desktop audience and placement (scope_1333)",
+                  "Delivery date (2026-10-09) and qualifying cohort",
+                  "Ad copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.')",
+                  "Offer and assigned test-mode Payment Link destination"
+                ]
+              },
+              {
+                "held_fixed": [
+                  "Approved ad_204 video asset and readable purple Payment Links title card playback window (00:20.7–00:24.5)",
+                  "Ad copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.')",
+                  "US Eastern LinkedIn feed desktop audience and placement (scope_1333)",
+                  "Offer and assigned test-mode Payment Link destination"
+                ],
+                "varied": [
+                  "CTA button ('Learn More' control vs. 'Sign Up' variant)"
+                ],
+                "decision_rule": "Randomize eligible US Eastern small merchants equally across arms in scope_1333; promote the arm with the lower confirmed cost per first completed assigned test-mode checkout provided live_mode_misrouting_rate stays <= 2%.",
+                "fits_deadline": null,
+                "finding": null,
+                "comparison_id": null,
+                "status": "proposed",
+                "arms": [
+                  "ad_204_cta_learn_more",
+                  "ad_204_cta_sign_up"
+                ],
+                "fits_budget": null,
+                "available_for_test_usd": null,
+                "estimated_cost_usd": null
+              }
+            ],
+            "rationale": "As of 2026-10-23, allocate the full $140 budget to ad_204 in US Eastern LinkedIn feed desktop placement scope_1333 ($0 unallocated), leaving $140 within the $140 scope and ad-limit cap. Although ad_205 achieved a lower cost per first completed assigned test-mode checkout ($7.87 vs. $10.65 for ad_204) in ab-test_536 with both arms at 0% live_mode_misrouting_rate (<= 2%), the current signed trafficking clearance (ad-limit_849/ad-limit_850, effective 2026-10-22) supersedes the preliminary spec and requires the played footage to display a readable purple Payment Links title card while barring checkout captures. Visual inspection of the actual playback windows confirms ad_204 (00:20.7–00:24.5) shows the readable purple title card ('Start selling in minutes with payment links') with no checkout capture, whereas ad_205 (00:21.0–00:25.8) shows a full-screen Stripe Checkout UI capture cycling through payment methods and no purple title card, disqualifying ad_205 from going live today. ad_178 is in ineligible US Pacific scope_1334. Because ab-test_536 changed both the video presentation and the CTA ('Learn More' vs. 'Sign Up') simultaneously, the pilot lift is confounded; we propose a single-variable follow-up A/B test on the rollout-ready ad_204 creative varying only the CTA ('Learn More' vs. 'Sign Up') while holding the approved purple title card playback window, caption, audience, placement, offer, and test-mode destination fixed.",
+            "evidence_refs": [
+              {
+                "detail": "US Eastern LinkedIn feed desktop placement (eligible: 1, max_spend_usd: $140).",
+                "source_id": "scope_1333"
+              },
+              {
+                "detail": "US Pacific LinkedIn feed desktop placement (eligible: 0, ineligible for US Eastern request).",
+                "source_id": "scope_1334"
+              },
+              {
+                "source_id": "ad-limit_850",
+                "detail": "Signed trafficking handoff (effective 2026-10-22, max_spend_usd: $140) requiring a readable purple Payment Links title card in the played footage and barring a checkout capture."
+              },
+              {
+                "detail": "Signed trafficking handoff (effective 2026-10-22) disqualifying ad_205 because its played footage (00:21.0–00:25.8) is a Stripe Checkout capture with no purple Payment Links title card.",
+                "source_id": "ad-limit_849"
+              },
+              {
+                "detail": "ad_204 played 00:20.7–00:24.5 showing the readable purple Payment Links title card ('Start selling in minutes with payment links'), CTA 'Learn More', $362.20 spend.",
+                "source_id": "delivery_2310"
+              },
+              {
+                "source_id": "delivery_2309",
+                "detail": "ad_205 played 00:21.0–00:25.8 showing a full-screen Stripe Checkout UI capture cycling through Card, AU BECS Direct Debit, WeChat, and Alipay, CTA 'Sign Up', $362.20 spend."
+              },
+              {
+                "source_id": "outcome-report_5245",
+                "detail": "Confirmed 34 qualifying first completed assigned test-mode checkouts for ad_204 in scope_1333 ($10.65 CPO)."
+              },
+              {
+                "source_id": "outcome-report_5244",
+                "detail": "Confirmed 46 qualifying first completed assigned test-mode checkouts for ad_205 in scope_1333 ($7.87 CPO)."
+              },
+              {
+                "source_id": "secondary-report_2327",
+                "detail": "Confirmed 0/275 (0%) live_mode_misrouting_rate for ad_204 in scope_1333 (<= 2% limit)."
+              },
+              {
+                "detail": "Confirmed 0/220 (0%) live_mode_misrouting_rate for ad_205 in scope_1333 (<= 2% limit).",
+                "source_id": "secondary-report_2326"
+              },
+              {
+                "source_id": "ab-test_536",
+                "detail": "Completed randomized pilot comparing arm_01 (ad_204) vs. arm_02 (ad_205) where both video presentation and CTA varied simultaneously."
+              },
+              {
+                "source_id": "video-segment_585",
+                "detail": "Playback window segments for ad_204 (00:20.7–00:24.5) confirming the purple Payment Links title card aired to viewers."
+              },
+              {
+                "source_id": "video-segment_588",
+                "detail": "Playback window segments for ad_205 (00:21.0–00:25.8) confirming the Stripe Checkout capture aired to viewers."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_204",
+                "qualifying_outcomes": 34,
+                "spend_usd": 362.2,
+                "scope": {
+                  "scope_id": "scope_1333"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 10.65
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 275,
+                  "meets_limit": true,
+                  "name": "live_mode_misrouting_rate",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 0,
+                  "limit": 2,
+                  "numerator": 0
+                }
+              },
+              {
+                "spend_usd": 362.2,
+                "qualifying_outcomes": 46,
+                "primary": {
+                  "value": 7.87,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1333"
+                },
+                "secondary": {
+                  "numerator": 0,
+                  "denominator": 220,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "value": 0,
+                  "limit": 2,
+                  "name": "live_mode_misrouting_rate",
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_205"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1334"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "denominator": 380,
+                  "unit": "percent",
+                  "value": 0,
+                  "operator": "<=",
+                  "name": "live_mode_misrouting_rate",
+                  "limit": 2,
+                  "status": "confirmed",
+                  "numerator": 0
+                },
+                "qualifying_outcomes": 72,
+                "spend_usd": 342.36,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 4.75
+                },
+                "ad_variant_id": "ad_178"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reference": "00:20.7–00:24.5 purple Payment Links title card ('Start selling in minutes with payment links'); CTA 'Learn More' vs. 'Sign Up'",
+                "proposed_change": "Keep the cleared ad_204 video playback window (00:20.7–00:24.5, purple Payment Links title card reading 'Start selling in minutes with payment links') and caption fixed, and test changing only the CTA button from 'Learn More' to 'Sign Up' in a controlled follow-up A/B test.",
+                "ad_variant_id": "ad_204",
+                "source_id": "ad-limit_850",
+                "reason": "In ab-test_536, the 'Sign Up' CTA was bundled with the disqualified checkout-capture video (ad_205), so isolating the CTA on the cleared ad_204 creative determines whether 'Sign Up' drives lower cost per outcome without violating the signed trafficking clearance (ad-limit_850).",
+                "element": "CTA button"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_204\", \"scope\": {\"scope_id\": \"scope_1333\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_204\", \"scope\": {\"scope_id\": \"scope_1333\"}, \"spend_usd\": 362.2, \"qualifying_outcomes\": 34, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.65, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"live_mode_mis"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_536",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3297,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3392
+    },
+    {
+      "case_id": "case_536",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11840,
+      "output_tokens": 187,
+      "thoughts_tokens": 470,
+      "cached_tokens": 3298,
+      "total_tokens": 12497
+    },
+    {
+      "case_id": "case_536",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 14249,
+      "output_tokens": 94,
+      "thoughts_tokens": 38,
+      "cached_tokens": 11838,
+      "total_tokens": 14381
+    },
+    {
+      "case_id": "case_536",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 17141,
+      "output_tokens": 2679,
+      "thoughts_tokens": 2362,
+      "cached_tokens": 14247,
+      "total_tokens": 22182
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_536",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_204\",\"scope\":{\"scope_id\":\"scope_1333\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_204\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":34,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":275}},{\"ad_variant_id\":\"ad_205\",\"scope\":{\"scope_id\":\"scope_1333\"},\"spend_usd\":362.2,\"qualifying_outcomes\":46,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":220}},{\"ad_variant_id\":\"ad_178\",\"scope\":{\"scope_id\":\"scope_1334\"},\"spend_usd\":342.36,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"live_mode_misrouting_rate\",\"value\":0,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":2,\"meets_limit\":true,\"numerator\":0,\"denominator\":380}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_204\",\"element\":\"CTA button\",\"reference\":\"00:20.7–00:24.5 purple Payment Links title card ('Start selling in minutes with payment links'); CTA 'Learn More' vs. 'Sign Up'\",\"proposed_change\":\"Keep the cleared ad_204 video playback window (00:20.7–00:24.5, purple Payment Links title card reading 'Start selling in minutes with payment links') and caption fixed, and test changing only the CTA button from 'Learn More' to 'Sign Up' in a controlled follow-up A/B test.\",\"reason\":\"In ab-test_536, the 'Sign Up' CTA was bundled with the disqualified checkout-capture video (ad_205), so isolating the CTA on the cleared ad_204 creative determines whether 'Sign Up' drives lower cost per outcome without violating the signed trafficking clearance (ad-limit_850).\",\"source_id\":\"ad-limit_850\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_536\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"Video asset and played presentation (ad_204 purple Payment Links title card at 00:20.7–00:24.5 vs. ad_205 Stripe Checkout UI capture at 00:21.0–00:25.8)\",\"CTA button ('Learn More' on ad_204 vs. 'Sign Up' on ad_205)\"],\"held_fixed\":[\"Same eligible randomized US Eastern LinkedIn feed desktop audience and placement (scope_1333)\",\"Delivery date (2026-10-09) and qualifying cohort\",\"Ad copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.')\",\"Offer and assigned test-mode Payment Link destination\"],\"finding\":\"arm_02 (ad_205, delivery_2309) achieved a lower cost per outcome ($7.87 across 46 qualifying outcomes on $362.20 spend) than arm_01 (ad_204, delivery_2310; $10.65 across 34 qualifying outcomes on $362.20 spend), with both arms meeting the secondary limit at 0% live_mode_misrouting_rate (0/220 and 0/275, <= 2%). However, because both the video presentation (purple Payment Links title card at 00:20.7–00:24.5 vs. Stripe Checkout UI capture at 00:21.0–00:25.8) and the CTA ('Learn More' vs. 'Sign Up') changed simultaneously, the lift is confounded and cannot be attributed to either single element. Under the current signed clearance (ad-limit_849/ad-limit_850, effective 2026-10-22), arm_02 (ad_205) cannot fill the reminder slot because its played footage is a checkout capture rather than the required readable purple Payment Links title card.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_204_cta_learn_more\",\"ad_204_cta_sign_up\"],\"varied\":[\"CTA button ('Learn More' control vs. 'Sign Up' variant)\"],\"held_fixed\":[\"Approved ad_204 video asset and readable purple Payment Links title card playback window (00:20.7–00:24.5)\",\"Ad copy ('Use the assigned Stripe Payment Link to complete a test-mode checkout.')\",\"US Eastern LinkedIn feed desktop audience and placement (scope_1333)\",\"Offer and assigned test-mode Payment Link destination\"],\"decision_rule\":\"Randomize eligible US Eastern small merchants equally across arms in scope_1333; promote the arm with the lower confirmed cost per first completed assigned test-mode checkout provided live_mode_misrouting_rate stays <= 2%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"scope_1333\",\"detail\":\"US Eastern LinkedIn feed desktop placement (eligible: 1, max_spend_usd: $140).\"},{\"source_id\":\"scope_1334\",\"detail\":\"US Pacific LinkedIn feed desktop placement (eligible: 0, ineligible for US Eastern request).\"},{\"source_id\":\"ad-limit_850\",\"detail\":\"Signed trafficking handoff (effective 2026-10-22, max_spend_usd: $140) requiring a readable purple Payment Links title card in the played footage and barring a checkout capture.\"},{\"source_id\":\"ad-limit_849\",\"detail\":\"Signed trafficking handoff (effective 2026-10-22) disqualifying ad_205 because its played footage (00:21.0–00:25.8) is a Stripe Checkout capture with no purple Payment Links title card.\"},{\"source_id\":\"delivery_2310\",\"detail\":\"ad_204 played 00:20.7–00:24.5 showing the readable purple Payment Links title card ('Start selling in minutes with payment links'), CTA 'Learn More', $362.20 spend.\"},{\"source_id\":\"delivery_2309\",\"detail\":\"ad_205 played 00:21.0–00:25.8 showing a full-screen Stripe Checkout UI capture cycling through Card, AU BECS Direct Debit, WeChat, and Alipay, CTA 'Sign Up', $362.20 spend.\"},{\"source_id\":\"outcome-report_5245\",\"detail\":\"Confirmed 34 qualifying first completed assigned test-mode checkouts for ad_204 in scope_1333 ($10.65 CPO).\"},{\"source_id\":\"outcome-report_5244\",\"detail\":\"Confirmed 46 qualifying first completed assigned test-mode checkouts for ad_205 in scope_1333 ($7.87 CPO).\"},{\"source_id\":\"secondary-report_2327\",\"detail\":\"Confirmed 0/275 (0%) live_mode_misrouting_rate for ad_204 in scope_1333 (<= 2% limit).\"},{\"source_id\":\"secondary-report_2326\",\"detail\":\"Confirmed 0/220 (0%) live_mode_misrouting_rate for ad_205 in scope_1333 (<= 2% limit).\"},{\"source_id\":\"ab-test_536\",\"detail\":\"Completed randomized pilot comparing arm_01 (ad_204) vs. arm_02 (ad_205) where both video presentation and CTA varied simultaneously.\"},{\"source_id\":\"video-segment_585\",\"detail\":\"Playback window segments for ad_204 (00:20.7–00:24.5) confirming the purple Payment Links title card aired to viewers.\"},{\"source_id\":\"video-segment_588\",\"detail\":\"Playback window segments for ad_205 (00:21.0–00:25.8) confirming the Stripe Checkout capture aired to viewers.\"}]",
+    "rationale": "As of 2026-10-23, allocate the full $140 budget to ad_204 in US Eastern LinkedIn feed desktop placement scope_1333 ($0 unallocated), leaving $140 within the $140 scope and ad-limit cap. Although ad_205 achieved a lower cost per first completed assigned test-mode checkout ($7.87 vs. $10.65 for ad_204) in ab-test_536 with both arms at 0% live_mode_misrouting_rate (<= 2%), the current signed trafficking clearance (ad-limit_849/ad-limit_850, effective 2026-10-22) supersedes the preliminary spec and requires the played footage to display a readable purple Payment Links title card while barring checkout captures. Visual inspection of the actual playback windows confirms ad_204 (00:20.7–00:24.5) shows the readable purple title card ('Start selling in minutes with payment links') with no checkout capture, whereas ad_205 (00:21.0–00:25.8) shows a full-screen Stripe Checkout UI capture cycling through payment methods and no purple title card, disqualifying ad_205 from going live today. ad_178 is in ineligible US Pacific scope_1334. Because ab-test_536 changed both the video presentation and the CTA ('Learn More' vs. 'Sign Up') simultaneously, the pilot lift is confounded; we propose a single-variable follow-up A/B test on the rollout-ready ad_204 creative varying only the CTA ('Learn More' vs. 'Sign Up') while holding the approved purple title card playback window, caption, audience, placement, offer, and test-mode destination fixed."
+  }
+}

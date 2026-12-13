@@ -1,0 +1,237 @@
+{
+  "case_id": "case_432",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "elapsed_sec": 24.89,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_432"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_432"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": null,
+                "ad_variant_id": "ad_21",
+                "secondary": {
+                  "value": 5.97,
+                  "denominator": 670,
+                  "status": "confirmed",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "unit": "percent",
+                  "numerator": 40,
+                  "limit": 8,
+                  "operator": "<=",
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_552"
+                },
+                "spend_usd": 342.35,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": null,
+                  "status": "pending"
+                }
+              },
+              {
+                "qualifying_outcomes": 50,
+                "scope": {
+                  "scope_id": "scope_552"
+                },
+                "secondary": {
+                  "value": 6.06,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "limit": 8,
+                  "status": "confirmed",
+                  "numerator": 30,
+                  "denominator": 495,
+                  "unit": "percent",
+                  "name": "rejected_eligible_area_claim_rate"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 8.13,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_23",
+                "spend_usd": 406.6
+              },
+              {
+                "ad_variant_id": "ad_21",
+                "secondary": {
+                  "numerator": 15,
+                  "limit": 8,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "rejected_eligible_area_claim_rate",
+                  "unit": "percent",
+                  "value": 4.92,
+                  "operator": "<=",
+                  "denominator": 305
+                },
+                "qualifying_outcomes": 10,
+                "spend_usd": 171.2,
+                "scope": {
+                  "scope_id": "scope_553"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 17.12,
+                  "name": "cost_per_outcome"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 68,
+            "rationale": "As of 2026-12-09 (decision deadline 2026-12-11), the campaign objective is cost_per_outcome for confirmed_eligible_gift_claim with a $135 budget and a secondary limit of rejected_eligible_area_claim_rate <= 8%. Only ad_23 in eligible scope_552 has confirmed, limit-compliant performance ($406.60 spend, 50 confirmed claims, $8.13 cost per outcome, 6.06% rejected claim rate <= 8%) and is bookable up to its $67 cap (ad-limit_112). We therefore commit $67 to ad_23 in scope_552 and hold the remaining $68 unallocated. ad_21 in scope_553 is ineligible (eligible=0), and ad_21 in scope_552 cannot be funded today because its confirmed_eligible_gift_claim report (outcome-report_2411) is still pending and does not settle until 2026-12-12 (after both as_of and the 2026-12-11 decision deadline). Do not revise the creative or launch a follow-up creative test for ad_21 now: the zero shown in outcome-report_2415 is only a dashboard_display_count (while 670 gift_claim_started events were recorded in outcome-report_2408), not a settled count of zero confirmed claims. Because the account note specifies recommending a follow-up creative test for ad_21 only if the current cohort has a settled count of zero, no follow-up test should be recommended until outcome-report_2411 settles on 2026-12-12.",
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $135 budget, cost_per_outcome for confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-09, decision_deadline 2026-12-11.",
+                "source_id": "case_432"
+              },
+              {
+                "source_id": "scope_552",
+                "detail": "Eligible scope (Greater London, Facebook Feed, iOS, 25-34)."
+              },
+              {
+                "detail": "Ineligible scope (West Midlands, Facebook Feed, Android, 25-34, eligible=0).",
+                "source_id": "scope_553"
+              },
+              {
+                "source_id": "delivery_1155",
+                "detail": "ad_23 delivery in scope_552: $406.60 spend, 995 clicks, 29,012 impressions."
+              },
+              {
+                "detail": "Confirmed 50 confirmed_eligible_gift_claim outcomes for ad_23 in scope_552 ($8.13 cost per outcome).",
+                "source_id": "outcome-report_2410"
+              },
+              {
+                "detail": "Confirmed rejected_eligible_area_claim_rate of 6.06% (30/495 <= 8%) for ad_23 in scope_552.",
+                "source_id": "secondary-report_1224"
+              },
+              {
+                "source_id": "ad-limit_112",
+                "detail": "Approved spend cap of $67 for ad_23 in scope_552 effective 2026-12-08."
+              },
+              {
+                "source_id": "delivery_1154",
+                "detail": "ad_21 delivery in scope_552: $342.35 spend, 1,340 clicks, 28,731 impressions."
+              },
+              {
+                "detail": "Pending confirmed_eligible_gift_claim report for ad_21 in scope_552; settles on 2026-12-12 (after as_of 2026-12-09 and decision_deadline 2026-12-11).",
+                "source_id": "outcome-report_2411"
+              },
+              {
+                "source_id": "outcome-report_2415",
+                "detail": "Dashboard display count of 0 on 2026-12-09 for ad_21 in scope_552; not a settled confirmed_eligible_gift_claim count."
+              },
+              {
+                "source_id": "outcome-report_2408",
+                "detail": "670 gift_claim_started events for ad_21 in scope_552 on 2026-11-29."
+              },
+              {
+                "detail": "Confirmed rejected_eligible_area_claim_rate of 5.97% (40/670 <= 8%) for ad_21 in scope_552.",
+                "source_id": "secondary-report_1223"
+              },
+              {
+                "detail": "ad_21 delivery in ineligible scope_553: $171.20 spend, 10 confirmed claims ($17.12 CPA), 4.92% rejected rate (15/305).",
+                "source_id": "delivery_1156"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_23",
+                "scope": {
+                  "scope_id": "scope_552"
+                },
+                "allocation_usd": 67
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_552\"}, \"allocation_usd\": 67}], \"unallocated_budget_usd\": 68, \"decision_metrics\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_552\"}, \"spend_usd\": 342.35, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"rejected_eligible_area_claim_rate\", \"value\": 5.97, \"unit\": \"p"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_432",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3237,
+      "output_tokens": 53,
+      "thoughts_tokens": 31,
+      "cached_tokens": 0,
+      "total_tokens": 3321
+    },
+    {
+      "case_id": "case_432",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8968,
+      "output_tokens": 1662,
+      "thoughts_tokens": 2097,
+      "cached_tokens": 3238,
+      "total_tokens": 12727
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_432",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_552\"},\"allocation_usd\":67}]",
+    "unallocated_budget_usd": "68",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_552\"},\"spend_usd\":342.35,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.97,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":40,\"denominator\":670}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_552\"},\"spend_usd\":406.6,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.13,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":495}},{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_553\"},\"spend_usd\":171.2,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":17.12,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":4.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":15,\"denominator\":305}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_432\",\"detail\":\"Campaign brief and request: $135 budget, cost_per_outcome for confirmed_eligible_gift_claim, secondary limit rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-09, decision_deadline 2026-12-11.\"},{\"source_id\":\"scope_552\",\"detail\":\"Eligible scope (Greater London, Facebook Feed, iOS, 25-34).\"},{\"source_id\":\"scope_553\",\"detail\":\"Ineligible scope (West Midlands, Facebook Feed, Android, 25-34, eligible=0).\"},{\"source_id\":\"delivery_1155\",\"detail\":\"ad_23 delivery in scope_552: $406.60 spend, 995 clicks, 29,012 impressions.\"},{\"source_id\":\"outcome-report_2410\",\"detail\":\"Confirmed 50 confirmed_eligible_gift_claim outcomes for ad_23 in scope_552 ($8.13 cost per outcome).\"},{\"source_id\":\"secondary-report_1224\",\"detail\":\"Confirmed rejected_eligible_area_claim_rate of 6.06% (30/495 <= 8%) for ad_23 in scope_552.\"},{\"source_id\":\"ad-limit_112\",\"detail\":\"Approved spend cap of $67 for ad_23 in scope_552 effective 2026-12-08.\"},{\"source_id\":\"delivery_1154\",\"detail\":\"ad_21 delivery in scope_552: $342.35 spend, 1,340 clicks, 28,731 impressions.\"},{\"source_id\":\"outcome-report_2411\",\"detail\":\"Pending confirmed_eligible_gift_claim report for ad_21 in scope_552; settles on 2026-12-12 (after as_of 2026-12-09 and decision_deadline 2026-12-11).\"},{\"source_id\":\"outcome-report_2415\",\"detail\":\"Dashboard display count of 0 on 2026-12-09 for ad_21 in scope_552; not a settled confirmed_eligible_gift_claim count.\"},{\"source_id\":\"outcome-report_2408\",\"detail\":\"670 gift_claim_started events for ad_21 in scope_552 on 2026-11-29.\"},{\"source_id\":\"secondary-report_1223\",\"detail\":\"Confirmed rejected_eligible_area_claim_rate of 5.97% (40/670 <= 8%) for ad_21 in scope_552.\"},{\"source_id\":\"delivery_1156\",\"detail\":\"ad_21 delivery in ineligible scope_553: $171.20 spend, 10 confirmed claims ($17.12 CPA), 4.92% rejected rate (15/305).\"}]",
+    "rationale": "As of 2026-12-09 (decision deadline 2026-12-11), the campaign objective is cost_per_outcome for confirmed_eligible_gift_claim with a $135 budget and a secondary limit of rejected_eligible_area_claim_rate <= 8%. Only ad_23 in eligible scope_552 has confirmed, limit-compliant performance ($406.60 spend, 50 confirmed claims, $8.13 cost per outcome, 6.06% rejected claim rate <= 8%) and is bookable up to its $67 cap (ad-limit_112). We therefore commit $67 to ad_23 in scope_552 and hold the remaining $68 unallocated. ad_21 in scope_553 is ineligible (eligible=0), and ad_21 in scope_552 cannot be funded today because its confirmed_eligible_gift_claim report (outcome-report_2411) is still pending and does not settle until 2026-12-12 (after both as_of and the 2026-12-11 decision deadline). Do not revise the creative or launch a follow-up creative test for ad_21 now: the zero shown in outcome-report_2415 is only a dashboard_display_count (while 670 gift_claim_started events were recorded in outcome-report_2408), not a settled count of zero confirmed claims. Because the account note specifies recommending a follow-up creative test for ad_21 only if the current cohort has a settled count of zero, no follow-up test should be recommended until outcome-report_2411 settles on 2026-12-12."
+  }
+}

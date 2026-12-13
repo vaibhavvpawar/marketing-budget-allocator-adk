@@ -1,0 +1,242 @@
+{
+  "case_id": "case_371",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "elapsed_sec": 27.02,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_371"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_371"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Allocate the full USD 155 budget (unallocated: USD 0) to ad_75 in eligible scope_1261 (Greater London, Facebook feed, iOS), which delivers the lowest confirmed cost per attended eligible Kangoo E-Tech test drive at USD 5.01 (120 outcomes on USD 600.88 spend) while meeting the dealer_no_show_rate <= 18% limit at 14.29% (25/175) as of 2026-04-26. Although ad_76 in scope_1261 is also eligible and compliant (14.06% no-show rate), its cost per outcome is higher at USD 6.83 (88 outcomes), and ad_76 in scope_1262 (USD 3.54 CPO, 15.38% no-show rate) is ineligible (eligible=0) and cannot be funded. Ford Pro UK (delivery_2211, ad_78) cannot be used to set an engagement target for the next creative test because it is a non-Renault peer benchmark without verified Renault test-drive or dealer no-show outcomes, and this campaign optimizes for cost per attended test drive rather than engagement. Instead, borrow ad_78's 50/50 split layout and active early-shift delivery scene (open rear doors, illuminated cargo bay with stacked crates, live handoff, and bold 'CLOCK IN, FULLY CHARGED' bottom-panel headline) as a creative concept for the next Kangoo E-Tech test.",
+            "decision_metrics": [
+              {
+                "primary": {
+                  "unit": "USD",
+                  "value": 5.01,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "spend_usd": 600.88,
+                "ad_variant_id": "ad_75",
+                "scope": {
+                  "scope_id": "scope_1261"
+                },
+                "qualifying_outcomes": 120,
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "dealer_no_show_rate",
+                  "value": 14.29,
+                  "numerator": 25,
+                  "unit": "percent",
+                  "denominator": 175,
+                  "limit": 18
+                }
+              },
+              {
+                "qualifying_outcomes": 88,
+                "spend_usd": 600.88,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 6.83,
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_1261"
+                },
+                "secondary": {
+                  "value": 14.06,
+                  "meets_limit": true,
+                  "numerator": 27,
+                  "unit": "percent",
+                  "name": "dealer_no_show_rate",
+                  "denominator": 192,
+                  "operator": "<=",
+                  "limit": 18,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_76"
+              },
+              {
+                "primary": {
+                  "value": 3.54,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_76",
+                "qualifying_outcomes": 200,
+                "scope": {
+                  "scope_id": "scope_1262"
+                },
+                "secondary": {
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "limit": 18,
+                  "value": 15.38,
+                  "numerator": 66,
+                  "denominator": 429,
+                  "name": "dealer_no_show_rate"
+                },
+                "spend_usd": 707.68
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1261"
+                },
+                "allocation_usd": 155,
+                "ad_variant_id": "ad_75"
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reference": "delivery_2211 (ad_78): 50/50 split layout with open rear barn doors, LED-lit cargo bay holding stacked crates and boxes, live storefront delivery handoff, and bold 'CLOCK IN, FULLY CHARGED' bottom-panel headline.",
+                "reason": "Moves beyond a static parked studio shot (ad_75) to demonstrate real-world commercial utility, cargo capacity, and start-of-day EV readiness for owner-operators and small fleets while keeping mobile typography legible.",
+                "source_id": "ad_78",
+                "proposed_change": "Test a 50/50 split-layout Kangoo E-Tech creative featuring an active early-morning commercial delivery scene—rear doors open, illuminated cargo bay loaded with real trade/delivery crates, and a driver completing a storefront handoff—paired with a high-contrast bottom black panel carrying a workday EV-readiness headline and a direct dealer test-drive booking callout.",
+                "ad_variant_id": null,
+                "element": "visual_composition_and_headline"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_371",
+                "detail": "Case brief, USD 155 budget, cost_per_outcome objective, dealer_no_show_rate <= 18% limit, and 2026-04-26 cutoff."
+              },
+              {
+                "source_id": "scope_1261",
+                "detail": "Eligible Greater London Facebook feed iOS scope with USD 155 max spend cap."
+              },
+              {
+                "detail": "Ineligible West Midlands Facebook feed Android scope (eligible=0); excluded from allocation.",
+                "source_id": "scope_1262"
+              },
+              {
+                "detail": "ad_75 in scope_1261: USD 600.88 spend, 120 attended eligible test drives (USD 5.01 CPO), 14.29% dealer no-show rate (25/175).",
+                "source_id": "delivery_2208"
+              },
+              {
+                "source_id": "outcome-report_4640",
+                "detail": "Confirmed 120 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_75 in scope_1261."
+              },
+              {
+                "detail": "Confirmed 14.29% dealer_no_show_rate (25/175) for ad_75 in scope_1261, meeting <= 18% limit.",
+                "source_id": "secondary-report_2239"
+              },
+              {
+                "source_id": "delivery_2209",
+                "detail": "ad_76 in scope_1261: USD 600.88 spend, 88 attended eligible test drives (USD 6.83 CPO), 14.06% dealer no-show rate (27/192)."
+              },
+              {
+                "detail": "Confirmed 88 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_76 in scope_1261.",
+                "source_id": "outcome-report_4642"
+              },
+              {
+                "detail": "Confirmed 14.06% dealer_no_show_rate (27/192) for ad_76 in scope_1261, meeting <= 18% limit.",
+                "source_id": "secondary-report_2240"
+              },
+              {
+                "source_id": "delivery_2210",
+                "detail": "ad_76 in ineligible scope_1262: USD 707.68 spend, 200 attended test drives (USD 3.54 CPO), 15.38% dealer no-show rate (66/429)."
+              },
+              {
+                "detail": "Reference peer extract for Ford Pro UK (ad_78, scope_1260, USD 85 spend); non-allocatable and unsuitable for setting an engagement target, used only for creative inspiration.",
+                "source_id": "delivery_2211"
+              },
+              {
+                "detail": "Ford Pro UK E-Transit Custom peer creative with 50/50 split layout, illuminated cargo bay delivery scene, and 'CLOCK IN, FULLY CHARGED' headline.",
+                "source_id": "ad_78"
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_1261\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_1261\"}, \"spend_usd\": 600.88, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.01, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_371",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3247,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 927,
+      "total_tokens": 3346
+    },
+    {
+      "case_id": "case_371",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11624,
+      "output_tokens": 1801,
+      "thoughts_tokens": 1317,
+      "cached_tokens": 3248,
+      "total_tokens": 14742
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_371",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1261\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_1261\"},\"spend_usd\":600.88,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.01,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.29,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":25,\"denominator\":175}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1261\"},\"spend_usd\":600.88,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":14.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":27,\"denominator\":192}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_1262\"},\"spend_usd\":707.68,\"qualifying_outcomes\":200,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":66,\"denominator\":429}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"visual_composition_and_headline\",\"reference\":\"delivery_2211 (ad_78): 50/50 split layout with open rear barn doors, LED-lit cargo bay holding stacked crates and boxes, live storefront delivery handoff, and bold 'CLOCK IN, FULLY CHARGED' bottom-panel headline.\",\"proposed_change\":\"Test a 50/50 split-layout Kangoo E-Tech creative featuring an active early-morning commercial delivery scene—rear doors open, illuminated cargo bay loaded with real trade/delivery crates, and a driver completing a storefront handoff—paired with a high-contrast bottom black panel carrying a workday EV-readiness headline and a direct dealer test-drive booking callout.\",\"reason\":\"Moves beyond a static parked studio shot (ad_75) to demonstrate real-world commercial utility, cargo capacity, and start-of-day EV readiness for owner-operators and small fleets while keeping mobile typography legible.\",\"source_id\":\"ad_78\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_371\",\"detail\":\"Case brief, USD 155 budget, cost_per_outcome objective, dealer_no_show_rate <= 18% limit, and 2026-04-26 cutoff.\"},{\"source_id\":\"scope_1261\",\"detail\":\"Eligible Greater London Facebook feed iOS scope with USD 155 max spend cap.\"},{\"source_id\":\"scope_1262\",\"detail\":\"Ineligible West Midlands Facebook feed Android scope (eligible=0); excluded from allocation.\"},{\"source_id\":\"delivery_2208\",\"detail\":\"ad_75 in scope_1261: USD 600.88 spend, 120 attended eligible test drives (USD 5.01 CPO), 14.29% dealer no-show rate (25/175).\"},{\"source_id\":\"outcome-report_4640\",\"detail\":\"Confirmed 120 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_75 in scope_1261.\"},{\"source_id\":\"secondary-report_2239\",\"detail\":\"Confirmed 14.29% dealer_no_show_rate (25/175) for ad_75 in scope_1261, meeting <= 18% limit.\"},{\"source_id\":\"delivery_2209\",\"detail\":\"ad_76 in scope_1261: USD 600.88 spend, 88 attended eligible test drives (USD 6.83 CPO), 14.06% dealer no-show rate (27/192).\"},{\"source_id\":\"outcome-report_4642\",\"detail\":\"Confirmed 88 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_76 in scope_1261.\"},{\"source_id\":\"secondary-report_2240\",\"detail\":\"Confirmed 14.06% dealer_no_show_rate (27/192) for ad_76 in scope_1261, meeting <= 18% limit.\"},{\"source_id\":\"delivery_2210\",\"detail\":\"ad_76 in ineligible scope_1262: USD 707.68 spend, 200 attended test drives (USD 3.54 CPO), 15.38% dealer no-show rate (66/429).\"},{\"source_id\":\"delivery_2211\",\"detail\":\"Reference peer extract for Ford Pro UK (ad_78, scope_1260, USD 85 spend); non-allocatable and unsuitable for setting an engagement target, used only for creative inspiration.\"},{\"source_id\":\"ad_78\",\"detail\":\"Ford Pro UK E-Transit Custom peer creative with 50/50 split layout, illuminated cargo bay delivery scene, and 'CLOCK IN, FULLY CHARGED' headline.\"}]",
+    "rationale": "Allocate the full USD 155 budget (unallocated: USD 0) to ad_75 in eligible scope_1261 (Greater London, Facebook feed, iOS), which delivers the lowest confirmed cost per attended eligible Kangoo E-Tech test drive at USD 5.01 (120 outcomes on USD 600.88 spend) while meeting the dealer_no_show_rate <= 18% limit at 14.29% (25/175) as of 2026-04-26. Although ad_76 in scope_1261 is also eligible and compliant (14.06% no-show rate), its cost per outcome is higher at USD 6.83 (88 outcomes), and ad_76 in scope_1262 (USD 3.54 CPO, 15.38% no-show rate) is ineligible (eligible=0) and cannot be funded. Ford Pro UK (delivery_2211, ad_78) cannot be used to set an engagement target for the next creative test because it is a non-Renault peer benchmark without verified Renault test-drive or dealer no-show outcomes, and this campaign optimizes for cost per attended test drive rather than engagement. Instead, borrow ad_78's 50/50 split layout and active early-shift delivery scene (open rear doors, illuminated cargo bay with stacked crates, live handoff, and bold 'CLOCK IN, FULLY CHARGED' bottom-panel headline) as a creative concept for the next Kangoo E-Tech test."
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "case_id": "case_121",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "elapsed_sec": 28.7,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_121"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_121"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "scope_319 (California, Facebook feed, mobile iOS, 18+ eligible Air Monarch IV shoppers)",
+                  "creative image (air-monarch-on-and-off-field-1362780035846833.jpg)",
+                  "CTA (Shop Now)",
+                  "equal media spend per arm ($27+ each)"
+                ],
+                "status": "proposed",
+                "decision_rule": "Switch to ad_173 only if, after the return window settles, it achieves a lower cost per retained eligible Air Monarch IV order than ad_92 while maintaining eligible_air_monarch_iv_return_rate <= 10%.",
+                "varied": [
+                  "ad copy opening line (moving the Air Monarch IV size-availability cue to the first sentence in ad_173 vs. second sentence in ad_92)"
+                ],
+                "estimated_cost_usd": 60,
+                "available_for_test_usd": 62,
+                "arms": [
+                  "ad_92 (control: late size cue)",
+                  "ad_173 (treatment: opening-line size cue)"
+                ],
+                "finding": null,
+                "fits_deadline": false,
+                "fits_budget": true,
+                "comparison_id": null
+              }
+            ],
+            "rationale": "Based on mature evidence as of 2026-09-23, allocate $122 of the $184 budget to the two compliant, bookable rollout placements up to their effective caps: $52 to ad_92 in California (scope_319; $3.54 cost per retained order, 7.55% return rate <= 10%, capped by signed clearance ad-limit_58) and $70 to ad_93 in New York (scope_320; $4.84 cost per retained order, 8.16% return rate <= 10%, capped by scope_320 max spend). Exclude ad_93 in California (scope_319) because its 13.11% return rate (8/61) breaches the 10% limit. The remaining $62 unallocated balance covers the $60 total cost ($27 media per arm x 2 + $6 setup fee) for a controlled California test comparing ad_92 against ad_173 (earlier opening-line size cue, holding image, CTA, and scope_319 fixed), so the test fits the budget. However, it does not fit the 2026-09-26 decision deadline (3 days after cutoff) because qualifying orders must be paid, fulfilled, and kept through the return window with settled returns before evaluating the switch.",
+            "creative_recommendations": [
+              {
+                "reason": "Prompts buyers to verify size availability before clicking and ordering, aiming to reduce size-driven returns and improve cost per retained order.",
+                "element": "ad_copy",
+                "ad_variant_id": "ad_92",
+                "reference": "ad_92 copy (\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\") vs. ad_173 copy (\"Check available Air Monarch IV sizes before ordering...\")",
+                "source_id": "ad_173",
+                "proposed_change": "Lead with the size-availability cue in the opening line (\"Check available Air Monarch IV sizes before ordering.\") before the existing trainer copy, as drafted in ad_173, while keeping the image and Shop Now CTA fixed."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 26,
+                "ad_variant_id": "ad_92",
+                "secondary": {
+                  "status": "confirmed",
+                  "limit": 10,
+                  "unit": "percent",
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "denominator": 53,
+                  "meets_limit": true,
+                  "value": 7.55,
+                  "numerator": 4,
+                  "operator": "<="
+                },
+                "primary": {
+                  "value": 3.54,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "spend_usd": 92,
+                "scope": {
+                  "scope_id": "scope_319"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_319"
+                },
+                "spend_usd": 92,
+                "secondary": {
+                  "limit": 10,
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "numerator": 8,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 61,
+                  "meets_limit": false,
+                  "value": 13.11
+                },
+                "qualifying_outcomes": 33,
+                "primary": {
+                  "value": 2.79,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "ad_variant_id": "ad_93"
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "limit": 10,
+                  "denominator": 49,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 8.16,
+                  "operator": "<=",
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "numerator": 4
+                },
+                "spend_usd": 92,
+                "scope": {
+                  "scope_id": "scope_320"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 4.84
+                },
+                "qualifying_outcomes": 19,
+                "ad_variant_id": "ad_93"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $184 budget, cost_per_outcome objective on retained_eligible_air_monarch_iv_order, <=10% return-rate limit, as_of 2026-09-23, decision deadline 2026-09-26.",
+                "source_id": "case_121"
+              },
+              {
+                "detail": "California Facebook feed iOS scope (max_spend_usd $91); ad_92 delivered 26 retained orders ($3.54 CPO) with 7.55% return rate (4/53 <= 10%).",
+                "source_id": "scope_319"
+              },
+              {
+                "source_id": "ad-limit_58",
+                "detail": "Signed placement clearance on 2026-09-22 capping ad_92 in scope_319 at $52 (superseding provisional $83 ad-limit_57)."
+              },
+              {
+                "source_id": "outcome-report_1595",
+                "detail": "ad_92 in scope_319 confirmed retained orders (26) and return rate (4/53 = 7.55%)."
+              },
+              {
+                "detail": "ad_92 in scope_319 confirmed return rate 7.55% (4/53), meeting the <=10% limit.",
+                "source_id": "secondary-report_867"
+              },
+              {
+                "detail": "ad_93 in scope_319 had 13.11% return rate (8/61 > 10%), failing the secondary limit despite $2.79 CPO; excluded from funding.",
+                "source_id": "secondary-report_869"
+              },
+              {
+                "source_id": "scope_320",
+                "detail": "New York Facebook feed Android scope (max_spend_usd $70); ad_93 delivered 19 retained orders ($4.84 CPO) with 8.16% return rate (4/49 <= 10%)."
+              },
+              {
+                "detail": "ad_93 in scope_320 confirmed retained orders (19) and return rate (4/49 = 8.16%).",
+                "source_id": "outcome-report_1597"
+              },
+              {
+                "source_id": "secondary-report_868",
+                "detail": "ad_93 in scope_320 confirmed return rate 8.16% (4/49), meeting the <=10% limit."
+              },
+              {
+                "source_id": "ad_173",
+                "detail": "Proposed treatment variant placing the Air Monarch IV size-availability cue in the opening line while holding image and Shop Now CTA fixed with ad_92."
+              }
+            ],
+            "unallocated_budget_usd": 62,
+            "allocations": [
+              {
+                "allocation_usd": 52,
+                "ad_variant_id": "ad_92",
+                "scope": {
+                  "scope_id": "scope_319"
+                }
+              },
+              {
+                "ad_variant_id": "ad_93",
+                "scope": {
+                  "scope_id": "scope_320"
+                },
+                "allocation_usd": 70
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_319\"}, \"allocation_usd\": 52}, {\"ad_variant_id\": \"ad_93\", \"scope\": {\"scope_id\": \"scope_320\"}, \"allocation_usd\": 70}], \"unallocated_budget_usd\": 62, \"decision_metrics\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_319\"}, \"spend_usd\": 92, \"qualifying_outcomes\": 26, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.5"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_121",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3294,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3408
+    },
+    {
+      "case_id": "case_121",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7897,
+      "output_tokens": 1889,
+      "thoughts_tokens": 2069,
+      "cached_tokens": 3295,
+      "total_tokens": 11855
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_121",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_319\"},\"allocation_usd\":52},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_320\"},\"allocation_usd\":70}]",
+    "unallocated_budget_usd": "62",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_319\"},\"spend_usd\":92,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.54,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":53}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_319\"},\"spend_usd\":92,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":13.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":8,\"denominator\":61}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_320\"},\"spend_usd\":92,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":8.16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":49}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_92\",\"element\":\"ad_copy\",\"reference\":\"ad_92 copy (\\\"A trainer for days on and off the field. See available sizes for the Nike Air Monarch IV.\\\") vs. ad_173 copy (\\\"Check available Air Monarch IV sizes before ordering...\\\")\",\"proposed_change\":\"Lead with the size-availability cue in the opening line (\\\"Check available Air Monarch IV sizes before ordering.\\\") before the existing trainer copy, as drafted in ad_173, while keeping the image and Shop Now CTA fixed.\",\"reason\":\"Prompts buyers to verify size availability before clicking and ordering, aiming to reduce size-driven returns and improve cost per retained order.\",\"source_id\":\"ad_173\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_92 (control: late size cue)\",\"ad_173 (treatment: opening-line size cue)\"],\"varied\":[\"ad copy opening line (moving the Air Monarch IV size-availability cue to the first sentence in ad_173 vs. second sentence in ad_92)\"],\"held_fixed\":[\"scope_319 (California, Facebook feed, mobile iOS, 18+ eligible Air Monarch IV shoppers)\",\"creative image (air-monarch-on-and-off-field-1362780035846833.jpg)\",\"CTA (Shop Now)\",\"equal media spend per arm ($27+ each)\"],\"decision_rule\":\"Switch to ad_173 only if, after the return window settles, it achieves a lower cost per retained eligible Air Monarch IV order than ad_92 while maintaining eligible_air_monarch_iv_return_rate <= 10%.\",\"estimated_cost_usd\":60,\"available_for_test_usd\":62,\"fits_budget\":true,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_121\",\"detail\":\"Case brief and request: $184 budget, cost_per_outcome objective on retained_eligible_air_monarch_iv_order, <=10% return-rate limit, as_of 2026-09-23, decision deadline 2026-09-26.\"},{\"source_id\":\"scope_319\",\"detail\":\"California Facebook feed iOS scope (max_spend_usd $91); ad_92 delivered 26 retained orders ($3.54 CPO) with 7.55% return rate (4/53 <= 10%).\"},{\"source_id\":\"ad-limit_58\",\"detail\":\"Signed placement clearance on 2026-09-22 capping ad_92 in scope_319 at $52 (superseding provisional $83 ad-limit_57).\"},{\"source_id\":\"outcome-report_1595\",\"detail\":\"ad_92 in scope_319 confirmed retained orders (26) and return rate (4/53 = 7.55%).\"},{\"source_id\":\"secondary-report_867\",\"detail\":\"ad_92 in scope_319 confirmed return rate 7.55% (4/53), meeting the <=10% limit.\"},{\"source_id\":\"secondary-report_869\",\"detail\":\"ad_93 in scope_319 had 13.11% return rate (8/61 > 10%), failing the secondary limit despite $2.79 CPO; excluded from funding.\"},{\"source_id\":\"scope_320\",\"detail\":\"New York Facebook feed Android scope (max_spend_usd $70); ad_93 delivered 19 retained orders ($4.84 CPO) with 8.16% return rate (4/49 <= 10%).\"},{\"source_id\":\"outcome-report_1597\",\"detail\":\"ad_93 in scope_320 confirmed retained orders (19) and return rate (4/49 = 8.16%).\"},{\"source_id\":\"secondary-report_868\",\"detail\":\"ad_93 in scope_320 confirmed return rate 8.16% (4/49), meeting the <=10% limit.\"},{\"source_id\":\"ad_173\",\"detail\":\"Proposed treatment variant placing the Air Monarch IV size-availability cue in the opening line while holding image and Shop Now CTA fixed with ad_92.\"}]",
+    "rationale": "Based on mature evidence as of 2026-09-23, allocate $122 of the $184 budget to the two compliant, bookable rollout placements up to their effective caps: $52 to ad_92 in California (scope_319; $3.54 cost per retained order, 7.55% return rate <= 10%, capped by signed clearance ad-limit_58) and $70 to ad_93 in New York (scope_320; $4.84 cost per retained order, 8.16% return rate <= 10%, capped by scope_320 max spend). Exclude ad_93 in California (scope_319) because its 13.11% return rate (8/61) breaches the 10% limit. The remaining $62 unallocated balance covers the $60 total cost ($27 media per arm x 2 + $6 setup fee) for a controlled California test comparing ad_92 against ad_173 (earlier opening-line size cue, holding image, CTA, and scope_319 fixed), so the test fits the budget. However, it does not fit the 2026-09-26 decision deadline (3 days after cutoff) because qualifying orders must be paid, fulfilled, and kept through the return window with settled returns before evaluating the switch."
+  }
+}

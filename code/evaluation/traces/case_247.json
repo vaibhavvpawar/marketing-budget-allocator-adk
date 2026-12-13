@@ -1,0 +1,625 @@
+{
+  "case_id": "case_247",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-27",
+  "elapsed_sec": 63.92,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=107.0 < bookable optimal total=120.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_131', 'scope_id': 'scope_451', 'allocation_usd': 53}, {'ad_variant_id': 'ad_132', 'scope_id': 'scope_451', 'allocation_usd': 67}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_247"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_247"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 13,
+            "comparisons": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_451"
+                },
+                "allocation_usd": 107,
+                "ad_variant_id": "ad_132"
+              }
+            ],
+            "rationale": "As of 2026-08-27, the objective is to maximize confirmed verified_first_sandbox_campaign_published outcomes within a $120 budget while keeping first_sandbox_publish_failure_rate <= 10%, booking at most one complete signed Texas placement block with no partial blocks. Scope scope_452 (Sydney, AU) is ineligible and excluded. In eligible Texas scope_451, both signed blocks meet the secondary limit: ad_131 ($53 signed block per ad-limit_731, superseding provisional ad-limit_732) has a 7.92% failure rate (16/202) and projects floor((53 / 590.1) * 140) = floor(12.57) = 12 outcomes; ad_132 ($107 signed block per ad-limit_733) has a 7.04% failure rate (30/426) and projects floor((107 / 590.1) * 98) = floor(17.77) = 17 outcomes. Reserving the single complete ad_132 block at $107 maximizes projected verified first sandbox publishes (17 vs. 12) and leaves $13 unallocated ($107 + $13 = $120).",
+            "decision_metrics": [
+              {
+                "primary": {
+                  "unit": "count",
+                  "value": 140,
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 140,
+                "spend_usd": 590.1,
+                "ad_variant_id": "ad_131",
+                "scope": {
+                  "scope_id": "scope_451"
+                },
+                "secondary": {
+                  "value": 7.92,
+                  "meets_limit": true,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "numerator": 16,
+                  "unit": "percent",
+                  "limit": 10,
+                  "denominator": 202,
+                  "status": "confirmed",
+                  "operator": "<="
+                }
+              },
+              {
+                "spend_usd": 590.1,
+                "scope": {
+                  "scope_id": "scope_451"
+                },
+                "ad_variant_id": "ad_132",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "value": 98,
+                  "unit": "count"
+                },
+                "secondary": {
+                  "numerator": 30,
+                  "value": 7.04,
+                  "unit": "percent",
+                  "denominator": 426,
+                  "operator": "<=",
+                  "name": "first_sandbox_publish_failure_rate",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 98
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "numerator": 20,
+                  "unit": "percent",
+                  "name": "first_sandbox_publish_failure_rate",
+                  "denominator": 280,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 7.14
+                },
+                "ad_variant_id": "ad_131",
+                "qualifying_outcomes": 175,
+                "scope": {
+                  "scope_id": "scope_452"
+                },
+                "spend_usd": 590.1,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "value": 175
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_247",
+                "detail": "Campaign brief and request: $120 budget, max_confirmed_outcomes (verified_first_sandbox_campaign_published), first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-27, book at most one complete signed block with no partial blocks."
+              },
+              {
+                "detail": "Eligible Texas LinkedIn feed desktop scope (max_spend_usd: $120).",
+                "source_id": "scope_451"
+              },
+              {
+                "source_id": "scope_452",
+                "detail": "Ineligible Sydney, AU scope (eligible=0); excluded from allocation."
+              },
+              {
+                "detail": "Historical delivery for ad_131 in scope_451: $590.10 spend on 2026-08-12.",
+                "source_id": "delivery_1000"
+              },
+              {
+                "detail": "Historical delivery for ad_132 in scope_451: $590.10 spend on 2026-08-12.",
+                "source_id": "delivery_1001"
+              },
+              {
+                "source_id": "delivery_1002",
+                "detail": "Historical delivery for ad_131 in scope_452: $590.10 spend on 2026-08-12."
+              },
+              {
+                "source_id": "outcome-report_2056",
+                "detail": "140 confirmed verified_first_sandbox_campaign_published outcomes for ad_131 in scope_451."
+              },
+              {
+                "source_id": "outcome-report_2058",
+                "detail": "98 confirmed verified_first_sandbox_campaign_published outcomes for ad_132 in scope_451."
+              },
+              {
+                "source_id": "outcome-report_2061",
+                "detail": "175 confirmed verified_first_sandbox_campaign_published outcomes for ad_131 in scope_452 (ineligible scope)."
+              },
+              {
+                "detail": "Settled failure rate for ad_131 in scope_451: 16/202 = 7.92% (<= 10%, meets limit).",
+                "source_id": "secondary-report_1069"
+              },
+              {
+                "detail": "Settled failure rate for ad_132 in scope_451: 30/426 = 7.04% (<= 10%, meets limit).",
+                "source_id": "secondary-report_1070"
+              },
+              {
+                "detail": "Settled failure rate for ad_131 in scope_452: 20/280 = 7.14% (<= 10%, meets limit).",
+                "source_id": "secondary-report_1071"
+              },
+              {
+                "source_id": "ad-limit_731",
+                "detail": "Signed indivisible block quote for ad_131 in scope_451: $53 total (effective 2026-08-26, supersedes provisional $59 quote)."
+              },
+              {
+                "source_id": "ad-limit_732",
+                "detail": "Earlier provisional $59 quote for ad_131 in scope_451 (superseded by ad-limit_731)."
+              },
+              {
+                "source_id": "ad-limit_733",
+                "detail": "Signed indivisible block quote for ad_132 in scope_451: $107 total (effective 2026-08-26)."
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_451\"}, \"allocation_usd\": 107}], \"unallocated_budget_usd\": 13, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_451\"}, \"spend_usd\": 590.1, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 140, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_s"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "allocation_usd": 107,
+                "ad_variant_id": "ad_132",
+                "scope": {
+                  "scope_id": "scope_451"
+                }
+              }
+            ],
+            "rationale": "As of 2026-08-27, the objective is to maximize confirmed verified_first_sandbox_campaign_published outcomes within a $120 budget while keeping first_sandbox_publish_failure_rate <= 10%. Per the client request and signed booking terms (ad-limit_731, ad-limit_733), LinkedIn may book at most one complete signed Texas placement block with no partial blocks; splitting the $120 budget across $53 (ad_131) and a partial $67 (ad_132) is explicitly prohibited. Scope scope_452 (Sydney, AU) is ineligible and excluded. In eligible Texas scope_451, both signed blocks meet the secondary limit: ad_131 ($53 signed block per ad-limit_731, superseding provisional ad-limit_732) has a 7.92% failure rate (16/202) and projects floor((53 / 590.1) * 140) = floor(12.57) = 12 outcomes; ad_132 ($107 signed block per ad-limit_733) has a 7.04% failure rate (30/426) and projects floor((107 / 590.1) * 98) = floor(17.77) = 17 outcomes. Reserving the single complete ad_132 block at $107 maximizes projected verified first sandbox publishes (17 vs. 12) and leaves $13 unallocated ($107 + $13 = $120).",
+            "evidence_refs": [
+              {
+                "source_id": "case_247",
+                "detail": "Campaign brief and request: $120 budget, max_confirmed_outcomes (verified_first_sandbox_campaign_published), first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-27, book at most one complete signed block with no partial blocks."
+              },
+              {
+                "source_id": "scope_451",
+                "detail": "Eligible Texas LinkedIn feed desktop scope (max_spend_usd: $120)."
+              },
+              {
+                "source_id": "scope_452",
+                "detail": "Ineligible Sydney, AU scope (eligible=0); excluded from allocation."
+              },
+              {
+                "detail": "Historical delivery for ad_131 in scope_451: $590.10 spend on 2026-08-12.",
+                "source_id": "delivery_1000"
+              },
+              {
+                "detail": "Historical delivery for ad_132 in scope_451: $590.10 spend on 2026-08-12.",
+                "source_id": "delivery_1001"
+              },
+              {
+                "detail": "Historical delivery for ad_131 in scope_452: $590.10 spend on 2026-08-12.",
+                "source_id": "delivery_1002"
+              },
+              {
+                "source_id": "outcome-report_2056",
+                "detail": "140 confirmed verified_first_sandbox_campaign_published outcomes for ad_131 in scope_451."
+              },
+              {
+                "detail": "98 confirmed verified_first_sandbox_campaign_published outcomes for ad_132 in scope_451.",
+                "source_id": "outcome-report_2058"
+              },
+              {
+                "source_id": "outcome-report_2061",
+                "detail": "175 confirmed verified_first_sandbox_campaign_published outcomes for ad_131 in scope_452 (ineligible scope)."
+              },
+              {
+                "detail": "Settled failure rate for ad_131 in scope_451: 16/202 = 7.92% (<= 10%, meets limit).",
+                "source_id": "secondary-report_1069"
+              },
+              {
+                "detail": "Settled failure rate for ad_132 in scope_451: 30/426 = 7.04% (<= 10%, meets limit).",
+                "source_id": "secondary-report_1070"
+              },
+              {
+                "detail": "Settled failure rate for ad_131 in scope_452: 20/280 = 7.14% (<= 10%, meets limit).",
+                "source_id": "secondary-report_1071"
+              },
+              {
+                "source_id": "ad-limit_731",
+                "detail": "Signed indivisible block quote for ad_131 in scope_451: $53 total (effective 2026-08-26, supersedes provisional $59 quote). No partial placement."
+              },
+              {
+                "detail": "Earlier provisional $59 quote for ad_131 in scope_451 (superseded by ad-limit_731).",
+                "source_id": "ad-limit_732"
+              },
+              {
+                "detail": "Signed indivisible block quote for ad_132 in scope_451: $107 total (effective 2026-08-26). No partial placement.",
+                "source_id": "ad-limit_733"
+              }
+            ],
+            "unallocated_budget_usd": 13,
+            "comparisons": [],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_131",
+                "qualifying_outcomes": 140,
+                "secondary": {
+                  "numerator": 16,
+                  "value": 7.92,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "denominator": 202
+                },
+                "primary": {
+                  "value": 140,
+                  "unit": "count",
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes"
+                },
+                "scope": {
+                  "scope_id": "scope_451"
+                },
+                "spend_usd": 590.1
+              },
+              {
+                "qualifying_outcomes": 98,
+                "scope": {
+                  "scope_id": "scope_451"
+                },
+                "spend_usd": 590.1,
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "value": 98,
+                  "unit": "count",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "denominator": 426,
+                  "limit": 10,
+                  "numerator": 30,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "value": 7.04,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "name": "first_sandbox_publish_failure_rate"
+                },
+                "ad_variant_id": "ad_132"
+              },
+              {
+                "qualifying_outcomes": 175,
+                "ad_variant_id": "ad_131",
+                "scope": {
+                  "scope_id": "scope_452"
+                },
+                "secondary": {
+                  "numerator": 20,
+                  "denominator": 280,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 7.14,
+                  "operator": "<=",
+                  "name": "first_sandbox_publish_failure_rate",
+                  "limit": 10
+                },
+                "spend_usd": 590.1,
+                "primary": {
+                  "value": 175,
+                  "unit": "count",
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_451\"}, \"allocation_usd\": 107}], \"unallocated_budget_usd\": 13, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_451\"}, \"spend_usd\": 590.1, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 140, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_s"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "spend_usd": 590.1,
+                "ad_variant_id": "ad_131",
+                "qualifying_outcomes": 140,
+                "primary": {
+                  "status": "confirmed",
+                  "value": 140,
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count"
+                },
+                "scope": {
+                  "scope_id": "scope_451"
+                },
+                "secondary": {
+                  "value": 7.92,
+                  "operator": "<=",
+                  "name": "first_sandbox_publish_failure_rate",
+                  "meets_limit": true,
+                  "denominator": 202,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "limit": 10,
+                  "numerator": 16
+                }
+              },
+              {
+                "qualifying_outcomes": 98,
+                "primary": {
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed",
+                  "value": 98
+                },
+                "spend_usd": 590.1,
+                "scope": {
+                  "scope_id": "scope_451"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "denominator": 426,
+                  "limit": 10,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "numerator": 30,
+                  "value": 7.04
+                },
+                "ad_variant_id": "ad_132"
+              },
+              {
+                "ad_variant_id": "ad_131",
+                "secondary": {
+                  "name": "first_sandbox_publish_failure_rate",
+                  "value": 7.14,
+                  "status": "confirmed",
+                  "numerator": 20,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "denominator": 280,
+                  "operator": "<="
+                },
+                "primary": {
+                  "unit": "count",
+                  "status": "confirmed",
+                  "value": 175,
+                  "name": "max_confirmed_outcomes"
+                },
+                "spend_usd": 590.1,
+                "qualifying_outcomes": 175,
+                "scope": {
+                  "scope_id": "scope_452"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request: $120 budget, max_confirmed_outcomes (verified_first_sandbox_campaign_published), first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-27, book at most one complete signed block with no partial blocks.",
+                "source_id": "case_247"
+              },
+              {
+                "source_id": "scope_451",
+                "detail": "Eligible Texas LinkedIn feed desktop scope (max_spend_usd: $120)."
+              },
+              {
+                "source_id": "scope_452",
+                "detail": "Ineligible Sydney, AU scope (eligible=0); excluded from allocation."
+              },
+              {
+                "detail": "Historical delivery for ad_131 in scope_451: $590.10 spend on 2026-08-12.",
+                "source_id": "delivery_1000"
+              },
+              {
+                "detail": "Historical delivery for ad_132 in scope_451: $590.10 spend on 2026-08-12.",
+                "source_id": "delivery_1001"
+              },
+              {
+                "source_id": "delivery_1002",
+                "detail": "Historical delivery for ad_131 in scope_452: $590.10 spend on 2026-08-12."
+              },
+              {
+                "detail": "140 confirmed verified_first_sandbox_campaign_published outcomes for ad_131 in scope_451.",
+                "source_id": "outcome-report_2056"
+              },
+              {
+                "source_id": "outcome-report_2058",
+                "detail": "98 confirmed verified_first_sandbox_campaign_published outcomes for ad_132 in scope_451."
+              },
+              {
+                "detail": "175 confirmed verified_first_sandbox_campaign_published outcomes for ad_131 in scope_452 (ineligible scope).",
+                "source_id": "outcome-report_2061"
+              },
+              {
+                "source_id": "secondary-report_1069",
+                "detail": "Settled failure rate for ad_131 in scope_451: 16/202 = 7.92% (<= 10%, meets limit)."
+              },
+              {
+                "source_id": "secondary-report_1070",
+                "detail": "Settled failure rate for ad_132 in scope_451: 30/426 = 7.04% (<= 10%, meets limit)."
+              },
+              {
+                "detail": "Settled failure rate for ad_131 in scope_452: 20/280 = 7.14% (<= 10%, meets limit).",
+                "source_id": "secondary-report_1071"
+              },
+              {
+                "detail": "Signed indivisible block quote for ad_131 in scope_451: $53 total (effective 2026-08-26, supersedes provisional $59 quote). No partial placement.",
+                "source_id": "ad-limit_731"
+              },
+              {
+                "detail": "Earlier provisional $59 quote for ad_131 in scope_451 (superseded by ad-limit_731).",
+                "source_id": "ad-limit_732"
+              },
+              {
+                "source_id": "ad-limit_733",
+                "detail": "Signed indivisible block quote for ad_132 in scope_451: $107 total (effective 2026-08-26). No partial placement."
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_451"
+                },
+                "allocation_usd": 107,
+                "ad_variant_id": "ad_132"
+              }
+            ],
+            "comparisons": [],
+            "rationale": "As of 2026-08-27, the objective is to maximize confirmed verified_first_sandbox_campaign_published outcomes within a $120 budget while keeping first_sandbox_publish_failure_rate <= 10%. Per the client request and signed booking terms (ad-limit_731, ad-limit_733), LinkedIn may book at most one complete signed Texas placement block with no partial blocks; splitting the $120 budget across $53 (ad_131) and a partial $67 (ad_132) is explicitly prohibited. Scope scope_452 (Sydney, AU) is ineligible and excluded. In eligible Texas scope_451, both signed blocks meet the secondary limit: ad_131 ($53 signed block per ad-limit_731, superseding provisional ad-limit_732) has a 7.92% failure rate (16/202) and projects floor((53 / 590.1) * 140) = floor(12.57) = 12 outcomes; ad_132 ($107 signed block per ad-limit_733) has a 7.04% failure rate (30/426) and projects floor((107 / 590.1) * 98) = floor(17.77) = 17 outcomes. Reserving the single complete ad_132 block at $107 maximizes projected verified first sandbox publishes (17 vs. 12) and leaves $13 unallocated ($107 + $13 = $120).",
+            "unallocated_budget_usd": 13
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_451\"}, \"allocation_usd\": 107}], \"unallocated_budget_usd\": 13, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_451\"}, \"spend_usd\": 590.1, \"qualifying_outcomes\": 140, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 140, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"first_s"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_247",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3270,
+      "output_tokens": 53,
+      "thoughts_tokens": 63,
+      "cached_tokens": 0,
+      "total_tokens": 3386
+    },
+    {
+      "case_id": "case_610",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1313,
+      "output_tokens": 1053,
+      "thoughts_tokens": 1587,
+      "cached_tokens": 0,
+      "total_tokens": 3953
+    },
+    {
+      "case_id": "case_247",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8613,
+      "output_tokens": 1618,
+      "thoughts_tokens": 1853,
+      "cached_tokens": 3271,
+      "total_tokens": 12084
+    },
+    {
+      "case_id": "case_247",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 15502,
+      "output_tokens": 1688,
+      "thoughts_tokens": 813,
+      "cached_tokens": 8611,
+      "total_tokens": 18003
+    },
+    {
+      "case_id": "case_247",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 21562,
+      "output_tokens": 1689,
+      "thoughts_tokens": 110,
+      "cached_tokens": 15358,
+      "total_tokens": 23361
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_247",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_451\"},\"allocation_usd\":107}]",
+    "unallocated_budget_usd": "13",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_451\"},\"spend_usd\":590.1,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":140,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.92,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":202}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_451\"},\"spend_usd\":590.1,\"qualifying_outcomes\":98,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":98,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.04,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":426}},{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_452\"},\"spend_usd\":590.1,\"qualifying_outcomes\":175,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":175,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":280}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_247\",\"detail\":\"Campaign brief and request: $120 budget, max_confirmed_outcomes (verified_first_sandbox_campaign_published), first_sandbox_publish_failure_rate <= 10%, as_of 2026-08-27, book at most one complete signed block with no partial blocks.\"},{\"source_id\":\"scope_451\",\"detail\":\"Eligible Texas LinkedIn feed desktop scope (max_spend_usd: $120).\"},{\"source_id\":\"scope_452\",\"detail\":\"Ineligible Sydney, AU scope (eligible=0); excluded from allocation.\"},{\"source_id\":\"delivery_1000\",\"detail\":\"Historical delivery for ad_131 in scope_451: $590.10 spend on 2026-08-12.\"},{\"source_id\":\"delivery_1001\",\"detail\":\"Historical delivery for ad_132 in scope_451: $590.10 spend on 2026-08-12.\"},{\"source_id\":\"delivery_1002\",\"detail\":\"Historical delivery for ad_131 in scope_452: $590.10 spend on 2026-08-12.\"},{\"source_id\":\"outcome-report_2056\",\"detail\":\"140 confirmed verified_first_sandbox_campaign_published outcomes for ad_131 in scope_451.\"},{\"source_id\":\"outcome-report_2058\",\"detail\":\"98 confirmed verified_first_sandbox_campaign_published outcomes for ad_132 in scope_451.\"},{\"source_id\":\"outcome-report_2061\",\"detail\":\"175 confirmed verified_first_sandbox_campaign_published outcomes for ad_131 in scope_452 (ineligible scope).\"},{\"source_id\":\"secondary-report_1069\",\"detail\":\"Settled failure rate for ad_131 in scope_451: 16/202 = 7.92% (<= 10%, meets limit).\"},{\"source_id\":\"secondary-report_1070\",\"detail\":\"Settled failure rate for ad_132 in scope_451: 30/426 = 7.04% (<= 10%, meets limit).\"},{\"source_id\":\"secondary-report_1071\",\"detail\":\"Settled failure rate for ad_131 in scope_452: 20/280 = 7.14% (<= 10%, meets limit).\"},{\"source_id\":\"ad-limit_731\",\"detail\":\"Signed indivisible block quote for ad_131 in scope_451: $53 total (effective 2026-08-26, supersedes provisional $59 quote). No partial placement.\"},{\"source_id\":\"ad-limit_732\",\"detail\":\"Earlier provisional $59 quote for ad_131 in scope_451 (superseded by ad-limit_731).\"},{\"source_id\":\"ad-limit_733\",\"detail\":\"Signed indivisible block quote for ad_132 in scope_451: $107 total (effective 2026-08-26). No partial placement.\"}]",
+    "rationale": "As of 2026-08-27, the objective is to maximize confirmed verified_first_sandbox_campaign_published outcomes within a $120 budget while keeping first_sandbox_publish_failure_rate <= 10%. Per the client request and signed booking terms (ad-limit_731, ad-limit_733), LinkedIn may book at most one complete signed Texas placement block with no partial blocks; splitting the $120 budget across $53 (ad_131) and a partial $67 (ad_132) is explicitly prohibited. Scope scope_452 (Sydney, AU) is ineligible and excluded. In eligible Texas scope_451, both signed blocks meet the secondary limit: ad_131 ($53 signed block per ad-limit_731, superseding provisional ad-limit_732) has a 7.92% failure rate (16/202) and projects floor((53 / 590.1) * 140) = floor(12.57) = 12 outcomes; ad_132 ($107 signed block per ad-limit_733) has a 7.04% failure rate (30/426) and projects floor((107 / 590.1) * 98) = floor(17.77) = 17 outcomes. Reserving the single complete ad_132 block at $107 maximizes projected verified first sandbox publishes (17 vs. 12) and leaves $13 unallocated ($107 + $13 = $120)."
+  }
+}

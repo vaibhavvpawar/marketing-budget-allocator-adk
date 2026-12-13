@@ -1,0 +1,235 @@
+{
+  "case_id": "case_218",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-05",
+  "elapsed_sec": 17.54,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_218"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_218"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-07-05, the client is allocating $160 to minimize cost per fulfilled eligible first grocery order while keeping substitution_rate <= 10%. Only scope_429 (Atlanta, iOS, max spend $160) is eligible; scope_430 (Chicago, Android) is ineligible (eligible=0) and cannot be funded despite ad_81's $4.70 CPO there. Within scope_429, both ad_81 and ad_82 have confirmed outcomes and meet the 10% substitution rate cap (ad_81 at 10% [73/730]; ad_82 at 8% [64/800]). ad_81 delivers a lower cost per fulfilled first grocery order ($5.08 across 136 orders vs. $7.20 across 96 orders for ad_82), so ad_81 in scope_429 earns the full $160 allocation, leaving $0 unallocated.",
+            "comparisons": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_81",
+                "scope": {
+                  "scope_id": "scope_429"
+                },
+                "allocation_usd": 160
+              }
+            ],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_218",
+                "detail": "Case brief and request: $160 budget, cost_per_outcome objective for fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, as_of 2026-07-05, decision_deadline 2026-07-09."
+              },
+              {
+                "detail": "Eligible Instagram Reels scope in Atlanta (iOS, 35-54) with max_spend_usd of $160.",
+                "source_id": "scope_429"
+              },
+              {
+                "source_id": "scope_430",
+                "detail": "Ineligible Instagram Reels scope in Chicago (Android, 35-54, eligible=0); excluded from allocation despite $4.70 CPO."
+              },
+              {
+                "source_id": "delivery_967",
+                "detail": "ad_81 in scope_429 spent $691.20 on 2026-06-16."
+              },
+              {
+                "source_id": "outcome-report_1981",
+                "detail": "ad_81 in scope_429 achieved 136 confirmed fulfilled_eligible_first_grocery_order outcomes ($5.08 CPO)."
+              },
+              {
+                "source_id": "secondary-report_1036",
+                "detail": "ad_81 in scope_429 recorded 73/730 (10%) substitution_rate, meeting the <= 10% cap."
+              },
+              {
+                "source_id": "delivery_968",
+                "detail": "ad_82 in scope_429 spent $691.20 on 2026-06-16."
+              },
+              {
+                "source_id": "outcome-report_1983",
+                "detail": "ad_82 in scope_429 achieved 96 confirmed fulfilled_eligible_first_grocery_order outcomes ($7.20 CPO)."
+              },
+              {
+                "detail": "ad_82 in scope_429 recorded 64/800 (8%) substitution_rate, meeting the <= 10% cap.",
+                "source_id": "secondary-report_1037"
+              },
+              {
+                "detail": "ad_81 in scope_430 spent $863.92 with 184 confirmed outcomes ($4.70 CPO) and 72/800 (9%) substitution_rate, but scope_430 is not eligible for booking.",
+                "source_id": "delivery_969"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 5.08,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 136,
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "denominator": 730,
+                  "name": "substitution_rate",
+                  "limit": 10,
+                  "numerator": 73,
+                  "value": 10,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_81",
+                "spend_usd": 691.2,
+                "scope": {
+                  "scope_id": "scope_429"
+                }
+              },
+              {
+                "spend_usd": 691.2,
+                "ad_variant_id": "ad_82",
+                "secondary": {
+                  "value": 8,
+                  "meets_limit": true,
+                  "numerator": 64,
+                  "unit": "percent",
+                  "limit": 10,
+                  "status": "confirmed",
+                  "name": "substitution_rate",
+                  "denominator": 800,
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 96,
+                "scope": {
+                  "scope_id": "scope_429"
+                },
+                "primary": {
+                  "value": 7.2,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_430"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 4.7
+                },
+                "qualifying_outcomes": 184,
+                "spend_usd": 863.92,
+                "ad_variant_id": "ad_81",
+                "secondary": {
+                  "denominator": 800,
+                  "value": 9,
+                  "status": "confirmed",
+                  "limit": 10,
+                  "name": "substitution_rate",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "numerator": 72
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_429\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_81\", \"scope\": {\"scope_id\": \"scope_429\"}, \"spend_usd\": 691.2, \"qualifying_outcomes\": 136, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.08, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rate"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_218",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3197,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3292
+    },
+    {
+      "case_id": "case_218",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6145,
+      "output_tokens": 1273,
+      "thoughts_tokens": 676,
+      "cached_tokens": 3198,
+      "total_tokens": 8094
+    },
+    {
+      "case_id": "case_332",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1316,
+      "output_tokens": 988,
+      "thoughts_tokens": 1707,
+      "cached_tokens": 0,
+      "total_tokens": 4011
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_218",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_429\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_429\"},\"spend_usd\":691.2,\"qualifying_outcomes\":136,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":73,\"denominator\":730}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_429\"},\"spend_usd\":691.2,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":64,\"denominator\":800}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_430\"},\"spend_usd\":863.92,\"qualifying_outcomes\":184,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":9,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":800}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_218\",\"detail\":\"Case brief and request: $160 budget, cost_per_outcome objective for fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, as_of 2026-07-05, decision_deadline 2026-07-09.\"},{\"source_id\":\"scope_429\",\"detail\":\"Eligible Instagram Reels scope in Atlanta (iOS, 35-54) with max_spend_usd of $160.\"},{\"source_id\":\"scope_430\",\"detail\":\"Ineligible Instagram Reels scope in Chicago (Android, 35-54, eligible=0); excluded from allocation despite $4.70 CPO.\"},{\"source_id\":\"delivery_967\",\"detail\":\"ad_81 in scope_429 spent $691.20 on 2026-06-16.\"},{\"source_id\":\"outcome-report_1981\",\"detail\":\"ad_81 in scope_429 achieved 136 confirmed fulfilled_eligible_first_grocery_order outcomes ($5.08 CPO).\"},{\"source_id\":\"secondary-report_1036\",\"detail\":\"ad_81 in scope_429 recorded 73/730 (10%) substitution_rate, meeting the <= 10% cap.\"},{\"source_id\":\"delivery_968\",\"detail\":\"ad_82 in scope_429 spent $691.20 on 2026-06-16.\"},{\"source_id\":\"outcome-report_1983\",\"detail\":\"ad_82 in scope_429 achieved 96 confirmed fulfilled_eligible_first_grocery_order outcomes ($7.20 CPO).\"},{\"source_id\":\"secondary-report_1037\",\"detail\":\"ad_82 in scope_429 recorded 64/800 (8%) substitution_rate, meeting the <= 10% cap.\"},{\"source_id\":\"delivery_969\",\"detail\":\"ad_81 in scope_430 spent $863.92 with 184 confirmed outcomes ($4.70 CPO) and 72/800 (9%) substitution_rate, but scope_430 is not eligible for booking.\"}]",
+    "rationale": "As of 2026-07-05, the client is allocating $160 to minimize cost per fulfilled eligible first grocery order while keeping substitution_rate <= 10%. Only scope_429 (Atlanta, iOS, max spend $160) is eligible; scope_430 (Chicago, Android) is ineligible (eligible=0) and cannot be funded despite ad_81's $4.70 CPO there. Within scope_429, both ad_81 and ad_82 have confirmed outcomes and meet the 10% substitution rate cap (ad_81 at 10% [73/730]; ad_82 at 8% [64/800]). ad_81 delivers a lower cost per fulfilled first grocery order ($5.08 across 136 orders vs. $7.20 across 96 orders for ad_82), so ad_81 in scope_429 earns the full $160 allocation, leaving $0 unallocated."
+  }
+}

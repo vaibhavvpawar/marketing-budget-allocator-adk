@@ -1,0 +1,196 @@
+{
+  "case_id": "case_87",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-02",
+  "elapsed_sec": 17.4,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_87"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_87"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "allocation_usd": 65,
+                "scope": {
+                  "scope_id": "scope_360"
+                },
+                "ad_variant_id": "ad_12"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_87",
+                "detail": "Case brief and request: $130 budget, cost_per_outcome objective on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, minimum 11 confirmed outcomes, as_of 2026-06-02, decision deadline 2026-06-04."
+              },
+              {
+                "detail": "Eligible Seattle Facebook Feed iOS 35-44 scope with $130 scope max spend.",
+                "source_id": "scope_360"
+              },
+              {
+                "detail": "Delivery for ad_12 in scope_360 on 2026-05-22 with $77.87 spend, 6,585 impressions, and 300 clicks.",
+                "source_id": "delivery_862"
+              },
+              {
+                "detail": "Confirmed 13 first_fulfilled_attributed_app_order outcomes for ad_12 (cost_per_outcome $5.99), meeting the >= 11 confirmed outcomes threshold.",
+                "source_id": "outcome-report_1737"
+              },
+              {
+                "source_id": "secondary-report_931",
+                "detail": "Confirmed seven_day_uninstall_rate of 7.84% (8/102) for ad_12, meeting the <= 10% limit."
+              },
+              {
+                "source_id": "ad-limit_77",
+                "detail": "Approved spend ceiling of $65 for ad_12 in scope_360 effective 2026-06-01, capping allocation at $65."
+              },
+              {
+                "detail": "Delivery for ad_13 in scope_360 on 2026-05-22 with $77.87 spend, 5,365 impressions, and 260 clicks.",
+                "source_id": "delivery_861"
+              },
+              {
+                "detail": "Pending first_fulfilled_attributed_app_order report for ad_13; settles 2026-06-05, after both the 2026-06-02 cutoff and 2026-06-04 decision deadline.",
+                "source_id": "outcome-report_1738"
+              },
+              {
+                "source_id": "secondary-report_930",
+                "detail": "Confirmed seven_day_uninstall_rate of 7.38% (9/122) for ad_13, meeting the <= 10% limit."
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "numerator": 8,
+                  "denominator": 102,
+                  "limit": 10,
+                  "value": 7.84,
+                  "name": "seven_day_uninstall_rate",
+                  "unit": "percent",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 13,
+                "ad_variant_id": "ad_12",
+                "spend_usd": 77.87,
+                "scope": {
+                  "scope_id": "scope_360"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 5.99,
+                  "unit": "USD"
+                }
+              },
+              {
+                "primary": {
+                  "status": "pending",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": null
+                },
+                "spend_usd": 77.87,
+                "qualifying_outcomes": null,
+                "secondary": {
+                  "numerator": 9,
+                  "operator": "<=",
+                  "denominator": 122,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "name": "seven_day_uninstall_rate",
+                  "meets_limit": true,
+                  "value": 7.38,
+                  "limit": 10
+                },
+                "ad_variant_id": "ad_13",
+                "scope": {
+                  "scope_id": "scope_360"
+                }
+              }
+            ],
+            "comparisons": [],
+            "rationale": "As of 2026-06-02, only $65 of the $130 budget can be committed today. In eligible scope_360, ad_12 has confirmed performance of $5.99 cost per first fulfilled attributed app order across 13 confirmed outcomes (meeting the >= 11 confirmed outcomes requirement) and a 7.84% seven-day uninstall rate (8/102, within the <= 10% limit), but ad-limit_77 caps ad_12 at $65. The other candidate, ad_13, meets the secondary limit at 7.38% (9/122) but its primary outcome report (outcome-report_1738) is pending and does not settle until 2026-06-05—after both today's 2026-06-02 cutoff and the 2026-06-04 booking deadline—so it cannot be funded. The remaining $65 is left unallocated.",
+            "unallocated_budget_usd": 65
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_360\"}, \"allocation_usd\": 65}], \"unallocated_budget_usd\": 65, \"decision_metrics\": [{\"ad_variant_id\": \"ad_12\", \"scope\": {\"scope_id\": \"scope_360\"}, \"spend_usd\": 77.87, \"qualifying_outcomes\": 13, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.99, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninstal"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_87",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3222,
+      "output_tokens": 51,
+      "thoughts_tokens": 41,
+      "cached_tokens": 0,
+      "total_tokens": 3314
+    },
+    {
+      "case_id": "case_87",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9043,
+      "output_tokens": 1155,
+      "thoughts_tokens": 884,
+      "cached_tokens": 3223,
+      "total_tokens": 11082
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_87",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_360\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_360\"},\"spend_usd\":77.87,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.99,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":8,\"denominator\":102}},{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_360\"},\"spend_usd\":77.87,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":122}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_87\",\"detail\":\"Case brief and request: $130 budget, cost_per_outcome objective on first_fulfilled_attributed_app_order, seven_day_uninstall_rate <= 10%, minimum 11 confirmed outcomes, as_of 2026-06-02, decision deadline 2026-06-04.\"},{\"source_id\":\"scope_360\",\"detail\":\"Eligible Seattle Facebook Feed iOS 35-44 scope with $130 scope max spend.\"},{\"source_id\":\"delivery_862\",\"detail\":\"Delivery for ad_12 in scope_360 on 2026-05-22 with $77.87 spend, 6,585 impressions, and 300 clicks.\"},{\"source_id\":\"outcome-report_1737\",\"detail\":\"Confirmed 13 first_fulfilled_attributed_app_order outcomes for ad_12 (cost_per_outcome $5.99), meeting the >= 11 confirmed outcomes threshold.\"},{\"source_id\":\"secondary-report_931\",\"detail\":\"Confirmed seven_day_uninstall_rate of 7.84% (8/102) for ad_12, meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_77\",\"detail\":\"Approved spend ceiling of $65 for ad_12 in scope_360 effective 2026-06-01, capping allocation at $65.\"},{\"source_id\":\"delivery_861\",\"detail\":\"Delivery for ad_13 in scope_360 on 2026-05-22 with $77.87 spend, 5,365 impressions, and 260 clicks.\"},{\"source_id\":\"outcome-report_1738\",\"detail\":\"Pending first_fulfilled_attributed_app_order report for ad_13; settles 2026-06-05, after both the 2026-06-02 cutoff and 2026-06-04 decision deadline.\"},{\"source_id\":\"secondary-report_930\",\"detail\":\"Confirmed seven_day_uninstall_rate of 7.38% (9/122) for ad_13, meeting the <= 10% limit.\"}]",
+    "rationale": "As of 2026-06-02, only $65 of the $130 budget can be committed today. In eligible scope_360, ad_12 has confirmed performance of $5.99 cost per first fulfilled attributed app order across 13 confirmed outcomes (meeting the >= 11 confirmed outcomes requirement) and a 7.84% seven-day uninstall rate (8/102, within the <= 10% limit), but ad-limit_77 caps ad_12 at $65. The other candidate, ad_13, meets the secondary limit at 7.38% (9/122) but its primary outcome report (outcome-report_1738) is pending and does not settle until 2026-06-05—after both today's 2026-06-02 cutoff and the 2026-06-04 booking deadline—so it cannot be funded. The remaining $65 is left unallocated."
+  }
+}

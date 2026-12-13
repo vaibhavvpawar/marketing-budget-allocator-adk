@@ -1,0 +1,254 @@
+{
+  "case_id": "case_240",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-10",
+  "elapsed_sec": 20.02,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_240"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_240"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "rationale": "As of 2026-10-10, the reference extract delivery_2106 (ad_135 in ineligible scope_1183) does not provide a usable benchmark for this client because it only reports upper-funnel proxy events (168 landing_engaged_session and 3,096 landing_page_session) with no confirmed first_submitted_review_of_passing_agent_change outcomes or first_exercise_test_failure_rate. Similarly, delivery_2105 (ad_136 in scope_1185, West Coast) shows a lower $4.32 CPO and 9.24% failure rate, but scope_1185 is ineligible/not bookable. Among the eligible, bookable placements in Northeast scope_1184 (capped at $125), both ad_135 and ad_136 meet the <= 12% test failure rate limit, and ad_135 delivers a lower confirmed cost per qualifying review ($5.60 across 76 reviews, 10% failure rate) than ad_136 ($7.09 across 60 reviews, 9.8% failure rate). Therefore, allocate the full $125 budget to ad_135 in scope_1184, leaving $0 unallocated.",
+            "comparisons": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_135",
+                "scope": {
+                  "scope_id": "scope_1184"
+                },
+                "allocation_usd": 125
+              }
+            ],
+            "decision_metrics": [
+              {
+                "spend_usd": 401.96,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": null,
+                  "status": "unavailable"
+                },
+                "qualifying_outcomes": null,
+                "scope": {
+                  "scope_id": "scope_1183"
+                },
+                "ad_variant_id": "ad_135",
+                "secondary": {
+                  "denominator": null,
+                  "status": "unavailable",
+                  "value": null,
+                  "limit": 12,
+                  "operator": "<=",
+                  "name": "first_exercise_test_failure_rate",
+                  "numerator": null,
+                  "unit": "percent",
+                  "meets_limit": null
+                }
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 5.6
+                },
+                "qualifying_outcomes": 76,
+                "spend_usd": 425.6,
+                "ad_variant_id": "ad_135",
+                "secondary": {
+                  "unit": "percent",
+                  "numerator": 16,
+                  "limit": 12,
+                  "operator": "<=",
+                  "value": 10,
+                  "name": "first_exercise_test_failure_rate",
+                  "meets_limit": true,
+                  "denominator": 160,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_1184"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1184"
+                },
+                "spend_usd": 425.6,
+                "ad_variant_id": "ad_136",
+                "primary": {
+                  "value": 7.09,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 60,
+                "secondary": {
+                  "name": "first_exercise_test_failure_rate",
+                  "value": 9.8,
+                  "limit": 12,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "numerator": 20,
+                  "denominator": 204,
+                  "status": "confirmed",
+                  "operator": "<="
+                }
+              },
+              {
+                "spend_usd": 501.24,
+                "ad_variant_id": "ad_136",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.32,
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "name": "first_exercise_test_failure_rate",
+                  "meets_limit": true,
+                  "denominator": 476,
+                  "value": 9.24,
+                  "limit": 12,
+                  "numerator": 44,
+                  "status": "confirmed",
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 116,
+                "scope": {
+                  "scope_id": "scope_1185"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_240",
+                "detail": "Campaign request for $125 budget, cost_per_outcome objective on first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12%, as_of 2026-10-10, deadline 2026-10-13."
+              },
+              {
+                "source_id": "delivery_2106",
+                "detail": "Reference extract delivery_2106 ($401.96 spend in ineligible scope_1183) only has proxy landing_engaged_session (168) and landing_page_session (3096) reports, with no qualifying review outcomes or test failure rate."
+              },
+              {
+                "source_id": "outcome-report_4424",
+                "detail": "Proxy funnel report for delivery_2106: 168 landing_engaged_session events (not qualifying reviews)."
+              },
+              {
+                "detail": "Proxy funnel report for delivery_2106: 3096 landing_page_session events (not qualifying reviews).",
+                "source_id": "outcome-report_4425"
+              },
+              {
+                "detail": "Eligible Northeast scope_1184 (max_spend_usd: 125); delivery_2103 (ad_135) spent $425.60 for 76 confirmed qualifying reviews ($5.60 CPO) and 10% test failure rate (16/160).",
+                "source_id": "delivery_2103"
+              },
+              {
+                "detail": "Confirmed 76 first_submitted_review_of_passing_agent_change outcomes for ad_135 in scope_1184.",
+                "source_id": "outcome-report_4418"
+              },
+              {
+                "detail": "Confirmed 10% first_exercise_test_failure_rate (16/160 <= 12%) for ad_135 in scope_1184.",
+                "source_id": "secondary-report_2152"
+              },
+              {
+                "source_id": "delivery_2104",
+                "detail": "Eligible Northeast scope_1184 delivery_2104 (ad_136) spent $425.60 for 60 confirmed qualifying reviews ($7.09 CPO) and 9.8% test failure rate (20/204)."
+              },
+              {
+                "source_id": "outcome-report_4420",
+                "detail": "Confirmed 60 first_submitted_review_of_passing_agent_change outcomes for ad_136 in scope_1184."
+              },
+              {
+                "source_id": "secondary-report_2153",
+                "detail": "Confirmed 9.8% first_exercise_test_failure_rate (20/204 <= 12%) for ad_136 in scope_1184."
+              },
+              {
+                "source_id": "delivery_2105",
+                "detail": "Ineligible West Coast scope_1185 delivery_2105 (ad_136) spent $501.24 for 116 qualifying reviews ($4.32 CPO) and 9.24% failure rate (44/476), but scope_1185 is not bookable (eligible: 0)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_1184\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scope_1183\"}, \"spend_usd\": 401.96, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"first_exercise_test_failure_rate\", \"unit\": \"percent\","
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_240",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3232,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3329
+    },
+    {
+      "case_id": "case_240",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6931,
+      "output_tokens": 1692,
+      "thoughts_tokens": 971,
+      "cached_tokens": 3233,
+      "total_tokens": 9594
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_240",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1184\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1183\"},\"spend_usd\":401.96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1184\"},\"spend_usd\":425.6,\"qualifying_outcomes\":76,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":16,\"denominator\":160}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1184\"},\"spend_usd\":425.6,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":20,\"denominator\":204}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1185\"},\"spend_usd\":501.24,\"qualifying_outcomes\":116,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":44,\"denominator\":476}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_240\",\"detail\":\"Campaign request for $125 budget, cost_per_outcome objective on first_submitted_review_of_passing_agent_change, secondary limit first_exercise_test_failure_rate <= 12%, as_of 2026-10-10, deadline 2026-10-13.\"},{\"source_id\":\"delivery_2106\",\"detail\":\"Reference extract delivery_2106 ($401.96 spend in ineligible scope_1183) only has proxy landing_engaged_session (168) and landing_page_session (3096) reports, with no qualifying review outcomes or test failure rate.\"},{\"source_id\":\"outcome-report_4424\",\"detail\":\"Proxy funnel report for delivery_2106: 168 landing_engaged_session events (not qualifying reviews).\"},{\"source_id\":\"outcome-report_4425\",\"detail\":\"Proxy funnel report for delivery_2106: 3096 landing_page_session events (not qualifying reviews).\"},{\"source_id\":\"delivery_2103\",\"detail\":\"Eligible Northeast scope_1184 (max_spend_usd: 125); delivery_2103 (ad_135) spent $425.60 for 76 confirmed qualifying reviews ($5.60 CPO) and 10% test failure rate (16/160).\"},{\"source_id\":\"outcome-report_4418\",\"detail\":\"Confirmed 76 first_submitted_review_of_passing_agent_change outcomes for ad_135 in scope_1184.\"},{\"source_id\":\"secondary-report_2152\",\"detail\":\"Confirmed 10% first_exercise_test_failure_rate (16/160 <= 12%) for ad_135 in scope_1184.\"},{\"source_id\":\"delivery_2104\",\"detail\":\"Eligible Northeast scope_1184 delivery_2104 (ad_136) spent $425.60 for 60 confirmed qualifying reviews ($7.09 CPO) and 9.8% test failure rate (20/204).\"},{\"source_id\":\"outcome-report_4420\",\"detail\":\"Confirmed 60 first_submitted_review_of_passing_agent_change outcomes for ad_136 in scope_1184.\"},{\"source_id\":\"secondary-report_2153\",\"detail\":\"Confirmed 9.8% first_exercise_test_failure_rate (20/204 <= 12%) for ad_136 in scope_1184.\"},{\"source_id\":\"delivery_2105\",\"detail\":\"Ineligible West Coast scope_1185 delivery_2105 (ad_136) spent $501.24 for 116 qualifying reviews ($4.32 CPO) and 9.24% failure rate (44/476), but scope_1185 is not bookable (eligible: 0).\"}]",
+    "rationale": "As of 2026-10-10, the reference extract delivery_2106 (ad_135 in ineligible scope_1183) does not provide a usable benchmark for this client because it only reports upper-funnel proxy events (168 landing_engaged_session and 3,096 landing_page_session) with no confirmed first_submitted_review_of_passing_agent_change outcomes or first_exercise_test_failure_rate. Similarly, delivery_2105 (ad_136 in scope_1185, West Coast) shows a lower $4.32 CPO and 9.24% failure rate, but scope_1185 is ineligible/not bookable. Among the eligible, bookable placements in Northeast scope_1184 (capped at $125), both ad_135 and ad_136 meet the <= 12% test failure rate limit, and ad_135 delivers a lower confirmed cost per qualifying review ($5.60 across 76 reviews, 10% failure rate) than ad_136 ($7.09 across 60 reviews, 9.8% failure rate). Therefore, allocate the full $125 budget to ad_135 in scope_1184, leaving $0 unallocated."
+  }
+}

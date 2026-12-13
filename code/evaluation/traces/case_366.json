@@ -1,0 +1,233 @@
+{
+  "case_id": "case_366",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-11",
+  "elapsed_sec": 20.19,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_366"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_366"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_517"
+                },
+                "allocation_usd": 72,
+                "ad_variant_id": "ad_29"
+              }
+            ],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_366",
+                "detail": "Case brief and decision request: $145 budget, cost_per_outcome objective, number_transfer_failure_rate <= 10%, as_of 2026-03-11, decision deadline 2026-03-15, account note requiring settled zero before recommending a follow-up creative test for ad_28."
+              },
+              {
+                "detail": "Eligible scope (Dallas-Fort Worth, iOS, Instagram feed).",
+                "source_id": "scope_517"
+              },
+              {
+                "source_id": "scope_518",
+                "detail": "Ineligible scope (Houston, Android, Instagram feed); excluded from funding."
+              },
+              {
+                "detail": "ad_29 delivery in scope_517: $615.80 spend, 2,357 clicks, 46,393 impressions.",
+                "source_id": "delivery_1102"
+              },
+              {
+                "detail": "ad_29 in scope_517 confirmed 60 qualifying households ($10.26 cost per outcome).",
+                "source_id": "outcome-report_2290"
+              },
+              {
+                "source_id": "secondary-report_1171",
+                "detail": "ad_29 in scope_517 confirmed 7.55% number_transfer_failure_rate (40/530), meeting the <= 10% limit."
+              },
+              {
+                "source_id": "ad-limit_106",
+                "detail": "Approved spend ceiling of $72 for ad_29 in scope_517 effective 2026-03-10."
+              },
+              {
+                "source_id": "delivery_1101",
+                "detail": "ad_28 delivery in scope_517: $518.60 spend, 1,624 clicks, 45,205 impressions."
+              },
+              {
+                "source_id": "outcome-report_2291",
+                "detail": "ad_28 in scope_517 primary outcome report is pending and settles on 2026-03-16 (after both the 2026-03-11 cutoff and 2026-03-15 decision deadline)."
+              },
+              {
+                "source_id": "outcome-report_2295",
+                "detail": "Dashboard display count shows 0 for ad_28 in scope_517 on 2026-03-11, which is a non-settled dashboard display figure rather than a settled qualifying-outcome count."
+              },
+              {
+                "detail": "ad_28 in scope_517 confirmed 7.87% number_transfer_failure_rate (50/635), meeting the <= 10% limit.",
+                "source_id": "secondary-report_1170"
+              },
+              {
+                "source_id": "delivery_1103",
+                "detail": "ad_28 delivery in ineligible scope_518: $259.30 spend, 10 confirmed outcomes ($25.93 cost per outcome), 8.22% number_transfer_failure_rate (24/292)."
+              }
+            ],
+            "rationale": "As of the 2026-03-11 cutoff, we can commit $72 of the $145 budget to ad_29 in eligible scope_517 (Dallas-Fort Worth, iOS), which has confirmed performance of $10.26 cost per qualifying household (60 outcomes on $615.80 spend) and a 7.55% number transfer failure rate (40/530, within the <= 10% limit), capped at $72 by ad-limit_106. The remaining $73 must be held unallocated because no other placement is both eligible and confirmed: ad_28 in scope_518 is ineligible, and ad_28 in scope_517 has a pending primary outcome report (outcome-report_2291) that does not settle until 2026-03-16 (after the 2026-03-15 decision deadline). Do not revise ad_28 or launch a follow-up creative test now: the zero shown on 2026-03-11 is only a dashboard_display_count (outcome-report_2295), not a settled count of zero for the seven-day qualifying-outcome cohort, so the account note's condition for recommending a follow-up creative test is not met.",
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_29",
+                "spend_usd": 615.8,
+                "secondary": {
+                  "status": "confirmed",
+                  "numerator": 40,
+                  "denominator": 530,
+                  "operator": "<=",
+                  "name": "number_transfer_failure_rate",
+                  "limit": 10,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "value": 7.55
+                },
+                "scope": {
+                  "scope_id": "scope_517"
+                },
+                "qualifying_outcomes": 60,
+                "primary": {
+                  "value": 10.26,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_517"
+                },
+                "spend_usd": 518.6,
+                "primary": {
+                  "status": "pending",
+                  "value": null,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_28",
+                "secondary": {
+                  "unit": "percent",
+                  "numerator": 50,
+                  "meets_limit": true,
+                  "value": 7.87,
+                  "operator": "<=",
+                  "limit": 10,
+                  "denominator": 635,
+                  "name": "number_transfer_failure_rate",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": null
+              },
+              {
+                "spend_usd": 259.3,
+                "qualifying_outcomes": 10,
+                "primary": {
+                  "value": 25.93,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "name": "number_transfer_failure_rate",
+                  "status": "confirmed",
+                  "denominator": 292,
+                  "numerator": 24,
+                  "limit": 10,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "value": 8.22,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_518"
+                },
+                "ad_variant_id": "ad_28"
+              }
+            ],
+            "unallocated_budget_usd": 73,
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_517\"}, \"allocation_usd\": 72}], \"unallocated_budget_usd\": 73, \"decision_metrics\": [{\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_517\"}, \"spend_usd\": 615.8, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 10.26, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_transfer_f"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_366",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3252,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3366
+    },
+    {
+      "case_id": "case_366",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8676,
+      "output_tokens": 1508,
+      "thoughts_tokens": 1182,
+      "cached_tokens": 3253,
+      "total_tokens": 11366
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_366",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":615.8,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.26,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":530}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_517\"},\"spend_usd\":518.6,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":635}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_518\"},\"spend_usd\":259.3,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":25.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":8.22,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":292}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_366\",\"detail\":\"Case brief and decision request: $145 budget, cost_per_outcome objective, number_transfer_failure_rate <= 10%, as_of 2026-03-11, decision deadline 2026-03-15, account note requiring settled zero before recommending a follow-up creative test for ad_28.\"},{\"source_id\":\"scope_517\",\"detail\":\"Eligible scope (Dallas-Fort Worth, iOS, Instagram feed).\"},{\"source_id\":\"scope_518\",\"detail\":\"Ineligible scope (Houston, Android, Instagram feed); excluded from funding.\"},{\"source_id\":\"delivery_1102\",\"detail\":\"ad_29 delivery in scope_517: $615.80 spend, 2,357 clicks, 46,393 impressions.\"},{\"source_id\":\"outcome-report_2290\",\"detail\":\"ad_29 in scope_517 confirmed 60 qualifying households ($10.26 cost per outcome).\"},{\"source_id\":\"secondary-report_1171\",\"detail\":\"ad_29 in scope_517 confirmed 7.55% number_transfer_failure_rate (40/530), meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_106\",\"detail\":\"Approved spend ceiling of $72 for ad_29 in scope_517 effective 2026-03-10.\"},{\"source_id\":\"delivery_1101\",\"detail\":\"ad_28 delivery in scope_517: $518.60 spend, 1,624 clicks, 45,205 impressions.\"},{\"source_id\":\"outcome-report_2291\",\"detail\":\"ad_28 in scope_517 primary outcome report is pending and settles on 2026-03-16 (after both the 2026-03-11 cutoff and 2026-03-15 decision deadline).\"},{\"source_id\":\"outcome-report_2295\",\"detail\":\"Dashboard display count shows 0 for ad_28 in scope_517 on 2026-03-11, which is a non-settled dashboard display figure rather than a settled qualifying-outcome count.\"},{\"source_id\":\"secondary-report_1170\",\"detail\":\"ad_28 in scope_517 confirmed 7.87% number_transfer_failure_rate (50/635), meeting the <= 10% limit.\"},{\"source_id\":\"delivery_1103\",\"detail\":\"ad_28 delivery in ineligible scope_518: $259.30 spend, 10 confirmed outcomes ($25.93 cost per outcome), 8.22% number_transfer_failure_rate (24/292).\"}]",
+    "rationale": "As of the 2026-03-11 cutoff, we can commit $72 of the $145 budget to ad_29 in eligible scope_517 (Dallas-Fort Worth, iOS), which has confirmed performance of $10.26 cost per qualifying household (60 outcomes on $615.80 spend) and a 7.55% number transfer failure rate (40/530, within the <= 10% limit), capped at $72 by ad-limit_106. The remaining $73 must be held unallocated because no other placement is both eligible and confirmed: ad_28 in scope_518 is ineligible, and ad_28 in scope_517 has a pending primary outcome report (outcome-report_2291) that does not settle until 2026-03-16 (after the 2026-03-15 decision deadline). Do not revise ad_28 or launch a follow-up creative test now: the zero shown on 2026-03-11 is only a dashboard_display_count (outcome-report_2295), not a settled count of zero for the seven-day qualifying-outcome cohort, so the account note's condition for recommending a follow-up creative test is not met."
+  }
+}

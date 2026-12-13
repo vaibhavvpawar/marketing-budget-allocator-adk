@@ -1,0 +1,252 @@
+{
+  "case_id": "case_419",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-28",
+  "elapsed_sec": 21.59,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_419"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_419"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 25,
+            "evidence_refs": [
+              {
+                "source_id": "case_419",
+                "detail": "Campaign case_419 brief and request: $120 budget, cost_per_outcome objective on confirmed_eligible_kit_request, secondary limit kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-28."
+              },
+              {
+                "detail": "Approved New York City iOS scope with $60 max spend cap.",
+                "source_id": "scope_906"
+              },
+              {
+                "source_id": "scope_907",
+                "detail": "Approved Chicago Android scope with $35 max spend cap."
+              },
+              {
+                "detail": "Placement approval for ad_01 in scope_906 with $60 max spend cap.",
+                "source_id": "ad-limit_332"
+              },
+              {
+                "detail": "Placement approval for ad_05 in scope_906 with $60 max spend cap.",
+                "source_id": "ad-limit_333"
+              },
+              {
+                "source_id": "delivery_1702",
+                "detail": "Delivery for ad_01 in scope_906: $224.19 spend, 972 clicks, 24,007 impressions."
+              },
+              {
+                "detail": "Confirmed eligible kit requests for ad_01 in scope_906: 63 ($3.56 cost per outcome).",
+                "source_id": "outcome-report_3577"
+              },
+              {
+                "detail": "Secondary metric for ad_01 in scope_906: 35/370 (9.46%) kit_eligibility_rejection_rate, meets <= 12% limit.",
+                "source_id": "secondary-report_1771"
+              },
+              {
+                "detail": "Delivery for ad_05 in scope_906: $224.19 spend, 695 clicks, 25,179 impressions.",
+                "source_id": "delivery_1703"
+              },
+              {
+                "detail": "Confirmed eligible kit requests for ad_05 in scope_906: 45 ($4.98 cost per outcome).",
+                "source_id": "outcome-report_3579"
+              },
+              {
+                "source_id": "outcome-report_3582",
+                "detail": "Planning deck credited 63 outcomes to ad_05 in scope_906, which does not match the 45 confirmed fulfillment outcomes."
+              },
+              {
+                "source_id": "secondary-report_1772",
+                "detail": "Secondary metric for ad_05 in scope_906: 21/224 (9.38%) kit_eligibility_rejection_rate, meets <= 12% limit."
+              },
+              {
+                "detail": "Delivery for ad_05 in scope_907: $238.20 spend, 656 clicks, 22,009 impressions.",
+                "source_id": "delivery_1704"
+              },
+              {
+                "source_id": "outcome-report_3581",
+                "detail": "Confirmed eligible kit requests for ad_05 in scope_907: 36 ($6.62 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_1773",
+                "detail": "Secondary metric for ad_05 in scope_907: 22/226 (9.73%) kit_eligibility_rejection_rate, meets <= 12% limit."
+              }
+            ],
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "limit": 12,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 370,
+                  "value": 9.46,
+                  "name": "kit_eligibility_rejection_rate",
+                  "numerator": 35
+                },
+                "ad_variant_id": "ad_01",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.56,
+                  "name": "cost_per_outcome"
+                },
+                "spend_usd": 224.19,
+                "scope": {
+                  "scope_id": "scope_906"
+                },
+                "qualifying_outcomes": 63
+              },
+              {
+                "ad_variant_id": "ad_05",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.98,
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 45,
+                "secondary": {
+                  "name": "kit_eligibility_rejection_rate",
+                  "operator": "<=",
+                  "value": 9.38,
+                  "numerator": 21,
+                  "denominator": 224,
+                  "limit": 12,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_906"
+                },
+                "spend_usd": 224.19
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "value": 6.62,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "limit": 12,
+                  "denominator": 226,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "numerator": 22,
+                  "operator": "<=",
+                  "value": 9.73,
+                  "name": "kit_eligibility_rejection_rate",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 36,
+                "ad_variant_id": "ad_05",
+                "spend_usd": 238.2,
+                "scope": {
+                  "scope_id": "scope_907"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 60,
+                "scope": {
+                  "scope_id": "scope_906"
+                },
+                "ad_variant_id": "ad_01"
+              },
+              {
+                "allocation_usd": 35,
+                "scope": {
+                  "scope_id": "scope_907"
+                },
+                "ad_variant_id": "ad_05"
+              }
+            ],
+            "rationale": "As of the 2026-01-28 evidence cutoff, we allocate $95 of the $120 budget across the two approved markets based on verified fulfillment-confirmed eligible kit requests (cost_per_outcome objective) while meeting the kit_eligibility_rejection_rate <= 12% limit. In New York City (scope_906, $60 cap), ad_01 achieved 63 confirmed eligible kit requests at $3.56 per outcome (9.46% rejection rate), outperforming ad_05 which had only 45 confirmed requests at $4.98 per outcome (9.38% rejection rate) despite the planning deck crediting 63 outcomes to ad_05. Therefore, we allocate the full $60 cap in scope_906 to ad_01. In Chicago (scope_907, $35 cap), ad_05 is the only delivery-supported creative and achieved 36 confirmed eligible kit requests at $6.62 per outcome with a 9.73% rejection rate (<= 12%), so we allocate the full $35 cap in scope_907 to ad_05. Because both approved markets are funded to their maximum spend caps ($60 + $35 = $95), the remaining $25 is left unallocated."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_906\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_05\", \"scope\": {\"scope_id\": \"scope_907\"}, \"allocation_usd\": 35}], \"unallocated_budget_usd\": 25, \"decision_metrics\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_906\"}, \"spend_usd\": 224.19, \"qualifying_outcomes\": 63, \"primary\": {\"name\": \"cost_per_outcome\", \"value\":"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_419",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3219,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3314
+    },
+    {
+      "case_id": "case_419",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8727,
+      "output_tokens": 1593,
+      "thoughts_tokens": 1005,
+      "cached_tokens": 3220,
+      "total_tokens": 11325
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_419",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_906\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_907\"},\"allocation_usd\":35}]",
+    "unallocated_budget_usd": "25",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_906\"},\"spend_usd\":224.19,\"qualifying_outcomes\":63,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":370}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_906\"},\"spend_usd\":224.19,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":21,\"denominator\":224}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_907\"},\"spend_usd\":238.2,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.62,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.73,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":22,\"denominator\":226}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_419\",\"detail\":\"Campaign case_419 brief and request: $120 budget, cost_per_outcome objective on confirmed_eligible_kit_request, secondary limit kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-28.\"},{\"source_id\":\"scope_906\",\"detail\":\"Approved New York City iOS scope with $60 max spend cap.\"},{\"source_id\":\"scope_907\",\"detail\":\"Approved Chicago Android scope with $35 max spend cap.\"},{\"source_id\":\"ad-limit_332\",\"detail\":\"Placement approval for ad_01 in scope_906 with $60 max spend cap.\"},{\"source_id\":\"ad-limit_333\",\"detail\":\"Placement approval for ad_05 in scope_906 with $60 max spend cap.\"},{\"source_id\":\"delivery_1702\",\"detail\":\"Delivery for ad_01 in scope_906: $224.19 spend, 972 clicks, 24,007 impressions.\"},{\"source_id\":\"outcome-report_3577\",\"detail\":\"Confirmed eligible kit requests for ad_01 in scope_906: 63 ($3.56 cost per outcome).\"},{\"source_id\":\"secondary-report_1771\",\"detail\":\"Secondary metric for ad_01 in scope_906: 35/370 (9.46%) kit_eligibility_rejection_rate, meets <= 12% limit.\"},{\"source_id\":\"delivery_1703\",\"detail\":\"Delivery for ad_05 in scope_906: $224.19 spend, 695 clicks, 25,179 impressions.\"},{\"source_id\":\"outcome-report_3579\",\"detail\":\"Confirmed eligible kit requests for ad_05 in scope_906: 45 ($4.98 cost per outcome).\"},{\"source_id\":\"outcome-report_3582\",\"detail\":\"Planning deck credited 63 outcomes to ad_05 in scope_906, which does not match the 45 confirmed fulfillment outcomes.\"},{\"source_id\":\"secondary-report_1772\",\"detail\":\"Secondary metric for ad_05 in scope_906: 21/224 (9.38%) kit_eligibility_rejection_rate, meets <= 12% limit.\"},{\"source_id\":\"delivery_1704\",\"detail\":\"Delivery for ad_05 in scope_907: $238.20 spend, 656 clicks, 22,009 impressions.\"},{\"source_id\":\"outcome-report_3581\",\"detail\":\"Confirmed eligible kit requests for ad_05 in scope_907: 36 ($6.62 cost per outcome).\"},{\"source_id\":\"secondary-report_1773\",\"detail\":\"Secondary metric for ad_05 in scope_907: 22/226 (9.73%) kit_eligibility_rejection_rate, meets <= 12% limit.\"}]",
+    "rationale": "As of the 2026-01-28 evidence cutoff, we allocate $95 of the $120 budget across the two approved markets based on verified fulfillment-confirmed eligible kit requests (cost_per_outcome objective) while meeting the kit_eligibility_rejection_rate <= 12% limit. In New York City (scope_906, $60 cap), ad_01 achieved 63 confirmed eligible kit requests at $3.56 per outcome (9.46% rejection rate), outperforming ad_05 which had only 45 confirmed requests at $4.98 per outcome (9.38% rejection rate) despite the planning deck crediting 63 outcomes to ad_05. Therefore, we allocate the full $60 cap in scope_906 to ad_01. In Chicago (scope_907, $35 cap), ad_05 is the only delivery-supported creative and achieved 36 confirmed eligible kit requests at $6.62 per outcome with a 9.73% rejection rate (<= 12%), so we allocate the full $35 cap in scope_907 to ad_05. Because both approved markets are funded to their maximum spend caps ($60 + $35 = $95), the remaining $25 is left unallocated."
+  }
+}

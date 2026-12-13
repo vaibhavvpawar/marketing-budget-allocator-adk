@@ -1,0 +1,196 @@
+{
+  "case_id": "case_488",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-23",
+  "elapsed_sec": 17.64,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_488"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_488"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: USD 155 budget, objective cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, as_of 2026-04-23, deadline 2026-04-27.",
+                "source_id": "case_488"
+              },
+              {
+                "source_id": "delivery_1779",
+                "detail": "ad_75 in scope_961 (Instagram Stories, Greater London, iOS): USD 283.92 spend, 88 confirmed attended eligible test drives (USD 3.23 CPO)."
+              },
+              {
+                "detail": "Confirmed 88 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_75 in scope_961.",
+                "source_id": "outcome-report_3738"
+              },
+              {
+                "detail": "Confirmed dealer_no_show_rate of 15.62% (55/352) for ad_75 in scope_961, meeting <= 18%.",
+                "source_id": "secondary-report_1848"
+              },
+              {
+                "source_id": "ad-limit_383",
+                "detail": "Updated operations approval effective 2026-04-22 sets max_spend_usd to 155 for ad_75 in scope_961 before the 2026-04-27 deadline."
+              },
+              {
+                "detail": "ad_76 in scope_962 (Instagram Stories, West Midlands, Android): USD 283.92 spend, 64 confirmed attended eligible test drives (USD 4.44 CPO).",
+                "source_id": "delivery_1780"
+              },
+              {
+                "source_id": "outcome-report_3740",
+                "detail": "Confirmed 64 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_76 in scope_962."
+              },
+              {
+                "detail": "Confirmed dealer_no_show_rate of 15.07% (44/292) for ad_76 in scope_962, meeting <= 18%.",
+                "source_id": "secondary-report_1849"
+              },
+              {
+                "detail": "Approved local backup capacity effective 2026-04-22 caps ad_76 in scope_962 at USD 77.",
+                "source_id": "ad-limit_385"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "rationale": "Allocate the full USD 155 budget to ad_75 in scope_961 (Greater London, Instagram Stories, iOS) with USD 0 unallocated. As of the 2026-04-23 cutoff, both eligible placements have confirmed metrics and meet the dealer_no_show_rate <= 18% limit, but ad_75 in scope_961 delivers a lower cost per attended eligible Kangoo E-Tech test drive (USD 3.23 across 88 outcomes; 15.62% no-show rate) than ad_76 in scope_962 (USD 4.44 across 64 outcomes; 15.07% no-show rate). Under ad-limit_383 (effective 2026-04-22, prior to the 2026-04-27 operating cutoff), ad_75 in scope_961 has USD 155 in approved local capacity, allowing the entire budget to be deployed to the stronger performer.",
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_75",
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 352,
+                  "name": "dealer_no_show_rate",
+                  "value": 15.62,
+                  "limit": 18,
+                  "numerator": 55
+                },
+                "qualifying_outcomes": 88,
+                "spend_usd": 283.92,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.23,
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_961"
+                }
+              },
+              {
+                "secondary": {
+                  "name": "dealer_no_show_rate",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 15.07,
+                  "meets_limit": true,
+                  "numerator": 44,
+                  "denominator": 292,
+                  "limit": 18
+                },
+                "spend_usd": 283.92,
+                "scope": {
+                  "scope_id": "scope_962"
+                },
+                "ad_variant_id": "ad_76",
+                "primary": {
+                  "value": 4.44,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 64
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_961"
+                },
+                "ad_variant_id": "ad_75",
+                "allocation_usd": 155
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_961\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_961\"}, \"spend_usd\": 283.92, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.23, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_ra"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_488",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3206,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3302
+    },
+    {
+      "case_id": "case_488",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11685,
+      "output_tokens": 1167,
+      "thoughts_tokens": 781,
+      "cached_tokens": 3207,
+      "total_tokens": 13633
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_488",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_961\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_961\"},\"spend_usd\":283.92,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.23,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":55,\"denominator\":352}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_962\"},\"spend_usd\":283.92,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":15.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":44,\"denominator\":292}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_488\",\"detail\":\"Case brief and request: USD 155 budget, objective cost_per_outcome for attended_eligible_kangoo_e_tech_test_drive, dealer_no_show_rate <= 18%, as_of 2026-04-23, deadline 2026-04-27.\"},{\"source_id\":\"delivery_1779\",\"detail\":\"ad_75 in scope_961 (Instagram Stories, Greater London, iOS): USD 283.92 spend, 88 confirmed attended eligible test drives (USD 3.23 CPO).\"},{\"source_id\":\"outcome-report_3738\",\"detail\":\"Confirmed 88 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_75 in scope_961.\"},{\"source_id\":\"secondary-report_1848\",\"detail\":\"Confirmed dealer_no_show_rate of 15.62% (55/352) for ad_75 in scope_961, meeting <= 18%.\"},{\"source_id\":\"ad-limit_383\",\"detail\":\"Updated operations approval effective 2026-04-22 sets max_spend_usd to 155 for ad_75 in scope_961 before the 2026-04-27 deadline.\"},{\"source_id\":\"delivery_1780\",\"detail\":\"ad_76 in scope_962 (Instagram Stories, West Midlands, Android): USD 283.92 spend, 64 confirmed attended eligible test drives (USD 4.44 CPO).\"},{\"source_id\":\"outcome-report_3740\",\"detail\":\"Confirmed 64 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_76 in scope_962.\"},{\"source_id\":\"secondary-report_1849\",\"detail\":\"Confirmed dealer_no_show_rate of 15.07% (44/292) for ad_76 in scope_962, meeting <= 18%.\"},{\"source_id\":\"ad-limit_385\",\"detail\":\"Approved local backup capacity effective 2026-04-22 caps ad_76 in scope_962 at USD 77.\"}]",
+    "rationale": "Allocate the full USD 155 budget to ad_75 in scope_961 (Greater London, Instagram Stories, iOS) with USD 0 unallocated. As of the 2026-04-23 cutoff, both eligible placements have confirmed metrics and meet the dealer_no_show_rate <= 18% limit, but ad_75 in scope_961 delivers a lower cost per attended eligible Kangoo E-Tech test drive (USD 3.23 across 88 outcomes; 15.62% no-show rate) than ad_76 in scope_962 (USD 4.44 across 64 outcomes; 15.07% no-show rate). Under ad-limit_383 (effective 2026-04-22, prior to the 2026-04-27 operating cutoff), ad_75 in scope_961 has USD 155 in approved local capacity, allowing the entire budget to be deployed to the stronger performer."
+  }
+}

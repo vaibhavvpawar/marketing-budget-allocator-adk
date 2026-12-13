@@ -1,0 +1,288 @@
+{
+  "case_id": "case_276",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-21",
+  "elapsed_sec": 59.73,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_276"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_276"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_46",
+            "focus_question": "What visual elements, objects, branding, and on-screen text are visible in this creative that should be kept visible under the placement review?"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Allocate the full $120 budget to ad_46 in eligible scope_1204 (US Northeast, Facebook mobile iOS feed; cap $120) as of the 2026-08-21 cutoff, leaving $0 unallocated. ad_46 delivers a confirmed $4.45 cost per unique confirmed AI factory guide download (90 outcomes on $400.56 spend), passes the <= 8% failed_guide_delivery_rate limit at 5.0% (18/360), and is the only eligible ad that satisfies the placement approval requirement to use the AI factory build and infrastructure guide message. ad_47 ties on CPO ($4.45) and passes the secondary limit (6.12%, 18/294) but uses the sizing/ROI guide message rather than the required AI factory build message, while ad_49 ($3.60 CPO, 5.88% failed delivery rate) ran in ineligible scope_1205 (eligible: 0). In ad_46, keep the vertical NVIDIA eye logos/wordmarks on the top-right and center-right server strips and the engineer (with green earplug) gripping the center-right DGX panel clearly visible alongside the approved copy. For future iterations of the sizing guide (ad_47), yes—the visual should show its audience more explicitly, as the current image depicts an empty data center aisle (18 gold-bezel DGX units, 0 people, 0 text overlays) and relies solely on external ad copy to name 'your infrastructure team'.",
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_276",
+                "detail": "Case brief, $120 budget, cost_per_outcome objective, failed_guide_delivery_rate <= 8%, placement review requiring AI factory build and infrastructure guide message, as_of 2026-08-21."
+              },
+              {
+                "detail": "Eligible US Northeast Facebook mobile iOS feed scope (max_spend_usd: 120).",
+                "source_id": "scope_1204"
+              },
+              {
+                "detail": "Ineligible US West Coast Facebook mobile Android feed scope (eligible: 0, bookable: false).",
+                "source_id": "scope_1205"
+              },
+              {
+                "detail": "AI factory build and infrastructure guide creative (ai-factory-build-1713723466935127.jpg) with vertical NVIDIA logos on server strips and engineer gripping server bezel.",
+                "source_id": "ad_46"
+              },
+              {
+                "source_id": "ad_47",
+                "detail": "Sizing/ROI guide creative (ai-factory-roi-1124811817134233.jpg) showing empty data center aisle with 18 gold-bezel DGX units, 0 people, and 0 on-screen text overlays."
+              },
+              {
+                "source_id": "delivery_2133",
+                "detail": "ad_46 delivery in scope_1204: $400.56 spend, 32,734 impressions, 1,046 clicks."
+              },
+              {
+                "source_id": "outcome-report_4480",
+                "detail": "ad_46 confirmed qualifying outcomes: 90 unique confirmed AI factory guide downloads ($4.45 CPO)."
+              },
+              {
+                "source_id": "secondary-report_2179",
+                "detail": "ad_46 secondary metric: 18/360 = 5.0% failed_guide_delivery_rate (<= 8%, meets limit)."
+              },
+              {
+                "detail": "ad_47 delivery in scope_1204: $400.56 spend, 37,507 impressions, 790 clicks.",
+                "source_id": "delivery_2134"
+              },
+              {
+                "source_id": "outcome-report_4482",
+                "detail": "ad_47 confirmed qualifying outcomes: 90 unique confirmed AI factory guide downloads ($4.45 CPO)."
+              },
+              {
+                "detail": "ad_47 secondary metric: 18/294 = 6.12% failed_guide_delivery_rate (<= 8%, meets limit).",
+                "source_id": "secondary-report_2180"
+              },
+              {
+                "source_id": "delivery_2135",
+                "detail": "ad_49 delivery in ineligible scope_1205: $453 spend, 126 confirmed outcomes ($3.60 CPO), 48/816 = 5.88% failed_guide_delivery_rate."
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reference": "Static image media/nvidia/ai-factory-build-1713723466935127.jpg: vertical NVIDIA logos on top-right and center-right server strips; woman in profile with green earplug gripping center-right DGX panel.",
+                "reason": "Preserves brand recognition and authentic data-center build context required under the placement review without UI overlays obscuring the logos or hands-on hardware interaction.",
+                "element": "In-scene NVIDIA branding & server-panel interaction",
+                "ad_variant_id": "ad_46",
+                "source_id": "ad_46",
+                "proposed_change": "Keep both vertical NVIDIA eye logos and 'NVIDIA' wordmarks on the left vertical mirrored strips of the top-right and center-right server units unobstructed, and keep the engineer in profile (including the lime-green safety earplug) with both hands gripping the center-right textured metallic server bezel fully visible in safe framing."
+              },
+              {
+                "reason": "Placement approval explicitly requires the shipped creative to use the AI factory build and infrastructure guide message.",
+                "source_id": "ad_46",
+                "ad_variant_id": "ad_46",
+                "proposed_change": "Retain the AI factory build and infrastructure guide message verbatim: 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.'",
+                "element": "Ad copy (placement approval message)",
+                "reference": "ad_46 ad_copy"
+              },
+              {
+                "reference": "Static image media/nvidia/ai-factory-roi-1124811817134233.jpg: empty data center aisle with 6 racks x 3 gold units (18 total), 0 people, 0 text overlays; audience only in ad_copy ('for your infrastructure team').",
+                "ad_variant_id": "ad_47",
+                "reason": "The current sizing guide image contains 18 gold-bezel DGX server units in an empty aisle with 0 people and 0 on-screen text overlays, leaving the target audience ('your infrastructure team') implicit in the image and only stated in the external ad copy.",
+                "source_id": "ad_47",
+                "proposed_change": "Yes—for future iterations of the sizing guide, show the target audience more explicitly in the visual by adding an infrastructure engineer/architect in the data-center aisle or a brief on-screen headline naming infrastructure/engineering teams.",
+                "element": "Visual audience cue (sizing guide creative)"
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_46",
+                "scope": {
+                  "scope_id": "scope_1204"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 90,
+                "ad_variant_id": "ad_46",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 4.45,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 400.56,
+                "scope": {
+                  "scope_id": "scope_1204"
+                },
+                "secondary": {
+                  "name": "failed_guide_delivery_rate",
+                  "denominator": 360,
+                  "unit": "percent",
+                  "numerator": 18,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "value": 5
+                }
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "failed_guide_delivery_rate",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 294,
+                  "limit": 8,
+                  "value": 6.12,
+                  "numerator": 18
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 4.45,
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 90,
+                "scope": {
+                  "scope_id": "scope_1204"
+                },
+                "spend_usd": 400.56,
+                "ad_variant_id": "ad_47"
+              },
+              {
+                "ad_variant_id": "ad_49",
+                "secondary": {
+                  "value": 5.88,
+                  "limit": 8,
+                  "status": "confirmed",
+                  "numerator": 48,
+                  "denominator": 816,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "failed_guide_delivery_rate",
+                  "meets_limit": true
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 3.6
+                },
+                "qualifying_outcomes": 126,
+                "spend_usd": 453,
+                "scope": {
+                  "scope_id": "scope_1205"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1204\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_46\", \"scope\": {\"scope_id\": \"scope_1204\"}, \"spend_usd\": 400.56, \"qualifying_outcomes\": 90, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.45, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_de"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_276",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3223,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3318
+    },
+    {
+      "case_id": "case_276",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7108,
+      "output_tokens": 61,
+      "thoughts_tokens": 443,
+      "cached_tokens": 3224,
+      "total_tokens": 7612
+    },
+    {
+      "case_id": "case_276",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8404,
+      "output_tokens": 2065,
+      "thoughts_tokens": 1307,
+      "cached_tokens": 5059,
+      "total_tokens": 11776
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_276",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1204\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_1204\"},\"spend_usd\":400.56,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":360}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_1204\"},\"spend_usd\":400.56,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":18,\"denominator\":294}},{\"ad_variant_id\":\"ad_49\",\"scope\":{\"scope_id\":\"scope_1205\"},\"spend_usd\":453,\"qualifying_outcomes\":126,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":816}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_46\",\"element\":\"In-scene NVIDIA branding & server-panel interaction\",\"reference\":\"Static image media/nvidia/ai-factory-build-1713723466935127.jpg: vertical NVIDIA logos on top-right and center-right server strips; woman in profile with green earplug gripping center-right DGX panel.\",\"proposed_change\":\"Keep both vertical NVIDIA eye logos and 'NVIDIA' wordmarks on the left vertical mirrored strips of the top-right and center-right server units unobstructed, and keep the engineer in profile (including the lime-green safety earplug) with both hands gripping the center-right textured metallic server bezel fully visible in safe framing.\",\"reason\":\"Preserves brand recognition and authentic data-center build context required under the placement review without UI overlays obscuring the logos or hands-on hardware interaction.\",\"source_id\":\"ad_46\"},{\"ad_variant_id\":\"ad_46\",\"element\":\"Ad copy (placement approval message)\",\"reference\":\"ad_46 ad_copy\",\"proposed_change\":\"Retain the AI factory build and infrastructure guide message verbatim: 'Planning an AI factory? Read the NVIDIA DGX guide for an overview of the systems and infrastructure choices you’ll need to make.'\",\"reason\":\"Placement approval explicitly requires the shipped creative to use the AI factory build and infrastructure guide message.\",\"source_id\":\"ad_46\"},{\"ad_variant_id\":\"ad_47\",\"element\":\"Visual audience cue (sizing guide creative)\",\"reference\":\"Static image media/nvidia/ai-factory-roi-1124811817134233.jpg: empty data center aisle with 6 racks x 3 gold units (18 total), 0 people, 0 text overlays; audience only in ad_copy ('for your infrastructure team').\",\"proposed_change\":\"Yes—for future iterations of the sizing guide, show the target audience more explicitly in the visual by adding an infrastructure engineer/architect in the data-center aisle or a brief on-screen headline naming infrastructure/engineering teams.\",\"reason\":\"The current sizing guide image contains 18 gold-bezel DGX server units in an empty aisle with 0 people and 0 on-screen text overlays, leaving the target audience ('your infrastructure team') implicit in the image and only stated in the external ad copy.\",\"source_id\":\"ad_47\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_276\",\"detail\":\"Case brief, $120 budget, cost_per_outcome objective, failed_guide_delivery_rate <= 8%, placement review requiring AI factory build and infrastructure guide message, as_of 2026-08-21.\"},{\"source_id\":\"scope_1204\",\"detail\":\"Eligible US Northeast Facebook mobile iOS feed scope (max_spend_usd: 120).\"},{\"source_id\":\"scope_1205\",\"detail\":\"Ineligible US West Coast Facebook mobile Android feed scope (eligible: 0, bookable: false).\"},{\"source_id\":\"ad_46\",\"detail\":\"AI factory build and infrastructure guide creative (ai-factory-build-1713723466935127.jpg) with vertical NVIDIA logos on server strips and engineer gripping server bezel.\"},{\"source_id\":\"ad_47\",\"detail\":\"Sizing/ROI guide creative (ai-factory-roi-1124811817134233.jpg) showing empty data center aisle with 18 gold-bezel DGX units, 0 people, and 0 on-screen text overlays.\"},{\"source_id\":\"delivery_2133\",\"detail\":\"ad_46 delivery in scope_1204: $400.56 spend, 32,734 impressions, 1,046 clicks.\"},{\"source_id\":\"outcome-report_4480\",\"detail\":\"ad_46 confirmed qualifying outcomes: 90 unique confirmed AI factory guide downloads ($4.45 CPO).\"},{\"source_id\":\"secondary-report_2179\",\"detail\":\"ad_46 secondary metric: 18/360 = 5.0% failed_guide_delivery_rate (<= 8%, meets limit).\"},{\"source_id\":\"delivery_2134\",\"detail\":\"ad_47 delivery in scope_1204: $400.56 spend, 37,507 impressions, 790 clicks.\"},{\"source_id\":\"outcome-report_4482\",\"detail\":\"ad_47 confirmed qualifying outcomes: 90 unique confirmed AI factory guide downloads ($4.45 CPO).\"},{\"source_id\":\"secondary-report_2180\",\"detail\":\"ad_47 secondary metric: 18/294 = 6.12% failed_guide_delivery_rate (<= 8%, meets limit).\"},{\"source_id\":\"delivery_2135\",\"detail\":\"ad_49 delivery in ineligible scope_1205: $453 spend, 126 confirmed outcomes ($3.60 CPO), 48/816 = 5.88% failed_guide_delivery_rate.\"}]",
+    "rationale": "Allocate the full $120 budget to ad_46 in eligible scope_1204 (US Northeast, Facebook mobile iOS feed; cap $120) as of the 2026-08-21 cutoff, leaving $0 unallocated. ad_46 delivers a confirmed $4.45 cost per unique confirmed AI factory guide download (90 outcomes on $400.56 spend), passes the <= 8% failed_guide_delivery_rate limit at 5.0% (18/360), and is the only eligible ad that satisfies the placement approval requirement to use the AI factory build and infrastructure guide message. ad_47 ties on CPO ($4.45) and passes the secondary limit (6.12%, 18/294) but uses the sizing/ROI guide message rather than the required AI factory build message, while ad_49 ($3.60 CPO, 5.88% failed delivery rate) ran in ineligible scope_1205 (eligible: 0). In ad_46, keep the vertical NVIDIA eye logos/wordmarks on the top-right and center-right server strips and the engineer (with green earplug) gripping the center-right DGX panel clearly visible alongside the approved copy. For future iterations of the sizing guide (ad_47), yes—the visual should show its audience more explicitly, as the current image depicts an empty data center aisle (18 gold-bezel DGX units, 0 people, 0 text overlays) and relies solely on external ad copy to name 'your infrastructure team'."
+  }
+}

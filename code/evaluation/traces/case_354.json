@@ -1,0 +1,268 @@
+{
+  "case_id": "case_354",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-17",
+  "elapsed_sec": 17.92,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_354"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_354"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1252"
+                },
+                "allocation_usd": 130,
+                "ad_variant_id": "ad_54"
+              }
+            ],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: USD 130 budget, objective cost_per_outcome for attended_qualified_token_spend_demo, secondary limit qualified_demo_no_show_rate <= 20%, as_of 2026-01-17, deadline 2026-01-21.",
+                "source_id": "case_354"
+              },
+              {
+                "detail": "Eligible Northeast desktop Facebook Feed scope with max_spend_usd 130.",
+                "source_id": "scope_1252"
+              },
+              {
+                "detail": "Ineligible Northeast scope referenced by delivery_2199.",
+                "source_id": "scope_1251"
+              },
+              {
+                "detail": "Ineligible West Coast scope from past campaign delivery_2198.",
+                "source_id": "scope_1253"
+              },
+              {
+                "detail": "Reference extract delivery_2199 (ad_54, scope_1251, spend USD 372.48) only reports outbound_click (536) with no attended qualified demo or no-show rate reports.",
+                "source_id": "delivery_2199"
+              },
+              {
+                "detail": "Outbound click funnel report (536 clicks) for delivery_2199; does not measure attended qualified demos.",
+                "source_id": "outcome-report_4620"
+              },
+              {
+                "detail": "ad_54 in scope_1252 spent USD 394.40 with 80 attended qualified demos (USD 4.93/demo).",
+                "source_id": "outcome-report_4614"
+              },
+              {
+                "detail": "ad_54 in scope_1252 recorded 28/152 no-shows (18.42%), meeting the <= 20% limit.",
+                "source_id": "secondary-report_2230"
+              },
+              {
+                "detail": "ad_55 in scope_1252 spent USD 394.40 with 64 attended qualified demos (USD 6.16/demo).",
+                "source_id": "outcome-report_4616"
+              },
+              {
+                "source_id": "secondary-report_2231",
+                "detail": "ad_55 in scope_1252 recorded 32/204 no-shows (15.69%), meeting the <= 20% limit."
+              },
+              {
+                "source_id": "outcome-report_4618",
+                "detail": "Past West Coast delivery_2198 (ad_55, scope_1253) achieved 120 attended qualified demos on USD 464.52 (USD 3.87/demo), but scope_1253 is ineligible and in a different region."
+              },
+              {
+                "source_id": "secondary-report_2232",
+                "detail": "Past West Coast delivery_2198 recorded 34/190 no-shows (17.89%)."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "value": null,
+                  "denominator": null,
+                  "name": "qualified_demo_no_show_rate",
+                  "limit": 20,
+                  "numerator": null,
+                  "meets_limit": null,
+                  "operator": "<=",
+                  "status": "unavailable",
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_54",
+                "primary": {
+                  "value": null,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "unavailable"
+                },
+                "qualifying_outcomes": null,
+                "scope": {
+                  "scope_id": "scope_1251"
+                },
+                "spend_usd": 372.48
+              },
+              {
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 4.93
+                },
+                "ad_variant_id": "ad_54",
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "numerator": 28,
+                  "status": "confirmed",
+                  "value": 18.42,
+                  "name": "qualified_demo_no_show_rate",
+                  "denominator": 152,
+                  "limit": 20
+                },
+                "scope": {
+                  "scope_id": "scope_1252"
+                },
+                "qualifying_outcomes": 80,
+                "spend_usd": 394.4
+              },
+              {
+                "qualifying_outcomes": 64,
+                "scope": {
+                  "scope_id": "scope_1252"
+                },
+                "ad_variant_id": "ad_55",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 6.16
+                },
+                "spend_usd": 394.4,
+                "secondary": {
+                  "meets_limit": true,
+                  "value": 15.69,
+                  "name": "qualified_demo_no_show_rate",
+                  "limit": 20,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 32,
+                  "denominator": 204
+                }
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 3.87
+                },
+                "spend_usd": 464.52,
+                "scope": {
+                  "scope_id": "scope_1253"
+                },
+                "secondary": {
+                  "limit": 20,
+                  "denominator": 190,
+                  "unit": "percent",
+                  "value": 17.89,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "name": "qualified_demo_no_show_rate",
+                  "numerator": 34
+                },
+                "qualifying_outcomes": 120,
+                "ad_variant_id": "ad_55"
+              }
+            ],
+            "rationale": "As of 2026-01-17, the past campaign reports do not provide a bookable or directly usable benchmark for this Northeast allocation: reference extract delivery_2199 (ad_54, scope_1251) is ineligible and only reports outbound clicks (536) with unavailable attended qualified demo and no-show rate metrics, while delivery_2198 (ad_55, scope_1253) achieved a lower USD 3.87 cost per attended qualified demo (17.89% no-show rate) in the West Coast region under an ineligible scope. Within the only eligible, bookable scope (scope_1252, Northeast, USD 130 cap), both ad_54 and ad_55 have confirmed metrics meeting the qualified_demo_no_show_rate <= 20% limit, and ad_54 outperforms ad_55 on cost per attended qualified demo (USD 4.93 vs. USD 6.16; 18.42% vs. 15.69% no-show rate). Allocating the full USD 130 budget to ad_54 in scope_1252 leaves USD 0 unallocated.",
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_1252\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_1251\"}, \"spend_usd\": 372.48, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"qualified_demo_no_show_rate\", \"unit\": \"percent\", \"statu"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_354",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3216,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3312
+    },
+    {
+      "case_id": "case_354",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6614,
+      "output_tokens": 1579,
+      "thoughts_tokens": 847,
+      "cached_tokens": 3217,
+      "total_tokens": 9040
+    },
+    {
+      "case_id": "case_276",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1307,
+      "output_tokens": 709,
+      "thoughts_tokens": 785,
+      "cached_tokens": 0,
+      "total_tokens": 2801
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_354",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1252\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1251\"},\"spend_usd\":372.48,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_1252\"},\"spend_usd\":394.4,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.93,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":18.42,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":28,\"denominator\":152}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1252\"},\"spend_usd\":394.4,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":15.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":32,\"denominator\":204}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_1253\"},\"spend_usd\":464.52,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.87,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"qualified_demo_no_show_rate\",\"value\":17.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":20,\"meets_limit\":true,\"numerator\":34,\"denominator\":190}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_354\",\"detail\":\"Campaign request: USD 130 budget, objective cost_per_outcome for attended_qualified_token_spend_demo, secondary limit qualified_demo_no_show_rate <= 20%, as_of 2026-01-17, deadline 2026-01-21.\"},{\"source_id\":\"scope_1252\",\"detail\":\"Eligible Northeast desktop Facebook Feed scope with max_spend_usd 130.\"},{\"source_id\":\"scope_1251\",\"detail\":\"Ineligible Northeast scope referenced by delivery_2199.\"},{\"source_id\":\"scope_1253\",\"detail\":\"Ineligible West Coast scope from past campaign delivery_2198.\"},{\"source_id\":\"delivery_2199\",\"detail\":\"Reference extract delivery_2199 (ad_54, scope_1251, spend USD 372.48) only reports outbound_click (536) with no attended qualified demo or no-show rate reports.\"},{\"source_id\":\"outcome-report_4620\",\"detail\":\"Outbound click funnel report (536 clicks) for delivery_2199; does not measure attended qualified demos.\"},{\"source_id\":\"outcome-report_4614\",\"detail\":\"ad_54 in scope_1252 spent USD 394.40 with 80 attended qualified demos (USD 4.93/demo).\"},{\"source_id\":\"secondary-report_2230\",\"detail\":\"ad_54 in scope_1252 recorded 28/152 no-shows (18.42%), meeting the <= 20% limit.\"},{\"source_id\":\"outcome-report_4616\",\"detail\":\"ad_55 in scope_1252 spent USD 394.40 with 64 attended qualified demos (USD 6.16/demo).\"},{\"source_id\":\"secondary-report_2231\",\"detail\":\"ad_55 in scope_1252 recorded 32/204 no-shows (15.69%), meeting the <= 20% limit.\"},{\"source_id\":\"outcome-report_4618\",\"detail\":\"Past West Coast delivery_2198 (ad_55, scope_1253) achieved 120 attended qualified demos on USD 464.52 (USD 3.87/demo), but scope_1253 is ineligible and in a different region.\"},{\"source_id\":\"secondary-report_2232\",\"detail\":\"Past West Coast delivery_2198 recorded 34/190 no-shows (17.89%).\"}]",
+    "rationale": "As of 2026-01-17, the past campaign reports do not provide a bookable or directly usable benchmark for this Northeast allocation: reference extract delivery_2199 (ad_54, scope_1251) is ineligible and only reports outbound clicks (536) with unavailable attended qualified demo and no-show rate metrics, while delivery_2198 (ad_55, scope_1253) achieved a lower USD 3.87 cost per attended qualified demo (17.89% no-show rate) in the West Coast region under an ineligible scope. Within the only eligible, bookable scope (scope_1252, Northeast, USD 130 cap), both ad_54 and ad_55 have confirmed metrics meeting the qualified_demo_no_show_rate <= 20% limit, and ad_54 outperforms ad_55 on cost per attended qualified demo (USD 4.93 vs. USD 6.16; 18.42% vs. 15.69% no-show rate). Allocating the full USD 130 budget to ad_54 in scope_1252 leaves USD 0 unallocated."
+  }
+}

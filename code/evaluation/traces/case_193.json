@@ -1,0 +1,267 @@
+{
+  "case_id": "case_193",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-26",
+  "elapsed_sec": 25.99,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_193"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_193"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_193",
+                "detail": "Campaign case_193 as_of 2026-07-26, budget $135, objective cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order, secondary limit paid_pickup_cancellation_rate <= 8%."
+              },
+              {
+                "source_id": "scope_1164",
+                "detail": "Eligible Los Angeles iOS Facebook Feed scope (eligible=1, max_spend_usd=135)."
+              },
+              {
+                "detail": "ad_102 in scope_1164: $596.32 spend, 152 confirmed fulfilled paid featured-drink orders ($3.92 CPO), 4.35% cancellation rate (13/299 <= 8%).",
+                "source_id": "delivery_2075"
+              },
+              {
+                "detail": "Confirmed 152 fulfilled_paid_featured_tiramisu_drink_order outcomes for delivery_2075.",
+                "source_id": "outcome-report_4360"
+              },
+              {
+                "detail": "Confirmed paid_pickup_cancellation_rate of 4.35% (13/299) for delivery_2075, meeting <= 8% limit.",
+                "source_id": "secondary-report_2128"
+              },
+              {
+                "detail": "ad_101 in scope_1164: $596.32 spend, 120 confirmed fulfilled paid featured-drink orders ($4.97 CPO), 5.56% cancellation rate (24/432 <= 8%).",
+                "source_id": "delivery_2076"
+              },
+              {
+                "detail": "Confirmed 120 fulfilled_paid_featured_tiramisu_drink_order outcomes for delivery_2076.",
+                "source_id": "outcome-report_4362"
+              },
+              {
+                "source_id": "secondary-report_2129",
+                "detail": "Confirmed paid_pickup_cancellation_rate of 5.56% (24/432) for delivery_2076, meeting <= 8% limit."
+              },
+              {
+                "detail": "Reference extract for ad_102 in ineligible scope_1163 ($563.20 spend); only outbound_click (1,408) reported, no confirmed fulfilled orders or cancellation rate.",
+                "source_id": "delivery_2078"
+              },
+              {
+                "source_id": "outcome-report_4366",
+                "detail": "Outbound clicks (1,408) only for delivery_2078; not a qualifying fulfilled order outcome."
+              },
+              {
+                "source_id": "scope_1165",
+                "detail": "Ineligible Orange County Android Facebook Feed scope (eligible=0) for delivery_2077 ($3.03 CPO, 5.05% cancellation rate)."
+              },
+              {
+                "source_id": "ad_105",
+                "detail": "Gong cha Vietnam peer creative (Mint Series) on Instagram Reels in Vietnam (scope_277, scope_278); usable only for creative inspiration, not US engagement targets."
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_102",
+                "scope": {
+                  "scope_id": "scope_1164"
+                },
+                "allocation_usd": 135
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "rationale": "Allocate the full $135 budget (unallocated: $0) to ad_102 in eligible scope_1164 (Los Angeles, Facebook Feed, iOS, max spend $135) as of 2026-07-26. Among eligible, bookable placements, ad_102 (delivery_2075) delivers the lowest confirmed cost per fulfilled paid featured-drink order at $3.92 (152 outcomes on $596.32 spend) and meets the <= 8% paid pickup cancellation rate limit at 4.35% (13/299), outperforming ad_101 in scope_1164 ($4.97 CPO; 5.56% cancellation rate). The reference extract delivery_2078 (ad_102, scope_1163) is ineligible and lacks confirmed fulfilled-order and cancellation-rate metrics (only 1,408 outbound clicks are reported), and delivery_2077 (ad_101, scope_1165, Orange County) is ineligible despite a $3.03 CPO. Gong cha Vietnam (ad_105) cannot be used to set an engagement target because it is a peer ad in a different market, language, and channel (Vietnam, Vietnamese, Instagram Reels) and this campaign optimizes for cost per fulfilled paid order rather than engagement; however, its high-angle clear-glassware styling with raw ingredient props (split chocolate cookies and fresh mint leaves) inspires a new visual concept for CHAGEE's next tiramisu tea creative test.",
+            "comparisons": [],
+            "creative_recommendations": [
+              {
+                "source_id": "ad_105",
+                "reference": "ad_105 uses a high three-quarter angle on 3 clear unbranded glasses over a seamless pastel mint backdrop, styled with raw ingredient props around the base including a stack of dark chocolate sandwich cookies (one split open showing cream filling) and a fresh sprig of green mint leaves.",
+                "ad_variant_id": null,
+                "element": "visual_composition_and_ingredient_props",
+                "reason": "Visualizing raw ingredients and drink layers directly drives appetite appeal for a new specialty beverage without relying on promotional badges or dense copy.",
+                "proposed_change": "Photograph the CHAGEE tiramisu teas in clear glassware from a high 45-degree angle on a clean, tone-on-tone cream/cocoa backdrop, surrounded by raw hero ingredient props (such as ladyfinger biscuits, dusted cocoa powder, and matcha or oolong tea leaves) to communicate flavor and layered texture at a glance without heavy text overlays."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 3.92,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 152,
+                "ad_variant_id": "ad_102",
+                "spend_usd": 596.32,
+                "secondary": {
+                  "name": "paid_pickup_cancellation_rate",
+                  "value": 4.35,
+                  "limit": 8,
+                  "status": "confirmed",
+                  "numerator": 13,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "denominator": 299,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_1164"
+                }
+              },
+              {
+                "secondary": {
+                  "name": "paid_pickup_cancellation_rate",
+                  "limit": 8,
+                  "value": 5.56,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "denominator": 432,
+                  "meets_limit": true,
+                  "numerator": 24
+                },
+                "spend_usd": 596.32,
+                "qualifying_outcomes": 120,
+                "scope": {
+                  "scope_id": "scope_1164"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 4.97,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_101"
+              },
+              {
+                "ad_variant_id": "ad_102",
+                "secondary": {
+                  "numerator": null,
+                  "status": "unavailable",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "paid_pickup_cancellation_rate",
+                  "denominator": null,
+                  "meets_limit": null,
+                  "value": null,
+                  "limit": 8
+                },
+                "spend_usd": 563.2,
+                "scope": {
+                  "scope_id": "scope_1163"
+                },
+                "qualifying_outcomes": null,
+                "primary": {
+                  "status": "unavailable",
+                  "unit": "USD",
+                  "value": null,
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "spend_usd": 702.32,
+                "ad_variant_id": "ad_101",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 3.03,
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "numerator": 30,
+                  "meets_limit": true,
+                  "denominator": 594,
+                  "name": "paid_pickup_cancellation_rate",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "limit": 8,
+                  "value": 5.05
+                },
+                "qualifying_outcomes": 232,
+                "scope": {
+                  "scope_id": "scope_1165"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_1164\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_1164\"}, \"spend_usd\": 596.32, \"qualifying_outcomes\": 152, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 3.92, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_193",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3246,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3360
+    },
+    {
+      "case_id": "case_193",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10076,
+      "output_tokens": 1900,
+      "thoughts_tokens": 1576,
+      "cached_tokens": 3247,
+      "total_tokens": 13552
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_193",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1164\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1164\"},\"spend_usd\":596.32,\"qualifying_outcomes\":152,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":4.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":13,\"denominator\":299}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1164\"},\"spend_usd\":596.32,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.97,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":432}},{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_1163\"},\"spend_usd\":563.2,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_1165\"},\"spend_usd\":702.32,\"qualifying_outcomes\":232,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.03,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":5.05,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":594}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"visual_composition_and_ingredient_props\",\"reference\":\"ad_105 uses a high three-quarter angle on 3 clear unbranded glasses over a seamless pastel mint backdrop, styled with raw ingredient props around the base including a stack of dark chocolate sandwich cookies (one split open showing cream filling) and a fresh sprig of green mint leaves.\",\"proposed_change\":\"Photograph the CHAGEE tiramisu teas in clear glassware from a high 45-degree angle on a clean, tone-on-tone cream/cocoa backdrop, surrounded by raw hero ingredient props (such as ladyfinger biscuits, dusted cocoa powder, and matcha or oolong tea leaves) to communicate flavor and layered texture at a glance without heavy text overlays.\",\"reason\":\"Visualizing raw ingredients and drink layers directly drives appetite appeal for a new specialty beverage without relying on promotional badges or dense copy.\",\"source_id\":\"ad_105\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_193\",\"detail\":\"Campaign case_193 as_of 2026-07-26, budget $135, objective cost_per_outcome for fulfilled_paid_featured_tiramisu_drink_order, secondary limit paid_pickup_cancellation_rate <= 8%.\"},{\"source_id\":\"scope_1164\",\"detail\":\"Eligible Los Angeles iOS Facebook Feed scope (eligible=1, max_spend_usd=135).\"},{\"source_id\":\"delivery_2075\",\"detail\":\"ad_102 in scope_1164: $596.32 spend, 152 confirmed fulfilled paid featured-drink orders ($3.92 CPO), 4.35% cancellation rate (13/299 <= 8%).\"},{\"source_id\":\"outcome-report_4360\",\"detail\":\"Confirmed 152 fulfilled_paid_featured_tiramisu_drink_order outcomes for delivery_2075.\"},{\"source_id\":\"secondary-report_2128\",\"detail\":\"Confirmed paid_pickup_cancellation_rate of 4.35% (13/299) for delivery_2075, meeting <= 8% limit.\"},{\"source_id\":\"delivery_2076\",\"detail\":\"ad_101 in scope_1164: $596.32 spend, 120 confirmed fulfilled paid featured-drink orders ($4.97 CPO), 5.56% cancellation rate (24/432 <= 8%).\"},{\"source_id\":\"outcome-report_4362\",\"detail\":\"Confirmed 120 fulfilled_paid_featured_tiramisu_drink_order outcomes for delivery_2076.\"},{\"source_id\":\"secondary-report_2129\",\"detail\":\"Confirmed paid_pickup_cancellation_rate of 5.56% (24/432) for delivery_2076, meeting <= 8% limit.\"},{\"source_id\":\"delivery_2078\",\"detail\":\"Reference extract for ad_102 in ineligible scope_1163 ($563.20 spend); only outbound_click (1,408) reported, no confirmed fulfilled orders or cancellation rate.\"},{\"source_id\":\"outcome-report_4366\",\"detail\":\"Outbound clicks (1,408) only for delivery_2078; not a qualifying fulfilled order outcome.\"},{\"source_id\":\"scope_1165\",\"detail\":\"Ineligible Orange County Android Facebook Feed scope (eligible=0) for delivery_2077 ($3.03 CPO, 5.05% cancellation rate).\"},{\"source_id\":\"ad_105\",\"detail\":\"Gong cha Vietnam peer creative (Mint Series) on Instagram Reels in Vietnam (scope_277, scope_278); usable only for creative inspiration, not US engagement targets.\"}]",
+    "rationale": "Allocate the full $135 budget (unallocated: $0) to ad_102 in eligible scope_1164 (Los Angeles, Facebook Feed, iOS, max spend $135) as of 2026-07-26. Among eligible, bookable placements, ad_102 (delivery_2075) delivers the lowest confirmed cost per fulfilled paid featured-drink order at $3.92 (152 outcomes on $596.32 spend) and meets the <= 8% paid pickup cancellation rate limit at 4.35% (13/299), outperforming ad_101 in scope_1164 ($4.97 CPO; 5.56% cancellation rate). The reference extract delivery_2078 (ad_102, scope_1163) is ineligible and lacks confirmed fulfilled-order and cancellation-rate metrics (only 1,408 outbound clicks are reported), and delivery_2077 (ad_101, scope_1165, Orange County) is ineligible despite a $3.03 CPO. Gong cha Vietnam (ad_105) cannot be used to set an engagement target because it is a peer ad in a different market, language, and channel (Vietnam, Vietnamese, Instagram Reels) and this campaign optimizes for cost per fulfilled paid order rather than engagement; however, its high-angle clear-glassware styling with raw ingredient props (split chocolate cookies and fresh mint leaves) inspires a new visual concept for CHAGEE's next tiramisu tea creative test."
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "case_id": "case_393",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-30",
+  "elapsed_sec": 29.63,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_393"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_393"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "source_id": "case_393",
+                "detail": "Campaign objective cost_per_outcome, budget $120, secondary limit kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-30, deadline 2026-02-02."
+              },
+              {
+                "source_id": "scope_129",
+                "detail": "Eligible, bookable NYC Instagram feed iOS scope with max_spend_usd $120."
+              },
+              {
+                "source_id": "scope_130",
+                "detail": "Ineligible (eligible=0, bookable=false) Chicago Instagram feed Android scope; cannot receive budget."
+              },
+              {
+                "source_id": "ab-test_393",
+                "detail": "Randomized A/B test in NYC comparing arm_01 (ad_01) vs arm_02 (ad_144); confounded by changing both opening copy line and CTA."
+              },
+              {
+                "source_id": "delivery_526",
+                "detail": "Control delivery in scope_129: $464.45 spend, 60 confirmed eligible kit requests ($7.74 CPO), 10.71% rejection rate (45/420)."
+              },
+              {
+                "detail": "Treatment delivery in scope_129: $464.45 spend, 130 confirmed eligible kit requests ($3.57 CPO), 10.89% rejection rate (55/505).",
+                "source_id": "delivery_527"
+              },
+              {
+                "source_id": "delivery_528",
+                "detail": "Chicago delivery in scope_130: $394.80 spend, 155 confirmed eligible kit requests ($2.55 CPO), 10.83% rejection rate (65/600); ineligible scope."
+              },
+              {
+                "source_id": "outcome-report_1108",
+                "detail": "Confirmed eligible kit requests for ad_01 in scope_129 (60)."
+              },
+              {
+                "detail": "Confirmed eligible kit requests for ad_144 in scope_129 (130).",
+                "source_id": "outcome-report_1110"
+              },
+              {
+                "detail": "Confirmed eligible kit requests for ad_05 in scope_130 (155).",
+                "source_id": "outcome-report_1112"
+              },
+              {
+                "source_id": "secondary-report_615",
+                "detail": "Confirmed kit_eligibility_rejection_rate for ad_01 in scope_129 (45/420 = 10.71%)."
+              },
+              {
+                "source_id": "secondary-report_616",
+                "detail": "Confirmed kit_eligibility_rejection_rate for ad_144 in scope_129 (55/505 = 10.89%)."
+              },
+              {
+                "detail": "Confirmed kit_eligibility_rejection_rate for ad_05 in scope_130 (65/600 = 10.83%).",
+                "source_id": "secondary-report_617"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "finding": "Arm B (ad_144) lowered cost per confirmed eligible kit request from $7.74 (60 outcomes on $464.45 spend) to $3.57 (130 outcomes on $464.45 spend) while keeping kit_eligibility_rejection_rate within the 12% limit (10.89%, 55/505 vs. 10.71%, 45/420 in Arm A). However, two elements were changed simultaneously—adding the opening line and changing the CTA from 'Learn More' to 'See Details'—so the lift is confounded and cannot be credited to a single creative edit.",
+                "held_fixed": [
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "media_asset",
+                  "offer",
+                  "original_body_copy",
+                  "total_arm_spend"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "varied": [
+                  "opening_copy_line",
+                  "cta_button"
+                ],
+                "comparison_id": "ab-test_393",
+                "status": "analyzed"
+              },
+              {
+                "varied": [
+                  "opening_copy_line",
+                  "cta_button"
+                ],
+                "status": "proposed",
+                "comparison_id": null,
+                "held_fixed": [
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "media_asset",
+                  "offer",
+                  "original_body_copy",
+                  "total_arm_spend"
+                ],
+                "decision_rule": "Promote the variant with the lowest confirmed cost_per_outcome that maintains kit_eligibility_rejection_rate <= 12%; comparing ad_143 against ad_01 and ad_144 isolates the opening-line effect from the CTA change.",
+                "arms": [
+                  "ad_01 (control)",
+                  "ad_143 (opening_line_only)",
+                  "ad_144 (opening_line_and_cta)"
+                ]
+              }
+            ],
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 60,
+                "secondary": {
+                  "operator": "<=",
+                  "name": "kit_eligibility_rejection_rate",
+                  "limit": 12,
+                  "value": 10.71,
+                  "denominator": 420,
+                  "unit": "percent",
+                  "numerator": 45,
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_129"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 7.74
+                },
+                "ad_variant_id": "ad_01",
+                "spend_usd": 464.45
+              },
+              {
+                "spend_usd": 464.45,
+                "scope": {
+                  "scope_id": "scope_129"
+                },
+                "secondary": {
+                  "numerator": 55,
+                  "limit": 12,
+                  "denominator": 505,
+                  "value": 10.89,
+                  "status": "confirmed",
+                  "name": "kit_eligibility_rejection_rate",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 3.57,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 130,
+                "ad_variant_id": "ad_144"
+              },
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "limit": 12,
+                  "denominator": 600,
+                  "numerator": 65,
+                  "value": 10.83,
+                  "name": "kit_eligibility_rejection_rate",
+                  "unit": "percent",
+                  "operator": "<="
+                },
+                "scope": {
+                  "scope_id": "scope_130"
+                },
+                "ad_variant_id": "ad_05",
+                "spend_usd": 394.8,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 2.55,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 155
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_144",
+                "scope": {
+                  "scope_id": "scope_129"
+                }
+              }
+            ],
+            "rationale": "Based on evidence as of 2026-01-30, we allocate the full $120 budget to ad_144 in scope_129 (New York City, Instagram feed, iOS), leaving $0 unallocated. In ab-test_393, ad_144 cut cost per confirmed eligible kit request from $7.74 (ad_01, 60 outcomes) to $3.57 (130 outcomes) at identical $464.45 spend while keeping kit_eligibility_rejection_rate within the 12% limit (10.89% vs. 10.71%). However, the account team cannot credit a single creative edit because ad_144 changed both the opening copy line and the CTA ('Learn More' to 'See Details') simultaneously; we can only claim the combined package lift until a follow-up test isolates each element (e.g., testing ad_143 with the opening line only). Although ad_05 achieved $2.55 CPO in scope_130 (Chicago), scope_130 is ineligible (eligible=0) and cannot be funded, so repeating ad_144 is limited to eligible scope_129 up to its $120 cap."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_144\", \"scope\": {\"scope_id\": \"scope_129\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_01\", \"scope\": {\"scope_id\": \"scope_129\"}, \"spend_usd\": 464.45, \"qualifying_outcomes\": 60, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.74, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibility_"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_393",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3202,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3299
+    },
+    {
+      "case_id": "case_393",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7287,
+      "output_tokens": 1921,
+      "thoughts_tokens": 1727,
+      "cached_tokens": 3203,
+      "total_tokens": 10935
+    },
+    {
+      "case_id": "case_246",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3041,
+      "output_tokens": 659,
+      "thoughts_tokens": 1213,
+      "cached_tokens": 0,
+      "total_tokens": 4913
+    },
+    {
+      "case_id": "case_246",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3303,
+      "output_tokens": 820,
+      "thoughts_tokens": 1526,
+      "cached_tokens": 0,
+      "total_tokens": 5649
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_393",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_144\",\"scope\":{\"scope_id\":\"scope_129\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_01\",\"scope\":{\"scope_id\":\"scope_129\"},\"spend_usd\":464.45,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.71,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":45,\"denominator\":420}},{\"ad_variant_id\":\"ad_144\",\"scope\":{\"scope_id\":\"scope_129\"},\"spend_usd\":464.45,\"qualifying_outcomes\":130,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.57,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":55,\"denominator\":505}},{\"ad_variant_id\":\"ad_05\",\"scope\":{\"scope_id\":\"scope_130\"},\"spend_usd\":394.8,\"qualifying_outcomes\":155,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.83,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":65,\"denominator\":600}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_393\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening_copy_line\",\"cta_button\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"original_body_copy\",\"total_arm_spend\"],\"finding\":\"Arm B (ad_144) lowered cost per confirmed eligible kit request from $7.74 (60 outcomes on $464.45 spend) to $3.57 (130 outcomes on $464.45 spend) while keeping kit_eligibility_rejection_rate within the 12% limit (10.89%, 55/505 vs. 10.71%, 45/420 in Arm A). However, two elements were changed simultaneously—adding the opening line and changing the CTA from 'Learn More' to 'See Details'—so the lift is confounded and cannot be credited to a single creative edit.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_01 (control)\",\"ad_143 (opening_line_only)\",\"ad_144 (opening_line_and_cta)\"],\"varied\":[\"opening_copy_line\",\"cta_button\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"original_body_copy\",\"total_arm_spend\"],\"decision_rule\":\"Promote the variant with the lowest confirmed cost_per_outcome that maintains kit_eligibility_rejection_rate <= 12%; comparing ad_143 against ad_01 and ad_144 isolates the opening-line effect from the CTA change.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_393\",\"detail\":\"Campaign objective cost_per_outcome, budget $120, secondary limit kit_eligibility_rejection_rate <= 12%, cutoff 2026-01-30, deadline 2026-02-02.\"},{\"source_id\":\"scope_129\",\"detail\":\"Eligible, bookable NYC Instagram feed iOS scope with max_spend_usd $120.\"},{\"source_id\":\"scope_130\",\"detail\":\"Ineligible (eligible=0, bookable=false) Chicago Instagram feed Android scope; cannot receive budget.\"},{\"source_id\":\"ab-test_393\",\"detail\":\"Randomized A/B test in NYC comparing arm_01 (ad_01) vs arm_02 (ad_144); confounded by changing both opening copy line and CTA.\"},{\"source_id\":\"delivery_526\",\"detail\":\"Control delivery in scope_129: $464.45 spend, 60 confirmed eligible kit requests ($7.74 CPO), 10.71% rejection rate (45/420).\"},{\"source_id\":\"delivery_527\",\"detail\":\"Treatment delivery in scope_129: $464.45 spend, 130 confirmed eligible kit requests ($3.57 CPO), 10.89% rejection rate (55/505).\"},{\"source_id\":\"delivery_528\",\"detail\":\"Chicago delivery in scope_130: $394.80 spend, 155 confirmed eligible kit requests ($2.55 CPO), 10.83% rejection rate (65/600); ineligible scope.\"},{\"source_id\":\"outcome-report_1108\",\"detail\":\"Confirmed eligible kit requests for ad_01 in scope_129 (60).\"},{\"source_id\":\"outcome-report_1110\",\"detail\":\"Confirmed eligible kit requests for ad_144 in scope_129 (130).\"},{\"source_id\":\"outcome-report_1112\",\"detail\":\"Confirmed eligible kit requests for ad_05 in scope_130 (155).\"},{\"source_id\":\"secondary-report_615\",\"detail\":\"Confirmed kit_eligibility_rejection_rate for ad_01 in scope_129 (45/420 = 10.71%).\"},{\"source_id\":\"secondary-report_616\",\"detail\":\"Confirmed kit_eligibility_rejection_rate for ad_144 in scope_129 (55/505 = 10.89%).\"},{\"source_id\":\"secondary-report_617\",\"detail\":\"Confirmed kit_eligibility_rejection_rate for ad_05 in scope_130 (65/600 = 10.83%).\"}]",
+    "rationale": "Based on evidence as of 2026-01-30, we allocate the full $120 budget to ad_144 in scope_129 (New York City, Instagram feed, iOS), leaving $0 unallocated. In ab-test_393, ad_144 cut cost per confirmed eligible kit request from $7.74 (ad_01, 60 outcomes) to $3.57 (130 outcomes) at identical $464.45 spend while keeping kit_eligibility_rejection_rate within the 12% limit (10.89% vs. 10.71%). However, the account team cannot credit a single creative edit because ad_144 changed both the opening copy line and the CTA ('Learn More' to 'See Details') simultaneously; we can only claim the combined package lift until a follow-up test isolates each element (e.g., testing ad_143 with the opening line only). Although ad_05 achieved $2.55 CPO in scope_130 (Chicago), scope_130 is ineligible (eligible=0) and cannot be funded, so repeating ad_144 is limited to eligible scope_129 up to its $120 cap."
+  }
+}

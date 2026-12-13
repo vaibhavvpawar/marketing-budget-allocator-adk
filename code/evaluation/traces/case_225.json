@@ -1,0 +1,192 @@
+{
+  "case_id": "case_225",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-19",
+  "elapsed_sec": 18.1,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_225"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_225"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_432"
+                },
+                "ad_variant_id": "ad_71",
+                "allocation_usd": 75
+              }
+            ],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Case request: $150 budget, cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, minimum 8 confirmed outcomes, as_of 2026-05-19, decision_deadline 2026-05-21.",
+                "source_id": "case_225"
+              },
+              {
+                "detail": "Delivery for ad_71 in scope_432 (Nashik, Android): $67.94 spend, 19,667 impressions, 612 clicks.",
+                "source_id": "delivery_971"
+              },
+              {
+                "source_id": "outcome-report_1988",
+                "detail": "Confirmed 10 verified_eligible_in_store_purchase outcomes for ad_71 in scope_432 ($6.79 cost per outcome), meeting the >= 8 confirmed outcomes threshold."
+              },
+              {
+                "source_id": "secondary-report_1040",
+                "detail": "Confirmed invalid_campaign_code_rate of 7.96% (9/113) for ad_71 in scope_432, meeting <= 10% limit."
+              },
+              {
+                "detail": "Approved spend ceiling of $75 for ad_71 in scope_432 effective 2026-05-18.",
+                "source_id": "ad-limit_91"
+              },
+              {
+                "detail": "Delivery for ad_72 in scope_431 (Parbhani, iOS): $67.94 spend, 14,694 impressions, 364 clicks.",
+                "source_id": "delivery_970"
+              },
+              {
+                "detail": "Pending verified_eligible_in_store_purchase report for ad_72 in scope_431; settles on 2026-05-22 (after as_of 2026-05-19 and decision_deadline 2026-05-21).",
+                "source_id": "outcome-report_1989"
+              },
+              {
+                "detail": "Confirmed invalid_campaign_code_rate of 7.56% (9/119) for ad_72 in scope_431, meeting <= 10% limit.",
+                "source_id": "secondary-report_1039"
+              }
+            ],
+            "rationale": "As of 2026-05-19 (ahead of the 2026-05-21 booking deadline), only $75 of the $150 budget can be committed today. In Nashik (scope_432), ad_71 has 10 confirmed verified_eligible_in_store_purchase outcomes at $6.79 cost per outcome ($67.94 spend), meeting the >= 8 confirmed outcomes requirement and the invalid_campaign_code_rate <= 10% limit (7.96%, 9/113); however, ad-limit_91 caps its spend at $75. In Parbhani (scope_431), ad_72 meets the secondary limit (7.56%, 9/119), but its receipt-verified purchase report (outcome-report_1989) is pending and does not settle until 2026-05-22—after both the cutoff and the booking deadline—so it cannot be funded. The remaining $75 is left unallocated.",
+            "decision_metrics": [
+              {
+                "spend_usd": 67.94,
+                "secondary": {
+                  "limit": 10,
+                  "meets_limit": true,
+                  "name": "invalid_campaign_code_rate",
+                  "status": "confirmed",
+                  "numerator": 9,
+                  "unit": "percent",
+                  "value": 7.96,
+                  "denominator": 113,
+                  "operator": "<="
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 6.79
+                },
+                "ad_variant_id": "ad_71",
+                "qualifying_outcomes": 10,
+                "scope": {
+                  "scope_id": "scope_432"
+                }
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": null,
+                  "status": "pending",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_72",
+                "scope": {
+                  "scope_id": "scope_431"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "name": "invalid_campaign_code_rate",
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "denominator": 119,
+                  "unit": "percent",
+                  "value": 7.56,
+                  "numerator": 9
+                },
+                "qualifying_outcomes": null,
+                "spend_usd": 67.94
+              }
+            ],
+            "unallocated_budget_usd": 75
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_432\"}, \"allocation_usd\": 75}], \"unallocated_budget_usd\": 75, \"decision_metrics\": [{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_432\"}, \"spend_usd\": 67.94, \"qualifying_outcomes\": 10, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 6.79, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaign_c"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_225",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3221,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3316
+    },
+    {
+      "case_id": "case_225",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8365,
+      "output_tokens": 1126,
+      "thoughts_tokens": 779,
+      "cached_tokens": 3222,
+      "total_tokens": 10270
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_225",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_432\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": "75",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_432\"},\"spend_usd\":67.94,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.79,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.96,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":113}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_431\"},\"spend_usd\":67.94,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":9,\"denominator\":119}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_225\",\"detail\":\"Case request: $150 budget, cost_per_outcome on verified_eligible_in_store_purchase, secondary limit invalid_campaign_code_rate <= 10%, minimum 8 confirmed outcomes, as_of 2026-05-19, decision_deadline 2026-05-21.\"},{\"source_id\":\"delivery_971\",\"detail\":\"Delivery for ad_71 in scope_432 (Nashik, Android): $67.94 spend, 19,667 impressions, 612 clicks.\"},{\"source_id\":\"outcome-report_1988\",\"detail\":\"Confirmed 10 verified_eligible_in_store_purchase outcomes for ad_71 in scope_432 ($6.79 cost per outcome), meeting the >= 8 confirmed outcomes threshold.\"},{\"source_id\":\"secondary-report_1040\",\"detail\":\"Confirmed invalid_campaign_code_rate of 7.96% (9/113) for ad_71 in scope_432, meeting <= 10% limit.\"},{\"source_id\":\"ad-limit_91\",\"detail\":\"Approved spend ceiling of $75 for ad_71 in scope_432 effective 2026-05-18.\"},{\"source_id\":\"delivery_970\",\"detail\":\"Delivery for ad_72 in scope_431 (Parbhani, iOS): $67.94 spend, 14,694 impressions, 364 clicks.\"},{\"source_id\":\"outcome-report_1989\",\"detail\":\"Pending verified_eligible_in_store_purchase report for ad_72 in scope_431; settles on 2026-05-22 (after as_of 2026-05-19 and decision_deadline 2026-05-21).\"},{\"source_id\":\"secondary-report_1039\",\"detail\":\"Confirmed invalid_campaign_code_rate of 7.56% (9/119) for ad_72 in scope_431, meeting <= 10% limit.\"}]",
+    "rationale": "As of 2026-05-19 (ahead of the 2026-05-21 booking deadline), only $75 of the $150 budget can be committed today. In Nashik (scope_432), ad_71 has 10 confirmed verified_eligible_in_store_purchase outcomes at $6.79 cost per outcome ($67.94 spend), meeting the >= 8 confirmed outcomes requirement and the invalid_campaign_code_rate <= 10% limit (7.96%, 9/113); however, ad-limit_91 caps its spend at $75. In Parbhani (scope_431), ad_72 meets the secondary limit (7.56%, 9/119), but its receipt-verified purchase report (outcome-report_1989) is pending and does not settle until 2026-05-22—after both the cutoff and the booking deadline—so it cannot be funded. The remaining $75 is left unallocated."
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "case_id": "case_424",
+  "campaign_id": "campaign_10",
+  "as_of": "2026-08-22",
+  "elapsed_sec": 24.91,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_424"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_424"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "varied": [
+                  "opening line added to ad copy: \"Start here if you are planning AI factory infrastructure.\" (ad_157 vs ad_46)"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed",
+                "comparison_id": "ab-test_424",
+                "held_fixed": [
+                  "audience eligibility (Infrastructure leads planning their first AI factory build)",
+                  "region (Northeast)",
+                  "platform and placement (Facebook feed, mobile iOS)",
+                  "delivery date (2026-03-28)",
+                  "media asset (ai-factory-build-1713723466935127.jpg)",
+                  "offer",
+                  "original body copy",
+                  "CTA label (Learn more)",
+                  "total arm spend ($544.24)"
+                ],
+                "finding": "The single creative edit—adding the opening line \"Start here if you are planning AI factory infrastructure.\" in arm_02 (ad_157) versus arm_01 (ad_46)—was cleanly isolated via randomized assignment in scope_165 (Northeast, Facebook feed, mobile iOS, 35-54). Both arms met the <= 8% failed_guide_delivery_rate limit (7.07%, 28/396 for arm_02 vs 7.14%, 24/336 for arm_01). Arm_02 more than doubled unique confirmed AI factory guide downloads (108 vs 52 on identical $544.24 spend), cutting cost per outcome from $10.47 to $5.04. We can causally credit the opening-line edit for this lift in scope_165, but cannot assume it generalizes to scope_166 (West Coast, Android) without testing."
+              }
+            ],
+            "rationale": "As of 2026-08-22, ab-test_424 cleanly isolated a single creative edit in scope_165 (Northeast, Facebook feed, mobile iOS, 35-54): adding the opening line \"Start here if you are planning AI factory infrastructure.\" (ad_157) while holding audience, placement, date, media asset, offer, body copy, CTA (\"Learn more\"), and spend ($544.24) fixed. We can causally claim this edit increased unique confirmed AI factory guide downloads from 52 to 108 and reduced cost per outcome from $10.47 to $5.04, with both arms compliant on the <= 8% failed_guide_delivery_rate limit (7.07% vs 7.14%). We should repeat this winning creative in scope_165 by allocating the full $120 budget to ad_157 (within the $120 scope cap, leaving $0 unallocated). Although ad_47 achieved $3.61 CPO in scope_166 (West Coast, Android), scope_166 is ineligible (eligible=0) and the Northeast copy-edit lift cannot be assumed to generalize there without a separate test.",
+            "decision_metrics": [
+              {
+                "spend_usd": 544.24,
+                "qualifying_outcomes": 108,
+                "scope": {
+                  "scope_id": "scope_165"
+                },
+                "ad_variant_id": "ad_157",
+                "secondary": {
+                  "name": "failed_guide_delivery_rate",
+                  "numerator": 28,
+                  "limit": 8,
+                  "denominator": 396,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "value": 7.07,
+                  "status": "confirmed"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 5.04
+                }
+              },
+              {
+                "qualifying_outcomes": 52,
+                "spend_usd": 544.24,
+                "ad_variant_id": "ad_46",
+                "scope": {
+                  "scope_id": "scope_165"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 10.47,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "numerator": 24,
+                  "limit": 8,
+                  "unit": "percent",
+                  "denominator": 336,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "value": 7.14,
+                  "name": "failed_guide_delivery_rate"
+                }
+              },
+              {
+                "spend_usd": 462.6,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 3.61
+                },
+                "ad_variant_id": "ad_47",
+                "secondary": {
+                  "limit": 8,
+                  "name": "failed_guide_delivery_rate",
+                  "value": 7.07,
+                  "status": "confirmed",
+                  "numerator": 28,
+                  "operator": "<=",
+                  "denominator": 396,
+                  "meets_limit": true,
+                  "unit": "percent"
+                },
+                "qualifying_outcomes": 128,
+                "scope": {
+                  "scope_id": "scope_166"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_424",
+                "detail": "Campaign request: $120 budget, cost_per_outcome objective on unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, as_of 2026-08-22."
+              },
+              {
+                "detail": "Isolated randomized A/B test comparing arm_01 (ad_46) vs arm_02 (ad_157) in scope_165 on 2026-03-28, reported 2026-04-06.",
+                "source_id": "ab-test_424"
+              },
+              {
+                "detail": "Eligible scope (Northeast, Facebook feed, mobile iOS, 35-54, max_spend_usd=120).",
+                "source_id": "scope_165"
+              },
+              {
+                "detail": "Ineligible scope (West Coast, Facebook feed, mobile Android, 35-54, eligible=0); cannot be funded.",
+                "source_id": "scope_166"
+              },
+              {
+                "source_id": "delivery_582",
+                "detail": "Treatment ad_157 delivery in scope_165: $544.24 spend, 108 confirmed downloads ($5.04 CPO), 7.07% failed delivery rate (28/396)."
+              },
+              {
+                "detail": "Control ad_46 delivery in scope_165: $544.24 spend, 52 confirmed downloads ($10.47 CPO), 7.14% failed delivery rate (24/336).",
+                "source_id": "delivery_581"
+              },
+              {
+                "detail": "West Coast ad_47 delivery in ineligible scope_166: $462.60 spend, 128 confirmed downloads ($3.61 CPO), 7.07% failed delivery rate (28/396).",
+                "source_id": "delivery_583"
+              },
+              {
+                "source_id": "outcome-report_1220",
+                "detail": "Confirmed unique_confirmed_ai_factory_guide_download count (108) for delivery_582 (ad_157)."
+              },
+              {
+                "source_id": "outcome-report_1218",
+                "detail": "Confirmed unique_confirmed_ai_factory_guide_download count (52) for delivery_581 (ad_46)."
+              },
+              {
+                "detail": "Confirmed failed_guide_delivery_rate (28/396 = 7.07%) for delivery_582 (ad_157).",
+                "source_id": "secondary-report_673"
+              },
+              {
+                "source_id": "secondary-report_672",
+                "detail": "Confirmed failed_guide_delivery_rate (24/336 = 7.14%) for delivery_581 (ad_46)."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 120,
+                "ad_variant_id": "ad_157",
+                "scope": {
+                  "scope_id": "scope_165"
+                }
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "reason": "Isolated A/B test ab-test_424 proved this single edit reduced cost per unique confirmed guide download from $10.47 to $5.04 while maintaining failed_guide_delivery_rate at 7.07% (<= 8% limit).",
+                "element": "opening_copy_line",
+                "ad_variant_id": "ad_157",
+                "proposed_change": "Retain and repeat the winning opening line (\"Start here if you are planning AI factory infrastructure.\") paired with the existing body copy, image, and \"Learn more\" CTA in scope_165 (Northeast, Facebook feed, mobile iOS).",
+                "reference": "Start here if you are planning AI factory infrastructure.",
+                "source_id": "ab-test_424"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_157\", \"scope\": {\"scope_id\": \"scope_165\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_157\", \"scope\": {\"scope_id\": \"scope_165\"}, \"spend_usd\": 544.24, \"qualifying_outcomes\": 108, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.04, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_d"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_424",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3208,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3307
+    },
+    {
+      "case_id": "case_424",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8602,
+      "output_tokens": 2028,
+      "thoughts_tokens": 1574,
+      "cached_tokens": 3209,
+      "total_tokens": 12204
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_424",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_157\",\"scope\":{\"scope_id\":\"scope_165\"},\"spend_usd\":544.24,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.04,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":396}},{\"ad_variant_id\":\"ad_46\",\"scope\":{\"scope_id\":\"scope_165\"},\"spend_usd\":544.24,\"qualifying_outcomes\":52,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.47,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":24,\"denominator\":336}},{\"ad_variant_id\":\"ad_47\",\"scope\":{\"scope_id\":\"scope_166\"},\"spend_usd\":462.6,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.07,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":396}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_157\",\"element\":\"opening_copy_line\",\"reference\":\"Start here if you are planning AI factory infrastructure.\",\"proposed_change\":\"Retain and repeat the winning opening line (\\\"Start here if you are planning AI factory infrastructure.\\\") paired with the existing body copy, image, and \\\"Learn more\\\" CTA in scope_165 (Northeast, Facebook feed, mobile iOS).\",\"reason\":\"Isolated A/B test ab-test_424 proved this single edit reduced cost per unique confirmed guide download from $10.47 to $5.04 while maintaining failed_guide_delivery_rate at 7.07% (<= 8% limit).\",\"source_id\":\"ab-test_424\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_424\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to ad copy: \\\"Start here if you are planning AI factory infrastructure.\\\" (ad_157 vs ad_46)\"],\"held_fixed\":[\"audience eligibility (Infrastructure leads planning their first AI factory build)\",\"region (Northeast)\",\"platform and placement (Facebook feed, mobile iOS)\",\"delivery date (2026-03-28)\",\"media asset (ai-factory-build-1713723466935127.jpg)\",\"offer\",\"original body copy\",\"CTA label (Learn more)\",\"total arm spend ($544.24)\"],\"finding\":\"The single creative edit—adding the opening line \\\"Start here if you are planning AI factory infrastructure.\\\" in arm_02 (ad_157) versus arm_01 (ad_46)—was cleanly isolated via randomized assignment in scope_165 (Northeast, Facebook feed, mobile iOS, 35-54). Both arms met the <= 8% failed_guide_delivery_rate limit (7.07%, 28/396 for arm_02 vs 7.14%, 24/336 for arm_01). Arm_02 more than doubled unique confirmed AI factory guide downloads (108 vs 52 on identical $544.24 spend), cutting cost per outcome from $10.47 to $5.04. We can causally credit the opening-line edit for this lift in scope_165, but cannot assume it generalizes to scope_166 (West Coast, Android) without testing.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_424\",\"detail\":\"Campaign request: $120 budget, cost_per_outcome objective on unique_confirmed_ai_factory_guide_download, secondary limit failed_guide_delivery_rate <= 8%, as_of 2026-08-22.\"},{\"source_id\":\"ab-test_424\",\"detail\":\"Isolated randomized A/B test comparing arm_01 (ad_46) vs arm_02 (ad_157) in scope_165 on 2026-03-28, reported 2026-04-06.\"},{\"source_id\":\"scope_165\",\"detail\":\"Eligible scope (Northeast, Facebook feed, mobile iOS, 35-54, max_spend_usd=120).\"},{\"source_id\":\"scope_166\",\"detail\":\"Ineligible scope (West Coast, Facebook feed, mobile Android, 35-54, eligible=0); cannot be funded.\"},{\"source_id\":\"delivery_582\",\"detail\":\"Treatment ad_157 delivery in scope_165: $544.24 spend, 108 confirmed downloads ($5.04 CPO), 7.07% failed delivery rate (28/396).\"},{\"source_id\":\"delivery_581\",\"detail\":\"Control ad_46 delivery in scope_165: $544.24 spend, 52 confirmed downloads ($10.47 CPO), 7.14% failed delivery rate (24/336).\"},{\"source_id\":\"delivery_583\",\"detail\":\"West Coast ad_47 delivery in ineligible scope_166: $462.60 spend, 128 confirmed downloads ($3.61 CPO), 7.07% failed delivery rate (28/396).\"},{\"source_id\":\"outcome-report_1220\",\"detail\":\"Confirmed unique_confirmed_ai_factory_guide_download count (108) for delivery_582 (ad_157).\"},{\"source_id\":\"outcome-report_1218\",\"detail\":\"Confirmed unique_confirmed_ai_factory_guide_download count (52) for delivery_581 (ad_46).\"},{\"source_id\":\"secondary-report_673\",\"detail\":\"Confirmed failed_guide_delivery_rate (28/396 = 7.07%) for delivery_582 (ad_157).\"},{\"source_id\":\"secondary-report_672\",\"detail\":\"Confirmed failed_guide_delivery_rate (24/336 = 7.14%) for delivery_581 (ad_46).\"}]",
+    "rationale": "As of 2026-08-22, ab-test_424 cleanly isolated a single creative edit in scope_165 (Northeast, Facebook feed, mobile iOS, 35-54): adding the opening line \"Start here if you are planning AI factory infrastructure.\" (ad_157) while holding audience, placement, date, media asset, offer, body copy, CTA (\"Learn more\"), and spend ($544.24) fixed. We can causally claim this edit increased unique confirmed AI factory guide downloads from 52 to 108 and reduced cost per outcome from $10.47 to $5.04, with both arms compliant on the <= 8% failed_guide_delivery_rate limit (7.07% vs 7.14%). We should repeat this winning creative in scope_165 by allocating the full $120 budget to ad_157 (within the $120 scope cap, leaving $0 unallocated). Although ad_47 achieved $3.61 CPO in scope_166 (West Coast, Android), scope_166 is ineligible (eligible=0) and the Northeast copy-edit lift cannot be assumed to generalize there without a separate test."
+  }
+}

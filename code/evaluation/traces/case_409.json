@@ -1,0 +1,296 @@
+{
+  "case_id": "case_409",
+  "campaign_id": "campaign_01",
+  "as_of": "2026-01-29",
+  "elapsed_sec": 36.62,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_409"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_409"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-01-29, allocate the full $120 budget to ad_212 in scope_1281 (New York City Google Display mobile iOS) with $0 unallocated. Although arm_01 (ad_213) outperformed arm_02 (ad_212) in ab-test_409 ($14.07 vs. $19.15 cost per confirmed eligible kit request; 8.82% vs. 9.80% kit eligibility rejection rate, both <=12%), the superseding 2026-01-28 signed trafficking handoff (ad-limit_897/ad-limit_898) restricts this demonstration slot to creative whose served image shows a tilted dresser and open drawers. Visual inspection confirms ad_212 depicts a tilted 4-drawer white dresser with all 4 drawers open (and no on-image text), whereas ad_213 depicts an upright closed dresser with an on-image headline ('Anchoring furniture keeps homes safer') and is therefore outside the slot. scope_1282 (ad_02, Chicago) is ineligible. To improve ad_212 inside the clearance, run a single-variable follow-up A/B test adding the two-line safety headline overlay in ad_212's empty upper-third gray wall space while holding the tilted-dresser visual cue, caption, CTA, audience, placement, offer, and destination fixed.",
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "estimated_cost_usd": null,
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "decision_rule": null,
+                "finding": "arm_01 (ad_213, upright closed dresser with child, woman holding power drill, and on-image headline 'Anchoring furniture keeps homes safer') outperformed arm_02 (ad_212, tilted 4-drawer dresser with open drawers and no on-image text) on both confirmed metrics: $14.07 vs. $19.15 cost per confirmed eligible kit request (49 vs. 36 outcomes on $689.43 spend each) and 8.82% (42/476) vs. 9.80% (35/357) kit eligibility rejection rate. Both arms met the <=12% rejection limit. Because audience, placement, delivery date, offer, destination, caption, and CTA were identical, the lift is isolated to the image creative (though the visual scene and on-image headline varied together). However, under the 2026-01-28 signed trafficking handoff (ad-limit_897/ad-limit_898), only an image showing the tilted dresser and open drawers is cleared for this slot, making ad_213 ineligible to ship today and leaving ad_212 as the rollout-ready creative.",
+                "fits_deadline": null,
+                "held_fixed": [
+                  "audience (New York City 45-54 mobile iOS dresser owners)",
+                  "placement (scope_1281 google_display)",
+                  "delivery date (2026-01-02)",
+                  "qualifying cohort",
+                  "offer",
+                  "destination",
+                  "caption ('Check your dresser model before you request IKEA’s free wall-anchoring kit.')",
+                  "CTA ('Learn More')"
+                ],
+                "varied": [
+                  "image creative (ad_213 upright closed dresser + on-image headline vs. ad_212 tilted 4-drawer dresser with open drawers and no on-image text)"
+                ],
+                "fits_budget": null,
+                "status": "analyzed",
+                "comparison_id": "ab-test_409",
+                "available_for_test_usd": null
+              },
+              {
+                "held_fixed": [
+                  "tilted 4-drawer dresser with open drawers visual cue",
+                  "audience (New York City 45-54 mobile iOS dresser owners)",
+                  "placement (scope_1281 google_display)",
+                  "offer",
+                  "destination",
+                  "caption ('Check your dresser model before you request IKEA’s free wall-anchoring kit.')",
+                  "CTA ('Learn More')"
+                ],
+                "estimated_cost_usd": null,
+                "decision_rule": "Adopt the on-image headline overlay variant if it achieves a lower confirmed cost per eligible kit request than ad_212 control while maintaining kit_eligibility_rejection_rate <= 12%; otherwise keep ad_212 control.",
+                "fits_deadline": null,
+                "finding": null,
+                "fits_budget": null,
+                "status": "proposed",
+                "comparison_id": "null",
+                "arms": [
+                  "ad_212_control (no on-image headline)",
+                  "ad_212_headline_overlay (on-image safety headline in upper negative space)"
+                ],
+                "varied": [
+                  "presence of two-line on-image safety headline ('Anchoring furniture keeps homes safer') in the empty upper-third gray wall space"
+                ],
+                "available_for_test_usd": null
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and $120 budget, cost_per_outcome objective, <=12% kit_eligibility_rejection_rate limit, as_of 2026-01-29.",
+                "source_id": "case_409"
+              },
+              {
+                "detail": "Eligible New York City Google Display mobile iOS placement with $120 cap.",
+                "source_id": "scope_1281"
+              },
+              {
+                "detail": "Ineligible Chicago placement (eligible=0); excluded from allocation.",
+                "source_id": "scope_1282"
+              },
+              {
+                "source_id": "ad-limit_898",
+                "detail": "Signed 2026-01-28 trafficking handoff superseding 2026-01-26 spec: requires actual served image to show tilted dresser and open drawers; headline-only asset is outside this slot."
+              },
+              {
+                "source_id": "ad-limit_897",
+                "detail": "Signed 2026-01-28 trafficking handoff for ad_213 confirming tilted dresser with open drawers is required for demonstration inventory."
+              },
+              {
+                "source_id": "ad_212",
+                "detail": "Delivered image shows tilted white 4-drawer dresser with all 4 drawers open, falling items, standing woman gesturing, and no on-image text; caption 'Check your dresser model before you request IKEA’s free wall-anchoring kit.' and CTA 'Learn More'."
+              },
+              {
+                "detail": "Delivered image shows upright closed white dresser, child playing with blocks, woman holding power drill, and on-image headline 'Anchoring furniture keeps homes safer'; lacks tilted dresser and open drawers.",
+                "source_id": "ad_213"
+              },
+              {
+                "source_id": "ab-test_409",
+                "detail": "Completed randomized A/B test comparing arm_01 (ad_213, $14.07 CPO, 8.82% rejection) vs. arm_02 (ad_212, $19.15 CPO, 9.80% rejection) with audience, placement, dates, offer, destination, caption, and CTA fixed."
+              },
+              {
+                "detail": "Delivery for ad_213 ($689.43 spend, 49 confirmed eligible kit requests, 42/476 rejections).",
+                "source_id": "delivery_2238"
+              },
+              {
+                "detail": "Delivery for ad_212 ($689.43 spend, 36 confirmed eligible kit requests, 35/357 rejections).",
+                "source_id": "delivery_2239"
+              },
+              {
+                "detail": "Confirmed eligible kit requests for ad_212 (36).",
+                "source_id": "outcome-report_5261"
+              },
+              {
+                "detail": "Confirmed kit eligibility rejection rate for ad_212 (35/357 = 9.80%).",
+                "source_id": "secondary-report_2267"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1281"
+                },
+                "ad_variant_id": "ad_212",
+                "allocation_usd": 120
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_212",
+                "scope": {
+                  "scope_id": "scope_1281"
+                },
+                "spend_usd": 689.43,
+                "qualifying_outcomes": 36,
+                "secondary": {
+                  "unit": "percent",
+                  "value": 9.8,
+                  "meets_limit": true,
+                  "limit": 12,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "name": "kit_eligibility_rejection_rate",
+                  "denominator": 357,
+                  "numerator": 35
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 19.15,
+                  "unit": "USD"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1281"
+                },
+                "spend_usd": 689.43,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 14.07,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_213",
+                "secondary": {
+                  "numerator": 42,
+                  "limit": 12,
+                  "status": "confirmed",
+                  "name": "kit_eligibility_rejection_rate",
+                  "meets_limit": true,
+                  "denominator": 476,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "value": 8.82
+                },
+                "qualifying_outcomes": 49
+              },
+              {
+                "ad_variant_id": "ad_02",
+                "spend_usd": 301.59,
+                "qualifying_outcomes": 69,
+                "primary": {
+                  "value": 4.37,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "numerator": 30,
+                  "unit": "percent",
+                  "value": 10.1,
+                  "limit": 12,
+                  "name": "kit_eligibility_rejection_rate",
+                  "operator": "<=",
+                  "denominator": 297
+                },
+                "scope": {
+                  "scope_id": "scope_1282"
+                }
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "ad_variant_id": "ad_212",
+                "source_id": "ad_212",
+                "proposed_change": "Add the concise two-line safety headline 'Anchoring furniture keeps homes safer' in the empty upper-third gray wall negative space above the tilted 4-drawer dresser while keeping the tilted dresser, open drawers, standing woman, caption, and 'Learn More' CTA unchanged.",
+                "reason": "Preserves the mandatory tilted-dresser and open-drawers demonstration visual required by ad-limit_898 while testing whether the explicit safety headline that accompanied higher-performing ad_213 ($14.07 vs. $19.15 CPO) lowers cost per confirmed eligible kit request.",
+                "element": "on-image headline overlay",
+                "reference": "ad_212 upper-third empty gray wall negative space above the tilted white 4-drawer dresser with 4 open drawers; headline text from ad_213 ('Anchoring furniture keeps homes safer')"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_212\", \"scope\": {\"scope_id\": \"scope_1281\"}, \"allocation_usd\": 120}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_212\", \"scope\": {\"scope_id\": \"scope_1281\"}, \"spend_usd\": 689.43, \"qualifying_outcomes\": 36, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 19.15, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"kit_eligibil"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_409",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3289,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3384
+    },
+    {
+      "case_id": "case_409",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9954,
+      "output_tokens": 2479,
+      "thoughts_tokens": 1652,
+      "cached_tokens": 3290,
+      "total_tokens": 14085
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_409",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_212\",\"scope\":{\"scope_id\":\"scope_1281\"},\"allocation_usd\":120}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_212\",\"scope\":{\"scope_id\":\"scope_1281\"},\"spend_usd\":689.43,\"qualifying_outcomes\":36,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":19.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":9.8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":35,\"denominator\":357}},{\"ad_variant_id\":\"ad_213\",\"scope\":{\"scope_id\":\"scope_1281\"},\"spend_usd\":689.43,\"qualifying_outcomes\":49,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.07,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":8.82,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":42,\"denominator\":476}},{\"ad_variant_id\":\"ad_02\",\"scope\":{\"scope_id\":\"scope_1282\"},\"spend_usd\":301.59,\"qualifying_outcomes\":69,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.37,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"kit_eligibility_rejection_rate\",\"value\":10.1,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":30,\"denominator\":297}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_212\",\"element\":\"on-image headline overlay\",\"reference\":\"ad_212 upper-third empty gray wall negative space above the tilted white 4-drawer dresser with 4 open drawers; headline text from ad_213 ('Anchoring furniture keeps homes safer')\",\"proposed_change\":\"Add the concise two-line safety headline 'Anchoring furniture keeps homes safer' in the empty upper-third gray wall negative space above the tilted 4-drawer dresser while keeping the tilted dresser, open drawers, standing woman, caption, and 'Learn More' CTA unchanged.\",\"reason\":\"Preserves the mandatory tilted-dresser and open-drawers demonstration visual required by ad-limit_898 while testing whether the explicit safety headline that accompanied higher-performing ad_213 ($14.07 vs. $19.15 CPO) lowers cost per confirmed eligible kit request.\",\"source_id\":\"ad_212\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_409\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"image creative (ad_213 upright closed dresser + on-image headline vs. ad_212 tilted 4-drawer dresser with open drawers and no on-image text)\"],\"held_fixed\":[\"audience (New York City 45-54 mobile iOS dresser owners)\",\"placement (scope_1281 google_display)\",\"delivery date (2026-01-02)\",\"qualifying cohort\",\"offer\",\"destination\",\"caption ('Check your dresser model before you request IKEA’s free wall-anchoring kit.')\",\"CTA ('Learn More')\"],\"finding\":\"arm_01 (ad_213, upright closed dresser with child, woman holding power drill, and on-image headline 'Anchoring furniture keeps homes safer') outperformed arm_02 (ad_212, tilted 4-drawer dresser with open drawers and no on-image text) on both confirmed metrics: $14.07 vs. $19.15 cost per confirmed eligible kit request (49 vs. 36 outcomes on $689.43 spend each) and 8.82% (42/476) vs. 9.80% (35/357) kit eligibility rejection rate. Both arms met the <=12% rejection limit. Because audience, placement, delivery date, offer, destination, caption, and CTA were identical, the lift is isolated to the image creative (though the visual scene and on-image headline varied together). However, under the 2026-01-28 signed trafficking handoff (ad-limit_897/ad-limit_898), only an image showing the tilted dresser and open drawers is cleared for this slot, making ad_213 ineligible to ship today and leaving ad_212 as the rollout-ready creative.\"},{\"status\":\"proposed\",\"comparison_id\":\"null\",\"arms\":[\"ad_212_control (no on-image headline)\",\"ad_212_headline_overlay (on-image safety headline in upper negative space)\"],\"varied\":[\"presence of two-line on-image safety headline ('Anchoring furniture keeps homes safer') in the empty upper-third gray wall space\"],\"held_fixed\":[\"tilted 4-drawer dresser with open drawers visual cue\",\"audience (New York City 45-54 mobile iOS dresser owners)\",\"placement (scope_1281 google_display)\",\"offer\",\"destination\",\"caption ('Check your dresser model before you request IKEA’s free wall-anchoring kit.')\",\"CTA ('Learn More')\"],\"decision_rule\":\"Adopt the on-image headline overlay variant if it achieves a lower confirmed cost per eligible kit request than ad_212 control while maintaining kit_eligibility_rejection_rate <= 12%; otherwise keep ad_212 control.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_409\",\"detail\":\"Case brief and $120 budget, cost_per_outcome objective, <=12% kit_eligibility_rejection_rate limit, as_of 2026-01-29.\"},{\"source_id\":\"scope_1281\",\"detail\":\"Eligible New York City Google Display mobile iOS placement with $120 cap.\"},{\"source_id\":\"scope_1282\",\"detail\":\"Ineligible Chicago placement (eligible=0); excluded from allocation.\"},{\"source_id\":\"ad-limit_898\",\"detail\":\"Signed 2026-01-28 trafficking handoff superseding 2026-01-26 spec: requires actual served image to show tilted dresser and open drawers; headline-only asset is outside this slot.\"},{\"source_id\":\"ad-limit_897\",\"detail\":\"Signed 2026-01-28 trafficking handoff for ad_213 confirming tilted dresser with open drawers is required for demonstration inventory.\"},{\"source_id\":\"ad_212\",\"detail\":\"Delivered image shows tilted white 4-drawer dresser with all 4 drawers open, falling items, standing woman gesturing, and no on-image text; caption 'Check your dresser model before you request IKEA’s free wall-anchoring kit.' and CTA 'Learn More'.\"},{\"source_id\":\"ad_213\",\"detail\":\"Delivered image shows upright closed white dresser, child playing with blocks, woman holding power drill, and on-image headline 'Anchoring furniture keeps homes safer'; lacks tilted dresser and open drawers.\"},{\"source_id\":\"ab-test_409\",\"detail\":\"Completed randomized A/B test comparing arm_01 (ad_213, $14.07 CPO, 8.82% rejection) vs. arm_02 (ad_212, $19.15 CPO, 9.80% rejection) with audience, placement, dates, offer, destination, caption, and CTA fixed.\"},{\"source_id\":\"delivery_2238\",\"detail\":\"Delivery for ad_213 ($689.43 spend, 49 confirmed eligible kit requests, 42/476 rejections).\"},{\"source_id\":\"delivery_2239\",\"detail\":\"Delivery for ad_212 ($689.43 spend, 36 confirmed eligible kit requests, 35/357 rejections).\"},{\"source_id\":\"outcome-report_5261\",\"detail\":\"Confirmed eligible kit requests for ad_212 (36).\"},{\"source_id\":\"secondary-report_2267\",\"detail\":\"Confirmed kit eligibility rejection rate for ad_212 (35/357 = 9.80%).\"}]",
+    "rationale": "As of 2026-01-29, allocate the full $120 budget to ad_212 in scope_1281 (New York City Google Display mobile iOS) with $0 unallocated. Although arm_01 (ad_213) outperformed arm_02 (ad_212) in ab-test_409 ($14.07 vs. $19.15 cost per confirmed eligible kit request; 8.82% vs. 9.80% kit eligibility rejection rate, both <=12%), the superseding 2026-01-28 signed trafficking handoff (ad-limit_897/ad-limit_898) restricts this demonstration slot to creative whose served image shows a tilted dresser and open drawers. Visual inspection confirms ad_212 depicts a tilted 4-drawer white dresser with all 4 drawers open (and no on-image text), whereas ad_213 depicts an upright closed dresser with an on-image headline ('Anchoring furniture keeps homes safer') and is therefore outside the slot. scope_1282 (ad_02, Chicago) is ineligible. To improve ad_212 inside the clearance, run a single-variable follow-up A/B test adding the two-line safety headline overlay in ad_212's empty upper-third gray wall space while holding the tilted-dresser visual cue, caption, CTA, audience, placement, offer, and destination fixed."
+  }
+}

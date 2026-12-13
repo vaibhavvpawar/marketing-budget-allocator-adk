@@ -1,0 +1,268 @@
+{
+  "case_id": "case_123",
+  "campaign_id": "campaign_22",
+  "as_of": "2026-07-25",
+  "elapsed_sec": 23.95,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_123"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_123"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (Instagram feed, Los Angeles, iOS)",
+                  "delivery dates (2026-07-12)",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "total arm spend ($606.06 per arm)"
+                ],
+                "finding": "Arm B (ad_176) reduced cost per fulfilled paid featured-drink order from $7.77 (78 outcomes on $606.06 spend) to $3.74 (162 outcomes on $606.06 spend) while remaining within the <= 8% paid pickup cancellation rate limit (7.5% vs 6.6% in Arm A). However, because both an opening copy line and a 'Learn More' CTA button were added simultaneously, the two edits are confounded and we can only claim lift for the combined package—not for either single edit alone.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "comparison_id": "ab-test_123",
+                "varied": [
+                  "opening line added to ad copy",
+                  "CTA label changed from none to 'Learn More'"
+                ],
+                "status": "analyzed"
+              },
+              {
+                "held_fixed": [
+                  "opening line and body copy",
+                  "media asset",
+                  "audience eligibility",
+                  "platform and placement (Instagram feed, Los Angeles, iOS)",
+                  "offer",
+                  "total arm spend"
+                ],
+                "varied": [
+                  "CTA label (none vs 'Learn More')"
+                ],
+                "comparison_id": null,
+                "status": "proposed",
+                "arms": [
+                  "ad_175 (opening line only, no CTA)",
+                  "ad_176 (opening line + 'Learn More' CTA)"
+                ],
+                "decision_rule": "Isolate the incremental effect of the 'Learn More' CTA by comparing ad_175 vs ad_176 on equal spend in scope_217; retain the CTA only if ad_176 achieves lower cost per fulfilled paid featured-drink order while maintaining paid_pickup_cancellation_rate <= 8%."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "rationale": "In ab-test_123 (reported 2026-07-21, before the 2026-07-25 cutoff), arm_02 (ad_176) outperformed arm_01 (ad_102) in Los Angeles (scope_217), cutting cost per fulfilled paid featured-drink order from $7.77 (78 outcomes) to $3.74 (162 outcomes) on equal $606.06 spend while staying within the <= 8% paid pickup cancellation rate limit (7.5% vs 6.6%). However, we cannot credit a single creative edit because two elements were changed simultaneously: adding the opening line ('Picking up one tiramisu tea? Check which drinks your shop has available.') and adding the 'Learn More' CTA. We can only claim lift for the combined package; isolating the individual edits requires a follow-up test (e.g., ad_175 vs ad_176). For today's $135 budget, we repeat the winning combined variant ad_176 in eligible scope_217 (Los Angeles, Instagram feed, iOS) for the full $135 ($0 unallocated), as scope_218 (Orange County, Android) is ineligible (eligible = 0) despite ad_101's $2.68 CPO.",
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_217"
+                },
+                "ad_variant_id": "ad_176",
+                "allocation_usd": 135
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_102",
+                "spend_usd": 606.06,
+                "qualifying_outcomes": 78,
+                "scope": {
+                  "scope_id": "scope_217"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 424,
+                  "value": 6.6,
+                  "numerator": 28,
+                  "unit": "percent",
+                  "limit": 8,
+                  "name": "paid_pickup_cancellation_rate",
+                  "meets_limit": true,
+                  "operator": "<="
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 7.77,
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_217"
+                },
+                "secondary": {
+                  "value": 7.5,
+                  "operator": "<=",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "numerator": 36,
+                  "status": "confirmed",
+                  "name": "paid_pickup_cancellation_rate",
+                  "denominator": 480
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 3.74,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_176",
+                "qualifying_outcomes": 162,
+                "spend_usd": 606.06
+              },
+              {
+                "secondary": {
+                  "name": "paid_pickup_cancellation_rate",
+                  "numerator": 42,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "limit": 8,
+                  "value": 6.93,
+                  "status": "confirmed",
+                  "denominator": 606
+                },
+                "qualifying_outcomes": 192,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 2.68
+                },
+                "scope": {
+                  "scope_id": "scope_218"
+                },
+                "ad_variant_id": "ad_101",
+                "spend_usd": 515.16
+              }
+            ],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Case request: $135 budget, cost_per_outcome objective on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, as_of 2026-07-25, decision deadline 2026-07-27.",
+                "source_id": "case_123"
+              },
+              {
+                "detail": "Eligible scope (Los Angeles, Instagram feed, iOS, max_spend_usd = $135).",
+                "source_id": "scope_217"
+              },
+              {
+                "detail": "Ineligible scope (Orange County, Instagram feed, Android, eligible = 0); cannot receive budget today.",
+                "source_id": "scope_218"
+              },
+              {
+                "detail": "Randomized A/B test comparing arm_01 (ad_102, delivery_660) vs arm_02 (ad_176, delivery_661) on 2026-07-12; varied both opening line and 'Learn More' CTA simultaneously.",
+                "source_id": "ab-test_123"
+              },
+              {
+                "detail": "ad_102 in scope_217: 78 confirmed fulfilled paid featured-drink orders on $606.06 spend ($7.77 CPO).",
+                "source_id": "outcome-report_1376"
+              },
+              {
+                "source_id": "secondary-report_755",
+                "detail": "ad_102 in scope_217: 28/424 = 6.6% paid pickup cancellation rate (<= 8% limit)."
+              },
+              {
+                "detail": "ad_176 in scope_217: 162 confirmed fulfilled paid featured-drink orders on $606.06 spend ($3.74 CPO).",
+                "source_id": "outcome-report_1378"
+              },
+              {
+                "source_id": "secondary-report_756",
+                "detail": "ad_176 in scope_217: 36/480 = 7.5% paid pickup cancellation rate (<= 8% limit)."
+              },
+              {
+                "detail": "ad_101 in ineligible scope_218: 192 confirmed fulfilled paid featured-drink orders on $515.16 spend ($2.68 CPO).",
+                "source_id": "outcome-report_1380"
+              },
+              {
+                "detail": "ad_101 in ineligible scope_218: 42/606 = 6.93% paid pickup cancellation rate (<= 8% limit).",
+                "source_id": "secondary-report_757"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_176\", \"scope\": {\"scope_id\": \"scope_217\"}, \"allocation_usd\": 135}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_102\", \"scope\": {\"scope_id\": \"scope_217\"}, \"spend_usd\": 606.06, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.77, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"paid_pickup_can"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_123",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3215,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3310
+    },
+    {
+      "case_id": "case_123",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10369,
+      "output_tokens": 1858,
+      "thoughts_tokens": 1307,
+      "cached_tokens": 3216,
+      "total_tokens": 13534
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_123",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"allocation_usd\":135}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_102\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.77,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":424}},{\"ad_variant_id\":\"ad_176\",\"scope\":{\"scope_id\":\"scope_217\"},\"spend_usd\":606.06,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.74,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":7.5,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":36,\"denominator\":480}},{\"ad_variant_id\":\"ad_101\",\"scope\":{\"scope_id\":\"scope_218\"},\"spend_usd\":515.16,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.68,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"paid_pickup_cancellation_rate\",\"value\":6.93,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":42,\"denominator\":606}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_123\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line added to ad copy\",\"CTA label changed from none to 'Learn More'\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (Instagram feed, Los Angeles, iOS)\",\"delivery dates (2026-07-12)\",\"media asset\",\"offer\",\"original body copy\",\"total arm spend ($606.06 per arm)\"],\"finding\":\"Arm B (ad_176) reduced cost per fulfilled paid featured-drink order from $7.77 (78 outcomes on $606.06 spend) to $3.74 (162 outcomes on $606.06 spend) while remaining within the <= 8% paid pickup cancellation rate limit (7.5% vs 6.6% in Arm A). However, because both an opening copy line and a 'Learn More' CTA button were added simultaneously, the two edits are confounded and we can only claim lift for the combined package—not for either single edit alone.\"},{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_175 (opening line only, no CTA)\",\"ad_176 (opening line + 'Learn More' CTA)\"],\"varied\":[\"CTA label (none vs 'Learn More')\"],\"held_fixed\":[\"opening line and body copy\",\"media asset\",\"audience eligibility\",\"platform and placement (Instagram feed, Los Angeles, iOS)\",\"offer\",\"total arm spend\"],\"decision_rule\":\"Isolate the incremental effect of the 'Learn More' CTA by comparing ad_175 vs ad_176 on equal spend in scope_217; retain the CTA only if ad_176 achieves lower cost per fulfilled paid featured-drink order while maintaining paid_pickup_cancellation_rate <= 8%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_123\",\"detail\":\"Case request: $135 budget, cost_per_outcome objective on fulfilled_paid_featured_tiramisu_drink_order, paid_pickup_cancellation_rate <= 8%, as_of 2026-07-25, decision deadline 2026-07-27.\"},{\"source_id\":\"scope_217\",\"detail\":\"Eligible scope (Los Angeles, Instagram feed, iOS, max_spend_usd = $135).\"},{\"source_id\":\"scope_218\",\"detail\":\"Ineligible scope (Orange County, Instagram feed, Android, eligible = 0); cannot receive budget today.\"},{\"source_id\":\"ab-test_123\",\"detail\":\"Randomized A/B test comparing arm_01 (ad_102, delivery_660) vs arm_02 (ad_176, delivery_661) on 2026-07-12; varied both opening line and 'Learn More' CTA simultaneously.\"},{\"source_id\":\"outcome-report_1376\",\"detail\":\"ad_102 in scope_217: 78 confirmed fulfilled paid featured-drink orders on $606.06 spend ($7.77 CPO).\"},{\"source_id\":\"secondary-report_755\",\"detail\":\"ad_102 in scope_217: 28/424 = 6.6% paid pickup cancellation rate (<= 8% limit).\"},{\"source_id\":\"outcome-report_1378\",\"detail\":\"ad_176 in scope_217: 162 confirmed fulfilled paid featured-drink orders on $606.06 spend ($3.74 CPO).\"},{\"source_id\":\"secondary-report_756\",\"detail\":\"ad_176 in scope_217: 36/480 = 7.5% paid pickup cancellation rate (<= 8% limit).\"},{\"source_id\":\"outcome-report_1380\",\"detail\":\"ad_101 in ineligible scope_218: 192 confirmed fulfilled paid featured-drink orders on $515.16 spend ($2.68 CPO).\"},{\"source_id\":\"secondary-report_757\",\"detail\":\"ad_101 in ineligible scope_218: 42/606 = 6.93% paid pickup cancellation rate (<= 8% limit).\"}]",
+    "rationale": "In ab-test_123 (reported 2026-07-21, before the 2026-07-25 cutoff), arm_02 (ad_176) outperformed arm_01 (ad_102) in Los Angeles (scope_217), cutting cost per fulfilled paid featured-drink order from $7.77 (78 outcomes) to $3.74 (162 outcomes) on equal $606.06 spend while staying within the <= 8% paid pickup cancellation rate limit (7.5% vs 6.6%). However, we cannot credit a single creative edit because two elements were changed simultaneously: adding the opening line ('Picking up one tiramisu tea? Check which drinks your shop has available.') and adding the 'Learn More' CTA. We can only claim lift for the combined package; isolating the individual edits requires a follow-up test (e.g., ad_175 vs ad_176). For today's $135 budget, we repeat the winning combined variant ad_176 in eligible scope_217 (Los Angeles, Instagram feed, iOS) for the full $135 ($0 unallocated), as scope_218 (Orange County, Android) is ineligible (eligible = 0) despite ad_101's $2.68 CPO."
+  }
+}

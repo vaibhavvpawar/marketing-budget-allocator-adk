@@ -1,0 +1,238 @@
+{
+  "case_id": "case_285",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "elapsed_sec": 20.5,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_285"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_285"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "ad_variant_id": "ad_123",
+                "scope": {
+                  "scope_id": "scope_1213"
+                },
+                "allocation_usd": 155
+              }
+            ],
+            "comparisons": [],
+            "rationale": "As of 2026-06-21 (ahead of the 2026-06-24 decision deadline), the reference past extract delivery_2147 (ad_123 in ineligible scope_1212) is not a usable benchmark for net contribution from retained Coastal Collection orders: it only reports 3,360 outbound clicks (outcome-report_4509) and has unavailable retained-order and return-rate metrics. Similarly, delivery_2146 (ad_124 in scope_1214, Massachusetts/Android) shows strong confirmed net value ($11,217.00, 5.61% return rate), but scope_1214 is ineligible and non-bookable for this budget. Within the only eligible, bookable scope (scope_1213, New York/iOS, capped at $155), both ad_123 and ad_124 meet the <= 8% return rate limit, and ad_123 outperforms ad_124 on both net value ($7,162.20 vs. $5,482.20, or $8.76 vs. $6.70 per dollar) and return rate (4.55% vs. 6.35%). Allocate the full $155 budget to ad_123 in scope_1213, leaving $0 unallocated.",
+            "decision_metrics": [
+              {
+                "spend_usd": 772.2,
+                "qualifying_outcomes": null,
+                "scope": {
+                  "scope_id": "scope_1212"
+                },
+                "primary": {
+                  "status": "unavailable",
+                  "name": "net_value",
+                  "unit": "USD",
+                  "value": null
+                },
+                "ad_variant_id": "ad_123",
+                "secondary": {
+                  "meets_limit": null,
+                  "numerator": null,
+                  "name": "coastal_collection_return_rate",
+                  "unit": "percent",
+                  "denominator": null,
+                  "limit": 8,
+                  "status": "unavailable",
+                  "operator": "<=",
+                  "value": null
+                }
+              },
+              {
+                "qualifying_outcomes": 190,
+                "ad_variant_id": "ad_123",
+                "spend_usd": 817.8,
+                "primary": {
+                  "value": 7162.2,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "net_value"
+                },
+                "scope": {
+                  "scope_id": "scope_1213"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 4.55,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "limit": 8,
+                  "numerator": 17,
+                  "meets_limit": true,
+                  "name": "coastal_collection_return_rate",
+                  "denominator": 374
+                }
+              },
+              {
+                "qualifying_outcomes": 150,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "net_value",
+                  "value": 5482.2
+                },
+                "ad_variant_id": "ad_124",
+                "spend_usd": 817.8,
+                "scope": {
+                  "scope_id": "scope_1213"
+                },
+                "secondary": {
+                  "limit": 8,
+                  "unit": "percent",
+                  "value": 6.35,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "coastal_collection_return_rate",
+                  "status": "confirmed",
+                  "numerator": 28,
+                  "denominator": 441
+                }
+              },
+              {
+                "qualifying_outcomes": 290,
+                "secondary": {
+                  "operator": "<=",
+                  "name": "coastal_collection_return_rate",
+                  "limit": 8,
+                  "denominator": 856,
+                  "numerator": 48,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "value": 5.61,
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_1214"
+                },
+                "ad_variant_id": "ad_124",
+                "primary": {
+                  "value": 11217,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "net_value"
+                },
+                "spend_usd": 963
+              }
+            ],
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Case brief and constraints: $155 budget, net_value objective ($42/order), coastal_collection_return_rate <= 8%, as_of 2026-06-21, deadline 2026-06-24.",
+                "source_id": "case_285"
+              },
+              {
+                "detail": "Reference extract delivery_2147 (ad_123, scope_1212, $772.20 spend) is ineligible and only reports 3,360 outbound_click events (outcome-report_4509), with no retained order or return rate data.",
+                "source_id": "delivery_2147"
+              },
+              {
+                "source_id": "outcome-report_4509",
+                "detail": "Outbound click funnel report for delivery_2147 (3,360 clicks); does not measure retained_eligible_coastal_collection_order."
+              },
+              {
+                "source_id": "scope_1213",
+                "detail": "Eligible bookable scope (New York, iOS, Facebook Feed) with $155 max spend cap."
+              },
+              {
+                "detail": "ad_123 in scope_1213: $817.80 spend, 190 retained orders (outcome-report_4503), $7,162.20 net value ($8.76/dollar), 4.55% return rate (17/374, secondary-report_2188).",
+                "source_id": "delivery_2144"
+              },
+              {
+                "source_id": "delivery_2145",
+                "detail": "ad_124 in scope_1213: $817.80 spend, 150 retained orders (outcome-report_4505), $5,482.20 net value ($6.70/dollar), 6.35% return rate (28/441, secondary-report_2189)."
+              },
+              {
+                "source_id": "delivery_2146",
+                "detail": "Past delivery for ad_124 in ineligible scope_1214 (Massachusetts, Android): $963.00 spend, 290 retained orders (outcome-report_4507), $11,217.00 net value, 5.61% return rate (48/856, secondary-report_2190); non-bookable."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1213\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_1212\"}, \"spend_usd\": 772.2, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"coastal_collection_return_rate\", \"unit\": \"percent\", \"status\":"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_285",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3222,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3317
+    },
+    {
+      "case_id": "case_285",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6553,
+      "output_tokens": 1508,
+      "thoughts_tokens": 1086,
+      "cached_tokens": 3223,
+      "total_tokens": 9147
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_285",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1213\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1212\"},\"spend_usd\":772.2,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_1213\"},\"spend_usd\":817.8,\"qualifying_outcomes\":190,\"primary\":{\"name\":\"net_value\",\"value\":7162.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":4.55,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":17,\"denominator\":374}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1213\"},\"spend_usd\":817.8,\"qualifying_outcomes\":150,\"primary\":{\"name\":\"net_value\",\"value\":5482.2,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":28,\"denominator\":441}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_1214\"},\"spend_usd\":963,\"qualifying_outcomes\":290,\"primary\":{\"name\":\"net_value\",\"value\":11217,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":5.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":48,\"denominator\":856}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_285\",\"detail\":\"Case brief and constraints: $155 budget, net_value objective ($42/order), coastal_collection_return_rate <= 8%, as_of 2026-06-21, deadline 2026-06-24.\"},{\"source_id\":\"delivery_2147\",\"detail\":\"Reference extract delivery_2147 (ad_123, scope_1212, $772.20 spend) is ineligible and only reports 3,360 outbound_click events (outcome-report_4509), with no retained order or return rate data.\"},{\"source_id\":\"outcome-report_4509\",\"detail\":\"Outbound click funnel report for delivery_2147 (3,360 clicks); does not measure retained_eligible_coastal_collection_order.\"},{\"source_id\":\"scope_1213\",\"detail\":\"Eligible bookable scope (New York, iOS, Facebook Feed) with $155 max spend cap.\"},{\"source_id\":\"delivery_2144\",\"detail\":\"ad_123 in scope_1213: $817.80 spend, 190 retained orders (outcome-report_4503), $7,162.20 net value ($8.76/dollar), 4.55% return rate (17/374, secondary-report_2188).\"},{\"source_id\":\"delivery_2145\",\"detail\":\"ad_124 in scope_1213: $817.80 spend, 150 retained orders (outcome-report_4505), $5,482.20 net value ($6.70/dollar), 6.35% return rate (28/441, secondary-report_2189).\"},{\"source_id\":\"delivery_2146\",\"detail\":\"Past delivery for ad_124 in ineligible scope_1214 (Massachusetts, Android): $963.00 spend, 290 retained orders (outcome-report_4507), $11,217.00 net value, 5.61% return rate (48/856, secondary-report_2190); non-bookable.\"}]",
+    "rationale": "As of 2026-06-21 (ahead of the 2026-06-24 decision deadline), the reference past extract delivery_2147 (ad_123 in ineligible scope_1212) is not a usable benchmark for net contribution from retained Coastal Collection orders: it only reports 3,360 outbound clicks (outcome-report_4509) and has unavailable retained-order and return-rate metrics. Similarly, delivery_2146 (ad_124 in scope_1214, Massachusetts/Android) shows strong confirmed net value ($11,217.00, 5.61% return rate), but scope_1214 is ineligible and non-bookable for this budget. Within the only eligible, bookable scope (scope_1213, New York/iOS, capped at $155), both ad_123 and ad_124 meet the <= 8% return rate limit, and ad_123 outperforms ad_124 on both net value ($7,162.20 vs. $5,482.20, or $8.76 vs. $6.70 per dollar) and return rate (4.55% vs. 6.35%). Allocate the full $155 budget to ad_123 in scope_1213, leaving $0 unallocated."
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "case_id": "case_124",
+  "campaign_id": "campaign_24",
+  "as_of": "2026-02-04",
+  "elapsed_sec": 24.38,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_124"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_124"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "reference": "Current copy: 'Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.'",
+                "proposed_change": "Revise the ad copy to anchor builders on starting with the example brief and building/checking a working starter workflow before publishing (similar to ad_114), rather than leading with 'Ready to share your first Lovable project?'.",
+                "ad_variant_id": "ad_113",
+                "reason": "ad_113 generated 648 starter projects created in scope_381 but a settled count of 0 verified first published working projects, whereas ad_114 using the same 15s video asset achieved 50 verified projects at $9.10 CPO.",
+                "element": "ad_copy",
+                "source_id": "ad_113"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_124",
+                "detail": "Request brief: $145 budget, cost_per_outcome objective for verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04, deadline 2026-02-07."
+              },
+              {
+                "detail": "Eligible scope (US Northeast, LinkedIn Feed, mobile iOS, max_spend_usd 145).",
+                "source_id": "scope_381"
+              },
+              {
+                "detail": "Ineligible scope (US West Coast, LinkedIn Feed, mobile Android, eligible=0).",
+                "source_id": "scope_382"
+              },
+              {
+                "detail": "Approved spend cap of $72 for ad_114 in scope_381 effective 2026-02-03.",
+                "source_id": "ad-limit_83"
+              },
+              {
+                "source_id": "outcome-report_1811",
+                "detail": "ad_114 in scope_381 delivered $454.85 spend with 50 confirmed verified first published working projects ($9.10 CPO)."
+              },
+              {
+                "source_id": "secondary-report_963",
+                "detail": "ad_114 in scope_381 confirmed post_publish_verification_failure_rate of 7.48% (40/535), meeting <= 10%."
+              },
+              {
+                "source_id": "outcome-report_1813",
+                "detail": "ad_113 in scope_381 settled with 0 verified first published working projects (making CPO unavailable) despite $383.05 spend."
+              },
+              {
+                "detail": "ad_113 in scope_381 confirmed post_publish_verification_failure_rate of 7.41% (48/648), meeting <= 10%.",
+                "source_id": "secondary-report_962"
+              },
+              {
+                "detail": "ad_113 in scope_382 delivered 10 verified projects ($19.16 CPO) and 7.27% failure rate (16/220), but scope_382 is ineligible.",
+                "source_id": "outcome-report_1815"
+              }
+            ],
+            "rationale": "As of the 2026-02-04 cutoff (ahead of the 2026-02-07 deadline), only ad_114 in eligible scope_381 has confirmed qualifying outcomes (50 verified first published working projects at $9.10 CPO) while meeting the post_publish_verification_failure_rate <= 10% limit (7.48%, 40/535). Because ad-limit_83 caps ad_114 in scope_381 at $72, we commit $72 to (ad_114, scope_381) and leave the remaining $73 of the $145 budget unallocated. In scope_381, ad_113 has a settled count of 0 verified first published working projects (unavailable CPO) despite 648 starter projects created, and scope_382 is ineligible. Per the account note, because ad_113's current cohort in scope_381 has a settled count of zero, we recommend revising ad_113's copy and running a controlled follow-up creative test holding the 15s video asset and scope_381 targeting fixed.",
+            "comparisons": [
+              {
+                "varied": [
+                  "ad_copy"
+                ],
+                "decision_rule": "Promote the variant with lower confirmed cost_per_outcome for verified_first_published_working_project while keeping post_publish_verification_failure_rate <= 10% once verification settles.",
+                "comparison_id": null,
+                "status": "proposed",
+                "finding": null,
+                "arms": [
+                  "ad_113_control",
+                  "ad_113_revised_copy"
+                ],
+                "held_fixed": [
+                  "video_asset (tools-that-fit-15s-2671352843267916.mp4)",
+                  "scope_381 (US Northeast, LinkedIn Feed, mobile iOS, 25-34)",
+                  "audience (New builders who opened the starter project)"
+                ]
+              }
+            ],
+            "unallocated_budget_usd": 73,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_381"
+                },
+                "allocation_usd": 72,
+                "ad_variant_id": "ad_114"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 0,
+                "secondary": {
+                  "value": 7.41,
+                  "numerator": 48,
+                  "denominator": 648,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "limit": 10,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "name": "post_publish_verification_failure_rate"
+                },
+                "ad_variant_id": "ad_113",
+                "spend_usd": 383.05,
+                "scope": {
+                  "scope_id": "scope_381"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": null,
+                  "status": "unavailable"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_381"
+                },
+                "qualifying_outcomes": 50,
+                "spend_usd": 454.85,
+                "primary": {
+                  "value": 9.1,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "limit": 10,
+                  "meets_limit": true,
+                  "numerator": 40,
+                  "name": "post_publish_verification_failure_rate",
+                  "status": "confirmed",
+                  "denominator": 535,
+                  "value": 7.48,
+                  "operator": "<=",
+                  "unit": "percent"
+                },
+                "ad_variant_id": "ad_114"
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "name": "post_publish_verification_failure_rate",
+                  "unit": "percent",
+                  "denominator": 220,
+                  "value": 7.27,
+                  "meets_limit": true,
+                  "limit": 10,
+                  "numerator": 16,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 10,
+                "scope": {
+                  "scope_id": "scope_382"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 19.16
+                },
+                "spend_usd": 191.55,
+                "ad_variant_id": "ad_113"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_114\", \"scope\": {\"scope_id\": \"scope_381\"}, \"allocation_usd\": 72}], \"unallocated_budget_usd\": 73, \"decision_metrics\": [{\"ad_variant_id\": \"ad_113\", \"scope\": {\"scope_id\": \"scope_381\"}, \"spend_usd\": 383.05, \"qualifying_outcomes\": 0, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"unavailable\"}, \"secondary\": {\"name\": \"post_publish_verification_fai"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_124",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3240,
+      "output_tokens": 53,
+      "thoughts_tokens": 46,
+      "cached_tokens": 0,
+      "total_tokens": 3339
+    },
+    {
+      "case_id": "case_124",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9414,
+      "output_tokens": 1660,
+      "thoughts_tokens": 1659,
+      "cached_tokens": 3241,
+      "total_tokens": 12733
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_124",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_381\"},\"allocation_usd\":72}]",
+    "unallocated_budget_usd": "73",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_381\"},\"spend_usd\":383.05,\"qualifying_outcomes\":0,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":648}},{\"ad_variant_id\":\"ad_114\",\"scope\":{\"scope_id\":\"scope_381\"},\"spend_usd\":454.85,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.48,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":40,\"denominator\":535}},{\"ad_variant_id\":\"ad_113\",\"scope\":{\"scope_id\":\"scope_382\"},\"spend_usd\":191.55,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":19.16,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"post_publish_verification_failure_rate\",\"value\":7.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":16,\"denominator\":220}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_113\",\"element\":\"ad_copy\",\"reference\":\"Current copy: 'Ready to share your first Lovable project? Verify that the required workflow works, then publish it and check the URL.'\",\"proposed_change\":\"Revise the ad copy to anchor builders on starting with the example brief and building/checking a working starter workflow before publishing (similar to ad_114), rather than leading with 'Ready to share your first Lovable project?'.\",\"reason\":\"ad_113 generated 648 starter projects created in scope_381 but a settled count of 0 verified first published working projects, whereas ad_114 using the same 15s video asset achieved 50 verified projects at $9.10 CPO.\",\"source_id\":\"ad_113\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_113_control\",\"ad_113_revised_copy\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"video_asset (tools-that-fit-15s-2671352843267916.mp4)\",\"scope_381 (US Northeast, LinkedIn Feed, mobile iOS, 25-34)\",\"audience (New builders who opened the starter project)\"],\"decision_rule\":\"Promote the variant with lower confirmed cost_per_outcome for verified_first_published_working_project while keeping post_publish_verification_failure_rate <= 10% once verification settles.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_124\",\"detail\":\"Request brief: $145 budget, cost_per_outcome objective for verified_first_published_working_project, secondary limit post_publish_verification_failure_rate <= 10%, cutoff 2026-02-04, deadline 2026-02-07.\"},{\"source_id\":\"scope_381\",\"detail\":\"Eligible scope (US Northeast, LinkedIn Feed, mobile iOS, max_spend_usd 145).\"},{\"source_id\":\"scope_382\",\"detail\":\"Ineligible scope (US West Coast, LinkedIn Feed, mobile Android, eligible=0).\"},{\"source_id\":\"ad-limit_83\",\"detail\":\"Approved spend cap of $72 for ad_114 in scope_381 effective 2026-02-03.\"},{\"source_id\":\"outcome-report_1811\",\"detail\":\"ad_114 in scope_381 delivered $454.85 spend with 50 confirmed verified first published working projects ($9.10 CPO).\"},{\"source_id\":\"secondary-report_963\",\"detail\":\"ad_114 in scope_381 confirmed post_publish_verification_failure_rate of 7.48% (40/535), meeting <= 10%.\"},{\"source_id\":\"outcome-report_1813\",\"detail\":\"ad_113 in scope_381 settled with 0 verified first published working projects (making CPO unavailable) despite $383.05 spend.\"},{\"source_id\":\"secondary-report_962\",\"detail\":\"ad_113 in scope_381 confirmed post_publish_verification_failure_rate of 7.41% (48/648), meeting <= 10%.\"},{\"source_id\":\"outcome-report_1815\",\"detail\":\"ad_113 in scope_382 delivered 10 verified projects ($19.16 CPO) and 7.27% failure rate (16/220), but scope_382 is ineligible.\"}]",
+    "rationale": "As of the 2026-02-04 cutoff (ahead of the 2026-02-07 deadline), only ad_114 in eligible scope_381 has confirmed qualifying outcomes (50 verified first published working projects at $9.10 CPO) while meeting the post_publish_verification_failure_rate <= 10% limit (7.48%, 40/535). Because ad-limit_83 caps ad_114 in scope_381 at $72, we commit $72 to (ad_114, scope_381) and leave the remaining $73 of the $145 budget unallocated. In scope_381, ad_113 has a settled count of 0 verified first published working projects (unavailable CPO) despite 648 starter projects created, and scope_382 is ineligible. Per the account note, because ad_113's current cohort in scope_381 has a settled count of zero, we recommend revising ad_113's copy and running a controlled follow-up creative test holding the 15s video asset and scope_381 targeting fixed."
+  }
+}

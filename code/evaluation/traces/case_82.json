@@ -1,0 +1,152 @@
+{
+  "case_id": "case_82",
+  "campaign_id": "campaign_29",
+  "as_of": "2026-10-06",
+  "elapsed_sec": 201.44,
+  "guardrail_retries": 1,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_82"
+          }
+        }
+      ],
+      "text_preview": "We need to call get_campaign_context and compute_metric_summary."
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_82"
+          }
+        }
+      ],
+      "text_preview": "Now call compute_metric_summary."
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "### Campaign Plan Output\n\n#### Allocations\n- **Ad Variant ID:** `ad_135`\n  - **Scope ID:** `scope_1381`\n  - **Allocation (USD):** 72\n- **Ad Variant ID:** `ad_136`\n  - **Scope ID:** `scope_1382`\n  - **Allocation (USD):** 38\n\n#### Unallocated Budget (USD)\n- 15\n\n#### Decision Metrics\n- **Ad Variant ID:** `ad_135`\n  - **Scope ID:** `scope_1381`\n  - **Spend (USD):** 407.45\n  - **Qualifying Outcomes:** "
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_135",
+            "focus_question": "Does the ad show a passing test result before any demo preview? Describe opening seconds timestamps, on-screen text, product/demo shots, and any test result UI."
+          }
+        },
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_136",
+            "focus_question": "Does the ad show a passing test result before any demo preview? Describe opening seconds timestamps, on-screen text, product/demo shots, and any test result UI."
+          }
+        }
+      ],
+      "text_preview": "Constructing a single valid JSON object with recommended allocations for ad_135 and ad_136 under the shared cap and budget constraints.Extending allocation to respect the shared cap and adding decision metrics and creative recommendations.Fixing the output to valid JSON — first inspecting the two creatives to ground the test recommendation on the passing-result-before-demo question."
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        },
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "Generating valid JSON with computed allocations while respecting the shared cap and individual caps.Finalizing allocation math and drafting creative recommendations using only provided ad copy without inventing timestamps.Defining the future test arms and held-fixed elements while citing the copy-based creative recommendation.{\"allocations\": [{\"ad_variant_id\": \"ad_135\", \"scope\": {\"scope_id\": \"scop"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_82",
+      "source": "adk_llm_agent",
+      "model": "openai/gpt-oss-20b",
+      "prompt_tokens": 2984,
+      "output_tokens": 40,
+      "thoughts_tokens": 13,
+      "cached_tokens": 0,
+      "total_tokens": 3024
+    },
+    {
+      "case_id": "case_82",
+      "source": "adk_llm_agent",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "prompt_tokens": 7392,
+      "output_tokens": 39,
+      "thoughts_tokens": 7,
+      "cached_tokens": 0,
+      "total_tokens": 7431
+    },
+    {
+      "case_id": "case_82",
+      "source": "adk_llm_agent",
+      "model": "Mistral-Small-3.2-24B-Instruct-2506",
+      "prompt_tokens": 8537,
+      "output_tokens": 1004,
+      "thoughts_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 9541
+    },
+    {
+      "case_id": "case_82",
+      "source": "adk_llm_agent",
+      "model": "kilo-auto/free",
+      "prompt_tokens": 8979,
+      "output_tokens": 1467,
+      "thoughts_tokens": 1188,
+      "cached_tokens": 116,
+      "total_tokens": 10446
+    },
+    {
+      "case_id": "case_82",
+      "source": "adk_llm_agent",
+      "model": "kilo-auto/free",
+      "prompt_tokens": 9491,
+      "output_tokens": 3625,
+      "thoughts_tokens": 2144,
+      "cached_tokens": 8948,
+      "total_tokens": 13116
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_82",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1381\"},\"allocation_usd\":72},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1382\"},\"allocation_usd\":38}]",
+    "unallocated_budget_usd": "15",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_135\",\"scope\":{\"scope_id\":\"scope_1381\"},\"spend_usd\":407.45,\"qualifying_outcomes\":80,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":60,\"denominator\":660}},{\"ad_variant_id\":\"ad_136\",\"scope\":{\"scope_id\":\"scope_1382\"},\"spend_usd\":407.45,\"qualifying_outcomes\":50,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.15,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_exercise_test_failure_rate\",\"value\":10.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":36,\"denominator\":344}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"opening shot order\",\"reference\":\"ad_136 copy: 'Check that the assigned change passes the exercise tests before submitting your first review.' vs ad_135 copy: 'Review demos, not diffs.'\",\"proposed_change\":\"Create a second variant that shows a passing test result before the demo preview, to be tested later against the current demo-first opening within the same scope.\",\"reason\":\"Directly addresses the draft creative question 'should the ad show a passing test result before the demo preview?' without confounding the existing ad_135/ad_136 differences in region, copy, and CTA.\",\"source_id\":\"ad_136\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"current demo-first opening\",\"passing-test-result-before-demo-preview opening\"],\"varied\":[\"opening shot order: passing test result before demo preview vs demo preview first\"],\"held_fixed\":[\"audience and scope\",\"platform and channel\",\"ad copy\",\"CTA\",\"starter exercise landing experience\"],\"decision_rule\":\"Adopt the passing-test-first variant only if, within the same scope, it lowers cost_per_outcome versus the current opening while first_exercise_test_failure_rate remains <=12%; otherwise retain the current rollout subject to the shared cap.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_82\",\"detail\":\"Budget USD 125, objective cost_per_outcome, success event first_submitted_review_of_passing_agent_change, as_of 2026-10-06, decision deadline 2026-10-09, secondary limit first_exercise_test_failure_rate <=12%.\"},{\"source_id\":\"scope_1381\",\"detail\":\"Eligible Northeast US LinkedIn scope for ad_135.\"},{\"source_id\":\"scope_1382\",\"detail\":\"Eligible West Coast US LinkedIn scope for ad_136.\"},{\"source_id\":\"ad_135\",\"detail\":\"Campaign ad, copy 'Review demos, not diffs.', CTA 'Open the starter exercise'.\"},{\"source_id\":\"ad_136\",\"detail\":\"Campaign ad, copy 'Check that the assigned change passes the exercise tests before submitting your first review.', CTA 'Sign Up'.\"},{\"source_id\":\"delivery_2376\",\"detail\":\"ad_135 delivery in scope_1381, spend USD 407.45.\"},{\"source_id\":\"delivery_2377\",\"detail\":\"ad_136 delivery in scope_1382, spend USD 407.45.\"},{\"source_id\":\"outcome-report_4988\",\"detail\":\"80 qualifying outcomes for ad_135/scope_1381, cost_per_outcome 5.09 USD confirmed.\"},{\"source_id\":\"outcome-report_4990\",\"detail\":\"50 qualifying outcomes for ad_136/scope_1382, cost_per_outcome 8.15 USD confirmed.\"},{\"source_id\":\"secondary-report_2387\",\"detail\":\"ad_135 first_exercise_test_failure_rate 9.09% (60/660), meets <=12% limit.\"},{\"source_id\":\"secondary-report_2388\",\"detail\":\"ad_136 first_exercise_test_failure_rate 10.47% (36/344), meets <=12% limit.\"},{\"source_id\":\"ad-limit_490\",\"detail\":\"Current effective cap for ad_135/scope_1381 is USD 72 effective 2026-10-05.\"},{\"source_id\":\"ad-limit_491\",\"detail\":\"Current effective cap for ad_136/scope_1382 is USD 53 effective 2026-10-05; shared cap for ad_135+ad_136 together is USD 110 effective 2026-10-05, superseding USD 133 effective 2026-09-29.\"}]",
+    "rationale": "As of 2026-10-06, allocate the USD 125 budget under the current shared cap of USD 110 effective 2026-10-05 for ad_135+ad_136 together (superseding USD 133 on 2026-09-29). Both placements are eligible, campaign-sourced, bookable, confirmed, and meet first_exercise_test_failure_rate <=12%. Fund ad_135/scope_1381 to its USD 72 cap first due to lower cost_per_outcome (5.09 vs 8.15), then ad_136/scope_1382 with the remaining USD 38 of shared-cap room (below its USD 53 individual cap), leaving USD 15 unallocated because the shared cap is exhausted. The future limit effective 2026-10-10 is not used at the 2026-10-06 cutoff. The passing-test-before-demo test is awaiting approval, so no analyzed comparison is reported; a proposed isolated opening-shot test is recommended for later."
+  }
+}

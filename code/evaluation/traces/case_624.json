@@ -1,0 +1,308 @@
+{
+  "case_id": "case_624",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-17",
+  "elapsed_sec": 27.04,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_624"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_624"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_1074"
+                },
+                "ad_variant_id": "ad_117"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_624",
+                "detail": "Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, return rate <= 10%, as_of 2026-07-17."
+              },
+              {
+                "detail": "Only eligible/bookable scope (US/California, Facebook Feed, mobile/iOS, 18-24, max_spend_usd $150).",
+                "source_id": "scope_1074"
+              },
+              {
+                "source_id": "scope_1075",
+                "detail": "Ineligible scope (US/California, Facebook Feed, desktop/web, 18-24)."
+              },
+              {
+                "source_id": "scope_1076",
+                "detail": "Ineligible scope (US/Florida, Facebook Feed, mobile/Android, 18-24)."
+              },
+              {
+                "detail": "ad_117 in scope_1074: $1,059.12 spend, 180 retained orders ($5.88 CPO).",
+                "source_id": "delivery_1949"
+              },
+              {
+                "source_id": "outcome-report_4097",
+                "detail": "ad_117 in scope_1074 confirmed 180 retained_eligible_soundgear_clips_order."
+              },
+              {
+                "source_id": "secondary-report_2018",
+                "detail": "ad_117 in scope_1074 confirmed 7.62% return rate (72/945, <= 10%)."
+              },
+              {
+                "source_id": "delivery_1950",
+                "detail": "ad_118 in scope_1074: $1,059.12 spend, 84 retained orders ($12.61 CPO)."
+              },
+              {
+                "source_id": "outcome-report_4099",
+                "detail": "ad_118 in scope_1074 confirmed 84 retained_eligible_soundgear_clips_order."
+              },
+              {
+                "source_id": "secondary-report_2019",
+                "detail": "ad_118 in scope_1074 confirmed 8.24% return rate (84/1020, <= 10%)."
+              },
+              {
+                "source_id": "delivery_1952",
+                "detail": "ad_118 in ineligible scope_1075: $1,059.12 spend, 228 retained orders ($4.65 CPO, 6.0% return rate)."
+              },
+              {
+                "source_id": "delivery_1954",
+                "detail": "ad_118 in ineligible scope_1076: $2,000.64 spend, 324 retained orders ($6.17 CPO, 7.43% return rate)."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "limit": 10,
+                  "denominator": 945,
+                  "value": 7.62,
+                  "numerator": 72,
+                  "status": "confirmed"
+                },
+                "spend_usd": 1059.12,
+                "scope": {
+                  "scope_id": "scope_1074"
+                },
+                "ad_variant_id": "ad_117",
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 5.88,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 180
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1074"
+                },
+                "spend_usd": 1059.12,
+                "secondary": {
+                  "numerator": 84,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "limit": 10,
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "value": 8.24,
+                  "status": "confirmed",
+                  "denominator": 1020
+                },
+                "ad_variant_id": "ad_118",
+                "primary": {
+                  "value": 12.61,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 84
+              },
+              {
+                "secondary": {
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "denominator": 444,
+                  "operator": "<=",
+                  "limit": 10,
+                  "value": 8.11,
+                  "unit": "percent",
+                  "numerator": 36
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 14.71,
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_117",
+                "spend_usd": 1059.12,
+                "qualifying_outcomes": 72,
+                "scope": {
+                  "scope_id": "scope_1075"
+                }
+              },
+              {
+                "primary": {
+                  "value": 4.65,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 228,
+                "spend_usd": 1059.12,
+                "ad_variant_id": "ad_118",
+                "scope": {
+                  "scope_id": "scope_1075"
+                },
+                "secondary": {
+                  "denominator": 600,
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "numerator": 36,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 6,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "meets_limit": true
+                }
+              },
+              {
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 13.08,
+                  "unit": "USD"
+                },
+                "spend_usd": 2824.44,
+                "qualifying_outcomes": 216,
+                "ad_variant_id": "ad_117",
+                "scope": {
+                  "scope_id": "scope_1076"
+                },
+                "secondary": {
+                  "denominator": 468,
+                  "status": "confirmed",
+                  "numerator": 24,
+                  "operator": "<=",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "value": 5.13,
+                  "limit": 10
+                }
+              },
+              {
+                "spend_usd": 2000.64,
+                "ad_variant_id": "ad_118",
+                "scope": {
+                  "scope_id": "scope_1076"
+                },
+                "secondary": {
+                  "denominator": 1480,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "value": 7.43,
+                  "limit": 10,
+                  "numerator": 110,
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "operator": "<=",
+                  "meets_limit": true
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 6.17,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 324
+              }
+            ],
+            "creative_recommendations": [],
+            "comparisons": [],
+            "unallocated_budget_usd": 0,
+            "rationale": "Allocate the full $150 budget to ad_117 in scope_1074 (US/California, Facebook Feed, mobile/iOS, 18-24), leaving $0 unallocated. As of 2026-07-17, all outcome and return-rate reports are confirmed before the 2026-07-20 deadline, and the scope-level breakdown is critical: although ad_118 looks stronger when pooled across all scopes or in ineligible scopes (scope_1075 California desktop/web at $4.65 CPO and scope_1076 Florida mobile/Android at $6.17 CPO), neither scope_1075 nor scope_1076 is eligible for booking. Within the only eligible, bookable scope (scope_1074, cap $150), ad_117 delivers a much lower cost per retained Soundgear Clips order ($5.88 across 180 retained orders) than ad_118 ($12.61 across 84 retained orders), while comfortably meeting the <= 10% return-rate limit (7.62% vs. 8.24% for ad_118)."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1074\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1074\"}, \"spend_usd\": 1059.12, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.88, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_so"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_624",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3205,
+      "output_tokens": 53,
+      "thoughts_tokens": 62,
+      "cached_tokens": 0,
+      "total_tokens": 3320
+    },
+    {
+      "case_id": "case_624",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12714,
+      "output_tokens": 1870,
+      "thoughts_tokens": 1497,
+      "cached_tokens": 3206,
+      "total_tokens": 16081
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_624",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1074\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1074\"},\"spend_usd\":1059.12,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":72,\"denominator\":945}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1074\"},\"spend_usd\":1059.12,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":12.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":84,\"denominator\":1020}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1075\"},\"spend_usd\":1059.12,\"qualifying_outcomes\":72,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":14.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.11,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":444}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1075\"},\"spend_usd\":1059.12,\"qualifying_outcomes\":228,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.65,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":600}},{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1076\"},\"spend_usd\":2824.44,\"qualifying_outcomes\":216,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":13.08,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":5.13,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":468}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1076\"},\"spend_usd\":2000.64,\"qualifying_outcomes\":324,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.43,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":110,\"denominator\":1480}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_624\",\"detail\":\"Budget $150, objective cost_per_outcome on retained_eligible_soundgear_clips_order, return rate <= 10%, as_of 2026-07-17.\"},{\"source_id\":\"scope_1074\",\"detail\":\"Only eligible/bookable scope (US/California, Facebook Feed, mobile/iOS, 18-24, max_spend_usd $150).\"},{\"source_id\":\"scope_1075\",\"detail\":\"Ineligible scope (US/California, Facebook Feed, desktop/web, 18-24).\"},{\"source_id\":\"scope_1076\",\"detail\":\"Ineligible scope (US/Florida, Facebook Feed, mobile/Android, 18-24).\"},{\"source_id\":\"delivery_1949\",\"detail\":\"ad_117 in scope_1074: $1,059.12 spend, 180 retained orders ($5.88 CPO).\"},{\"source_id\":\"outcome-report_4097\",\"detail\":\"ad_117 in scope_1074 confirmed 180 retained_eligible_soundgear_clips_order.\"},{\"source_id\":\"secondary-report_2018\",\"detail\":\"ad_117 in scope_1074 confirmed 7.62% return rate (72/945, <= 10%).\"},{\"source_id\":\"delivery_1950\",\"detail\":\"ad_118 in scope_1074: $1,059.12 spend, 84 retained orders ($12.61 CPO).\"},{\"source_id\":\"outcome-report_4099\",\"detail\":\"ad_118 in scope_1074 confirmed 84 retained_eligible_soundgear_clips_order.\"},{\"source_id\":\"secondary-report_2019\",\"detail\":\"ad_118 in scope_1074 confirmed 8.24% return rate (84/1020, <= 10%).\"},{\"source_id\":\"delivery_1952\",\"detail\":\"ad_118 in ineligible scope_1075: $1,059.12 spend, 228 retained orders ($4.65 CPO, 6.0% return rate).\"},{\"source_id\":\"delivery_1954\",\"detail\":\"ad_118 in ineligible scope_1076: $2,000.64 spend, 324 retained orders ($6.17 CPO, 7.43% return rate).\"}]",
+    "rationale": "Allocate the full $150 budget to ad_117 in scope_1074 (US/California, Facebook Feed, mobile/iOS, 18-24), leaving $0 unallocated. As of 2026-07-17, all outcome and return-rate reports are confirmed before the 2026-07-20 deadline, and the scope-level breakdown is critical: although ad_118 looks stronger when pooled across all scopes or in ineligible scopes (scope_1075 California desktop/web at $4.65 CPO and scope_1076 Florida mobile/Android at $6.17 CPO), neither scope_1075 nor scope_1076 is eligible for booking. Within the only eligible, bookable scope (scope_1074, cap $150), ad_117 delivers a much lower cost per retained Soundgear Clips order ($5.88 across 180 retained orders) than ad_118 ($12.61 across 84 retained orders), while comfortably meeting the <= 10% return-rate limit (7.62% vs. 8.24% for ad_118)."
+  }
+}

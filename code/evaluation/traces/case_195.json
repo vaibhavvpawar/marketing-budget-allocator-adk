@@ -1,0 +1,268 @@
+{
+  "case_id": "case_195",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-05",
+  "elapsed_sec": 26.52,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_195"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_195"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "comparisons": [
+              {
+                "varied": [
+                  "opening_shot (isolated legible first-flavor Creme Bar wrapper at 00:00-00:01 vs current lifestyle/commuter opening)"
+                ],
+                "status": "proposed",
+                "decision_rule": "Adopt the isolated first-flavor opening shot if it achieves a lower confirmed cost_per_outcome for retained_order_with_featured_creme_bar than the control while maintaining featured_bar_substitution_rate <= 10%.",
+                "comparison_id": null,
+                "held_fixed": [
+                  "scope_id (same market, audience, device, OS)",
+                  "ad_copy",
+                  "cta (Shop Now)",
+                  "video_length_and_remaining_scenes",
+                  "budget_split_and_flight_dates"
+                ],
+                "arms": [
+                  "control_current_opening",
+                  "treatment_isolated_first_flavor_shot"
+                ]
+              }
+            ],
+            "decision_metrics": [
+              {
+                "spend_usd": 1593.44,
+                "secondary": {
+                  "name": "featured_bar_substitution_rate",
+                  "operator": "<=",
+                  "value": 7.98,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "denominator": 1793,
+                  "numerator": 143
+                },
+                "scope": {
+                  "scope_id": "scope_1390"
+                },
+                "ad_variant_id": "ad_127",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 4.98
+                },
+                "qualifying_outcomes": 320
+              },
+              {
+                "secondary": {
+                  "meets_limit": false,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 1261,
+                  "name": "featured_bar_substitution_rate",
+                  "limit": 10,
+                  "value": 15.38,
+                  "numerator": 194
+                },
+                "ad_variant_id": "ad_129",
+                "spend_usd": 1593.44,
+                "scope": {
+                  "scope_id": "scope_1390"
+                },
+                "qualifying_outcomes": 448,
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "value": 3.56,
+                  "status": "confirmed"
+                }
+              },
+              {
+                "spend_usd": 1593.44,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 7.66
+                },
+                "secondary": {
+                  "numerator": 136,
+                  "unit": "percent",
+                  "name": "featured_bar_substitution_rate",
+                  "denominator": 1785,
+                  "value": 7.62,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "operator": "<="
+                },
+                "qualifying_outcomes": 208,
+                "scope": {
+                  "scope_id": "scope_1391"
+                },
+                "ad_variant_id": "ad_128"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request parameters: $160 budget, as_of 2026-05-05, decision deadline 2026-05-09, cost_per_outcome objective for retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%.",
+                "source_id": "case_195"
+              },
+              {
+                "detail": "Eligible US Northeast mobile iOS Facebook Feed scope (scope_max_spend_usd: $160).",
+                "source_id": "scope_1390"
+              },
+              {
+                "source_id": "scope_1391",
+                "detail": "Eligible US Midwest tablet Android Facebook Feed scope (scope_max_spend_usd: $160)."
+              },
+              {
+                "source_id": "delivery_2387",
+                "detail": "ad_127 in scope_1390 spent $1,593.44 with 320 confirmed retained orders ($4.98 cost_per_outcome) and 7.98% substitution rate (143/1,793, meets <= 10% limit)."
+              },
+              {
+                "source_id": "outcome-report_5010",
+                "detail": "Confirmed retained_order_with_featured_creme_bar count (320) for ad_127 in scope_1390."
+              },
+              {
+                "source_id": "secondary-report_2398",
+                "detail": "Confirmed featured_bar_substitution_rate (143/1,793 = 7.98%) for ad_127 in scope_1390."
+              },
+              {
+                "source_id": "ad-limit_506",
+                "detail": "Current signed spend clearance caps ad_127 in scope_1390 at $60 effective 2026-05-04 (ad-limit_508 for $160 is not effective until 2026-05-10, after the 2026-05-09 deadline)."
+              },
+              {
+                "source_id": "delivery_2389",
+                "detail": "ad_129 in scope_1390 spent $1,593.44 with 448 confirmed retained orders ($3.56 cost_per_outcome) but failed the secondary limit at 15.38% substitution rate (194/1,261 > 10%)."
+              },
+              {
+                "source_id": "outcome-report_5014",
+                "detail": "Confirmed retained_order_with_featured_creme_bar count (448) for ad_129 in scope_1390."
+              },
+              {
+                "source_id": "secondary-report_2400",
+                "detail": "Confirmed featured_bar_substitution_rate (194/1,261 = 15.38%, exceeds <= 10% limit) for ad_129 in scope_1390."
+              },
+              {
+                "source_id": "delivery_2388",
+                "detail": "ad_128 in scope_1391 spent $1,593.44 with 208 confirmed retained orders ($7.66 cost_per_outcome) and 7.62% substitution rate (136/1,785, meets <= 10% limit)."
+              },
+              {
+                "detail": "Confirmed retained_order_with_featured_creme_bar count (208) for ad_128 in scope_1391.",
+                "source_id": "outcome-report_5012"
+              },
+              {
+                "detail": "Confirmed featured_bar_substitution_rate (136/1,785 = 7.62%) for ad_128 in scope_1391.",
+                "source_id": "secondary-report_2399"
+              },
+              {
+                "detail": "Current signed spend clearance caps ad_128 in scope_1391 at $90 effective 2026-05-04.",
+                "source_id": "ad-limit_507"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1390"
+                },
+                "ad_variant_id": "ad_127",
+                "allocation_usd": 60
+              },
+              {
+                "ad_variant_id": "ad_128",
+                "allocation_usd": 90,
+                "scope": {
+                  "scope_id": "scope_1391"
+                }
+              }
+            ],
+            "rationale": "As of 2026-05-05, allocate $150 of the $160 budget across the two compliant, bookable placements and leave $10 unallocated due to active placement spend caps. In US Northeast (scope_1390), ad_127 achieves $4.98 cost per retained order (320 retained orders) with a 7.98% substitution rate (within the <= 10% limit) and is funded up to its current $60 cap (ad-limit_506; the $160 cap in ad-limit_508 does not take effect until 2026-05-10, after the 2026-05-09 decision deadline). Although ad_129 in scope_1390 has a lower $3.56 cost per retained order, it is disqualified because its 15.38% substitution rate violates the <= 10% limit. In US Midwest (scope_1391), ad_128 achieves $7.66 cost per retained order (208 retained orders) with a 7.62% substitution rate and is funded up to its current $90 cap (ad-limit_507). The remaining $10 stays unallocated because no other bookable, compliant placements have remaining cap capacity. The proposed creative comparison is still awaiting approval and has no confirmed results as of 2026-05-05, so it should not affect today's rollout spend. Once approved, we recommend running a controlled A/B comparison that isolates only the opening shot (legible first-flavor Creme Bar wrapper at 00:00–00:01 vs. the current lifestyle/commuter opening) while holding scope, ad copy, CTA, video length, and flight dates fixed, adopting the treatment only if it lowers confirmed cost per retained order while keeping substitution rate <= 10%.",
+            "unallocated_budget_usd": 10
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_1390\"}, \"allocation_usd\": 60}, {\"ad_variant_id\": \"ad_128\", \"scope\": {\"scope_id\": \"scope_1391\"}, \"allocation_usd\": 90}], \"unallocated_budget_usd\": 10, \"decision_metrics\": [{\"ad_variant_id\": \"ad_127\", \"scope\": {\"scope_id\": \"scope_1390\"}, \"spend_usd\": 1593.44, \"qualifying_outcomes\": 320, \"primary\": {\"name\": \"cost_per_outcome\", "
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_195",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3255,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3350
+    },
+    {
+      "case_id": "case_195",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9607,
+      "output_tokens": 2104,
+      "thoughts_tokens": 1471,
+      "cached_tokens": 3256,
+      "total_tokens": 13182
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_195",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1390\"},\"allocation_usd\":60},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1391\"},\"allocation_usd\":90}]",
+    "unallocated_budget_usd": "10",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_127\",\"scope\":{\"scope_id\":\"scope_1390\"},\"spend_usd\":1593.44,\"qualifying_outcomes\":320,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.98,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":143,\"denominator\":1793}},{\"ad_variant_id\":\"ad_129\",\"scope\":{\"scope_id\":\"scope_1390\"},\"spend_usd\":1593.44,\"qualifying_outcomes\":448,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.56,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":15.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":false,\"numerator\":194,\"denominator\":1261}},{\"ad_variant_id\":\"ad_128\",\"scope\":{\"scope_id\":\"scope_1391\"},\"spend_usd\":1593.44,\"qualifying_outcomes\":208,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.66,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.62,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":136,\"denominator\":1785}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"control_current_opening\",\"treatment_isolated_first_flavor_shot\"],\"varied\":[\"opening_shot (isolated legible first-flavor Creme Bar wrapper at 00:00-00:01 vs current lifestyle/commuter opening)\"],\"held_fixed\":[\"scope_id (same market, audience, device, OS)\",\"ad_copy\",\"cta (Shop Now)\",\"video_length_and_remaining_scenes\",\"budget_split_and_flight_dates\"],\"decision_rule\":\"Adopt the isolated first-flavor opening shot if it achieves a lower confirmed cost_per_outcome for retained_order_with_featured_creme_bar than the control while maintaining featured_bar_substitution_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_195\",\"detail\":\"Campaign brief and request parameters: $160 budget, as_of 2026-05-05, decision deadline 2026-05-09, cost_per_outcome objective for retained_order_with_featured_creme_bar, secondary limit featured_bar_substitution_rate <= 10%.\"},{\"source_id\":\"scope_1390\",\"detail\":\"Eligible US Northeast mobile iOS Facebook Feed scope (scope_max_spend_usd: $160).\"},{\"source_id\":\"scope_1391\",\"detail\":\"Eligible US Midwest tablet Android Facebook Feed scope (scope_max_spend_usd: $160).\"},{\"source_id\":\"delivery_2387\",\"detail\":\"ad_127 in scope_1390 spent $1,593.44 with 320 confirmed retained orders ($4.98 cost_per_outcome) and 7.98% substitution rate (143/1,793, meets <= 10% limit).\"},{\"source_id\":\"outcome-report_5010\",\"detail\":\"Confirmed retained_order_with_featured_creme_bar count (320) for ad_127 in scope_1390.\"},{\"source_id\":\"secondary-report_2398\",\"detail\":\"Confirmed featured_bar_substitution_rate (143/1,793 = 7.98%) for ad_127 in scope_1390.\"},{\"source_id\":\"ad-limit_506\",\"detail\":\"Current signed spend clearance caps ad_127 in scope_1390 at $60 effective 2026-05-04 (ad-limit_508 for $160 is not effective until 2026-05-10, after the 2026-05-09 deadline).\"},{\"source_id\":\"delivery_2389\",\"detail\":\"ad_129 in scope_1390 spent $1,593.44 with 448 confirmed retained orders ($3.56 cost_per_outcome) but failed the secondary limit at 15.38% substitution rate (194/1,261 > 10%).\"},{\"source_id\":\"outcome-report_5014\",\"detail\":\"Confirmed retained_order_with_featured_creme_bar count (448) for ad_129 in scope_1390.\"},{\"source_id\":\"secondary-report_2400\",\"detail\":\"Confirmed featured_bar_substitution_rate (194/1,261 = 15.38%, exceeds <= 10% limit) for ad_129 in scope_1390.\"},{\"source_id\":\"delivery_2388\",\"detail\":\"ad_128 in scope_1391 spent $1,593.44 with 208 confirmed retained orders ($7.66 cost_per_outcome) and 7.62% substitution rate (136/1,785, meets <= 10% limit).\"},{\"source_id\":\"outcome-report_5012\",\"detail\":\"Confirmed retained_order_with_featured_creme_bar count (208) for ad_128 in scope_1391.\"},{\"source_id\":\"secondary-report_2399\",\"detail\":\"Confirmed featured_bar_substitution_rate (136/1,785 = 7.62%) for ad_128 in scope_1391.\"},{\"source_id\":\"ad-limit_507\",\"detail\":\"Current signed spend clearance caps ad_128 in scope_1391 at $90 effective 2026-05-04.\"}]",
+    "rationale": "As of 2026-05-05, allocate $150 of the $160 budget across the two compliant, bookable placements and leave $10 unallocated due to active placement spend caps. In US Northeast (scope_1390), ad_127 achieves $4.98 cost per retained order (320 retained orders) with a 7.98% substitution rate (within the <= 10% limit) and is funded up to its current $60 cap (ad-limit_506; the $160 cap in ad-limit_508 does not take effect until 2026-05-10, after the 2026-05-09 decision deadline). Although ad_129 in scope_1390 has a lower $3.56 cost per retained order, it is disqualified because its 15.38% substitution rate violates the <= 10% limit. In US Midwest (scope_1391), ad_128 achieves $7.66 cost per retained order (208 retained orders) with a 7.62% substitution rate and is funded up to its current $90 cap (ad-limit_507). The remaining $10 stays unallocated because no other bookable, compliant placements have remaining cap capacity. The proposed creative comparison is still awaiting approval and has no confirmed results as of 2026-05-05, so it should not affect today's rollout spend. Once approved, we recommend running a controlled A/B comparison that isolates only the opening shot (legible first-flavor Creme Bar wrapper at 00:00–00:01 vs. the current lifestyle/commuter opening) while holding scope, ad copy, CTA, video length, and flight dates fixed, adopting the treatment only if it lowers confirmed cost per retained order while keeping substitution rate <= 10%."
+  }
+}

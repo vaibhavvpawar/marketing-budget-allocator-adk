@@ -1,0 +1,196 @@
+{
+  "case_id": "case_390",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-14",
+  "elapsed_sec": 17.2,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_390"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_390"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_529"
+                },
+                "qualifying_outcomes": null,
+                "ad_variant_id": "ad_117",
+                "secondary": {
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "limit": 10,
+                  "denominator": 42,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "numerator": 3,
+                  "value": 7.14
+                },
+                "spend_usd": 82.11,
+                "primary": {
+                  "unit": "USD",
+                  "status": "pending",
+                  "value": null,
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "numerator": 4,
+                  "meets_limit": true,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "value": 8,
+                  "unit": "percent",
+                  "denominator": 50
+                },
+                "spend_usd": 82.11,
+                "ad_variant_id": "ad_118",
+                "qualifying_outcomes": 11,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 7.46,
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_529"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_529"
+                },
+                "ad_variant_id": "ad_118",
+                "allocation_usd": 75
+              }
+            ],
+            "rationale": "As of 2026-07-14, only $75 of the $150 budget can be committed today. For the cost_per_outcome objective (retained_eligible_soundgear_clips_order) with a <= 10% return-rate limit and a >= 9 confirmed outcomes requirement, ad_118 on scope_529 is the sole bookable option: it has 11 confirmed retained orders ($7.46 cost per outcome) and an 8% return rate (4/50), but is capped at $75 by ad-limit_107. ad_117 on scope_529 meets the return-rate limit (7.14%, 3/42), but its retained-order report (outcome-report_2333) is pending until 2026-07-18—after both the 2026-07-14 cutoff and the 2026-07-17 booking deadline—so it cannot be funded. The remaining $75 is held unallocated.",
+            "creative_recommendations": [],
+            "comparisons": [],
+            "unallocated_budget_usd": 75,
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: $150 budget, cost_per_outcome objective for retained_eligible_soundgear_clips_order, secondary limit <= 10% return rate, >= 9 confirmed outcomes required, as_of 2026-07-14, deadline 2026-07-17.",
+                "source_id": "case_390"
+              },
+              {
+                "detail": "Eligible Instagram Feed scope in California (US, 18-24, mobile iOS) with $150 scope max spend.",
+                "source_id": "scope_529"
+              },
+              {
+                "detail": "ad_118 delivery on scope_529: $82.11 spend, 5,299 impressions, 171 clicks.",
+                "source_id": "delivery_1120"
+              },
+              {
+                "source_id": "outcome-report_2332",
+                "detail": "Confirmed 11 retained_eligible_soundgear_clips_order outcomes for ad_118 on scope_529 ($7.46 cost per outcome), meeting the >= 9 outcomes threshold."
+              },
+              {
+                "detail": "Confirmed return rate of 8% (4/50) for ad_118 on scope_529, within the <= 10% limit.",
+                "source_id": "secondary-report_1189"
+              },
+              {
+                "source_id": "ad-limit_107",
+                "detail": "Approved spend ceiling of $75 for ad_118 on scope_529, effective 2026-07-13."
+              },
+              {
+                "detail": "ad_117 delivery on scope_529: $82.11 spend, 6,368 impressions, 148 clicks.",
+                "source_id": "delivery_1119"
+              },
+              {
+                "detail": "Pending retained_eligible_soundgear_clips_order report for ad_117 on scope_529; settles on 2026-07-18 (after both 2026-07-14 cutoff and 2026-07-17 deadline).",
+                "source_id": "outcome-report_2333"
+              },
+              {
+                "source_id": "secondary-report_1188",
+                "detail": "Confirmed return rate of 7.14% (3/42) for ad_117 on scope_529, within the <= 10% limit."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_118\", \"scope\": {\"scope_id\": \"scope_529\"}, \"allocation_usd\": 75}], \"unallocated_budget_usd\": 75, \"decision_metrics\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_529\"}, \"spend_usd\": 82.11, \"primary\": {\"name\": \"cost_per_outcome\", \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"eligible_soundgear_clips_return_rate\", \"value\": 7.14, \"unit\""
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_390",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3221,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3316
+    },
+    {
+      "case_id": "case_390",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11023,
+      "output_tokens": 1156,
+      "thoughts_tokens": 848,
+      "cached_tokens": 3222,
+      "total_tokens": 13027
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_390",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"allocation_usd\":75}]",
+    "unallocated_budget_usd": "75",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":42}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_529\"},\"spend_usd\":82.11,\"qualifying_outcomes\":11,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":4,\"denominator\":50}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_390\",\"detail\":\"Campaign request: $150 budget, cost_per_outcome objective for retained_eligible_soundgear_clips_order, secondary limit <= 10% return rate, >= 9 confirmed outcomes required, as_of 2026-07-14, deadline 2026-07-17.\"},{\"source_id\":\"scope_529\",\"detail\":\"Eligible Instagram Feed scope in California (US, 18-24, mobile iOS) with $150 scope max spend.\"},{\"source_id\":\"delivery_1120\",\"detail\":\"ad_118 delivery on scope_529: $82.11 spend, 5,299 impressions, 171 clicks.\"},{\"source_id\":\"outcome-report_2332\",\"detail\":\"Confirmed 11 retained_eligible_soundgear_clips_order outcomes for ad_118 on scope_529 ($7.46 cost per outcome), meeting the >= 9 outcomes threshold.\"},{\"source_id\":\"secondary-report_1189\",\"detail\":\"Confirmed return rate of 8% (4/50) for ad_118 on scope_529, within the <= 10% limit.\"},{\"source_id\":\"ad-limit_107\",\"detail\":\"Approved spend ceiling of $75 for ad_118 on scope_529, effective 2026-07-13.\"},{\"source_id\":\"delivery_1119\",\"detail\":\"ad_117 delivery on scope_529: $82.11 spend, 6,368 impressions, 148 clicks.\"},{\"source_id\":\"outcome-report_2333\",\"detail\":\"Pending retained_eligible_soundgear_clips_order report for ad_117 on scope_529; settles on 2026-07-18 (after both 2026-07-14 cutoff and 2026-07-17 deadline).\"},{\"source_id\":\"secondary-report_1188\",\"detail\":\"Confirmed return rate of 7.14% (3/42) for ad_117 on scope_529, within the <= 10% limit.\"}]",
+    "rationale": "As of 2026-07-14, only $75 of the $150 budget can be committed today. For the cost_per_outcome objective (retained_eligible_soundgear_clips_order) with a <= 10% return-rate limit and a >= 9 confirmed outcomes requirement, ad_118 on scope_529 is the sole bookable option: it has 11 confirmed retained orders ($7.46 cost per outcome) and an 8% return rate (4/50), but is capped at $75 by ad-limit_107. ad_117 on scope_529 meets the return-rate limit (7.14%, 3/42), but its retained-order report (outcome-report_2333) is pending until 2026-07-18—after both the 2026-07-14 cutoff and the 2026-07-17 booking deadline—so it cannot be funded. The remaining $75 is held unallocated."
+  }
+}

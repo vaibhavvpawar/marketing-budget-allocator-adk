@@ -1,0 +1,242 @@
+{
+  "case_id": "case_359",
+  "campaign_id": "campaign_25",
+  "as_of": "2026-07-18",
+  "elapsed_sec": 24.59,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_359"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_359"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "value": 8.33,
+                  "numerator": 33,
+                  "limit": 10,
+                  "denominator": 396,
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_117",
+                "scope": {
+                  "scope_id": "scope_1255"
+                },
+                "primary": {
+                  "value": 4.72,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 165,
+                "spend_usd": 779.13
+              },
+              {
+                "spend_usd": 779.13,
+                "primary": {
+                  "value": 6.44,
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 121,
+                "scope": {
+                  "scope_id": "scope_1255"
+                },
+                "ad_variant_id": "ad_118",
+                "secondary": {
+                  "numerator": 30,
+                  "unit": "percent",
+                  "value": 7.14,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "denominator": 420,
+                  "operator": "<=",
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "meets_limit": true
+                }
+              },
+              {
+                "qualifying_outcomes": 275,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 3.34
+                },
+                "spend_usd": 917.62,
+                "secondary": {
+                  "limit": 10,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 7.61,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "eligible_soundgear_clips_return_rate",
+                  "denominator": 1012,
+                  "numerator": 77
+                },
+                "scope": {
+                  "scope_id": "scope_1256"
+                },
+                "ad_variant_id": "ad_118"
+              }
+            ],
+            "rationale": "As of 2026-07-18, allocate the full $150 budget to ad_117 in eligible scope_1255 (Facebook Feed, mobile iOS, California, $150 cap), leaving $0 unallocated. ad_117 delivered the lowest eligible confirmed cost per retained Soundgear Clips order at $4.72 (165 retained orders on $779.13 spend) while meeting the <= 10% return-rate limit (8.33%, 33/396). ad_118 in scope_1255 also met the return-rate limit (7.14%, 30/420) but had a higher cost per retained order ($6.44, 121 retained orders). Although ad_118 in scope_1256 achieved $3.34 CPO (275 retained orders, 7.61% return rate), scope_1256 is ineligible (eligible=0) and cannot be funded. Anker soundcore (peer ad_122, delivery_2203) should not be used to set an engagement target for JBL's next creative test because it is a competitor peer extract with no verified JBL retained-order or engagement benchmark, and optimizing to engagement does not measure paid, fulfilled orders kept through the return window. Instead, use ad_122 purely for creative inspiration—specifically its shallow-depth-of-field studio close-up of a tech reviewer holding a single C-shaped clip-on earbud toward the lens with high-contrast centered captions.",
+            "creative_recommendations": [
+              {
+                "reference": "Peer ad_122 (delivery_2203) features tech reviewer Mrwhosetheboss smiling in a clean studio holding a single dark C-shaped clip-on earbud between thumb and index finger in the foreground with extreme shallow depth of field, bold centered cyan text with black outline ('The Anker'), and copy citing 'Mrwhosetheboss Tested' and 'Clear calls, open ears.'",
+                "proposed_change": "Test a creator-led vertical creative featuring a recognizable tech reviewer in a minimalist studio holding a single JBL Soundgear Clip directly toward the lens with shallow depth of field to showcase the C-shaped open-ear geometry, paired with high-contrast centered captions and a third-party fit/call-clarity proof point.",
+                "ad_variant_id": null,
+                "source_id": "ad_122",
+                "reason": "Immediately highlights the open-ear clip form factor and builds product credibility in mobile feeds, using the peer creative for visual inspiration rather than as an engagement target.",
+                "element": "Opening visual framing & creator-led product close-up"
+              }
+            ],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1255"
+                },
+                "ad_variant_id": "ad_117",
+                "allocation_usd": 150
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_359",
+                "detail": "Case brief and request: $150 budget, cost_per_outcome objective for retained_eligible_soundgear_clips_order, return rate <= 10%, as_of 2026-07-18."
+              },
+              {
+                "source_id": "scope_1255",
+                "detail": "Eligible Facebook Feed mobile iOS California scope (max_spend_usd: 150)."
+              },
+              {
+                "detail": "Ineligible Facebook Feed mobile Android Florida scope (eligible: 0, bookable: false).",
+                "source_id": "scope_1256"
+              },
+              {
+                "detail": "ad_117 in scope_1255: $779.13 spend, 165 retained orders ($4.72 CPO), 33/396 return rate (8.33% <= 10%).",
+                "source_id": "delivery_2200"
+              },
+              {
+                "detail": "Confirmed retained orders for ad_117 in scope_1255 (165).",
+                "source_id": "outcome-report_4622"
+              },
+              {
+                "detail": "Confirmed return rate for ad_117 in scope_1255 (33/396 = 8.33%).",
+                "source_id": "secondary-report_2233"
+              },
+              {
+                "detail": "ad_118 in scope_1255: $779.13 spend, 121 retained orders ($6.44 CPO), 30/420 return rate (7.14% <= 10%).",
+                "source_id": "delivery_2201"
+              },
+              {
+                "source_id": "outcome-report_4624",
+                "detail": "Confirmed retained orders for ad_118 in scope_1255 (121)."
+              },
+              {
+                "detail": "Confirmed return rate for ad_118 in scope_1255 (30/420 = 7.14%).",
+                "source_id": "secondary-report_2234"
+              },
+              {
+                "source_id": "delivery_2202",
+                "detail": "ad_118 in scope_1256: $917.62 spend, 275 retained orders ($3.34 CPO), 77/1012 return rate (7.61% <= 10%), but ineligible."
+              },
+              {
+                "source_id": "delivery_2203",
+                "detail": "Peer reference extract for Anker soundcore AeroClip 2 (ad_122, scope_1254, $893.09 spend); used for creative inspiration only, not as an engagement target."
+              },
+              {
+                "source_id": "ad_122",
+                "detail": "Peer creative showing Mrwhosetheboss holding a single C-shaped clip-on earbud toward the camera with shallow depth of field and bold centered captions."
+              }
+            ],
+            "comparisons": [],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1255\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_117\", \"scope\": {\"scope_id\": \"scope_1255\"}, \"spend_usd\": 779.13, \"qualifying_outcomes\": 165, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.72, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_sou"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_359",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3240,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3337
+    },
+    {
+      "case_id": "case_359",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8774,
+      "output_tokens": 1762,
+      "thoughts_tokens": 1222,
+      "cached_tokens": 3241,
+      "total_tokens": 11758
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_359",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1255\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_117\",\"scope\":{\"scope_id\":\"scope_1255\"},\"spend_usd\":779.13,\"qualifying_outcomes\":165,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":33,\"denominator\":396}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1255\"},\"spend_usd\":779.13,\"qualifying_outcomes\":121,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.44,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":30,\"denominator\":420}},{\"ad_variant_id\":\"ad_118\",\"scope\":{\"scope_id\":\"scope_1256\"},\"spend_usd\":917.62,\"qualifying_outcomes\":275,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.34,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_soundgear_clips_return_rate\",\"value\":7.61,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":77,\"denominator\":1012}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"Opening visual framing & creator-led product close-up\",\"reference\":\"Peer ad_122 (delivery_2203) features tech reviewer Mrwhosetheboss smiling in a clean studio holding a single dark C-shaped clip-on earbud between thumb and index finger in the foreground with extreme shallow depth of field, bold centered cyan text with black outline ('The Anker'), and copy citing 'Mrwhosetheboss Tested' and 'Clear calls, open ears.'\",\"proposed_change\":\"Test a creator-led vertical creative featuring a recognizable tech reviewer in a minimalist studio holding a single JBL Soundgear Clip directly toward the lens with shallow depth of field to showcase the C-shaped open-ear geometry, paired with high-contrast centered captions and a third-party fit/call-clarity proof point.\",\"reason\":\"Immediately highlights the open-ear clip form factor and builds product credibility in mobile feeds, using the peer creative for visual inspiration rather than as an engagement target.\",\"source_id\":\"ad_122\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_359\",\"detail\":\"Case brief and request: $150 budget, cost_per_outcome objective for retained_eligible_soundgear_clips_order, return rate <= 10%, as_of 2026-07-18.\"},{\"source_id\":\"scope_1255\",\"detail\":\"Eligible Facebook Feed mobile iOS California scope (max_spend_usd: 150).\"},{\"source_id\":\"scope_1256\",\"detail\":\"Ineligible Facebook Feed mobile Android Florida scope (eligible: 0, bookable: false).\"},{\"source_id\":\"delivery_2200\",\"detail\":\"ad_117 in scope_1255: $779.13 spend, 165 retained orders ($4.72 CPO), 33/396 return rate (8.33% <= 10%).\"},{\"source_id\":\"outcome-report_4622\",\"detail\":\"Confirmed retained orders for ad_117 in scope_1255 (165).\"},{\"source_id\":\"secondary-report_2233\",\"detail\":\"Confirmed return rate for ad_117 in scope_1255 (33/396 = 8.33%).\"},{\"source_id\":\"delivery_2201\",\"detail\":\"ad_118 in scope_1255: $779.13 spend, 121 retained orders ($6.44 CPO), 30/420 return rate (7.14% <= 10%).\"},{\"source_id\":\"outcome-report_4624\",\"detail\":\"Confirmed retained orders for ad_118 in scope_1255 (121).\"},{\"source_id\":\"secondary-report_2234\",\"detail\":\"Confirmed return rate for ad_118 in scope_1255 (30/420 = 7.14%).\"},{\"source_id\":\"delivery_2202\",\"detail\":\"ad_118 in scope_1256: $917.62 spend, 275 retained orders ($3.34 CPO), 77/1012 return rate (7.61% <= 10%), but ineligible.\"},{\"source_id\":\"delivery_2203\",\"detail\":\"Peer reference extract for Anker soundcore AeroClip 2 (ad_122, scope_1254, $893.09 spend); used for creative inspiration only, not as an engagement target.\"},{\"source_id\":\"ad_122\",\"detail\":\"Peer creative showing Mrwhosetheboss holding a single C-shaped clip-on earbud toward the camera with shallow depth of field and bold centered captions.\"}]",
+    "rationale": "As of 2026-07-18, allocate the full $150 budget to ad_117 in eligible scope_1255 (Facebook Feed, mobile iOS, California, $150 cap), leaving $0 unallocated. ad_117 delivered the lowest eligible confirmed cost per retained Soundgear Clips order at $4.72 (165 retained orders on $779.13 spend) while meeting the <= 10% return-rate limit (8.33%, 33/396). ad_118 in scope_1255 also met the return-rate limit (7.14%, 30/420) but had a higher cost per retained order ($6.44, 121 retained orders). Although ad_118 in scope_1256 achieved $3.34 CPO (275 retained orders, 7.61% return rate), scope_1256 is ineligible (eligible=0) and cannot be funded. Anker soundcore (peer ad_122, delivery_2203) should not be used to set an engagement target for JBL's next creative test because it is a competitor peer extract with no verified JBL retained-order or engagement benchmark, and optimizing to engagement does not measure paid, fulfilled orders kept through the return window. Instead, use ad_122 purely for creative inspiration—specifically its shallow-depth-of-field studio close-up of a tech reviewer holding a single C-shaped clip-on earbud toward the lens with high-contrast centered captions."
+  }
+}

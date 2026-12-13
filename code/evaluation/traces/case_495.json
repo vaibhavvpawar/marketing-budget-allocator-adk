@@ -1,0 +1,231 @@
+{
+  "case_id": "case_495",
+  "campaign_id": "campaign_28",
+  "as_of": "2026-08-25",
+  "elapsed_sec": 25.11,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_495"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_495"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1433"
+                },
+                "ad_variant_id": "ad_131",
+                "primary": {
+                  "value": 6.5,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "spend_usd": 546,
+                "secondary": {
+                  "name": "first_sandbox_publish_failure_rate",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "value": 8.33,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "denominator": 240,
+                  "numerator": 20
+                },
+                "qualifying_outcomes": 84
+              },
+              {
+                "spend_usd": 546,
+                "secondary": {
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "name": "first_sandbox_publish_failure_rate",
+                  "denominator": 288,
+                  "value": 6.94,
+                  "limit": 10,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "numerator": 20
+                },
+                "ad_variant_id": "ad_132",
+                "scope": {
+                  "scope_id": "scope_1434"
+                },
+                "primary": {
+                  "value": 9.1,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 60
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1433"
+                },
+                "allocation_usd": 70,
+                "ad_variant_id": "ad_131"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1434"
+                },
+                "allocation_usd": 50,
+                "ad_variant_id": "ad_132"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "decision_rule": "After test approval and under a future test budget, run a controlled split test in the same scope and adopt the arm with the lower confirmed cost per verified first sandbox campaign published (cost_per_outcome), provided first_sandbox_publish_failure_rate remains <= 10%.",
+                "fits_budget": null,
+                "varied": [
+                  "ad copy opening order: placing the explicit draft-to-publish step ('Create a draft in the sandbox, then publish your first test campaign.') before the high-level intro/benefit in ad_184 vs. ad_131 control copy"
+                ],
+                "fits_deadline": null,
+                "comparison_id": null,
+                "finding": null,
+                "arms": [
+                  "ad_131",
+                  "ad_184"
+                ],
+                "available_for_test_usd": null,
+                "estimated_cost_usd": null,
+                "held_fixed": [
+                  "image (designed-to-work-1117316390974202.jpg)",
+                  "CTA (Learn More)",
+                  "scope/targeting (scope_1433: US Texas, LinkedIn feed, desktop, Linux)",
+                  "flight dates and bidding"
+                ],
+                "status": "proposed"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: $120 budget, as_of 2026-08-25, decision deadline 2026-08-28, objective cost_per_outcome for verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, shared cap $120 effective 2026-08-24.",
+                "source_id": "case_495"
+              },
+              {
+                "source_id": "delivery_2441",
+                "detail": "ad_131 delivery in scope_1433: $546 spend, 30,602 impressions, 835 clicks."
+              },
+              {
+                "detail": "ad_131 confirmed qualifying outcomes: 84 verified first sandbox campaigns published ($6.50 cost per outcome).",
+                "source_id": "outcome-report_5118"
+              },
+              {
+                "source_id": "secondary-report_2452",
+                "detail": "ad_131 confirmed secondary metric: 20/240 (8.33%) first_sandbox_publish_failure_rate <= 10%."
+              },
+              {
+                "source_id": "ad-limit_590",
+                "detail": "ad_131 current signed spend clearance effective 2026-08-24: $70 max spend in scope_1433 (supersedes ad-limit_589 of $82; ad-limit_592 of $120 is not effective until 2026-08-29)."
+              },
+              {
+                "source_id": "delivery_2442",
+                "detail": "ad_132 delivery in scope_1434: $546 spend, 35,781 impressions, 1,064 clicks."
+              },
+              {
+                "source_id": "outcome-report_5120",
+                "detail": "ad_132 confirmed qualifying outcomes: 60 verified first sandbox campaigns published ($9.10 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_2453",
+                "detail": "ad_132 confirmed secondary metric: 20/288 (6.94%) first_sandbox_publish_failure_rate <= 10%."
+              },
+              {
+                "source_id": "ad-limit_591",
+                "detail": "ad_132 current signed spend clearance effective 2026-08-24: $50 max spend in scope_1434."
+              },
+              {
+                "detail": "Draft variant ad_184 prepends the draft-to-publish step before ad_131's copy while keeping the same image and Learn More CTA.",
+                "source_id": "ad_184"
+              }
+            ],
+            "rationale": "As of 2026-08-25 (decision deadline 2026-08-28), the full $120 remaining budget can be allocated across both eligible, confirmed placements while respecting the $120 shared cap effective 2026-08-24 and individual signed spend clearances. Priority goes to ad_131 in scope_1433 (Texas), which delivers the lower confirmed cost per verified first sandbox campaign published at $6.50 (84 qualifying outcomes on $546 spend) with an 8.33% publish failure rate (<= 10%), funded to its current effective cap of $70 (ad-limit_590; the $120 cap in ad-limit_592 does not take effect until 2026-08-29). The remaining $50 is allocated to ad_132 in scope_1434 (New York), which has a confirmed $9.10 cost per outcome (60 qualifying outcomes on $546 spend) and a 6.94% publish failure rate (<= 10%), matching its $50 effective cap (ad-limit_591), leaving $0 unallocated. To address the pending creative question once approved and funded in a future window, we recommend a clean A/B comparison between ad_131 (control) and ad_184 (which places the explicit draft-to-publish step before the high-level intro/benefit) while holding the image, Learn More CTA, and targeting fixed."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1433\"}, \"allocation_usd\": 70}, {\"ad_variant_id\": \"ad_132\", \"scope\": {\"scope_id\": \"scope_1434\"}, \"allocation_usd\": 50}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_131\", \"scope\": {\"scope_id\": \"scope_1433\"}, \"spend_usd\": 546, \"qualifying_outcomes\": 84, \"primary\": {\"name\": \"cost_per_outcome\", \"value"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_495",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3325,
+      "output_tokens": 53,
+      "thoughts_tokens": 31,
+      "cached_tokens": 0,
+      "total_tokens": 3409
+    },
+    {
+      "case_id": "case_495",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8233,
+      "output_tokens": 1628,
+      "thoughts_tokens": 1602,
+      "cached_tokens": 3326,
+      "total_tokens": 11463
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_495",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"allocation_usd\":70},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"allocation_usd\":50}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_131\",\"scope\":{\"scope_id\":\"scope_1433\"},\"spend_usd\":546,\"qualifying_outcomes\":84,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":8.33,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":240}},{\"ad_variant_id\":\"ad_132\",\"scope\":{\"scope_id\":\"scope_1434\"},\"spend_usd\":546,\"qualifying_outcomes\":60,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"first_sandbox_publish_failure_rate\",\"value\":6.94,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":288}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_131\",\"ad_184\"],\"varied\":[\"ad copy opening order: placing the explicit draft-to-publish step ('Create a draft in the sandbox, then publish your first test campaign.') before the high-level intro/benefit in ad_184 vs. ad_131 control copy\"],\"held_fixed\":[\"image (designed-to-work-1117316390974202.jpg)\",\"CTA (Learn More)\",\"scope/targeting (scope_1433: US Texas, LinkedIn feed, desktop, Linux)\",\"flight dates and bidding\"],\"decision_rule\":\"After test approval and under a future test budget, run a controlled split test in the same scope and adopt the arm with the lower confirmed cost per verified first sandbox campaign published (cost_per_outcome), provided first_sandbox_publish_failure_rate remains <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_495\",\"detail\":\"Campaign request: $120 budget, as_of 2026-08-25, decision deadline 2026-08-28, objective cost_per_outcome for verified_first_sandbox_campaign_published, secondary limit first_sandbox_publish_failure_rate <= 10%, shared cap $120 effective 2026-08-24.\"},{\"source_id\":\"delivery_2441\",\"detail\":\"ad_131 delivery in scope_1433: $546 spend, 30,602 impressions, 835 clicks.\"},{\"source_id\":\"outcome-report_5118\",\"detail\":\"ad_131 confirmed qualifying outcomes: 84 verified first sandbox campaigns published ($6.50 cost per outcome).\"},{\"source_id\":\"secondary-report_2452\",\"detail\":\"ad_131 confirmed secondary metric: 20/240 (8.33%) first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"ad-limit_590\",\"detail\":\"ad_131 current signed spend clearance effective 2026-08-24: $70 max spend in scope_1433 (supersedes ad-limit_589 of $82; ad-limit_592 of $120 is not effective until 2026-08-29).\"},{\"source_id\":\"delivery_2442\",\"detail\":\"ad_132 delivery in scope_1434: $546 spend, 35,781 impressions, 1,064 clicks.\"},{\"source_id\":\"outcome-report_5120\",\"detail\":\"ad_132 confirmed qualifying outcomes: 60 verified first sandbox campaigns published ($9.10 cost per outcome).\"},{\"source_id\":\"secondary-report_2453\",\"detail\":\"ad_132 confirmed secondary metric: 20/288 (6.94%) first_sandbox_publish_failure_rate <= 10%.\"},{\"source_id\":\"ad-limit_591\",\"detail\":\"ad_132 current signed spend clearance effective 2026-08-24: $50 max spend in scope_1434.\"},{\"source_id\":\"ad_184\",\"detail\":\"Draft variant ad_184 prepends the draft-to-publish step before ad_131's copy while keeping the same image and Learn More CTA.\"}]",
+    "rationale": "As of 2026-08-25 (decision deadline 2026-08-28), the full $120 remaining budget can be allocated across both eligible, confirmed placements while respecting the $120 shared cap effective 2026-08-24 and individual signed spend clearances. Priority goes to ad_131 in scope_1433 (Texas), which delivers the lower confirmed cost per verified first sandbox campaign published at $6.50 (84 qualifying outcomes on $546 spend) with an 8.33% publish failure rate (<= 10%), funded to its current effective cap of $70 (ad-limit_590; the $120 cap in ad-limit_592 does not take effect until 2026-08-29). The remaining $50 is allocated to ad_132 in scope_1434 (New York), which has a confirmed $9.10 cost per outcome (60 qualifying outcomes on $546 spend) and a 6.94% publish failure rate (<= 10%), matching its $50 effective cap (ad-limit_591), leaving $0 unallocated. To address the pending creative question once approved and funded in a future window, we recommend a clean A/B comparison between ad_131 (control) and ad_184 (which places the explicit draft-to-publish step before the high-level intro/benefit) while holding the image, Learn More CTA, and targeting fixed."
+  }
+}

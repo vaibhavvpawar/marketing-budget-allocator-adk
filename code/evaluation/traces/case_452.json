@@ -1,0 +1,283 @@
+{
+  "case_id": "case_452",
+  "campaign_id": "campaign_16",
+  "as_of": "2026-05-21",
+  "elapsed_sec": 61.98,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_452"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_452"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_72",
+            "focus_question": "Describe the storefront creative in detail, including any visible signage, parlour name, text, branding, and key visual elements that should be kept visible for Parbhani participating parlour placement approval."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "ad_variant_id": "ad_72",
+                "allocation_usd": 150,
+                "scope": {
+                  "scope_id": "scope_1297"
+                }
+              }
+            ],
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "value": 7.69,
+                  "denominator": 312,
+                  "limit": 10,
+                  "name": "invalid_campaign_code_rate",
+                  "operator": "<=",
+                  "numerator": 24,
+                  "unit": "percent",
+                  "meets_limit": true
+                },
+                "ad_variant_id": "ad_71",
+                "spend_usd": 488.52,
+                "scope": {
+                  "scope_id": "scope_1296"
+                },
+                "qualifying_outcomes": 96,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 5.09,
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "spend_usd": 488.52,
+                "primary": {
+                  "value": 5.09,
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "invalid_campaign_code_rate",
+                  "denominator": 300,
+                  "numerator": 24,
+                  "limit": 10,
+                  "operator": "<=",
+                  "value": 8
+                },
+                "scope": {
+                  "scope_id": "scope_1297"
+                },
+                "qualifying_outcomes": 96,
+                "ad_variant_id": "ad_72"
+              },
+              {
+                "secondary": {
+                  "name": "invalid_campaign_code_rate",
+                  "value": 7.14,
+                  "meets_limit": true,
+                  "limit": 10,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "numerator": 54,
+                  "denominator": 756,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 132,
+                "spend_usd": 565.98,
+                "ad_variant_id": "ad_73",
+                "scope": {
+                  "scope_id": "scope_1298"
+                },
+                "primary": {
+                  "value": 4.29,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $150 budget, cost_per_outcome objective, invalid_campaign_code_rate <= 10%, as_of 2026-05-21, placement review requiring Parbhani participating parlour wording and storefront creative.",
+                "source_id": "case_452"
+              },
+              {
+                "source_id": "ad_72",
+                "detail": "Uses Parbhani participating parlour copy and Parbhani storefront creative (parbhani-parlour-1705825387657865.jpg) showing 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'."
+              },
+              {
+                "source_id": "scope_1297",
+                "detail": "Eligible Parbhani iOS 55+ Facebook feed scope with max_spend_usd = $150."
+              },
+              {
+                "detail": "Confirmed delivery for ad_72 on scope_1297: $488.52 spend, 67,141 impressions, 1,663 clicks.",
+                "source_id": "delivery_2260"
+              },
+              {
+                "detail": "96 confirmed verified_eligible_in_store_purchase outcomes for ad_72 on scope_1297 ($5.09 cost_per_outcome).",
+                "source_id": "outcome-report_4749"
+              },
+              {
+                "source_id": "secondary-report_2285",
+                "detail": "Confirmed invalid_campaign_code_rate of 8% (24/300 <= 10%) for ad_72 on scope_1297."
+              },
+              {
+                "detail": "Uses Panchvati, Nashik copy and Nashik storefront creative; fails Parbhani placement review despite confirmed $5.09 cost_per_outcome and 7.69% invalid_campaign_code_rate on scope_1296.",
+                "source_id": "ad_71"
+              },
+              {
+                "source_id": "scope_1298",
+                "detail": "Ineligible scope (eligible = 0) and generic copy ('Amul Parlour near you') without Parbhani participating parlour wording; cannot be funded."
+              }
+            ],
+            "rationale": "As of 2026-05-21, we allocate the full $150 budget to ad_72 on scope_1297 ($0 unallocated), optimizing cost_per_outcome on verified_eligible_in_store_purchase while keeping invalid_campaign_code_rate <= 10%. Although ad_71 (scope_1296) ties ad_72 at $5.09 cost_per_outcome with 7.69% invalid_campaign_code_rate, ad_71 uses Panchvati, Nashik copy and storefront creative, failing the placement review requirement for Parbhani participating parlour wording and storefront creative. ad_73 (scope_1298) is ineligible (eligible=0) and uses generic wording. ad_72 on scope_1297 is eligible, bookable up to its $150 cap, meets the secondary limit (8% <= 10%, 24/300), achieves $5.09 cost_per_outcome (96 verified purchases on $488.52 spend), and satisfies placement review. In ad_72, keep visible the Parbhani storefront signage ('Amul' fascia, Amul Girl mascot, striped awning, 'Amul Milk' banners), top headline ('ALL OF AMUL. ALL IN ONE PLACE.'), and bottom location callout (red map pin + 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'). Because no existing test isolates leading with the exact parlour name/address first, we propose a single-variable A/B test holding the storefront creative and scope_1297 fixed while varying only the opening copy to measure whether showing the exact Parbhani parlour name first reduces invalid_campaign_code_rate without worsening cost_per_outcome.",
+            "creative_recommendations": [
+              {
+                "proposed_change": "Keep the bottom location callout block (red map pin icon, 'AMUL PARLOUR NOW OPEN AT', and 'VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401') and the Parbhani participating parlour wording in ad copy fully visible and unobstructed by UI or CTA overlays.",
+                "reference": "Bottom center red map pin and address overlay on parbhani-parlour-1705825387657865.jpg; ad_72 copy ('Near a participating Amul parlour in Parbhani?')",
+                "ad_variant_id": "ad_72",
+                "element": "location_callout_and_parbhani_copy",
+                "reason": "Required for placement approval and to ensure nearby Parbhani shoppers visit the correct participating parlour, minimizing invalid campaign code errors.",
+                "source_id": "ad_72"
+              },
+              {
+                "source_id": "ad_72",
+                "reference": "Top headline and center storefront cutout on parbhani-parlour-1705825387657865.jpg",
+                "element": "storefront_branding_and_headline",
+                "ad_variant_id": "ad_72",
+                "reason": "Preserves storefront creative compliance and clear Amul Parlour brand recognition for placement review.",
+                "proposed_change": "Keep the top headline ('ALL OF AMUL. ALL IN ONE PLACE.') and the Parbhani storefront creative fully visible, including the red fascia with white 'Amul' logo, Amul Girl mascot, red-and-white striped awning, two 'Amul Milk' side banners, and stocked interior counter."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "storefront_creative_parbhani_parlour",
+                  "scope_1297_parbhani_ios_55_plus_facebook_feed",
+                  "cta_learn_more",
+                  "receipt_verified_code_eligibility_rules"
+                ],
+                "comparison_id": null,
+                "decision_rule": "Adopt the parlour-name-first variant if it reduces invalid_campaign_code_rate (staying <= 10%) while maintaining or improving cost_per_outcome (<= $5.09) on verified_eligible_in_store_purchase.",
+                "status": "proposed",
+                "arms": [
+                  "ad_72_current_copy",
+                  "ad_72_parlour_name_first"
+                ],
+                "varied": [
+                  "opening_copy_parlour_name_first"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_72\", \"scope\": {\"scope_id\": \"scope_1297\"}, \"allocation_usd\": 150}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_71\", \"scope\": {\"scope_id\": \"scope_1296\"}, \"spend_usd\": 488.52, \"qualifying_outcomes\": 96, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.09, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"invalid_campaig"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_452",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3227,
+      "output_tokens": 53,
+      "thoughts_tokens": 68,
+      "cached_tokens": 0,
+      "total_tokens": 3348
+    },
+    {
+      "case_id": "case_452",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6325,
+      "output_tokens": 72,
+      "thoughts_tokens": 819,
+      "cached_tokens": 3228,
+      "total_tokens": 7216
+    },
+    {
+      "case_id": "case_452",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8510,
+      "output_tokens": 1983,
+      "thoughts_tokens": 1813,
+      "cached_tokens": 6323,
+      "total_tokens": 12306
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_452",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1297\"},\"allocation_usd\":150}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_71\",\"scope\":{\"scope_id\":\"scope_1296\"},\"spend_usd\":488.52,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":312}},{\"ad_variant_id\":\"ad_72\",\"scope\":{\"scope_id\":\"scope_1297\"},\"spend_usd\":488.52,\"qualifying_outcomes\":96,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":300}},{\"ad_variant_id\":\"ad_73\",\"scope\":{\"scope_id\":\"scope_1298\"},\"spend_usd\":565.98,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"invalid_campaign_code_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":756}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_72\",\"element\":\"location_callout_and_parbhani_copy\",\"reference\":\"Bottom center red map pin and address overlay on parbhani-parlour-1705825387657865.jpg; ad_72 copy ('Near a participating Amul parlour in Parbhani?')\",\"proposed_change\":\"Keep the bottom location callout block (red map pin icon, 'AMUL PARLOUR NOW OPEN AT', and 'VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401') and the Parbhani participating parlour wording in ad copy fully visible and unobstructed by UI or CTA overlays.\",\"reason\":\"Required for placement approval and to ensure nearby Parbhani shoppers visit the correct participating parlour, minimizing invalid campaign code errors.\",\"source_id\":\"ad_72\"},{\"ad_variant_id\":\"ad_72\",\"element\":\"storefront_branding_and_headline\",\"reference\":\"Top headline and center storefront cutout on parbhani-parlour-1705825387657865.jpg\",\"proposed_change\":\"Keep the top headline ('ALL OF AMUL. ALL IN ONE PLACE.') and the Parbhani storefront creative fully visible, including the red fascia with white 'Amul' logo, Amul Girl mascot, red-and-white striped awning, two 'Amul Milk' side banners, and stocked interior counter.\",\"reason\":\"Preserves storefront creative compliance and clear Amul Parlour brand recognition for placement review.\",\"source_id\":\"ad_72\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_72_current_copy\",\"ad_72_parlour_name_first\"],\"varied\":[\"opening_copy_parlour_name_first\"],\"held_fixed\":[\"storefront_creative_parbhani_parlour\",\"scope_1297_parbhani_ios_55_plus_facebook_feed\",\"cta_learn_more\",\"receipt_verified_code_eligibility_rules\"],\"decision_rule\":\"Adopt the parlour-name-first variant if it reduces invalid_campaign_code_rate (staying <= 10%) while maintaining or improving cost_per_outcome (<= $5.09) on verified_eligible_in_store_purchase.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_452\",\"detail\":\"Case brief and request: $150 budget, cost_per_outcome objective, invalid_campaign_code_rate <= 10%, as_of 2026-05-21, placement review requiring Parbhani participating parlour wording and storefront creative.\"},{\"source_id\":\"ad_72\",\"detail\":\"Uses Parbhani participating parlour copy and Parbhani storefront creative (parbhani-parlour-1705825387657865.jpg) showing 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'.\"},{\"source_id\":\"scope_1297\",\"detail\":\"Eligible Parbhani iOS 55+ Facebook feed scope with max_spend_usd = $150.\"},{\"source_id\":\"delivery_2260\",\"detail\":\"Confirmed delivery for ad_72 on scope_1297: $488.52 spend, 67,141 impressions, 1,663 clicks.\"},{\"source_id\":\"outcome-report_4749\",\"detail\":\"96 confirmed verified_eligible_in_store_purchase outcomes for ad_72 on scope_1297 ($5.09 cost_per_outcome).\"},{\"source_id\":\"secondary-report_2285\",\"detail\":\"Confirmed invalid_campaign_code_rate of 8% (24/300 <= 10%) for ad_72 on scope_1297.\"},{\"source_id\":\"ad_71\",\"detail\":\"Uses Panchvati, Nashik copy and Nashik storefront creative; fails Parbhani placement review despite confirmed $5.09 cost_per_outcome and 7.69% invalid_campaign_code_rate on scope_1296.\"},{\"source_id\":\"scope_1298\",\"detail\":\"Ineligible scope (eligible = 0) and generic copy ('Amul Parlour near you') without Parbhani participating parlour wording; cannot be funded.\"}]",
+    "rationale": "As of 2026-05-21, we allocate the full $150 budget to ad_72 on scope_1297 ($0 unallocated), optimizing cost_per_outcome on verified_eligible_in_store_purchase while keeping invalid_campaign_code_rate <= 10%. Although ad_71 (scope_1296) ties ad_72 at $5.09 cost_per_outcome with 7.69% invalid_campaign_code_rate, ad_71 uses Panchvati, Nashik copy and storefront creative, failing the placement review requirement for Parbhani participating parlour wording and storefront creative. ad_73 (scope_1298) is ineligible (eligible=0) and uses generic wording. ad_72 on scope_1297 is eligible, bookable up to its $150 cap, meets the secondary limit (8% <= 10%, 24/300), achieves $5.09 cost_per_outcome (96 verified purchases on $488.52 spend), and satisfies placement review. In ad_72, keep visible the Parbhani storefront signage ('Amul' fascia, Amul Girl mascot, striped awning, 'Amul Milk' banners), top headline ('ALL OF AMUL. ALL IN ONE PLACE.'), and bottom location callout (red map pin + 'AMUL PARLOUR NOW OPEN AT VIDYA NAGAR, NANDKHEDA ROAD, PARBHANI, MAHARASHTRA -431401'). Because no existing test isolates leading with the exact parlour name/address first, we propose a single-variable A/B test holding the storefront creative and scope_1297 fixed while varying only the opening copy to measure whether showing the exact Parbhani parlour name first reduces invalid_campaign_code_rate without worsening cost_per_outcome."
+  }
+}

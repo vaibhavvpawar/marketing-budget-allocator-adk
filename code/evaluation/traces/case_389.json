@@ -1,0 +1,229 @@
+{
+  "case_id": "case_389",
+  "campaign_id": "campaign_12",
+  "as_of": "2026-01-15",
+  "elapsed_sec": 15.82,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_389"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_389"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "allocation_usd": 130,
+                "ad_variant_id": "ad_54",
+                "scope": {
+                  "scope_id": "scope_527"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "comparisons": [],
+            "rationale": "Allocate the full USD 130 budget to ad_54 in scope_527 (US Northeast, LinkedIn desktop) as of 2026-01-15, leaving USD 0 unallocated. The objective is lowest cost per attended qualified token-spend demo subject to target_company_share_of_booked_demos >= 75%. In scope_527, ad_54 achieved a confirmed cost per outcome of $4.17 (45 outcomes on $187.77 spend) and met the secondary limit at exactly 75% (60/80 audited bookings), fitting within the $130 scope cap. Although ad_55 in scope_527 had a lower cost per outcome ($3.29; 57 outcomes on $187.77), it failed the secondary limit at 72% (72/100) and is therefore not bookable. ad_54 in scope_528 (Singapore) is ineligible for the US Northeast request and has no secondary audit report available.",
+            "decision_metrics": [
+              {
+                "secondary": {
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": ">=",
+                  "unit": "percent",
+                  "denominator": 80,
+                  "name": "target_company_share_of_booked_demos",
+                  "numerator": 60,
+                  "value": 75,
+                  "limit": 75
+                },
+                "spend_usd": 187.77,
+                "ad_variant_id": "ad_54",
+                "qualifying_outcomes": 45,
+                "scope": {
+                  "scope_id": "scope_527"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "value": 4.17,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 3.29,
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 57,
+                "ad_variant_id": "ad_55",
+                "spend_usd": 187.77,
+                "secondary": {
+                  "operator": ">=",
+                  "name": "target_company_share_of_booked_demos",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "denominator": 100,
+                  "numerator": 72,
+                  "value": 72,
+                  "limit": 75,
+                  "meets_limit": false
+                },
+                "scope": {
+                  "scope_id": "scope_527"
+                }
+              },
+              {
+                "primary": {
+                  "value": 2.09,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_528"
+                },
+                "qualifying_outcomes": 90,
+                "ad_variant_id": "ad_54",
+                "spend_usd": 187.77,
+                "secondary": {
+                  "meets_limit": null,
+                  "operator": ">=",
+                  "denominator": null,
+                  "status": "unavailable",
+                  "numerator": null,
+                  "name": "target_company_share_of_booked_demos",
+                  "value": null,
+                  "limit": 75,
+                  "unit": "percent"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "source_id": "case_389",
+                "detail": "Campaign request: USD 130 budget, lowest cost per attended_qualified_token_spend_demo, target_company_share_of_booked_demos >= 75%, as_of 2026-01-15, deadline 2026-01-19."
+              },
+              {
+                "source_id": "scope_527",
+                "detail": "Eligible US Northeast LinkedIn desktop scope with max_spend_usd 130."
+              },
+              {
+                "source_id": "scope_528",
+                "detail": "Ineligible Singapore LinkedIn desktop scope (eligible=0)."
+              },
+              {
+                "source_id": "delivery_1116",
+                "detail": "ad_54 delivery in scope_527: spend $187.77, 13,352 impressions, 381 clicks."
+              },
+              {
+                "source_id": "outcome-report_2327",
+                "detail": "ad_54 in scope_527: 45 confirmed attended_qualified_token_spend_demo outcomes ($4.17/outcome)."
+              },
+              {
+                "source_id": "secondary-report_2509",
+                "detail": "ad_54 in scope_527: 60/80 (75%) target_company_share_of_booked_demos, meeting >= 75% limit."
+              },
+              {
+                "source_id": "delivery_1117",
+                "detail": "ad_55 delivery in scope_527: spend $187.77, 15,121 impressions, 402 clicks."
+              },
+              {
+                "detail": "ad_55 in scope_527: 57 confirmed attended_qualified_token_spend_demo outcomes ($3.29/outcome).",
+                "source_id": "outcome-report_2326"
+              },
+              {
+                "source_id": "secondary-report_2510",
+                "detail": "ad_55 in scope_527: 72/100 (72%) target_company_share_of_booked_demos, failing >= 75% limit."
+              },
+              {
+                "detail": "ad_54 delivery in scope_528: spend $187.77, 14,583 impressions, 369 clicks.",
+                "source_id": "delivery_1118"
+              },
+              {
+                "detail": "ad_54 in scope_528: 90 confirmed attended_qualified_token_spend_demo outcomes ($2.09/outcome); secondary metric unavailable and scope ineligible.",
+                "source_id": "outcome-report_2329"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_527\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_54\", \"scope\": {\"scope_id\": \"scope_527\"}, \"spend_usd\": 187.77, \"qualifying_outcomes\": 45, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.17, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"target_company_sh"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_389",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3253,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 927,
+      "total_tokens": 3348
+    },
+    {
+      "case_id": "case_389",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8338,
+      "output_tokens": 1335,
+      "thoughts_tokens": 691,
+      "cached_tokens": 3254,
+      "total_tokens": 10364
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_389",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":45,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.17,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":true,\"numerator\":60,\"denominator\":80}},{\"ad_variant_id\":\"ad_55\",\"scope\":{\"scope_id\":\"scope_527\"},\"spend_usd\":187.77,\"qualifying_outcomes\":57,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":72,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":false,\"numerator\":72,\"denominator\":100}},{\"ad_variant_id\":\"ad_54\",\"scope\":{\"scope_id\":\"scope_528\"},\"spend_usd\":187.77,\"qualifying_outcomes\":90,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.09,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"target_company_share_of_booked_demos\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\">=\",\"limit\":75,\"meets_limit\":null}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_389\",\"detail\":\"Campaign request: USD 130 budget, lowest cost per attended_qualified_token_spend_demo, target_company_share_of_booked_demos >= 75%, as_of 2026-01-15, deadline 2026-01-19.\"},{\"source_id\":\"scope_527\",\"detail\":\"Eligible US Northeast LinkedIn desktop scope with max_spend_usd 130.\"},{\"source_id\":\"scope_528\",\"detail\":\"Ineligible Singapore LinkedIn desktop scope (eligible=0).\"},{\"source_id\":\"delivery_1116\",\"detail\":\"ad_54 delivery in scope_527: spend $187.77, 13,352 impressions, 381 clicks.\"},{\"source_id\":\"outcome-report_2327\",\"detail\":\"ad_54 in scope_527: 45 confirmed attended_qualified_token_spend_demo outcomes ($4.17/outcome).\"},{\"source_id\":\"secondary-report_2509\",\"detail\":\"ad_54 in scope_527: 60/80 (75%) target_company_share_of_booked_demos, meeting >= 75% limit.\"},{\"source_id\":\"delivery_1117\",\"detail\":\"ad_55 delivery in scope_527: spend $187.77, 15,121 impressions, 402 clicks.\"},{\"source_id\":\"outcome-report_2326\",\"detail\":\"ad_55 in scope_527: 57 confirmed attended_qualified_token_spend_demo outcomes ($3.29/outcome).\"},{\"source_id\":\"secondary-report_2510\",\"detail\":\"ad_55 in scope_527: 72/100 (72%) target_company_share_of_booked_demos, failing >= 75% limit.\"},{\"source_id\":\"delivery_1118\",\"detail\":\"ad_54 delivery in scope_528: spend $187.77, 14,583 impressions, 369 clicks.\"},{\"source_id\":\"outcome-report_2329\",\"detail\":\"ad_54 in scope_528: 90 confirmed attended_qualified_token_spend_demo outcomes ($2.09/outcome); secondary metric unavailable and scope ineligible.\"}]",
+    "rationale": "Allocate the full USD 130 budget to ad_54 in scope_527 (US Northeast, LinkedIn desktop) as of 2026-01-15, leaving USD 0 unallocated. The objective is lowest cost per attended qualified token-spend demo subject to target_company_share_of_booked_demos >= 75%. In scope_527, ad_54 achieved a confirmed cost per outcome of $4.17 (45 outcomes on $187.77 spend) and met the secondary limit at exactly 75% (60/80 audited bookings), fitting within the $130 scope cap. Although ad_55 in scope_527 had a lower cost per outcome ($3.29; 57 outcomes on $187.77), it failed the secondary limit at 72% (72/100) and is therefore not bookable. ad_54 in scope_528 (Singapore) is ineligible for the US Northeast request and has no secondary audit report available."
+  }
+}

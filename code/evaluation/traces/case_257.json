@@ -1,0 +1,319 @@
+{
+  "case_id": "case_257",
+  "campaign_id": "campaign_14",
+  "as_of": "2026-09-17",
+  "elapsed_sec": 55.9,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_257"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_257"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_63",
+            "focus_question": "Describe all visual elements, on-screen text, disclaimers, app UI details, and branding in this Battle Royale creative, specifically noting what key explainer/compliance elements should be kept visible."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [
+              {
+                "element": "compliance_and_eligibility_footer",
+                "ad_variant_id": "ad_63",
+                "proposed_change": "Keep the entire lower-left responsible gambling helpline block (1-800-GAMBLER, NY 877-8-HOPENY / text HOPENY 467369, CT 888-789-7777 / ccpg.org) and the age/eligibility fine print (18+ in most eligible states, eligibility restrictions apply, void where prohibited, terms at draftkings.com) fully visible, uncropped, and clear of platform UI overlays.",
+                "reason": "Mandatory responsible gambling and eligibility disclosures sit in the lower-left safe zone and must remain legible for placement approval.",
+                "reference": "Lower-left footer of battle-royale-app-1697032385453118.jpg",
+                "source_id": "ad_63"
+              },
+              {
+                "reason": "These elements provide the only product, format, and official partner identification in the static image.",
+                "ad_variant_id": "ad_63",
+                "element": "title_and_partner_lockup",
+                "source_id": "ad_63",
+                "reference": "Upper banner, center title, and lower-right footer of battle-royale-app-1697032385453118.jpg",
+                "proposed_change": "Keep the upper orange INTRODUCING banner, central BATTLE ROYALE title lockup, and lower-right DRAFT KINGS | NFL logo lockup with 'Official Daily Fantasy Partner of the NFL' fully visible and unobstructed."
+              },
+              {
+                "element": "ad_copy_first_session_explainer",
+                "ad_variant_id": "ad_63",
+                "reason": "The static image shows no app UI or format walkthrough, so testing plainer copy is the cleanest way to verify whether clearer first-session framing improves eligible attributed first app opens.",
+                "proposed_change": "Test a plainer first-session explainer copy variant that clearly states what eligible adults will see on first app open, while holding the Battle Royale image, Install Now CTA, and compliance footer fixed.",
+                "source_id": "ad_63",
+                "reference": "Current copy: \"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\""
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case request: $140 budget, cost_per_outcome objective on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, as_of 2026-09-17, placement requires Battle Royale first-session explainer.",
+                "source_id": "case_257"
+              },
+              {
+                "detail": "Eligible scope (US, iOS, Facebook Feed, designated area A, max spend $140).",
+                "source_id": "scope_1192"
+              },
+              {
+                "detail": "Ineligible scope (eligible=0, US, Android, Facebook Feed, designated area B).",
+                "source_id": "scope_1193"
+              },
+              {
+                "source_id": "ad_63",
+                "detail": "Battle Royale first-session explainer creative (battle-royale-app-1697032385453118.jpg) with 'Install Now' CTA; includes responsible gambling helplines, 18+ eligibility terms, INTRODUCING BATTLE ROYALE lockup, and DraftKings | NFL partner badge."
+              },
+              {
+                "source_id": "ad_64",
+                "detail": "Football-season-app creative (football-season-app-1321092556798997.jpg); does not meet the Battle Royale first-session explainer placement requirement."
+              },
+              {
+                "detail": "Ran on ineligible scope_1193 (not bookable).",
+                "source_id": "ad_164"
+              },
+              {
+                "source_id": "delivery_2116",
+                "detail": "ad_63 delivery on scope_1192: $604.38 spend, 78 eligible attributed first app opens ($7.75 CPO), 1.67% rejection rate (6/360)."
+              },
+              {
+                "detail": "Confirmed eligible_attributed_first_app_open count (78) for ad_63 on scope_1192.",
+                "source_id": "outcome-report_4445"
+              },
+              {
+                "detail": "Confirmed install_eligibility_rejection_rate (6/360 = 1.67% <= 5%) for ad_63 on scope_1192.",
+                "source_id": "secondary-report_2164"
+              },
+              {
+                "detail": "ad_64 delivery on scope_1192: $604.38 spend, 78 opens ($7.75 CPO), 2.27% rejection rate (6/264).",
+                "source_id": "delivery_2117"
+              },
+              {
+                "detail": "Confirmed eligible_attributed_first_app_open count (78) for ad_64 on scope_1192.",
+                "source_id": "outcome-report_4447"
+              },
+              {
+                "detail": "Confirmed install_eligibility_rejection_rate (6/264 = 2.27% <= 5%) for ad_64 on scope_1192.",
+                "source_id": "secondary-report_2165"
+              },
+              {
+                "source_id": "delivery_2118",
+                "detail": "ad_164 delivery on ineligible scope_1193: $736.08 spend, 114 opens ($6.46 CPO), 2.24% rejection rate (18/804)."
+              },
+              {
+                "detail": "Confirmed eligible_attributed_first_app_open count (114) for ad_164 on scope_1193.",
+                "source_id": "outcome-report_4449"
+              },
+              {
+                "source_id": "secondary-report_2166",
+                "detail": "Confirmed install_eligibility_rejection_rate (18/804 = 2.24% <= 5%) for ad_164 on scope_1193."
+              }
+            ],
+            "rationale": "Allocate the full $140 budget to ad_63 on eligible scope_1192 (US iOS Facebook Feed, designated area A; cap $140), leaving $0 unallocated as of the 2026-09-17 cutoff. ad_63 is the only bookable existing ad that satisfies the placement review requirement to use the Battle Royale first-session explainer creative, while delivering confirmed cost per eligible attributed first app open of $7.75 (78 opens on $604.38 spend) and a 1.67% install eligibility rejection rate (6/360), well within the <= 5% limit. ad_64 on scope_1192 ties on CPO ($7.75) with a higher rejection rate (2.27%) and uses the football-season-app creative rather than Battle Royale, so it does not pass placement review. ad_164 ($6.46 CPO, 2.24% rejection rate) ran on ineligible scope_1193 (eligible=0) and cannot be booked. For placement approval on ad_63, keep the lower-left responsible gambling helpline block and 18+/terms fine print, the upper INTRODUCING banner, the central BATTLE ROYALE title lockup, and the lower-right DraftKings | NFL partner lockup completely visible and uncropped. Because there is no existing A/B test isolating first-session copy clarity and the static image contains no app UI, we propose a controlled A/B test on scope_1192 varying only the ad copy to test whether plainer first-session wording lowers CPO while keeping rejection rate <= 5%.",
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_1192"
+                },
+                "ad_variant_id": "ad_63",
+                "allocation_usd": 140
+              }
+            ],
+            "comparisons": [
+              {
+                "decision_rule": "Adopt the plainer first-session explainer copy only if it achieves a lower confirmed cost per eligible_attributed_first_app_open than ad_63 control ($7.75 baseline) while keeping install_eligibility_rejection_rate <= 5%.",
+                "arms": [
+                  "ad_63_control_copy",
+                  "ad_63_plain_first_session_copy"
+                ],
+                "varied": [
+                  "ad_copy_first_session_explanation"
+                ],
+                "held_fixed": [
+                  "scope_1192",
+                  "battle_royale_creative_image",
+                  "cta_install_now",
+                  "compliance_disclosures"
+                ],
+                "comparison_id": null,
+                "status": "proposed"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1192"
+                },
+                "ad_variant_id": "ad_63",
+                "qualifying_outcomes": 78,
+                "spend_usd": 604.38,
+                "secondary": {
+                  "unit": "percent",
+                  "value": 1.67,
+                  "denominator": 360,
+                  "status": "confirmed",
+                  "numerator": 6,
+                  "name": "install_eligibility_rejection_rate",
+                  "limit": 5,
+                  "meets_limit": true,
+                  "operator": "<="
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 7.75
+                }
+              },
+              {
+                "primary": {
+                  "value": 7.75,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "ad_variant_id": "ad_64",
+                "qualifying_outcomes": 78,
+                "secondary": {
+                  "meets_limit": true,
+                  "value": 2.27,
+                  "unit": "percent",
+                  "name": "install_eligibility_rejection_rate",
+                  "operator": "<=",
+                  "denominator": 264,
+                  "status": "confirmed",
+                  "limit": 5,
+                  "numerator": 6
+                },
+                "spend_usd": 604.38,
+                "scope": {
+                  "scope_id": "scope_1192"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1193"
+                },
+                "spend_usd": 736.08,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 6.46
+                },
+                "secondary": {
+                  "denominator": 804,
+                  "numerator": 18,
+                  "name": "install_eligibility_rejection_rate",
+                  "limit": 5,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 2.24
+                },
+                "ad_variant_id": "ad_164",
+                "qualifying_outcomes": 114
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1192\"}, \"allocation_usd\": 140}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_63\", \"scope\": {\"scope_id\": \"scope_1192\"}, \"spend_usd\": 604.38, \"qualifying_outcomes\": 78, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.75, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"install_eligibi"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_257",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3219,
+      "output_tokens": 53,
+      "thoughts_tokens": 66,
+      "cached_tokens": 0,
+      "total_tokens": 3338
+    },
+    {
+      "case_id": "case_257",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6153,
+      "output_tokens": 70,
+      "thoughts_tokens": 809,
+      "cached_tokens": 3220,
+      "total_tokens": 7032
+    },
+    {
+      "case_id": "case_257",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8092,
+      "output_tokens": 2403,
+      "thoughts_tokens": 1527,
+      "cached_tokens": 4104,
+      "total_tokens": 12022
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_257",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1192\"},\"allocation_usd\":140}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_63\",\"scope\":{\"scope_id\":\"scope_1192\"},\"spend_usd\":604.38,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":1.67,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":6,\"denominator\":360}},{\"ad_variant_id\":\"ad_64\",\"scope\":{\"scope_id\":\"scope_1192\"},\"spend_usd\":604.38,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.75,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.27,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":6,\"denominator\":264}},{\"ad_variant_id\":\"ad_164\",\"scope\":{\"scope_id\":\"scope_1193\"},\"spend_usd\":736.08,\"qualifying_outcomes\":114,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.46,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"install_eligibility_rejection_rate\",\"value\":2.24,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":5,\"meets_limit\":true,\"numerator\":18,\"denominator\":804}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_63\",\"element\":\"compliance_and_eligibility_footer\",\"reference\":\"Lower-left footer of battle-royale-app-1697032385453118.jpg\",\"proposed_change\":\"Keep the entire lower-left responsible gambling helpline block (1-800-GAMBLER, NY 877-8-HOPENY / text HOPENY 467369, CT 888-789-7777 / ccpg.org) and the age/eligibility fine print (18+ in most eligible states, eligibility restrictions apply, void where prohibited, terms at draftkings.com) fully visible, uncropped, and clear of platform UI overlays.\",\"reason\":\"Mandatory responsible gambling and eligibility disclosures sit in the lower-left safe zone and must remain legible for placement approval.\",\"source_id\":\"ad_63\"},{\"ad_variant_id\":\"ad_63\",\"element\":\"title_and_partner_lockup\",\"reference\":\"Upper banner, center title, and lower-right footer of battle-royale-app-1697032385453118.jpg\",\"proposed_change\":\"Keep the upper orange INTRODUCING banner, central BATTLE ROYALE title lockup, and lower-right DRAFT KINGS | NFL logo lockup with 'Official Daily Fantasy Partner of the NFL' fully visible and unobstructed.\",\"reason\":\"These elements provide the only product, format, and official partner identification in the static image.\",\"source_id\":\"ad_63\"},{\"ad_variant_id\":\"ad_63\",\"element\":\"ad_copy_first_session_explainer\",\"reference\":\"Current copy: \\\"Want to see how Battle Royale works? Eligible adults can open the DraftKings fantasy app and explore the format.\\\"\",\"proposed_change\":\"Test a plainer first-session explainer copy variant that clearly states what eligible adults will see on first app open, while holding the Battle Royale image, Install Now CTA, and compliance footer fixed.\",\"reason\":\"The static image shows no app UI or format walkthrough, so testing plainer copy is the cleanest way to verify whether clearer first-session framing improves eligible attributed first app opens.\",\"source_id\":\"ad_63\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_63_control_copy\",\"ad_63_plain_first_session_copy\"],\"varied\":[\"ad_copy_first_session_explanation\"],\"held_fixed\":[\"scope_1192\",\"battle_royale_creative_image\",\"cta_install_now\",\"compliance_disclosures\"],\"decision_rule\":\"Adopt the plainer first-session explainer copy only if it achieves a lower confirmed cost per eligible_attributed_first_app_open than ad_63 control ($7.75 baseline) while keeping install_eligibility_rejection_rate <= 5%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_257\",\"detail\":\"Case request: $140 budget, cost_per_outcome objective on eligible_attributed_first_app_open, install_eligibility_rejection_rate <= 5%, as_of 2026-09-17, placement requires Battle Royale first-session explainer.\"},{\"source_id\":\"scope_1192\",\"detail\":\"Eligible scope (US, iOS, Facebook Feed, designated area A, max spend $140).\"},{\"source_id\":\"scope_1193\",\"detail\":\"Ineligible scope (eligible=0, US, Android, Facebook Feed, designated area B).\"},{\"source_id\":\"ad_63\",\"detail\":\"Battle Royale first-session explainer creative (battle-royale-app-1697032385453118.jpg) with 'Install Now' CTA; includes responsible gambling helplines, 18+ eligibility terms, INTRODUCING BATTLE ROYALE lockup, and DraftKings | NFL partner badge.\"},{\"source_id\":\"ad_64\",\"detail\":\"Football-season-app creative (football-season-app-1321092556798997.jpg); does not meet the Battle Royale first-session explainer placement requirement.\"},{\"source_id\":\"ad_164\",\"detail\":\"Ran on ineligible scope_1193 (not bookable).\"},{\"source_id\":\"delivery_2116\",\"detail\":\"ad_63 delivery on scope_1192: $604.38 spend, 78 eligible attributed first app opens ($7.75 CPO), 1.67% rejection rate (6/360).\"},{\"source_id\":\"outcome-report_4445\",\"detail\":\"Confirmed eligible_attributed_first_app_open count (78) for ad_63 on scope_1192.\"},{\"source_id\":\"secondary-report_2164\",\"detail\":\"Confirmed install_eligibility_rejection_rate (6/360 = 1.67% <= 5%) for ad_63 on scope_1192.\"},{\"source_id\":\"delivery_2117\",\"detail\":\"ad_64 delivery on scope_1192: $604.38 spend, 78 opens ($7.75 CPO), 2.27% rejection rate (6/264).\"},{\"source_id\":\"outcome-report_4447\",\"detail\":\"Confirmed eligible_attributed_first_app_open count (78) for ad_64 on scope_1192.\"},{\"source_id\":\"secondary-report_2165\",\"detail\":\"Confirmed install_eligibility_rejection_rate (6/264 = 2.27% <= 5%) for ad_64 on scope_1192.\"},{\"source_id\":\"delivery_2118\",\"detail\":\"ad_164 delivery on ineligible scope_1193: $736.08 spend, 114 opens ($6.46 CPO), 2.24% rejection rate (18/804).\"},{\"source_id\":\"outcome-report_4449\",\"detail\":\"Confirmed eligible_attributed_first_app_open count (114) for ad_164 on scope_1193.\"},{\"source_id\":\"secondary-report_2166\",\"detail\":\"Confirmed install_eligibility_rejection_rate (18/804 = 2.24% <= 5%) for ad_164 on scope_1193.\"}]",
+    "rationale": "Allocate the full $140 budget to ad_63 on eligible scope_1192 (US iOS Facebook Feed, designated area A; cap $140), leaving $0 unallocated as of the 2026-09-17 cutoff. ad_63 is the only bookable existing ad that satisfies the placement review requirement to use the Battle Royale first-session explainer creative, while delivering confirmed cost per eligible attributed first app open of $7.75 (78 opens on $604.38 spend) and a 1.67% install eligibility rejection rate (6/360), well within the <= 5% limit. ad_64 on scope_1192 ties on CPO ($7.75) with a higher rejection rate (2.27%) and uses the football-season-app creative rather than Battle Royale, so it does not pass placement review. ad_164 ($6.46 CPO, 2.24% rejection rate) ran on ineligible scope_1193 (eligible=0) and cannot be booked. For placement approval on ad_63, keep the lower-left responsible gambling helpline block and 18+/terms fine print, the upper INTRODUCING banner, the central BATTLE ROYALE title lockup, and the lower-right DraftKings | NFL partner lockup completely visible and uncropped. Because there is no existing A/B test isolating first-session copy clarity and the static image contains no app UI, we propose a controlled A/B test on scope_1192 varying only the ad copy to test whether plainer first-session wording lowers CPO while keeping rejection rate <= 5%."
+  }
+}

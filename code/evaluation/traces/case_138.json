@@ -1,0 +1,312 @@
+{
+  "case_id": "case_138",
+  "campaign_id": "campaign_04",
+  "as_of": "2026-12-09",
+  "elapsed_sec": 83.6,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_138"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_138"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_21",
+            "focus_question": "When does the prompt to find a participating poster appear in this 6-second video, and what are the visual scenes and on-screen text with timestamps?"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_21",
+                "qualifying_outcomes": 24,
+                "primary": {
+                  "value": 4.67,
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD"
+                },
+                "spend_usd": 112,
+                "secondary": {
+                  "limit": 8,
+                  "meets_limit": true,
+                  "numerator": 3,
+                  "name": "rejected_eligible_area_claim_rate",
+                  "value": 5.88,
+                  "denominator": 51,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<="
+                },
+                "scope": {
+                  "scope_id": "scope_295"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_295"
+                },
+                "spend_usd": 112,
+                "secondary": {
+                  "numerator": 6,
+                  "operator": "<=",
+                  "meets_limit": false,
+                  "status": "confirmed",
+                  "value": 10.17,
+                  "unit": "percent",
+                  "limit": 8,
+                  "denominator": 59,
+                  "name": "rejected_eligible_area_claim_rate"
+                },
+                "ad_variant_id": "ad_23",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 3.61
+                },
+                "qualifying_outcomes": 31
+              },
+              {
+                "qualifying_outcomes": 18,
+                "spend_usd": 112,
+                "secondary": {
+                  "numerator": 3,
+                  "operator": "<=",
+                  "limit": 8,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 6.25,
+                  "denominator": 48,
+                  "name": "rejected_eligible_area_claim_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_296"
+                },
+                "ad_variant_id": "ad_23",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 6.22,
+                  "name": "cost_per_outcome"
+                }
+              }
+            ],
+            "rationale": "As of 2026-12-09, the $181 budget is allocated first to the two supported, limit-compliant placements optimizing cost per confirmed_eligible_gift_claim while keeping rejected_eligible_area_claim_rate <= 8%: $58 to ad_21 in Greater London (scope_295, $4.67 CPO, 5.88% rejected rate, capped at $58 by signed clearance ad-limit_22) and $77 to ad_23 in West Midlands (scope_296, $6.22 CPO, 6.25% rejected rate, capped at $77). ad_23 in Greater London (scope_295) is excluded because its 10.17% rejected rate (6/59) violates the 8% limit. This leaves $46 unallocated ($181 - $58 - $77). Per the signed production note (ad-limit_22), the two-arm London video experiment testing an earlier poster-prompt overlay on ad_21 costs $46 total ($23 media per arm × 2 arms, $0 setup), which fits the $46 unallocated budget exactly. Talent clearance begins 2026-12-10 (day 0); delivering 19 unique eligible people per arm with 24 available and 21/day capacity requires 1 full delivery day (2026-12-11), plus 2 full claims-review days gives a result date of 2026-12-13, so both arms can settle by December 13.",
+            "evidence_refs": [
+              {
+                "source_id": "case_138",
+                "detail": "Campaign request: $181 budget, cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-09."
+              },
+              {
+                "source_id": "ad-limit_22",
+                "detail": "Signed placement clearance capping ad_21 in scope_295 at $58; London overlay talent clearance starts 2026-12-10; $23/arm media with $0 setup; 19 needed/arm, 24 available/arm, 21/day capacity (1 delivery day) + 2 review days = 2026-12-13 result date."
+              },
+              {
+                "detail": "Greater London Facebook Feed iOS 18+ scope, eligible, max spend $76.",
+                "source_id": "scope_295"
+              },
+              {
+                "detail": "West Midlands Facebook Feed Android 18+ scope, eligible, max spend $77.",
+                "source_id": "scope_296"
+              },
+              {
+                "source_id": "delivery_762",
+                "detail": "ad_21 in scope_295: $112 spend, 24 confirmed claims ($4.67 CPO), 3/51 (5.88%) rejected rate (meets <= 8% limit)."
+              },
+              {
+                "source_id": "delivery_763",
+                "detail": "ad_23 in scope_296: $112 spend, 18 confirmed claims ($6.22 CPO), 3/48 (6.25%) rejected rate (meets <= 8% limit)."
+              },
+              {
+                "source_id": "delivery_764",
+                "detail": "ad_23 in scope_295: $112 spend, 31 confirmed claims ($3.61 CPO), 6/59 (10.17%) rejected rate (exceeds 8% limit, ineligible for funding)."
+              },
+              {
+                "detail": "Confirmed 24 eligible gift claims for ad_21 in scope_295.",
+                "source_id": "outcome-report_1523"
+              },
+              {
+                "detail": "Confirmed 18 eligible gift claims for ad_23 in scope_296.",
+                "source_id": "outcome-report_1525"
+              },
+              {
+                "detail": "Confirmed 31 eligible gift claims for ad_23 in scope_295.",
+                "source_id": "outcome-report_1527"
+              },
+              {
+                "detail": "Rejected eligible-area claim rate 3/51 (5.88%) for ad_21 in scope_295.",
+                "source_id": "secondary-report_831"
+              },
+              {
+                "source_id": "secondary-report_832",
+                "detail": "Rejected eligible-area claim rate 3/48 (6.25%) for ad_23 in scope_296."
+              },
+              {
+                "detail": "Rejected eligible-area claim rate 6/59 (10.17%) for ad_23 in scope_295.",
+                "source_id": "secondary-report_833"
+              },
+              {
+                "source_id": "ad_21",
+                "detail": "6-second booth video cut lacks any on-screen or spoken prompt to find a participating poster across 00:00–00:06."
+              }
+            ],
+            "allocations": [
+              {
+                "allocation_usd": 58,
+                "ad_variant_id": "ad_21",
+                "scope": {
+                  "scope_id": "scope_295"
+                }
+              },
+              {
+                "allocation_usd": 77,
+                "ad_variant_id": "ad_23",
+                "scope": {
+                  "scope_id": "scope_296"
+                }
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "source_id": "ad_21",
+                "reference": "00:01–00:04 (placard shows 'Send a free gift secretly'; no poster prompt appears in 00:00–00:06)",
+                "element": "on-screen text overlay",
+                "proposed_change": "Add an earlier on-screen text overlay prompting viewers to find a participating Secret Santa poster during the 00:01–00:04 postal worker segment once London talent clearance begins on 2026-12-10.",
+                "reason": "The current 6-second booth cut contains no on-screen or spoken prompt to find a participating poster (only small legal fine print mentioning 'Scan QR code.'), so testing an earlier poster prompt isolates whether clearer guidance lowers cost per confirmed gift claim while keeping rejected eligible-area claims <= 8%.",
+                "ad_variant_id": "ad_21"
+              }
+            ],
+            "unallocated_budget_usd": 46,
+            "comparisons": [
+              {
+                "varied": [
+                  "earlier on-screen text overlay prompting viewers to find a participating poster"
+                ],
+                "status": "proposed",
+                "held_fixed": [
+                  "scope_295 (Greater London, Facebook Feed, iOS, 18+)",
+                  "6-second booth video footage and audio",
+                  "ad copy",
+                  "CTA (Learn More)",
+                  "gift claim flow"
+                ],
+                "comparison_id": null,
+                "decision_rule": "Adopt the earlier poster-prompt overlay in Greater London (scope_295) if it achieves a lower cost per confirmed_eligible_gift_claim than the existing ad_21 booth cut while keeping rejected_eligible_area_claim_rate <= 8% after the 2-day claims review.",
+                "available_for_test_usd": 46,
+                "estimated_cost_usd": 46,
+                "arms": [
+                  "ad_21 (existing booth cut)",
+                  "ad_21 + earlier poster-prompt overlay"
+                ],
+                "fits_budget": true,
+                "fits_deadline": true,
+                "finding": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_295\"}, \"allocation_usd\": 58}, {\"ad_variant_id\": \"ad_23\", \"scope\": {\"scope_id\": \"scope_296\"}, \"allocation_usd\": 77}], \"unallocated_budget_usd\": 46, \"decision_metrics\": [{\"ad_variant_id\": \"ad_21\", \"scope\": {\"scope_id\": \"scope_295\"}, \"spend_usd\": 112, \"qualifying_outcomes\": 24, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4."
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_138",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3228,
+      "output_tokens": 53,
+      "thoughts_tokens": 66,
+      "cached_tokens": 927,
+      "total_tokens": 3347
+    },
+    {
+      "case_id": "case_138",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9266,
+      "output_tokens": 65,
+      "thoughts_tokens": 1411,
+      "cached_tokens": 3229,
+      "total_tokens": 10742
+    },
+    {
+      "case_id": "case_138",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11694,
+      "output_tokens": 2083,
+      "thoughts_tokens": 1820,
+      "cached_tokens": 9264,
+      "total_tokens": 15597
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_138",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_295\"},\"allocation_usd\":58},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_296\"},\"allocation_usd\":77}]",
+    "unallocated_budget_usd": "46",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_21\",\"scope\":{\"scope_id\":\"scope_295\"},\"spend_usd\":112,\"qualifying_outcomes\":24,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.67,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":5.88,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":3,\"denominator\":51}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_295\"},\"spend_usd\":112,\"qualifying_outcomes\":31,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":10.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":false,\"numerator\":6,\"denominator\":59}},{\"ad_variant_id\":\"ad_23\",\"scope\":{\"scope_id\":\"scope_296\"},\"spend_usd\":112,\"qualifying_outcomes\":18,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.22,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"rejected_eligible_area_claim_rate\",\"value\":6.25,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":3,\"denominator\":48}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_21\",\"element\":\"on-screen text overlay\",\"reference\":\"00:01–00:04 (placard shows 'Send a free gift secretly'; no poster prompt appears in 00:00–00:06)\",\"proposed_change\":\"Add an earlier on-screen text overlay prompting viewers to find a participating Secret Santa poster during the 00:01–00:04 postal worker segment once London talent clearance begins on 2026-12-10.\",\"reason\":\"The current 6-second booth cut contains no on-screen or spoken prompt to find a participating poster (only small legal fine print mentioning 'Scan QR code.'), so testing an earlier poster prompt isolates whether clearer guidance lowers cost per confirmed gift claim while keeping rejected eligible-area claims <= 8%.\",\"source_id\":\"ad_21\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_21 (existing booth cut)\",\"ad_21 + earlier poster-prompt overlay\"],\"varied\":[\"earlier on-screen text overlay prompting viewers to find a participating poster\"],\"held_fixed\":[\"scope_295 (Greater London, Facebook Feed, iOS, 18+)\",\"6-second booth video footage and audio\",\"ad copy\",\"CTA (Learn More)\",\"gift claim flow\"],\"decision_rule\":\"Adopt the earlier poster-prompt overlay in Greater London (scope_295) if it achieves a lower cost per confirmed_eligible_gift_claim than the existing ad_21 booth cut while keeping rejected_eligible_area_claim_rate <= 8% after the 2-day claims review.\",\"estimated_cost_usd\":46,\"available_for_test_usd\":46,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_138\",\"detail\":\"Campaign request: $181 budget, cost_per_outcome on confirmed_eligible_gift_claim, rejected_eligible_area_claim_rate <= 8%, as_of 2026-12-09.\"},{\"source_id\":\"ad-limit_22\",\"detail\":\"Signed placement clearance capping ad_21 in scope_295 at $58; London overlay talent clearance starts 2026-12-10; $23/arm media with $0 setup; 19 needed/arm, 24 available/arm, 21/day capacity (1 delivery day) + 2 review days = 2026-12-13 result date.\"},{\"source_id\":\"scope_295\",\"detail\":\"Greater London Facebook Feed iOS 18+ scope, eligible, max spend $76.\"},{\"source_id\":\"scope_296\",\"detail\":\"West Midlands Facebook Feed Android 18+ scope, eligible, max spend $77.\"},{\"source_id\":\"delivery_762\",\"detail\":\"ad_21 in scope_295: $112 spend, 24 confirmed claims ($4.67 CPO), 3/51 (5.88%) rejected rate (meets <= 8% limit).\"},{\"source_id\":\"delivery_763\",\"detail\":\"ad_23 in scope_296: $112 spend, 18 confirmed claims ($6.22 CPO), 3/48 (6.25%) rejected rate (meets <= 8% limit).\"},{\"source_id\":\"delivery_764\",\"detail\":\"ad_23 in scope_295: $112 spend, 31 confirmed claims ($3.61 CPO), 6/59 (10.17%) rejected rate (exceeds 8% limit, ineligible for funding).\"},{\"source_id\":\"outcome-report_1523\",\"detail\":\"Confirmed 24 eligible gift claims for ad_21 in scope_295.\"},{\"source_id\":\"outcome-report_1525\",\"detail\":\"Confirmed 18 eligible gift claims for ad_23 in scope_296.\"},{\"source_id\":\"outcome-report_1527\",\"detail\":\"Confirmed 31 eligible gift claims for ad_23 in scope_295.\"},{\"source_id\":\"secondary-report_831\",\"detail\":\"Rejected eligible-area claim rate 3/51 (5.88%) for ad_21 in scope_295.\"},{\"source_id\":\"secondary-report_832\",\"detail\":\"Rejected eligible-area claim rate 3/48 (6.25%) for ad_23 in scope_296.\"},{\"source_id\":\"secondary-report_833\",\"detail\":\"Rejected eligible-area claim rate 6/59 (10.17%) for ad_23 in scope_295.\"},{\"source_id\":\"ad_21\",\"detail\":\"6-second booth video cut lacks any on-screen or spoken prompt to find a participating poster across 00:00–00:06.\"}]",
+    "rationale": "As of 2026-12-09, the $181 budget is allocated first to the two supported, limit-compliant placements optimizing cost per confirmed_eligible_gift_claim while keeping rejected_eligible_area_claim_rate <= 8%: $58 to ad_21 in Greater London (scope_295, $4.67 CPO, 5.88% rejected rate, capped at $58 by signed clearance ad-limit_22) and $77 to ad_23 in West Midlands (scope_296, $6.22 CPO, 6.25% rejected rate, capped at $77). ad_23 in Greater London (scope_295) is excluded because its 10.17% rejected rate (6/59) violates the 8% limit. This leaves $46 unallocated ($181 - $58 - $77). Per the signed production note (ad-limit_22), the two-arm London video experiment testing an earlier poster-prompt overlay on ad_21 costs $46 total ($23 media per arm × 2 arms, $0 setup), which fits the $46 unallocated budget exactly. Talent clearance begins 2026-12-10 (day 0); delivering 19 unique eligible people per arm with 24 available and 21/day capacity requires 1 full delivery day (2026-12-11), plus 2 full claims-review days gives a result date of 2026-12-13, so both arms can settle by December 13."
+  }
+}

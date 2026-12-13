@@ -1,0 +1,196 @@
+{
+  "case_id": "case_70",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-23",
+  "elapsed_sec": 19.94,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_70"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_70"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "allocation_usd": 125,
+                "scope": {
+                  "scope_id": "scope_351"
+                },
+                "ad_variant_id": "ad_92"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_70",
+                "detail": "Request for $125 budget, cost_per_outcome objective, <=10% return rate limit, >=8 confirmed outcomes threshold, as_of 2026-09-23, deadline 2026-09-26."
+              },
+              {
+                "source_id": "scope_351",
+                "detail": "Eligible California US Facebook mobile iOS 55+ audience (Air Monarch IV visitors who opened the size guide)."
+              },
+              {
+                "detail": "Campaign ad_92 delivery in scope_351 with $79.45 spend, 5,725 impressions, and 184 clicks on 2026-09-12.",
+                "source_id": "delivery_846"
+              },
+              {
+                "detail": "Confirmed 19 retained eligible Air Monarch IV orders for ad_92 in scope_351 ($4.18 cost per outcome).",
+                "source_id": "outcome-report_1703"
+              },
+              {
+                "source_id": "secondary-report_915",
+                "detail": "Confirmed return rate of 7.89% (3/38) for ad_92 in scope_351, meeting <=10% limit."
+              },
+              {
+                "source_id": "delivery_847",
+                "detail": "Campaign ad_93 delivery in scope_351 with $79.45 spend, 7,705 impressions, and 216 clicks on 2026-09-12."
+              },
+              {
+                "source_id": "outcome-report_1701",
+                "detail": "Confirmed 10 retained eligible Air Monarch IV orders for ad_93 in scope_351 ($7.95 cost per outcome)."
+              },
+              {
+                "source_id": "secondary-report_916",
+                "detail": "Confirmed return rate of 7.69% (3/39) for ad_93 in scope_351, meeting <=10% limit."
+              },
+              {
+                "detail": "Approved spend ceiling of $62 for ad_93 in scope_351 effective 2026-09-22.",
+                "source_id": "ad-limit_73"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_351"
+                },
+                "secondary": {
+                  "value": 7.89,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "denominator": 38,
+                  "limit": 10,
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "numerator": 3
+                },
+                "spend_usd": 79.45,
+                "ad_variant_id": "ad_92",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 4.18,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 19
+              },
+              {
+                "ad_variant_id": "ad_93",
+                "spend_usd": 79.45,
+                "secondary": {
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "value": 7.69,
+                  "numerator": 3,
+                  "operator": "<=",
+                  "limit": 10,
+                  "denominator": 39,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "meets_limit": true
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 7.95
+                },
+                "scope": {
+                  "scope_id": "scope_351"
+                },
+                "qualifying_outcomes": 10
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [],
+            "rationale": "Yes, the full $125 budget can be committed today (as of 2026-09-23, ahead of the 2026-09-26 booking deadline) to ad_92 in eligible scope_351. Both evaluated campaign placements in scope_351 have confirmed outcomes above the 8-outcome minimum and meet the <=10% eligible Air Monarch IV return rate limit: ad_92 achieved 19 retained eligible orders at $4.18 cost per outcome with a 7.89% (3/38) return rate, while ad_93 achieved 10 retained eligible orders at $7.95 cost per outcome with a 7.69% (3/39) return rate (and is capped at $62 under ad-limit_73). Because ad_92 delivers a substantially lower confirmed cost per retained order and has no spend cap below $125, allocating all $125 to ad_92 in scope_351 ($0 unallocated) best satisfies the cost_per_outcome objective.",
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_351\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_92\", \"scope\": {\"scope_id\": \"scope_351\"}, \"spend_usd\": 79.45, \"qualifying_outcomes\": 19, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.18, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_monar"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_70",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3230,
+      "output_tokens": 51,
+      "thoughts_tokens": 64,
+      "cached_tokens": 0,
+      "total_tokens": 3345
+    },
+    {
+      "case_id": "case_70",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7126,
+      "output_tokens": 1106,
+      "thoughts_tokens": 1098,
+      "cached_tokens": 3231,
+      "total_tokens": 9330
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_70",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":19,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.18,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.89,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":38}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_351\"},\"spend_usd\":79.45,\"qualifying_outcomes\":10,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.95,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":3,\"denominator\":39}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_70\",\"detail\":\"Request for $125 budget, cost_per_outcome objective, <=10% return rate limit, >=8 confirmed outcomes threshold, as_of 2026-09-23, deadline 2026-09-26.\"},{\"source_id\":\"scope_351\",\"detail\":\"Eligible California US Facebook mobile iOS 55+ audience (Air Monarch IV visitors who opened the size guide).\"},{\"source_id\":\"delivery_846\",\"detail\":\"Campaign ad_92 delivery in scope_351 with $79.45 spend, 5,725 impressions, and 184 clicks on 2026-09-12.\"},{\"source_id\":\"outcome-report_1703\",\"detail\":\"Confirmed 19 retained eligible Air Monarch IV orders for ad_92 in scope_351 ($4.18 cost per outcome).\"},{\"source_id\":\"secondary-report_915\",\"detail\":\"Confirmed return rate of 7.89% (3/38) for ad_92 in scope_351, meeting <=10% limit.\"},{\"source_id\":\"delivery_847\",\"detail\":\"Campaign ad_93 delivery in scope_351 with $79.45 spend, 7,705 impressions, and 216 clicks on 2026-09-12.\"},{\"source_id\":\"outcome-report_1701\",\"detail\":\"Confirmed 10 retained eligible Air Monarch IV orders for ad_93 in scope_351 ($7.95 cost per outcome).\"},{\"source_id\":\"secondary-report_916\",\"detail\":\"Confirmed return rate of 7.69% (3/39) for ad_93 in scope_351, meeting <=10% limit.\"},{\"source_id\":\"ad-limit_73\",\"detail\":\"Approved spend ceiling of $62 for ad_93 in scope_351 effective 2026-09-22.\"}]",
+    "rationale": "Yes, the full $125 budget can be committed today (as of 2026-09-23, ahead of the 2026-09-26 booking deadline) to ad_92 in eligible scope_351. Both evaluated campaign placements in scope_351 have confirmed outcomes above the 8-outcome minimum and meet the <=10% eligible Air Monarch IV return rate limit: ad_92 achieved 19 retained eligible orders at $4.18 cost per outcome with a 7.89% (3/38) return rate, while ad_93 achieved 10 retained eligible orders at $7.95 cost per outcome with a 7.69% (3/39) return rate (and is capped at $62 under ad-limit_73). Because ad_92 delivers a substantially lower confirmed cost per retained order and has no spend cap below $125, allocating all $125 to ad_92 in scope_351 ($0 unallocated) best satisfies the cost_per_outcome objective."
+  }
+}

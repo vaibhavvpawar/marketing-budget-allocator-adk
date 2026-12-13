@@ -1,0 +1,271 @@
+{
+  "case_id": "case_128",
+  "campaign_id": "campaign_02",
+  "as_of": "2026-12-19",
+  "elapsed_sec": 32.88,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_128"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_128"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "evidence_refs": [
+              {
+                "detail": "Request brief: $125 budget, objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit), secondary limit late_gift_fulfillment_rate <= 6%, as_of 2026-12-19, decision deadline 2026-12-22.",
+                "source_id": "case_128"
+              },
+              {
+                "detail": "Eligible Twin Cities Facebook feed scope (iOS, 35-54) with $125 max spend cap.",
+                "source_id": "scope_133"
+              },
+              {
+                "detail": "Ineligible Chicago Facebook feed scope (Android, 35-54; eligible=0).",
+                "source_id": "scope_134"
+              },
+              {
+                "source_id": "ad_09",
+                "detail": "Control ad (Apple Watch Series 12) in ab-test_128; delivery_532 spent $814.87 on 2026-12-05."
+              },
+              {
+                "detail": "Treatment ad adding holiday pickup availability opening line in ab-test_128; delivery_533 spent $814.87 on 2026-12-05.",
+                "source_id": "ad_145"
+              },
+              {
+                "detail": "AirPods Max 2 ad in ineligible Chicago scope_134; delivery_534 spent $692.65 on 2026-12-05.",
+                "source_id": "ad_11"
+              },
+              {
+                "detail": "Confirmed 91 net fulfilled featured Apple units for ad_09 in scope_133.",
+                "source_id": "outcome-report_1120"
+              },
+              {
+                "source_id": "secondary-report_621",
+                "detail": "Confirmed late_gift_fulfillment_rate of 5.49% (35/637 <= 6%) for ad_09 in scope_133."
+              },
+              {
+                "source_id": "outcome-report_1122",
+                "detail": "Confirmed 154 net fulfilled featured Apple units for ad_145 in scope_133."
+              },
+              {
+                "detail": "Pending late_gift_fulfillment_rate report for ad_145 in scope_133; settles on 2026-12-23 (after 2026-12-19 cutoff and 2026-12-22 decision deadline).",
+                "source_id": "secondary-report_622"
+              },
+              {
+                "detail": "Confirmed 189 net fulfilled featured Apple units for ad_11 in ineligible scope_134.",
+                "source_id": "outcome-report_1124"
+              },
+              {
+                "detail": "Confirmed late_gift_fulfillment_rate of 4.84% (42/868 <= 6%) for ad_11 in ineligible scope_134.",
+                "source_id": "secondary-report_624"
+              },
+              {
+                "detail": "Randomized A/B test comparing arm_01 (ad_09) vs. arm_02 (ad_145) in Twin Cities (scope_133), reported 2026-12-17.",
+                "source_id": "ab-test_128"
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_09",
+                "scope": {
+                  "scope_id": "scope_133"
+                },
+                "allocation_usd": 125
+              }
+            ],
+            "creative_recommendations": [],
+            "comparisons": [
+              {
+                "finding": "Randomized A/B test in Twin Cities (scope_133) cleanly isolated the added opening copy line ('Check holiday pickup availability for this Apple Watch before you order.'). At identical spend ($814.87), Arm B (arm_02, ad_145) delivered 154 confirmed net fulfilled featured Apple units ($5.29/unit) versus 91 units ($8.95/unit) for Arm A (arm_01, ad_09). However, while ad_09 confirmed a late_gift_fulfillment_rate of 5.49% (35/637, meeting the <= 6% limit), ad_145's late_gift_fulfillment_rate (secondary-report_622) is pending as of 2026-12-19 and does not settle until 2026-12-23, which is after the 2026-12-22 decision deadline. Consequently, the team cannot apply the proposed creative edit before the next flight.",
+                "held_fixed": [
+                  "audience eligibility",
+                  "platform and placement (Facebook feed)",
+                  "region (Twin Cities)",
+                  "delivery date (2026-12-05)",
+                  "media asset",
+                  "offer",
+                  "original body copy",
+                  "CTA label ('Shop Now')",
+                  "total arm spend ($814.87)"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed",
+                "varied": [
+                  "opening line of ad copy ('Check holiday pickup availability for this Apple Watch before you order.')"
+                ],
+                "comparison_id": "ab-test_128"
+              }
+            ],
+            "rationale": "To maximize confirmed net fulfilled featured Apple units within the $125 budget and the late_gift_fulfillment_rate <= 6% limit as of 2026-12-19, we allocate the full $125 to ad_09 in Twin Cities (scope_133) with $0 unallocated. Although the ab-test_128 treatment (ad_145) increased confirmed net fulfilled units from 91 to 154 at equal spend ($814.87), the team cannot apply this creative edit before the next flight because ad_145's late_gift_fulfillment_rate report (secondary-report_622) is pending as of 2026-12-19 and settles on 2026-12-23—after the 2026-12-22 decision deadline. ad_09 is the only eligible, bookable placement with confirmed compliance (5.49% late gift fulfillment rate, 35/637 <= 6%), while ad_11 in Chicago (scope_134) is ineligible.",
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_133"
+                },
+                "qualifying_outcomes": 91,
+                "ad_variant_id": "ad_09",
+                "secondary": {
+                  "status": "confirmed",
+                  "denominator": 637,
+                  "numerator": 35,
+                  "name": "late_gift_fulfillment_rate",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "limit": 6,
+                  "value": 5.49,
+                  "operator": "<="
+                },
+                "spend_usd": 814.87,
+                "primary": {
+                  "unit": "count",
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "value": 91
+                }
+              },
+              {
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "status": "confirmed",
+                  "value": 154
+                },
+                "ad_variant_id": "ad_145",
+                "qualifying_outcomes": 154,
+                "secondary": {
+                  "meets_limit": null,
+                  "unit": "percent",
+                  "name": "late_gift_fulfillment_rate",
+                  "denominator": null,
+                  "limit": 6,
+                  "status": "pending",
+                  "operator": "<=",
+                  "value": null,
+                  "numerator": null
+                },
+                "spend_usd": 814.87,
+                "scope": {
+                  "scope_id": "scope_133"
+                }
+              },
+              {
+                "qualifying_outcomes": 189,
+                "secondary": {
+                  "name": "late_gift_fulfillment_rate",
+                  "limit": 6,
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 4.84,
+                  "meets_limit": true,
+                  "numerator": 42,
+                  "operator": "<=",
+                  "denominator": 868
+                },
+                "spend_usd": 692.65,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "value": 189,
+                  "unit": "count"
+                },
+                "ad_variant_id": "ad_11",
+                "scope": {
+                  "scope_id": "scope_134"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_133\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_09\", \"scope\": {\"scope_id\": \"scope_133\"}, \"spend_usd\": 814.87, \"qualifying_outcomes\": 91, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 91, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"late_gift_f"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_128",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3208,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3322
+    },
+    {
+      "case_id": "case_128",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 10505,
+      "output_tokens": 1873,
+      "thoughts_tokens": 2076,
+      "cached_tokens": 3209,
+      "total_tokens": 14454
+    },
+    {
+      "case_id": "case_305",
+      "source": "inspect_creative_media",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 1339,
+      "output_tokens": 970,
+      "thoughts_tokens": 1860,
+      "cached_tokens": 0,
+      "total_tokens": 4169
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_128",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_133\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_09\",\"scope\":{\"scope_id\":\"scope_133\"},\"spend_usd\":814.87,\"qualifying_outcomes\":91,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":91,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":5.49,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":35,\"denominator\":637}},{\"ad_variant_id\":\"ad_145\",\"scope\":{\"scope_id\":\"scope_133\"},\"spend_usd\":814.87,\"qualifying_outcomes\":154,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":154,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"pending\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_11\",\"scope\":{\"scope_id\":\"scope_134\"},\"spend_usd\":692.65,\"qualifying_outcomes\":189,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":189,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_fulfillment_rate\",\"value\":4.84,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":6,\"meets_limit\":true,\"numerator\":42,\"denominator\":868}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_128\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening line of ad copy ('Check holiday pickup availability for this Apple Watch before you order.')\"],\"held_fixed\":[\"audience eligibility\",\"platform and placement (Facebook feed)\",\"region (Twin Cities)\",\"delivery date (2026-12-05)\",\"media asset\",\"offer\",\"original body copy\",\"CTA label ('Shop Now')\",\"total arm spend ($814.87)\"],\"finding\":\"Randomized A/B test in Twin Cities (scope_133) cleanly isolated the added opening copy line ('Check holiday pickup availability for this Apple Watch before you order.'). At identical spend ($814.87), Arm B (arm_02, ad_145) delivered 154 confirmed net fulfilled featured Apple units ($5.29/unit) versus 91 units ($8.95/unit) for Arm A (arm_01, ad_09). However, while ad_09 confirmed a late_gift_fulfillment_rate of 5.49% (35/637, meeting the <= 6% limit), ad_145's late_gift_fulfillment_rate (secondary-report_622) is pending as of 2026-12-19 and does not settle until 2026-12-23, which is after the 2026-12-22 decision deadline. Consequently, the team cannot apply the proposed creative edit before the next flight.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_128\",\"detail\":\"Request brief: $125 budget, objective max_confirmed_outcomes (net_fulfilled_featured_apple_unit), secondary limit late_gift_fulfillment_rate <= 6%, as_of 2026-12-19, decision deadline 2026-12-22.\"},{\"source_id\":\"scope_133\",\"detail\":\"Eligible Twin Cities Facebook feed scope (iOS, 35-54) with $125 max spend cap.\"},{\"source_id\":\"scope_134\",\"detail\":\"Ineligible Chicago Facebook feed scope (Android, 35-54; eligible=0).\"},{\"source_id\":\"ad_09\",\"detail\":\"Control ad (Apple Watch Series 12) in ab-test_128; delivery_532 spent $814.87 on 2026-12-05.\"},{\"source_id\":\"ad_145\",\"detail\":\"Treatment ad adding holiday pickup availability opening line in ab-test_128; delivery_533 spent $814.87 on 2026-12-05.\"},{\"source_id\":\"ad_11\",\"detail\":\"AirPods Max 2 ad in ineligible Chicago scope_134; delivery_534 spent $692.65 on 2026-12-05.\"},{\"source_id\":\"outcome-report_1120\",\"detail\":\"Confirmed 91 net fulfilled featured Apple units for ad_09 in scope_133.\"},{\"source_id\":\"secondary-report_621\",\"detail\":\"Confirmed late_gift_fulfillment_rate of 5.49% (35/637 <= 6%) for ad_09 in scope_133.\"},{\"source_id\":\"outcome-report_1122\",\"detail\":\"Confirmed 154 net fulfilled featured Apple units for ad_145 in scope_133.\"},{\"source_id\":\"secondary-report_622\",\"detail\":\"Pending late_gift_fulfillment_rate report for ad_145 in scope_133; settles on 2026-12-23 (after 2026-12-19 cutoff and 2026-12-22 decision deadline).\"},{\"source_id\":\"outcome-report_1124\",\"detail\":\"Confirmed 189 net fulfilled featured Apple units for ad_11 in ineligible scope_134.\"},{\"source_id\":\"secondary-report_624\",\"detail\":\"Confirmed late_gift_fulfillment_rate of 4.84% (42/868 <= 6%) for ad_11 in ineligible scope_134.\"},{\"source_id\":\"ab-test_128\",\"detail\":\"Randomized A/B test comparing arm_01 (ad_09) vs. arm_02 (ad_145) in Twin Cities (scope_133), reported 2026-12-17.\"}]",
+    "rationale": "To maximize confirmed net fulfilled featured Apple units within the $125 budget and the late_gift_fulfillment_rate <= 6% limit as of 2026-12-19, we allocate the full $125 to ad_09 in Twin Cities (scope_133) with $0 unallocated. Although the ab-test_128 treatment (ad_145) increased confirmed net fulfilled units from 91 to 154 at equal spend ($814.87), the team cannot apply this creative edit before the next flight because ad_145's late_gift_fulfillment_rate report (secondary-report_622) is pending as of 2026-12-19 and settles on 2026-12-23—after the 2026-12-22 decision deadline. ad_09 is the only eligible, bookable placement with confirmed compliance (5.49% late gift fulfillment rate, 35/637 <= 6%), while ad_11 in Chicago (scope_134) is ineligible."
+  }
+}

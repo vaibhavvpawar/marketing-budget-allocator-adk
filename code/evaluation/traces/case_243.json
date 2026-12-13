@@ -1,0 +1,233 @@
+{
+  "case_id": "case_243",
+  "campaign_id": "campaign_26",
+  "as_of": "2026-06-21",
+  "elapsed_sec": 23.49,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_243"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_243"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_243",
+                "detail": "Case brief and request parameters: $155 budget, net_value objective ($42/order), coastal_collection_return_rate <= 8%, as_of 2026-06-21."
+              },
+              {
+                "detail": "Eligible New York Instagram Feed mobile iOS scope with $155 max spend cap.",
+                "source_id": "scope_447"
+              },
+              {
+                "detail": "Ineligible (eligible=0) Massachusetts Instagram Feed tablet Android scope; excluded from allocation despite strong historical performance.",
+                "source_id": "scope_448"
+              },
+              {
+                "source_id": "delivery_994",
+                "detail": "ad_123 delivery in scope_447: $969.72 spend on 2026-06-01."
+              },
+              {
+                "source_id": "outcome-report_2043",
+                "detail": "Confirmed 192 retained eligible Coastal Collection orders for ad_123 in scope_447 ($7,094.28 net value)."
+              },
+              {
+                "detail": "Confirmed 8% return rate (46/575) for ad_123 in scope_447, meeting <= 8% limit.",
+                "source_id": "secondary-report_1063"
+              },
+              {
+                "detail": "ad_124 delivery in scope_447: $969.72 spend on 2026-06-01.",
+                "source_id": "delivery_995"
+              },
+              {
+                "detail": "Confirmed 132 retained eligible Coastal Collection orders for ad_124 in scope_447 ($4,574.28 net value).",
+                "source_id": "outcome-report_2045"
+              },
+              {
+                "source_id": "secondary-report_1064",
+                "detail": "Confirmed 6% return rate (27/450) for ad_124 in scope_447, meeting <= 8% limit."
+              },
+              {
+                "source_id": "delivery_996",
+                "detail": "ad_123 delivery in ineligible scope_448: $1,212.12 spend on 2026-05-20."
+              },
+              {
+                "detail": "Confirmed 264 retained eligible Coastal Collection orders for ad_123 in scope_448 ($9,875.88 net value).",
+                "source_id": "outcome-report_2047"
+              },
+              {
+                "source_id": "secondary-report_1065",
+                "detail": "Confirmed 7% return rate (49/700) for ad_123 in scope_448."
+              }
+            ],
+            "rationale": "As of the 2026-06-21 cutoff, the $155 budget is allocated entirely to ad_123 in eligible scope_447 (New York, Instagram Feed, mobile iOS, max spend $155), leaving $0 unallocated. Optimizing for net contribution from retained Coastal Collection orders ($42 per order) subject to a <= 8% return rate cap, ad_123 in scope_447 achieved confirmed net value of $7,094.28 (192 retained orders on $969.72 spend, or $7.32 net value per dollar) with an 8% return rate (46/575), meeting the <= 8% limit. It outperformed eligible alternative ad_124 in scope_447 ($4,574.28 net value from 132 retained orders on $969.72 spend, 6% return rate). Although ad_123 in scope_448 (Massachusetts) generated higher historical net value ($9,875.88, 7% return rate), scope_448 is ineligible (eligible=0) and cannot be funded.",
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 155,
+                "scope": {
+                  "scope_id": "scope_447"
+                },
+                "ad_variant_id": "ad_123"
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_447"
+                },
+                "ad_variant_id": "ad_123",
+                "qualifying_outcomes": 192,
+                "spend_usd": 969.72,
+                "secondary": {
+                  "value": 8,
+                  "limit": 8,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "numerator": 46,
+                  "name": "coastal_collection_return_rate",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "denominator": 575
+                },
+                "primary": {
+                  "value": 7094.28,
+                  "name": "net_value",
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "ad_variant_id": "ad_124",
+                "qualifying_outcomes": 132,
+                "spend_usd": 969.72,
+                "secondary": {
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 6,
+                  "operator": "<=",
+                  "limit": 8,
+                  "denominator": 450,
+                  "unit": "percent",
+                  "name": "coastal_collection_return_rate",
+                  "numerator": 27
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 4574.28,
+                  "unit": "USD",
+                  "name": "net_value"
+                },
+                "scope": {
+                  "scope_id": "scope_447"
+                }
+              },
+              {
+                "primary": {
+                  "value": 9875.88,
+                  "unit": "USD",
+                  "name": "net_value",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "numerator": 49,
+                  "limit": 8,
+                  "unit": "percent",
+                  "value": 7,
+                  "meets_limit": true,
+                  "name": "coastal_collection_return_rate",
+                  "denominator": 700,
+                  "status": "confirmed",
+                  "operator": "<="
+                },
+                "spend_usd": 1212.12,
+                "ad_variant_id": "ad_123",
+                "qualifying_outcomes": 264,
+                "scope": {
+                  "scope_id": "scope_448"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_447\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_123\", \"scope\": {\"scope_id\": \"scope_447\"}, \"spend_usd\": 969.72, \"qualifying_outcomes\": 192, \"primary\": {\"name\": \"net_value\", \"value\": 7094.28, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"coastal_collection"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_243",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3208,
+      "output_tokens": 53,
+      "thoughts_tokens": 69,
+      "cached_tokens": 0,
+      "total_tokens": 3330
+    },
+    {
+      "case_id": "case_243",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6063,
+      "output_tokens": 1376,
+      "thoughts_tokens": 872,
+      "cached_tokens": 3209,
+      "total_tokens": 8311
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_243",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_447\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_447\"},\"spend_usd\":969.72,\"qualifying_outcomes\":192,\"primary\":{\"name\":\"net_value\",\"value\":7094.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":8,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":46,\"denominator\":575}},{\"ad_variant_id\":\"ad_124\",\"scope\":{\"scope_id\":\"scope_447\"},\"spend_usd\":969.72,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"net_value\",\"value\":4574.28,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":6,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":27,\"denominator\":450}},{\"ad_variant_id\":\"ad_123\",\"scope\":{\"scope_id\":\"scope_448\"},\"spend_usd\":1212.12,\"qualifying_outcomes\":264,\"primary\":{\"name\":\"net_value\",\"value\":9875.88,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"coastal_collection_return_rate\",\"value\":7,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":49,\"denominator\":700}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_243\",\"detail\":\"Case brief and request parameters: $155 budget, net_value objective ($42/order), coastal_collection_return_rate <= 8%, as_of 2026-06-21.\"},{\"source_id\":\"scope_447\",\"detail\":\"Eligible New York Instagram Feed mobile iOS scope with $155 max spend cap.\"},{\"source_id\":\"scope_448\",\"detail\":\"Ineligible (eligible=0) Massachusetts Instagram Feed tablet Android scope; excluded from allocation despite strong historical performance.\"},{\"source_id\":\"delivery_994\",\"detail\":\"ad_123 delivery in scope_447: $969.72 spend on 2026-06-01.\"},{\"source_id\":\"outcome-report_2043\",\"detail\":\"Confirmed 192 retained eligible Coastal Collection orders for ad_123 in scope_447 ($7,094.28 net value).\"},{\"source_id\":\"secondary-report_1063\",\"detail\":\"Confirmed 8% return rate (46/575) for ad_123 in scope_447, meeting <= 8% limit.\"},{\"source_id\":\"delivery_995\",\"detail\":\"ad_124 delivery in scope_447: $969.72 spend on 2026-06-01.\"},{\"source_id\":\"outcome-report_2045\",\"detail\":\"Confirmed 132 retained eligible Coastal Collection orders for ad_124 in scope_447 ($4,574.28 net value).\"},{\"source_id\":\"secondary-report_1064\",\"detail\":\"Confirmed 6% return rate (27/450) for ad_124 in scope_447, meeting <= 8% limit.\"},{\"source_id\":\"delivery_996\",\"detail\":\"ad_123 delivery in ineligible scope_448: $1,212.12 spend on 2026-05-20.\"},{\"source_id\":\"outcome-report_2047\",\"detail\":\"Confirmed 264 retained eligible Coastal Collection orders for ad_123 in scope_448 ($9,875.88 net value).\"},{\"source_id\":\"secondary-report_1065\",\"detail\":\"Confirmed 7% return rate (49/700) for ad_123 in scope_448.\"}]",
+    "rationale": "As of the 2026-06-21 cutoff, the $155 budget is allocated entirely to ad_123 in eligible scope_447 (New York, Instagram Feed, mobile iOS, max spend $155), leaving $0 unallocated. Optimizing for net contribution from retained Coastal Collection orders ($42 per order) subject to a <= 8% return rate cap, ad_123 in scope_447 achieved confirmed net value of $7,094.28 (192 retained orders on $969.72 spend, or $7.32 net value per dollar) with an 8% return rate (46/575), meeting the <= 8% limit. It outperformed eligible alternative ad_124 in scope_447 ($4,574.28 net value from 132 retained orders on $969.72 spend, 6% return rate). Although ad_123 in scope_448 (Massachusetts) generated higher historical net value ($9,875.88, 7% return rate), scope_448 is ineligible (eligible=0) and cannot be funded."
+  }
+}

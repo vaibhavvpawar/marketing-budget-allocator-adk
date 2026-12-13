@@ -1,0 +1,196 @@
+{
+  "case_id": "case_559",
+  "campaign_id": "campaign_11",
+  "as_of": "2026-12-16",
+  "elapsed_sec": 19.23,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_559"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_559"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: $125 budget, net_value objective ($26/retained_eligible_playset_order), late_gift_delivery_rate <= 8%, minimum 11 confirmed outcomes, as_of 2026-12-16, decision deadline 2026-12-19.",
+                "source_id": "case_559"
+              },
+              {
+                "source_id": "scope_622",
+                "detail": "Eligible US Northeast YouTube in-feed tablet scope with $125 scope spend cap."
+              },
+              {
+                "detail": "ad_51 delivery in scope_622: $115.06 spend, 7,337 impressions, 360 clicks.",
+                "source_id": "delivery_1263"
+              },
+              {
+                "detail": "ad_51 confirmed 13 retained_eligible_playset_order outcomes, yielding $222.94 net value and meeting the >= 11 outcomes threshold.",
+                "source_id": "outcome-report_2650"
+              },
+              {
+                "detail": "ad_51 confirmed late_gift_delivery_rate of 5.68% (5/88), within the <= 8% limit.",
+                "source_id": "secondary-report_1332"
+              },
+              {
+                "detail": "Approved spend ceiling of $62 for ad_51 in scope_622 effective 2026-12-15.",
+                "source_id": "ad-limit_121"
+              },
+              {
+                "detail": "ad_50 delivery in scope_622: $115.06 spend, 7,753 impressions, 326 clicks.",
+                "source_id": "delivery_1262"
+              },
+              {
+                "detail": "ad_50 retained_eligible_playset_order outcome report is pending as of 2026-12-16 and settles on 2026-12-20 (after the 2026-12-19 decision deadline).",
+                "source_id": "outcome-report_2651"
+              },
+              {
+                "detail": "ad_50 confirmed late_gift_delivery_rate of 6.06% (6/99), within the <= 8% limit.",
+                "source_id": "secondary-report_1331"
+              }
+            ],
+            "unallocated_budget_usd": 63,
+            "creative_recommendations": [],
+            "rationale": "We can commit $62 of the remaining $125 today and must leave $63 unallocated. In scope_622, ad_51 is eligible, meets the secondary limit (5.68% late_gift_delivery_rate <= 8%), exceeds the minimum 11 confirmed outcomes threshold with 13 confirmed retained_eligible_playset_order outcomes, and generated $222.94 in confirmed net value ($1.94 net value per dollar spent). However, ad_51 is capped at $62 by ad-limit_121. The other tested variant, ad_50, meets the secondary limit (6.06% <= 8%) but cannot be funded because its retained_eligible_playset_order outcome report is still pending as of the 2026-12-16 cutoff and will not settle until 2026-12-20—after the 2026-12-19 booking deadline—leaving it unproven against the 11-outcome threshold.",
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": null,
+                "spend_usd": 115.06,
+                "ad_variant_id": "ad_50",
+                "primary": {
+                  "status": "pending",
+                  "unit": "USD",
+                  "value": null,
+                  "name": "net_value"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "limit": 8,
+                  "denominator": 99,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "value": 6.06,
+                  "name": "late_gift_delivery_rate",
+                  "numerator": 6
+                },
+                "scope": {
+                  "scope_id": "scope_622"
+                }
+              },
+              {
+                "secondary": {
+                  "limit": 8,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 88,
+                  "meets_limit": true,
+                  "numerator": 5,
+                  "value": 5.68,
+                  "unit": "percent",
+                  "name": "late_gift_delivery_rate"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "name": "net_value",
+                  "value": 222.94,
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_622"
+                },
+                "spend_usd": 115.06,
+                "ad_variant_id": "ad_51",
+                "qualifying_outcomes": 13
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_51",
+                "scope": {
+                  "scope_id": "scope_622"
+                },
+                "allocation_usd": 62
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_51\", \"scope\": {\"scope_id\": \"scope_622\"}, \"allocation_usd\": 62}], \"unallocated_budget_usd\": 63, \"decision_metrics\": [{\"ad_variant_id\": \"ad_50\", \"scope\": {\"scope_id\": \"scope_622\"}, \"spend_usd\": 115.06, \"primary\": {\"name\": \"net_value\", \"unit\": \"USD\", \"status\": \"pending\"}, \"secondary\": {\"name\": \"late_gift_delivery_rate\", \"value\": 6.06, \"unit\": \"percent\", \"status\""
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_559",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3219,
+      "output_tokens": 53,
+      "thoughts_tokens": 61,
+      "cached_tokens": 0,
+      "total_tokens": 3333
+    },
+    {
+      "case_id": "case_559",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 5837,
+      "output_tokens": 1106,
+      "thoughts_tokens": 665,
+      "cached_tokens": 3220,
+      "total_tokens": 7608
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_559",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_622\"},\"allocation_usd\":62}]",
+    "unallocated_budget_usd": "63",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_50\",\"scope\":{\"scope_id\":\"scope_622\"},\"spend_usd\":115.06,\"primary\":{\"name\":\"net_value\",\"value\":null,\"unit\":\"USD\",\"status\":\"pending\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":6.06,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":6,\"denominator\":99}},{\"ad_variant_id\":\"ad_51\",\"scope\":{\"scope_id\":\"scope_622\"},\"spend_usd\":115.06,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"net_value\",\"value\":222.94,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"late_gift_delivery_rate\",\"value\":5.68,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":5,\"denominator\":88}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_559\",\"detail\":\"Campaign request: $125 budget, net_value objective ($26/retained_eligible_playset_order), late_gift_delivery_rate <= 8%, minimum 11 confirmed outcomes, as_of 2026-12-16, decision deadline 2026-12-19.\"},{\"source_id\":\"scope_622\",\"detail\":\"Eligible US Northeast YouTube in-feed tablet scope with $125 scope spend cap.\"},{\"source_id\":\"delivery_1263\",\"detail\":\"ad_51 delivery in scope_622: $115.06 spend, 7,337 impressions, 360 clicks.\"},{\"source_id\":\"outcome-report_2650\",\"detail\":\"ad_51 confirmed 13 retained_eligible_playset_order outcomes, yielding $222.94 net value and meeting the >= 11 outcomes threshold.\"},{\"source_id\":\"secondary-report_1332\",\"detail\":\"ad_51 confirmed late_gift_delivery_rate of 5.68% (5/88), within the <= 8% limit.\"},{\"source_id\":\"ad-limit_121\",\"detail\":\"Approved spend ceiling of $62 for ad_51 in scope_622 effective 2026-12-15.\"},{\"source_id\":\"delivery_1262\",\"detail\":\"ad_50 delivery in scope_622: $115.06 spend, 7,753 impressions, 326 clicks.\"},{\"source_id\":\"outcome-report_2651\",\"detail\":\"ad_50 retained_eligible_playset_order outcome report is pending as of 2026-12-16 and settles on 2026-12-20 (after the 2026-12-19 decision deadline).\"},{\"source_id\":\"secondary-report_1331\",\"detail\":\"ad_50 confirmed late_gift_delivery_rate of 6.06% (6/99), within the <= 8% limit.\"}]",
+    "rationale": "We can commit $62 of the remaining $125 today and must leave $63 unallocated. In scope_622, ad_51 is eligible, meets the secondary limit (5.68% late_gift_delivery_rate <= 8%), exceeds the minimum 11 confirmed outcomes threshold with 13 confirmed retained_eligible_playset_order outcomes, and generated $222.94 in confirmed net value ($1.94 net value per dollar spent). However, ad_51 is capped at $62 by ad-limit_121. The other tested variant, ad_50, meets the secondary limit (6.06% <= 8%) but cannot be funded because its retained_eligible_playset_order outcome report is still pending as of the 2026-12-16 cutoff and will not settle until 2026-12-20—after the 2026-12-19 booking deadline—leaving it unproven against the 11-outcome threshold."
+  }
+}

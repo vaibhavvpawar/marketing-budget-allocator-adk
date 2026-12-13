@@ -1,0 +1,233 @@
+{
+  "case_id": "case_226",
+  "campaign_id": "campaign_17",
+  "as_of": "2026-04-26",
+  "elapsed_sec": 18.97,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_226"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_226"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_433"
+                },
+                "ad_variant_id": "ad_76",
+                "allocation_usd": 155
+              }
+            ],
+            "comparisons": [],
+            "evidence_refs": [
+              {
+                "source_id": "case_226",
+                "detail": "Campaign request for campaign_17 as of 2026-04-26: $155 budget optimizing cost per attended eligible Kangoo E-Tech test drive with dealer_no_show_rate <= 18%."
+              },
+              {
+                "source_id": "scope_433",
+                "detail": "Eligible scope (Google Ads google_display, Greater London, mobile iOS, 45-54) with max_spend_usd = $155."
+              },
+              {
+                "detail": "Ineligible scope (eligible = 0; Google Ads google_display, West Midlands, tablet Android, 45-54), excluded from funding.",
+                "source_id": "scope_434"
+              },
+              {
+                "source_id": "delivery_972",
+                "detail": "ad_75 in scope_433 spent $485.05; confirmed 110 qualifying outcomes ($4.41 CPO) but 19% dealer_no_show_rate (95/500), violating the <= 18% cap."
+              },
+              {
+                "source_id": "outcome-report_1992",
+                "detail": "Confirmed 110 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_75 in scope_433."
+              },
+              {
+                "detail": "Confirmed dealer_no_show_rate of 19% (95/500) for ad_75 in scope_433, exceeding the 18% cap.",
+                "source_id": "secondary-report_1041"
+              },
+              {
+                "source_id": "delivery_973",
+                "detail": "ad_76 in scope_433 spent $485.05; confirmed 85 qualifying outcomes ($5.71 CPO) and 16% dealer_no_show_rate (68/425), meeting the <= 18% cap."
+              },
+              {
+                "source_id": "outcome-report_1994",
+                "detail": "Confirmed 85 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_76 in scope_433."
+              },
+              {
+                "detail": "Confirmed dealer_no_show_rate of 16% (68/425) for ad_76 in scope_433, within the 18% cap.",
+                "source_id": "secondary-report_1042"
+              },
+              {
+                "detail": "ad_75 in ineligible scope_434 spent $606.30 with 140 qualifying outcomes ($4.33 CPO) and 17% dealer_no_show_rate (85/500); not bookable due to scope ineligibility.",
+                "source_id": "delivery_974"
+              },
+              {
+                "detail": "Confirmed 140 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_75 in scope_434.",
+                "source_id": "outcome-report_1996"
+              },
+              {
+                "detail": "Confirmed dealer_no_show_rate of 17% (85/500) for ad_75 in scope_434.",
+                "source_id": "secondary-report_1043"
+              }
+            ],
+            "rationale": "As of the 2026-04-26 evidence cutoff (ahead of the 2026-04-30 decision deadline), all $155 of the budget is allocated to ad_76 in eligible scope_433 (Google Ads Display, Greater London, mobile iOS), leaving $0 unallocated. Although ad_75 achieved a lower cost per attended eligible Kangoo E-Tech test drive in both scope_433 ($4.41) and scope_434 ($4.33), ad_75 in scope_433 is disqualified because its confirmed dealer_no_show_rate of 19% (95/500) breaches the 18% maximum cap, and scope_434 is ineligible (eligible = 0). ad_76 in scope_433 is the only eligible, compliant placement, delivering a confirmed $5.71 cost per outcome (85 attended test drives on $485.05 spend) with a 16% dealer_no_show_rate (68/425 <= 18%), and the $155 allocation fits exactly within scope_433's $155 spend cap.",
+            "creative_recommendations": [],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_433"
+                },
+                "secondary": {
+                  "meets_limit": false,
+                  "status": "confirmed",
+                  "numerator": 95,
+                  "name": "dealer_no_show_rate",
+                  "limit": 18,
+                  "value": 19,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "denominator": 500
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.41
+                },
+                "ad_variant_id": "ad_75",
+                "qualifying_outcomes": 110,
+                "spend_usd": 485.05
+              },
+              {
+                "spend_usd": 485.05,
+                "scope": {
+                  "scope_id": "scope_433"
+                },
+                "qualifying_outcomes": 85,
+                "secondary": {
+                  "denominator": 425,
+                  "operator": "<=",
+                  "numerator": 68,
+                  "name": "dealer_no_show_rate",
+                  "value": 16,
+                  "limit": 18,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 5.71
+                },
+                "ad_variant_id": "ad_76"
+              },
+              {
+                "spend_usd": 606.3,
+                "ad_variant_id": "ad_75",
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 4.33
+                },
+                "qualifying_outcomes": 140,
+                "secondary": {
+                  "status": "confirmed",
+                  "numerator": 85,
+                  "value": 17,
+                  "name": "dealer_no_show_rate",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "limit": 18,
+                  "operator": "<=",
+                  "denominator": 500
+                },
+                "scope": {
+                  "scope_id": "scope_434"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_76\", \"scope\": {\"scope_id\": \"scope_433\"}, \"allocation_usd\": 155}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_75\", \"scope\": {\"scope_id\": \"scope_433\"}, \"spend_usd\": 485.05, \"qualifying_outcomes\": 110, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.41, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"dealer_no_show_r"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_226",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3220,
+      "output_tokens": 52,
+      "thoughts_tokens": 31,
+      "cached_tokens": 0,
+      "total_tokens": 3303
+    },
+    {
+      "case_id": "case_226",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 11495,
+      "output_tokens": 1500,
+      "thoughts_tokens": 903,
+      "cached_tokens": 3221,
+      "total_tokens": 13898
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_226",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_433\"},\"allocation_usd\":155}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_433\"},\"spend_usd\":485.05,\"qualifying_outcomes\":110,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.41,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":false,\"numerator\":95,\"denominator\":500}},{\"ad_variant_id\":\"ad_76\",\"scope\":{\"scope_id\":\"scope_433\"},\"spend_usd\":485.05,\"qualifying_outcomes\":85,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.71,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":16,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":68,\"denominator\":425}},{\"ad_variant_id\":\"ad_75\",\"scope\":{\"scope_id\":\"scope_434\"},\"spend_usd\":606.3,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.33,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"dealer_no_show_rate\",\"value\":17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":18,\"meets_limit\":true,\"numerator\":85,\"denominator\":500}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_226\",\"detail\":\"Campaign request for campaign_17 as of 2026-04-26: $155 budget optimizing cost per attended eligible Kangoo E-Tech test drive with dealer_no_show_rate <= 18%.\"},{\"source_id\":\"scope_433\",\"detail\":\"Eligible scope (Google Ads google_display, Greater London, mobile iOS, 45-54) with max_spend_usd = $155.\"},{\"source_id\":\"scope_434\",\"detail\":\"Ineligible scope (eligible = 0; Google Ads google_display, West Midlands, tablet Android, 45-54), excluded from funding.\"},{\"source_id\":\"delivery_972\",\"detail\":\"ad_75 in scope_433 spent $485.05; confirmed 110 qualifying outcomes ($4.41 CPO) but 19% dealer_no_show_rate (95/500), violating the <= 18% cap.\"},{\"source_id\":\"outcome-report_1992\",\"detail\":\"Confirmed 110 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_75 in scope_433.\"},{\"source_id\":\"secondary-report_1041\",\"detail\":\"Confirmed dealer_no_show_rate of 19% (95/500) for ad_75 in scope_433, exceeding the 18% cap.\"},{\"source_id\":\"delivery_973\",\"detail\":\"ad_76 in scope_433 spent $485.05; confirmed 85 qualifying outcomes ($5.71 CPO) and 16% dealer_no_show_rate (68/425), meeting the <= 18% cap.\"},{\"source_id\":\"outcome-report_1994\",\"detail\":\"Confirmed 85 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_76 in scope_433.\"},{\"source_id\":\"secondary-report_1042\",\"detail\":\"Confirmed dealer_no_show_rate of 16% (68/425) for ad_76 in scope_433, within the 18% cap.\"},{\"source_id\":\"delivery_974\",\"detail\":\"ad_75 in ineligible scope_434 spent $606.30 with 140 qualifying outcomes ($4.33 CPO) and 17% dealer_no_show_rate (85/500); not bookable due to scope ineligibility.\"},{\"source_id\":\"outcome-report_1996\",\"detail\":\"Confirmed 140 attended_eligible_kangoo_e_tech_test_drive outcomes for ad_75 in scope_434.\"},{\"source_id\":\"secondary-report_1043\",\"detail\":\"Confirmed dealer_no_show_rate of 17% (85/500) for ad_75 in scope_434.\"}]",
+    "rationale": "As of the 2026-04-26 evidence cutoff (ahead of the 2026-04-30 decision deadline), all $155 of the budget is allocated to ad_76 in eligible scope_433 (Google Ads Display, Greater London, mobile iOS), leaving $0 unallocated. Although ad_75 achieved a lower cost per attended eligible Kangoo E-Tech test drive in both scope_433 ($4.41) and scope_434 ($4.33), ad_75 in scope_433 is disqualified because its confirmed dealer_no_show_rate of 19% (95/500) breaches the 18% maximum cap, and scope_434 is ineligible (eligible = 0). ad_76 in scope_433 is the only eligible, compliant placement, delivering a confirmed $5.71 cost per outcome (85 attended test drives on $485.05 spend) with a 16% dealer_no_show_rate (68/425 <= 18%), and the $155 allocation fits exactly within scope_433's $155 spend cap."
+  }
+}

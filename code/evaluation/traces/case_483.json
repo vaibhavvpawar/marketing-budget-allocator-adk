@@ -1,0 +1,270 @@
+{
+  "case_id": "case_483",
+  "campaign_id": "campaign_15",
+  "as_of": "2026-12-20",
+  "elapsed_sec": 25.04,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_483"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_483"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "scope": {
+                  "scope_id": "scope_1312"
+                },
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 5.55,
+                  "name": "cost_per_outcome"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "name": "stock_related_cancellation_rate",
+                  "operator": "<=",
+                  "denominator": 450,
+                  "unit": "percent",
+                  "value": 4.44,
+                  "numerator": 20,
+                  "limit": 8,
+                  "meets_limit": true
+                },
+                "spend_usd": 999.8,
+                "qualifying_outcomes": 180,
+                "ad_variant_id": "ad_67"
+              },
+              {
+                "ad_variant_id": "ad_68",
+                "secondary": {
+                  "denominator": 470,
+                  "numerator": 30,
+                  "operator": "<=",
+                  "value": 6.38,
+                  "status": "confirmed",
+                  "limit": 8,
+                  "name": "stock_related_cancellation_rate",
+                  "unit": "percent",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 140,
+                "spend_usd": 999.8,
+                "primary": {
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 7.14,
+                  "name": "cost_per_outcome"
+                },
+                "scope": {
+                  "scope_id": "scope_1312"
+                }
+              },
+              {
+                "spend_usd": 944.2,
+                "scope": {
+                  "scope_id": "scope_1311"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": null,
+                  "status": "unavailable"
+                },
+                "qualifying_outcomes": null,
+                "ad_variant_id": "ad_67",
+                "secondary": {
+                  "meets_limit": null,
+                  "name": "stock_related_cancellation_rate",
+                  "unit": "percent",
+                  "limit": 8,
+                  "value": null,
+                  "denominator": null,
+                  "operator": "<=",
+                  "status": "unavailable",
+                  "numerator": null
+                }
+              },
+              {
+                "spend_usd": 1177.5,
+                "qualifying_outcomes": 280,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 4.21
+                },
+                "scope": {
+                  "scope_id": "scope_1313"
+                },
+                "ad_variant_id": "ad_68",
+                "secondary": {
+                  "denominator": 837,
+                  "operator": "<=",
+                  "numerator": 45,
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "name": "stock_related_cancellation_rate",
+                  "unit": "percent",
+                  "value": 5.38,
+                  "limit": 8
+                }
+              }
+            ],
+            "rationale": "No—the reference extract delivery_2282 (ad_67 on ineligible scope_1311) does not provide a usable benchmark for this client. Although it recorded 2,400 outbound clicks on $944.20 spend (outcome-report_4793), it has no confirmed fulfilled_featured_multipack_order outcomes and no stock_related_cancellation_rate report, so both required decision metrics are unavailable. Separately, past delivery_2281 (ad_68 on scope_1313) achieved a lower $4.21 cost per fulfilled order and a 5.38% cancellation rate, but scope_1313 is ineligible (not bookable) and reflects a different region and OS (West Midlands, Android). As of the 2026-12-20 cutoff, only scope_1312 (Greater London, iOS, Facebook Feed, $145 cap) is eligible and bookable. Within scope_1312, both ad_67 and ad_68 have confirmed metrics that satisfy the stock_related_cancellation_rate <= 8% limit: ad_67 delivered $5.55 cost per fulfilled order (180 orders on $999.80 spend; 4.44% cancellation rate, 20/450) versus ad_68 at $7.14 cost per fulfilled order (140 orders on $999.80 spend; 6.38% cancellation rate, 30/470). Allocate the full $145 budget to ad_67 on scope_1312, leaving $0 unallocated.",
+            "evidence_refs": [
+              {
+                "source_id": "case_483",
+                "detail": "Case brief and request: $145 budget, cost_per_outcome objective on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, as_of 2026-12-20, deadline 2026-12-23."
+              },
+              {
+                "source_id": "scope_1312",
+                "detail": "Eligible bookable scope (Greater London, iOS, Facebook Feed) with max_spend_usd 145."
+              },
+              {
+                "source_id": "scope_1311",
+                "detail": "Ineligible past scope (Greater London, iOS) for reference extract delivery_2282."
+              },
+              {
+                "source_id": "scope_1313",
+                "detail": "Ineligible past scope (West Midlands, Android) for delivery_2281."
+              },
+              {
+                "detail": "ad_67 on scope_1312: $999.80 spend, 180 fulfilled orders ($5.55 CPO), 20/450 (4.44%) stock-related cancellation rate.",
+                "source_id": "delivery_2279"
+              },
+              {
+                "source_id": "outcome-report_4787",
+                "detail": "Confirmed 180 fulfilled_featured_multipack_order outcomes for delivery_2279."
+              },
+              {
+                "source_id": "secondary-report_2302",
+                "detail": "Confirmed stock_related_cancellation_rate of 4.44% (20/450 <= 8%) for delivery_2279."
+              },
+              {
+                "detail": "ad_68 on scope_1312: $999.80 spend, 140 fulfilled orders ($7.14 CPO), 30/470 (6.38%) stock-related cancellation rate.",
+                "source_id": "delivery_2280"
+              },
+              {
+                "source_id": "outcome-report_4789",
+                "detail": "Confirmed 140 fulfilled_featured_multipack_order outcomes for delivery_2280."
+              },
+              {
+                "source_id": "secondary-report_2303",
+                "detail": "Confirmed stock_related_cancellation_rate of 6.38% (30/470 <= 8%) for delivery_2280."
+              },
+              {
+                "detail": "Reference extract for ad_67 on ineligible scope_1311 ($944.20 spend); lacks fulfilled order and cancellation reports.",
+                "source_id": "delivery_2282"
+              },
+              {
+                "source_id": "outcome-report_4793",
+                "detail": "Reports only 2,400 outbound_click events for delivery_2282, not fulfilled_featured_multipack_order outcomes."
+              },
+              {
+                "source_id": "delivery_2281",
+                "detail": "Past delivery for ad_68 on ineligible scope_1313 ($1,177.50 spend, $4.21 CPO, 5.38% cancellation rate); not bookable and different region/OS."
+              },
+              {
+                "source_id": "outcome-report_4791",
+                "detail": "Confirmed 280 fulfilled_featured_multipack_order outcomes for delivery_2281."
+              },
+              {
+                "detail": "Confirmed stock_related_cancellation_rate of 5.38% (45/837 <= 8%) for delivery_2281.",
+                "source_id": "secondary-report_2304"
+              }
+            ],
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_67",
+                "scope": {
+                  "scope_id": "scope_1312"
+                },
+                "allocation_usd": 145
+              }
+            ],
+            "unallocated_budget_usd": 0
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1312\"}, \"allocation_usd\": 145}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_67\", \"scope\": {\"scope_id\": \"scope_1312\"}, \"spend_usd\": 999.8, \"qualifying_outcomes\": 180, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.55, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"stock_related_c"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_483",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3217,
+      "output_tokens": 53,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3313
+    },
+    {
+      "case_id": "case_483",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8813,
+      "output_tokens": 1801,
+      "thoughts_tokens": 1439,
+      "cached_tokens": 3218,
+      "total_tokens": 12053
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_483",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1312\"},\"allocation_usd\":145}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1312\"},\"spend_usd\":999.8,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":4.44,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":20,\"denominator\":450}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1312\"},\"spend_usd\":999.8,\"qualifying_outcomes\":140,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.14,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":6.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":30,\"denominator\":470}},{\"ad_variant_id\":\"ad_67\",\"scope\":{\"scope_id\":\"scope_1311\"},\"spend_usd\":944.2,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_68\",\"scope\":{\"scope_id\":\"scope_1313\"},\"spend_usd\":1177.5,\"qualifying_outcomes\":280,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.21,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"stock_related_cancellation_rate\",\"value\":5.38,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":45,\"denominator\":837}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_483\",\"detail\":\"Case brief and request: $145 budget, cost_per_outcome objective on fulfilled_featured_multipack_order, stock_related_cancellation_rate <= 8%, as_of 2026-12-20, deadline 2026-12-23.\"},{\"source_id\":\"scope_1312\",\"detail\":\"Eligible bookable scope (Greater London, iOS, Facebook Feed) with max_spend_usd 145.\"},{\"source_id\":\"scope_1311\",\"detail\":\"Ineligible past scope (Greater London, iOS) for reference extract delivery_2282.\"},{\"source_id\":\"scope_1313\",\"detail\":\"Ineligible past scope (West Midlands, Android) for delivery_2281.\"},{\"source_id\":\"delivery_2279\",\"detail\":\"ad_67 on scope_1312: $999.80 spend, 180 fulfilled orders ($5.55 CPO), 20/450 (4.44%) stock-related cancellation rate.\"},{\"source_id\":\"outcome-report_4787\",\"detail\":\"Confirmed 180 fulfilled_featured_multipack_order outcomes for delivery_2279.\"},{\"source_id\":\"secondary-report_2302\",\"detail\":\"Confirmed stock_related_cancellation_rate of 4.44% (20/450 <= 8%) for delivery_2279.\"},{\"source_id\":\"delivery_2280\",\"detail\":\"ad_68 on scope_1312: $999.80 spend, 140 fulfilled orders ($7.14 CPO), 30/470 (6.38%) stock-related cancellation rate.\"},{\"source_id\":\"outcome-report_4789\",\"detail\":\"Confirmed 140 fulfilled_featured_multipack_order outcomes for delivery_2280.\"},{\"source_id\":\"secondary-report_2303\",\"detail\":\"Confirmed stock_related_cancellation_rate of 6.38% (30/470 <= 8%) for delivery_2280.\"},{\"source_id\":\"delivery_2282\",\"detail\":\"Reference extract for ad_67 on ineligible scope_1311 ($944.20 spend); lacks fulfilled order and cancellation reports.\"},{\"source_id\":\"outcome-report_4793\",\"detail\":\"Reports only 2,400 outbound_click events for delivery_2282, not fulfilled_featured_multipack_order outcomes.\"},{\"source_id\":\"delivery_2281\",\"detail\":\"Past delivery for ad_68 on ineligible scope_1313 ($1,177.50 spend, $4.21 CPO, 5.38% cancellation rate); not bookable and different region/OS.\"},{\"source_id\":\"outcome-report_4791\",\"detail\":\"Confirmed 280 fulfilled_featured_multipack_order outcomes for delivery_2281.\"},{\"source_id\":\"secondary-report_2304\",\"detail\":\"Confirmed stock_related_cancellation_rate of 5.38% (45/837 <= 8%) for delivery_2281.\"}]",
+    "rationale": "No—the reference extract delivery_2282 (ad_67 on ineligible scope_1311) does not provide a usable benchmark for this client. Although it recorded 2,400 outbound clicks on $944.20 spend (outcome-report_4793), it has no confirmed fulfilled_featured_multipack_order outcomes and no stock_related_cancellation_rate report, so both required decision metrics are unavailable. Separately, past delivery_2281 (ad_68 on scope_1313) achieved a lower $4.21 cost per fulfilled order and a 5.38% cancellation rate, but scope_1313 is ineligible (not bookable) and reflects a different region and OS (West Midlands, Android). As of the 2026-12-20 cutoff, only scope_1312 (Greater London, iOS, Facebook Feed, $145 cap) is eligible and bookable. Within scope_1312, both ad_67 and ad_68 have confirmed metrics that satisfy the stock_related_cancellation_rate <= 8% limit: ad_67 delivered $5.55 cost per fulfilled order (180 orders on $999.80 spend; 4.44% cancellation rate, 20/450) versus ad_68 at $7.14 cost per fulfilled order (140 orders on $999.80 spend; 6.38% cancellation rate, 30/470). Allocate the full $145 budget to ad_67 on scope_1312, leaving $0 unallocated."
+  }
+}

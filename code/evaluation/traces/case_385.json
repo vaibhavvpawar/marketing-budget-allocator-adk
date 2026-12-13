@@ -1,0 +1,200 @@
+{
+  "case_id": "case_385",
+  "campaign_id": "campaign_21",
+  "as_of": "2026-10-15",
+  "elapsed_sec": 17.58,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_385"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_385"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-10-15, the campaign has $130 to allocate toward cost_per_outcome on fulfilled_first_app_order_from_new_install while keeping seven_day_uninstall_rate <= 10% before the 2026-10-19 decision deadline. Although ad_97 on scope_890 (Colorado, iOS) has the lower confirmed CPO ($5.70 vs. $7.98) and meets the uninstall limit (6.12%), ad-limit_315 (effective 2026-10-14) reduces its bookable capacity to $0, and the next release (ad-limit_316, $130) does not take effect until 2026-10-20—after the 2026-10-19 cutoff. Therefore, ad_97 cannot be funded today. ad_98 on scope_891 (Texas, Android) has confirmed performance ($7.98 CPO, 180 fulfilled first app orders) and meets the uninstall limit (6.45% <= 10%), with an active local backup cap of $65 (ad-limit_317). We allocate $65 to (ad_98, scope_891) and hold the remaining $65 unallocated because no additional bookable capacity is available before 2026-10-19.",
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_891"
+                },
+                "ad_variant_id": "ad_98",
+                "allocation_usd": 65
+              }
+            ],
+            "unallocated_budget_usd": 65,
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_97",
+                "secondary": {
+                  "name": "seven_day_uninstall_rate",
+                  "denominator": 588,
+                  "value": 6.12,
+                  "limit": 10,
+                  "operator": "<=",
+                  "numerator": 36,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "status": "confirmed"
+                },
+                "scope": {
+                  "scope_id": "scope_890"
+                },
+                "spend_usd": 1435.56,
+                "qualifying_outcomes": 252,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "value": 5.7,
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "secondary": {
+                  "status": "confirmed",
+                  "limit": 10,
+                  "name": "seven_day_uninstall_rate",
+                  "meets_limit": true,
+                  "numerator": 48,
+                  "denominator": 744,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "value": 6.45
+                },
+                "spend_usd": 1435.56,
+                "ad_variant_id": "ad_98",
+                "qualifying_outcomes": 180,
+                "primary": {
+                  "value": 7.98,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "scope": {
+                  "scope_id": "scope_891"
+                }
+              }
+            ],
+            "creative_recommendations": [],
+            "evidence_refs": [
+              {
+                "detail": "Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, secondary limit seven_day_uninstall_rate <= 10%, as_of 2026-10-15, decision_deadline 2026-10-19.",
+                "source_id": "case_385"
+              },
+              {
+                "detail": "ad_97 on scope_890: $1,435.56 spend, 252 fulfilled first app orders ($5.70 CPO), 6.12% 7-day uninstall rate (36/588 <= 10%).",
+                "source_id": "delivery_1679"
+              },
+              {
+                "source_id": "outcome-report_3530",
+                "detail": "252 confirmed fulfilled_first_app_order_from_new_install outcomes for ad_97 on scope_890."
+              },
+              {
+                "source_id": "secondary-report_1748",
+                "detail": "36/588 (6.12%) seven_day_uninstall_rate for ad_97 on scope_890, meeting the <= 10% limit."
+              },
+              {
+                "detail": "Updated operations cap effective 2026-10-14 sets max_spend_usd = 0 (remaining_capacity = 0) for ad_97 on scope_890; local availability cannot be transferred.",
+                "source_id": "ad-limit_315"
+              },
+              {
+                "detail": "Next stock release ($130 cap) for ad_97 on scope_890 takes effect 2026-10-20, which is after the 2026-10-19 decision deadline.",
+                "source_id": "ad-limit_316"
+              },
+              {
+                "detail": "ad_98 on scope_891: $1,435.56 spend, 180 fulfilled first app orders ($7.98 CPO), 6.45% 7-day uninstall rate (48/744 <= 10%).",
+                "source_id": "delivery_1680"
+              },
+              {
+                "detail": "180 confirmed fulfilled_first_app_order_from_new_install outcomes for ad_98 on scope_891.",
+                "source_id": "outcome-report_3532"
+              },
+              {
+                "detail": "48/744 (6.45%) seven_day_uninstall_rate for ad_98 on scope_891, meeting the <= 10% limit.",
+                "source_id": "secondary-report_1749"
+              },
+              {
+                "detail": "Approved local backup capacity effective 2026-10-14 caps ad_98 on scope_891 at $65 (below the $115 scope cap).",
+                "source_id": "ad-limit_317"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_98\", \"scope\": {\"scope_id\": \"scope_891\"}, \"allocation_usd\": 65}], \"unallocated_budget_usd\": 65, \"decision_metrics\": [{\"ad_variant_id\": \"ad_97\", \"scope\": {\"scope_id\": \"scope_890\"}, \"spend_usd\": 1435.56, \"qualifying_outcomes\": 252, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.7, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_uninst"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_385",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3202,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3297
+    },
+    {
+      "case_id": "case_385",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 7194,
+      "output_tokens": 1358,
+      "thoughts_tokens": 734,
+      "cached_tokens": 3203,
+      "total_tokens": 9286
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_385",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_891\"},\"allocation_usd\":65}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_97\",\"scope\":{\"scope_id\":\"scope_890\"},\"spend_usd\":1435.56,\"qualifying_outcomes\":252,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.7,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.12,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":588}},{\"ad_variant_id\":\"ad_98\",\"scope\":{\"scope_id\":\"scope_891\"},\"spend_usd\":1435.56,\"qualifying_outcomes\":180,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.98,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.45,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":744}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_385\",\"detail\":\"Budget $130, objective cost_per_outcome on fulfilled_first_app_order_from_new_install, secondary limit seven_day_uninstall_rate <= 10%, as_of 2026-10-15, decision_deadline 2026-10-19.\"},{\"source_id\":\"delivery_1679\",\"detail\":\"ad_97 on scope_890: $1,435.56 spend, 252 fulfilled first app orders ($5.70 CPO), 6.12% 7-day uninstall rate (36/588 <= 10%).\"},{\"source_id\":\"outcome-report_3530\",\"detail\":\"252 confirmed fulfilled_first_app_order_from_new_install outcomes for ad_97 on scope_890.\"},{\"source_id\":\"secondary-report_1748\",\"detail\":\"36/588 (6.12%) seven_day_uninstall_rate for ad_97 on scope_890, meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_315\",\"detail\":\"Updated operations cap effective 2026-10-14 sets max_spend_usd = 0 (remaining_capacity = 0) for ad_97 on scope_890; local availability cannot be transferred.\"},{\"source_id\":\"ad-limit_316\",\"detail\":\"Next stock release ($130 cap) for ad_97 on scope_890 takes effect 2026-10-20, which is after the 2026-10-19 decision deadline.\"},{\"source_id\":\"delivery_1680\",\"detail\":\"ad_98 on scope_891: $1,435.56 spend, 180 fulfilled first app orders ($7.98 CPO), 6.45% 7-day uninstall rate (48/744 <= 10%).\"},{\"source_id\":\"outcome-report_3532\",\"detail\":\"180 confirmed fulfilled_first_app_order_from_new_install outcomes for ad_98 on scope_891.\"},{\"source_id\":\"secondary-report_1749\",\"detail\":\"48/744 (6.45%) seven_day_uninstall_rate for ad_98 on scope_891, meeting the <= 10% limit.\"},{\"source_id\":\"ad-limit_317\",\"detail\":\"Approved local backup capacity effective 2026-10-14 caps ad_98 on scope_891 at $65 (below the $115 scope cap).\"}]",
+    "rationale": "As of 2026-10-15, the campaign has $130 to allocate toward cost_per_outcome on fulfilled_first_app_order_from_new_install while keeping seven_day_uninstall_rate <= 10% before the 2026-10-19 decision deadline. Although ad_97 on scope_890 (Colorado, iOS) has the lower confirmed CPO ($5.70 vs. $7.98) and meets the uninstall limit (6.12%), ad-limit_315 (effective 2026-10-14) reduces its bookable capacity to $0, and the next release (ad-limit_316, $130) does not take effect until 2026-10-20—after the 2026-10-19 cutoff. Therefore, ad_97 cannot be funded today. ad_98 on scope_891 (Texas, Android) has confirmed performance ($7.98 CPO, 180 fulfilled first app orders) and meets the uninstall limit (6.45% <= 10%), with an active local backup cap of $65 (ad-limit_317). We allocate $65 to (ad_98, scope_891) and hold the remaining $65 unallocated because no additional bookable capacity is available before 2026-10-19."
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "case_id": "case_196",
+  "campaign_id": "campaign_18",
+  "as_of": "2026-07-04",
+  "elapsed_sec": 27.04,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_196"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_196"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "evidence_refs": [
+              {
+                "detail": "Campaign brief and request parameters: $160 budget, cost_per_outcome objective on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, as_of 2026-07-04, deadline 2026-07-08.",
+                "source_id": "case_196"
+              },
+              {
+                "source_id": "scope_198",
+                "detail": "Eligible Atlanta Instagram feed mobile iOS scope with $160 max spend cap."
+              },
+              {
+                "source_id": "scope_199",
+                "detail": "Ineligible Chicago Instagram feed mobile Android scope (eligible=0); excluded from allocation despite $3.53 CPO."
+              },
+              {
+                "source_id": "ab-test_196",
+                "detail": "Randomized A/B test reported 2026-06-28 isolating the ZIP-code opening line edit between arm_01 (ad_81) and arm_02 (ad_170) in Atlanta."
+              },
+              {
+                "detail": "Treatment delivery for ad_170 in scope_198 ($673.50 spend, 132 fulfilled first grocery orders, $5.10 CPO; 48/528 = 9.09% substitution rate).",
+                "source_id": "delivery_632"
+              },
+              {
+                "detail": "Control delivery for ad_81 in scope_198 ($673.50 spend, 78 fulfilled first grocery orders, $8.63 CPO; 60/678 = 8.85% substitution rate).",
+                "source_id": "delivery_631"
+              },
+              {
+                "detail": "Confirmed fulfilled first grocery orders for ad_170 (132).",
+                "source_id": "outcome-report_1320"
+              },
+              {
+                "detail": "Confirmed substitution rate for ad_170 (48/528 = 9.09% <= 10%).",
+                "source_id": "secondary-report_725"
+              },
+              {
+                "source_id": "outcome-report_1318",
+                "detail": "Confirmed fulfilled first grocery orders for ad_81 (78)."
+              },
+              {
+                "source_id": "secondary-report_724",
+                "detail": "Confirmed substitution rate for ad_81 (60/678 = 8.85% <= 10%)."
+              },
+              {
+                "detail": "Delivery for ad_82 in ineligible scope_199 ($572.52 spend, 162 outcomes, $3.53 CPO; 66/720 = 9.17% substitution rate).",
+                "source_id": "delivery_633"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 132,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 5.1
+                },
+                "ad_variant_id": "ad_170",
+                "spend_usd": 673.5,
+                "secondary": {
+                  "name": "substitution_rate",
+                  "denominator": 528,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 9.09,
+                  "limit": 10,
+                  "operator": "<=",
+                  "numerator": 48
+                },
+                "scope": {
+                  "scope_id": "scope_198"
+                }
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_198"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "name": "substitution_rate",
+                  "numerator": 60,
+                  "denominator": 678,
+                  "status": "confirmed",
+                  "value": 8.85,
+                  "operator": "<=",
+                  "limit": 10
+                },
+                "spend_usd": 673.5,
+                "qualifying_outcomes": 78,
+                "ad_variant_id": "ad_81",
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 8.63,
+                  "name": "cost_per_outcome"
+                }
+              },
+              {
+                "ad_variant_id": "ad_82",
+                "qualifying_outcomes": 162,
+                "scope": {
+                  "scope_id": "scope_199"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 3.53,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "denominator": 720,
+                  "numerator": 66,
+                  "name": "substitution_rate",
+                  "unit": "percent",
+                  "value": 9.17,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "limit": 10
+                },
+                "spend_usd": 572.52
+              }
+            ],
+            "rationale": "Yes—the team can apply the proposed opening-line copy edit in Atlanta before the next flight. As of the 2026-07-04 cutoff, ab-test_196 (reported 2026-06-28) cleanly isolated the opening line “Check grocery delivery for your ZIP code before building a basket.” in eligible Atlanta scope_198: treatment ad_170 achieved a confirmed $5.10 cost per fulfilled first grocery order (132 outcomes on $673.50 spend) versus $8.63 for control ad_81 (78 outcomes on $673.50 spend), while meeting the substitution_rate <= 10% limit (9.09%, 48/528 vs. 8.85%, 60/678). Chicago scope_199 (ad_82, $3.53 CPO, 9.17% substitution rate) is ineligible for booking. Allocate the full $160 budget (within the $160 scope cap) to ad_170 in scope_198, leaving $0 unallocated.",
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_198"
+                },
+                "ad_variant_id": "ad_170",
+                "allocation_usd": 160
+              }
+            ],
+            "creative_recommendations": [
+              {
+                "element": "opening_line_ad_copy",
+                "ad_variant_id": "ad_170",
+                "reason": "In ab-test_196, this isolated copy edit lowered cost per fulfilled first grocery order from $8.63 (ad_81) to $5.10 (ad_170) on equal spend ($673.50) while remaining compliant with the <= 10% substitution rate limit (9.09%, 48/528).",
+                "reference": "Check grocery delivery for your ZIP code before building a basket.",
+                "source_id": "ab-test_196",
+                "proposed_change": "Apply the winning opening line “Check grocery delivery for your ZIP code before building a basket.” ahead of the existing body copy for the next Atlanta Instagram feed flight."
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "comparisons": [
+              {
+                "status": "analyzed",
+                "held_fixed": [
+                  "audience_eligibility",
+                  "platform_and_placement",
+                  "delivery_dates",
+                  "media_asset",
+                  "offer",
+                  "original_body_copy",
+                  "cta_label",
+                  "total_arm_spend"
+                ],
+                "finding": "Isolated randomized A/B test in Atlanta (scope_198) on 2026-06-19 (reported 2026-06-28). Adding the opening line “Check grocery delivery for your ZIP code before building a basket.” (arm_02 / ad_170) reduced cost per fulfilled first grocery order from $8.63 (78 outcomes on $673.50 spend in arm_01 / ad_81) to $5.10 (132 outcomes on $673.50 spend), while both arms met the substitution_rate <= 10% limit (arm_02: 9.09%, 48/528; arm_01: 8.85%, 60/678).",
+                "varied": [
+                  "opening_line_ad_copy"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "comparison_id": "ab-test_196"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_170\", \"scope\": {\"scope_id\": \"scope_198\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_170\", \"scope\": {\"scope_id\": \"scope_198\"}, \"spend_usd\": 673.5, \"qualifying_outcomes\": 132, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.1, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"substitution_rat"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_196",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3195,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3290
+    },
+    {
+      "case_id": "case_196",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6950,
+      "output_tokens": 1826,
+      "thoughts_tokens": 1626,
+      "cached_tokens": 3196,
+      "total_tokens": 10402
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_196",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_198\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_170\",\"scope\":{\"scope_id\":\"scope_198\"},\"spend_usd\":673.5,\"qualifying_outcomes\":132,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.1,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":9.09,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":48,\"denominator\":528}},{\"ad_variant_id\":\"ad_81\",\"scope\":{\"scope_id\":\"scope_198\"},\"spend_usd\":673.5,\"qualifying_outcomes\":78,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":8.63,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":8.85,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":60,\"denominator\":678}},{\"ad_variant_id\":\"ad_82\",\"scope\":{\"scope_id\":\"scope_199\"},\"spend_usd\":572.52,\"qualifying_outcomes\":162,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.53,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"substitution_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":66,\"denominator\":720}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_170\",\"element\":\"opening_line_ad_copy\",\"reference\":\"Check grocery delivery for your ZIP code before building a basket.\",\"proposed_change\":\"Apply the winning opening line “Check grocery delivery for your ZIP code before building a basket.” ahead of the existing body copy for the next Atlanta Instagram feed flight.\",\"reason\":\"In ab-test_196, this isolated copy edit lowered cost per fulfilled first grocery order from $8.63 (ad_81) to $5.10 (ad_170) on equal spend ($673.50) while remaining compliant with the <= 10% substitution rate limit (9.09%, 48/528).\",\"source_id\":\"ab-test_196\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_196\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening_line_ad_copy\"],\"held_fixed\":[\"audience_eligibility\",\"platform_and_placement\",\"delivery_dates\",\"media_asset\",\"offer\",\"original_body_copy\",\"cta_label\",\"total_arm_spend\"],\"finding\":\"Isolated randomized A/B test in Atlanta (scope_198) on 2026-06-19 (reported 2026-06-28). Adding the opening line “Check grocery delivery for your ZIP code before building a basket.” (arm_02 / ad_170) reduced cost per fulfilled first grocery order from $8.63 (78 outcomes on $673.50 spend in arm_01 / ad_81) to $5.10 (132 outcomes on $673.50 spend), while both arms met the substitution_rate <= 10% limit (arm_02: 9.09%, 48/528; arm_01: 8.85%, 60/678).\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_196\",\"detail\":\"Campaign brief and request parameters: $160 budget, cost_per_outcome objective on fulfilled_eligible_first_grocery_order, substitution_rate <= 10%, as_of 2026-07-04, deadline 2026-07-08.\"},{\"source_id\":\"scope_198\",\"detail\":\"Eligible Atlanta Instagram feed mobile iOS scope with $160 max spend cap.\"},{\"source_id\":\"scope_199\",\"detail\":\"Ineligible Chicago Instagram feed mobile Android scope (eligible=0); excluded from allocation despite $3.53 CPO.\"},{\"source_id\":\"ab-test_196\",\"detail\":\"Randomized A/B test reported 2026-06-28 isolating the ZIP-code opening line edit between arm_01 (ad_81) and arm_02 (ad_170) in Atlanta.\"},{\"source_id\":\"delivery_632\",\"detail\":\"Treatment delivery for ad_170 in scope_198 ($673.50 spend, 132 fulfilled first grocery orders, $5.10 CPO; 48/528 = 9.09% substitution rate).\"},{\"source_id\":\"delivery_631\",\"detail\":\"Control delivery for ad_81 in scope_198 ($673.50 spend, 78 fulfilled first grocery orders, $8.63 CPO; 60/678 = 8.85% substitution rate).\"},{\"source_id\":\"outcome-report_1320\",\"detail\":\"Confirmed fulfilled first grocery orders for ad_170 (132).\"},{\"source_id\":\"secondary-report_725\",\"detail\":\"Confirmed substitution rate for ad_170 (48/528 = 9.09% <= 10%).\"},{\"source_id\":\"outcome-report_1318\",\"detail\":\"Confirmed fulfilled first grocery orders for ad_81 (78).\"},{\"source_id\":\"secondary-report_724\",\"detail\":\"Confirmed substitution rate for ad_81 (60/678 = 8.85% <= 10%).\"},{\"source_id\":\"delivery_633\",\"detail\":\"Delivery for ad_82 in ineligible scope_199 ($572.52 spend, 162 outcomes, $3.53 CPO; 66/720 = 9.17% substitution rate).\"}]",
+    "rationale": "Yes—the team can apply the proposed opening-line copy edit in Atlanta before the next flight. As of the 2026-07-04 cutoff, ab-test_196 (reported 2026-06-28) cleanly isolated the opening line “Check grocery delivery for your ZIP code before building a basket.” in eligible Atlanta scope_198: treatment ad_170 achieved a confirmed $5.10 cost per fulfilled first grocery order (132 outcomes on $673.50 spend) versus $8.63 for control ad_81 (78 outcomes on $673.50 spend), while meeting the substitution_rate <= 10% limit (9.09%, 48/528 vs. 8.85%, 60/678). Chicago scope_199 (ad_82, $3.53 CPO, 9.17% substitution rate) is ineligible for booking. Allocate the full $160 budget (within the $160 scope cap) to ad_170 in scope_198, leaving $0 unallocated."
+  }
+}

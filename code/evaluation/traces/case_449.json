@@ -1,0 +1,261 @@
+{
+  "case_id": "case_449",
+  "campaign_id": "campaign_20",
+  "as_of": "2026-09-26",
+  "elapsed_sec": 23.08,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_449"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_449"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "Allocate the full $125 budget to ad_173 in California Instagram Feed (scope_206), leaving $0 unallocated. As of the 2026-09-26 cutoff, completed comparison ab-test_449 cleanly isolated the added opening sentence (\"Check available Air Monarch IV sizes before ordering.\") on mutually exclusive rosters across both treatment batches (delivery_644, delivery_645) and control (delivery_643). Treatment ad_173 achieved a confirmed cost per retained eligible Air Monarch IV order of $5.32 (120 outcomes on $638.85) versus $9.83 for incumbent ad_92 (65 outcomes on $638.85), while also meeting the <= 10% secondary return-rate limit at 9.17% (50/545) versus 9.35% (50/535) for ad_92. Because ad_173 satisfies the return-rate limit and can ship directly within the $125 scope cap, no follow-up return-risk test is needed. New York (scope_207, ad_93) is ineligible and excluded from allocation.",
+            "evidence_refs": [
+              {
+                "source_id": "case_449",
+                "detail": "Campaign request: $125 budget, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, as_of 2026-09-26, deadline 2026-09-29."
+              },
+              {
+                "detail": "Eligible California Instagram Feed iOS scope (18-24) with $125 max spend cap.",
+                "source_id": "scope_206"
+              },
+              {
+                "source_id": "scope_207",
+                "detail": "Ineligible New York Instagram Feed Android scope (eligible=0, not bookable)."
+              },
+              {
+                "detail": "Completed A/B test comparing arm_01 (ad_92) vs. arm_02 (ad_173) on mutually exclusive rosters with disjoint subjects across both treatment batches, isolating the added size-check opening sentence.",
+                "source_id": "ab-test_449"
+              },
+              {
+                "source_id": "delivery_644",
+                "detail": "Treatment ad_173 deliveries in scope_206 totaling $638.85 spend; confirmed 120 retained eligible orders ($5.32 CPO) and 9.17% return rate (50/545 <= 10%)."
+              },
+              {
+                "source_id": "delivery_645",
+                "detail": "Second treatment batch for ad_173 in scope_206 ($255.50 of $638.85 total arm_02 spend)."
+              },
+              {
+                "source_id": "outcome-report_1344",
+                "detail": "Confirmed retained eligible Air Monarch IV orders for ad_173 in scope_206 (part of 120 total outcomes)."
+              },
+              {
+                "detail": "Confirmed retained eligible Air Monarch IV orders for ad_173 in scope_206 (part of 120 total outcomes).",
+                "source_id": "outcome-report_1346"
+              },
+              {
+                "source_id": "secondary-report_738",
+                "detail": "Confirmed return-rate review for ad_173 in scope_206 (combined 50/545 = 9.17% <= 10%)."
+              },
+              {
+                "detail": "Confirmed return-rate review for ad_173 second batch in scope_206 (combined 50/545 = 9.17% <= 10%).",
+                "source_id": "secondary-report_739"
+              },
+              {
+                "detail": "Control ad_92 delivery in scope_206 ($638.85 spend); confirmed 65 retained eligible orders ($9.83 CPO) and 9.35% return rate (50/535 <= 10%).",
+                "source_id": "delivery_643"
+              },
+              {
+                "source_id": "outcome-report_1342",
+                "detail": "Confirmed retained eligible Air Monarch IV orders (65) for ad_92 in scope_206."
+              },
+              {
+                "detail": "Confirmed return-rate review (50/535 = 9.35% <= 10%) for ad_92 in scope_206.",
+                "source_id": "secondary-report_737"
+              }
+            ],
+            "comparisons": [
+              {
+                "available_for_test_usd": null,
+                "estimated_cost_usd": null,
+                "finding": "Cleanly isolated A/B test on mutually exclusive rosters (including disjoint subjects across both treatment batches) in California Instagram Feed (scope_206). Adding the opening sentence \"Check available Air Monarch IV sizes before ordering.\" (arm_02, ad_173) reduced cost per retained eligible Air Monarch IV order from $9.83 (65 outcomes on $638.85) to $5.32 (120 outcomes on $638.85) while keeping the eligible return rate at 9.17% (50/545) vs. 9.35% (50/535) for arm_01 (ad_92). Both arms meet the <= 10% return-rate limit, so arm_02 (ad_173) is supported to ship.",
+                "fits_deadline": null,
+                "fits_budget": null,
+                "varied": [
+                  "opening caption sentence (\"Check available Air Monarch IV sizes before ordering.\" added in arm_02 / ad_173 vs. original first sentence in arm_01 / ad_92)"
+                ],
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "comparison_id": "ab-test_449",
+                "held_fixed": [
+                  "offer and CTA (Shop Now)",
+                  "media image and original body copy",
+                  "market (California), channel (instagram_feed), and delivery date (2026-09-07)",
+                  "mutually exclusive assignment roster and matched audit window"
+                ],
+                "status": "analyzed",
+                "decision_rule": null
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "decision_metrics": [
+              {
+                "primary": {
+                  "value": 5.32,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "value": 9.17,
+                  "operator": "<=",
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "denominator": 545,
+                  "limit": 10,
+                  "numerator": 50,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 120,
+                "scope": {
+                  "scope_id": "scope_206"
+                },
+                "ad_variant_id": "ad_173",
+                "spend_usd": 638.85
+              },
+              {
+                "secondary": {
+                  "numerator": 50,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "limit": 10,
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "status": "confirmed",
+                  "denominator": 535,
+                  "value": 9.35
+                },
+                "qualifying_outcomes": 65,
+                "scope": {
+                  "scope_id": "scope_206"
+                },
+                "spend_usd": 638.85,
+                "ad_variant_id": "ad_92",
+                "primary": {
+                  "status": "confirmed",
+                  "value": 9.83,
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              },
+              {
+                "qualifying_outcomes": 174,
+                "secondary": {
+                  "operator": "<=",
+                  "unit": "percent",
+                  "denominator": 570,
+                  "value": 9.47,
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "limit": 10,
+                  "name": "eligible_air_monarch_iv_return_rate",
+                  "numerator": 54
+                },
+                "primary": {
+                  "value": 3.81,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_93",
+                "spend_usd": 663.42,
+                "scope": {
+                  "scope_id": "scope_207"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_173",
+                "allocation_usd": 125,
+                "scope": {
+                  "scope_id": "scope_206"
+                }
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_173\", \"scope\": {\"scope_id\": \"scope_206\"}, \"allocation_usd\": 125}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_173\", \"scope\": {\"scope_id\": \"scope_206\"}, \"spend_usd\": 638.85, \"qualifying_outcomes\": 120, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.32, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"eligible_air_m"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_449",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3239,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3334
+    },
+    {
+      "case_id": "case_449",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 8512,
+      "output_tokens": 1914,
+      "thoughts_tokens": 1029,
+      "cached_tokens": 3240,
+      "total_tokens": 11455
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_449",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_206\"},\"allocation_usd\":125}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_173\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":638.85,\"qualifying_outcomes\":120,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.32,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.17,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":545}},{\"ad_variant_id\":\"ad_92\",\"scope\":{\"scope_id\":\"scope_206\"},\"spend_usd\":638.85,\"qualifying_outcomes\":65,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":9.83,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.35,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":50,\"denominator\":535}},{\"ad_variant_id\":\"ad_93\",\"scope\":{\"scope_id\":\"scope_207\"},\"spend_usd\":663.42,\"qualifying_outcomes\":174,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.81,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"eligible_air_monarch_iv_return_rate\",\"value\":9.47,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":54,\"denominator\":570}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_449\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"opening caption sentence (\\\"Check available Air Monarch IV sizes before ordering.\\\" added in arm_02 / ad_173 vs. original first sentence in arm_01 / ad_92)\"],\"held_fixed\":[\"offer and CTA (Shop Now)\",\"media image and original body copy\",\"market (California), channel (instagram_feed), and delivery date (2026-09-07)\",\"mutually exclusive assignment roster and matched audit window\"],\"finding\":\"Cleanly isolated A/B test on mutually exclusive rosters (including disjoint subjects across both treatment batches) in California Instagram Feed (scope_206). Adding the opening sentence \\\"Check available Air Monarch IV sizes before ordering.\\\" (arm_02, ad_173) reduced cost per retained eligible Air Monarch IV order from $9.83 (65 outcomes on $638.85) to $5.32 (120 outcomes on $638.85) while keeping the eligible return rate at 9.17% (50/545) vs. 9.35% (50/535) for arm_01 (ad_92). Both arms meet the <= 10% return-rate limit, so arm_02 (ad_173) is supported to ship.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_449\",\"detail\":\"Campaign request: $125 budget, objective cost_per_outcome on retained_eligible_air_monarch_iv_order, secondary limit eligible_air_monarch_iv_return_rate <= 10%, as_of 2026-09-26, deadline 2026-09-29.\"},{\"source_id\":\"scope_206\",\"detail\":\"Eligible California Instagram Feed iOS scope (18-24) with $125 max spend cap.\"},{\"source_id\":\"scope_207\",\"detail\":\"Ineligible New York Instagram Feed Android scope (eligible=0, not bookable).\"},{\"source_id\":\"ab-test_449\",\"detail\":\"Completed A/B test comparing arm_01 (ad_92) vs. arm_02 (ad_173) on mutually exclusive rosters with disjoint subjects across both treatment batches, isolating the added size-check opening sentence.\"},{\"source_id\":\"delivery_644\",\"detail\":\"Treatment ad_173 deliveries in scope_206 totaling $638.85 spend; confirmed 120 retained eligible orders ($5.32 CPO) and 9.17% return rate (50/545 <= 10%).\"},{\"source_id\":\"delivery_645\",\"detail\":\"Second treatment batch for ad_173 in scope_206 ($255.50 of $638.85 total arm_02 spend).\"},{\"source_id\":\"outcome-report_1344\",\"detail\":\"Confirmed retained eligible Air Monarch IV orders for ad_173 in scope_206 (part of 120 total outcomes).\"},{\"source_id\":\"outcome-report_1346\",\"detail\":\"Confirmed retained eligible Air Monarch IV orders for ad_173 in scope_206 (part of 120 total outcomes).\"},{\"source_id\":\"secondary-report_738\",\"detail\":\"Confirmed return-rate review for ad_173 in scope_206 (combined 50/545 = 9.17% <= 10%).\"},{\"source_id\":\"secondary-report_739\",\"detail\":\"Confirmed return-rate review for ad_173 second batch in scope_206 (combined 50/545 = 9.17% <= 10%).\"},{\"source_id\":\"delivery_643\",\"detail\":\"Control ad_92 delivery in scope_206 ($638.85 spend); confirmed 65 retained eligible orders ($9.83 CPO) and 9.35% return rate (50/535 <= 10%).\"},{\"source_id\":\"outcome-report_1342\",\"detail\":\"Confirmed retained eligible Air Monarch IV orders (65) for ad_92 in scope_206.\"},{\"source_id\":\"secondary-report_737\",\"detail\":\"Confirmed return-rate review (50/535 = 9.35% <= 10%) for ad_92 in scope_206.\"}]",
+    "rationale": "Allocate the full $125 budget to ad_173 in California Instagram Feed (scope_206), leaving $0 unallocated. As of the 2026-09-26 cutoff, completed comparison ab-test_449 cleanly isolated the added opening sentence (\"Check available Air Monarch IV sizes before ordering.\") on mutually exclusive rosters across both treatment batches (delivery_644, delivery_645) and control (delivery_643). Treatment ad_173 achieved a confirmed cost per retained eligible Air Monarch IV order of $5.32 (120 outcomes on $638.85) versus $9.83 for incumbent ad_92 (65 outcomes on $638.85), while also meeting the <= 10% secondary return-rate limit at 9.17% (50/545) versus 9.35% (50/535) for ad_92. Because ad_173 satisfies the return-rate limit and can ship directly within the $125 scope cap, no follow-up return-risk test is needed. New York (scope_207, ad_93) is ineligible and excluded from allocation."
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "case_id": "case_433",
+  "campaign_id": "campaign_05",
+  "as_of": "2026-02-22",
+  "elapsed_sec": 35.72,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_433"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_433"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-02-22, the only eligible and bookable placement for Postman's US general-guide rollout is ad_24 in scope_253 (US Facebook desktop, platform engineering leads), which has confirmed performance of $5.29 cost per unique confirmed intended guide download (17 downloads on $90 spend) and a 5.56% failed guide delivery rate (1/18), meeting the <= 8% limit. Both scope_253 and signed ad-limit_698 cap spend on ad_24 at $110, so $110 is allocated to (ad_24, scope_253) and $30 remains in unallocated_budget_usd ($110 + $30 = $140). The other scopes (scope_254 US Instagram FinServ, scope_255 US LinkedIn with unavailable confirmed metrics, and scope_256 Canada Facebook) are ineligible. For the requested first-line A/B test keeping the general PDF and 'Download' CTA fixed, compare ad_24 (control) against ad_149 (which adds 'Find out who owns each API before your next platform review.' without altering the CTA or PDF). Under signed inventory (ad-limit_698, starting Feb 22 as day 0 with 2 full review days after delivery), Standard ($28 total, 24/arm at 12/day = 2 delivery days + 2 review days) settles on 2026-02-26 and misses the 2026-02-25 deadline. Accelerated ($22 total, 16/arm at 16/day from 17 approved unique users/arm = 1 delivery day + 2 review days) fits both the $30 unallocated budget ($22 <= $30) and the 2026-02-25 deadline, making it the largest feasible slot.",
+            "creative_recommendations": [
+              {
+                "proposed_change": "Test prepending the platform-engineering-lead opening line 'Find out who owns each API before your next platform review.' (matching ad_149) while keeping the general PDF creative, remaining body copy, and 'Download' CTA unchanged.",
+                "element": "first_line_copy",
+                "ad_variant_id": "ad_24",
+                "reference": "ad_149 first line vs ad_24 baseline copy",
+                "source_id": "ad_149",
+                "reason": "Isolates the impact of a role-specific first line for platform engineering leads without confounding the CTA (unlike ad_150, which switches to 'Learn More') or the guide edition."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 17,
+                "scope": {
+                  "scope_id": "scope_253"
+                },
+                "ad_variant_id": "ad_24",
+                "spend_usd": 90,
+                "secondary": {
+                  "limit": 8,
+                  "status": "confirmed",
+                  "value": 5.56,
+                  "numerator": 1,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "unit": "percent",
+                  "denominator": 18,
+                  "name": "failed_guide_delivery_rate"
+                },
+                "primary": {
+                  "value": 5.29,
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed"
+                }
+              },
+              {
+                "secondary": {
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "value": 7.14,
+                  "denominator": 14,
+                  "name": "failed_guide_delivery_rate",
+                  "meets_limit": true,
+                  "limit": 8,
+                  "numerator": 1
+                },
+                "scope": {
+                  "scope_id": "scope_254"
+                },
+                "ad_variant_id": "ad_25",
+                "spend_usd": 90,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 6.92,
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 13
+              },
+              {
+                "secondary": {
+                  "limit": 8,
+                  "denominator": null,
+                  "operator": "<=",
+                  "value": null,
+                  "meets_limit": null,
+                  "status": "unavailable",
+                  "numerator": null,
+                  "unit": "percent",
+                  "name": "failed_guide_delivery_rate"
+                },
+                "qualifying_outcomes": null,
+                "spend_usd": 214,
+                "ad_variant_id": "ad_27",
+                "scope": {
+                  "scope_id": "scope_255"
+                },
+                "primary": {
+                  "value": null,
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "unavailable"
+                }
+              },
+              {
+                "secondary": {
+                  "denominator": 31,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "numerator": 1,
+                  "value": 3.23,
+                  "name": "failed_guide_delivery_rate",
+                  "limit": 8
+                },
+                "spend_usd": 75,
+                "primary": {
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 2.5,
+                  "name": "cost_per_outcome"
+                },
+                "qualifying_outcomes": 30,
+                "ad_variant_id": "ad_24",
+                "scope": {
+                  "scope_id": "scope_256"
+                }
+              }
+            ],
+            "unallocated_budget_usd": 30,
+            "allocations": [
+              {
+                "scope": {
+                  "scope_id": "scope_253"
+                },
+                "allocation_usd": 110,
+                "ad_variant_id": "ad_24"
+              }
+            ],
+            "comparisons": [
+              {
+                "available_for_test_usd": 30,
+                "decision_rule": "Run the Accelerated slot ($22 total, 16 assigned users per arm out of 17 approved unique users/arm) starting 2026-02-22: 1 full delivery day (Feb 23) + 2 full review days settles on 2026-02-25. Standard ($28, 24/arm at 12/day = 2 delivery days + 2 review days) settles on 2026-02-26 and misses the Feb 25 deadline. Adopt ad_149 if it achieves a lower cost per unique confirmed intended guide download than ad_24 while keeping failed_guide_delivery_rate <= 8%; otherwise retain ad_24.",
+                "arms": [
+                  "ad_24 (control: current copy)",
+                  "ad_149 (treatment: adds platform-review first line)"
+                ],
+                "comparison_id": null,
+                "finding": null,
+                "fits_budget": true,
+                "estimated_cost_usd": 22,
+                "varied": [
+                  "first line of ad copy ('Find out who owns each API before your next platform review.')"
+                ],
+                "fits_deadline": true,
+                "held_fixed": [
+                  "general PDF guide creative (api-platform-guide-908447204974668.jpg)",
+                  "existing body copy",
+                  "Download CTA",
+                  "scope_253 (US Facebook desktop, platform engineering leads)"
+                ],
+                "status": "proposed"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Case brief and request: $140 budget, cost_per_outcome objective, failed_guide_delivery_rate <= 8%, as_of 2026-02-22, decision_deadline 2026-02-25.",
+                "source_id": "case_433"
+              },
+              {
+                "detail": "Only eligible bookable scope (US Facebook desktop, platform engineering leads), max_spend_usd = $110.",
+                "source_id": "scope_253"
+              },
+              {
+                "source_id": "delivery_715",
+                "detail": "ad_24 in scope_253: $90 spend, 17 confirmed unique guide downloads ($5.29 CPO), 1/18 = 5.56% failed delivery rate (<= 8%)."
+              },
+              {
+                "detail": "17 unique confirmed intended guide downloads for ad_24 in scope_253.",
+                "source_id": "outcome-report_1486"
+              },
+              {
+                "source_id": "secondary-report_813",
+                "detail": "1 failed guide delivery out of 18 attempts (5.56% <= 8%) for ad_24 in scope_253."
+              },
+              {
+                "source_id": "ad-limit_698",
+                "detail": "Signed test inventory superseding provisional ad-limit_697: $110 cap on ad_24/scope_253; Standard ($28, 24/arm at 12/day + 2 review days -> settles Feb 26) vs Accelerated ($22, 16/arm at 16/day from 17 approved/arm + 2 review days -> settles Feb 25)."
+              },
+              {
+                "detail": "Treatment variant adding the platform-review first line while keeping the general PDF and Download CTA fixed.",
+                "source_id": "ad_149"
+              },
+              {
+                "source_id": "scope_254",
+                "detail": "Ineligible US Instagram FinServ scope (ad_25: $90 spend, 13 outcomes, $6.92 CPO, 7.14% failed rate)."
+              },
+              {
+                "detail": "Ineligible US LinkedIn scope (ad_27: $214 spend, confirmed download and failure metrics unavailable).",
+                "source_id": "scope_255"
+              },
+              {
+                "source_id": "scope_256",
+                "detail": "Ineligible Canada Facebook scope (ad_24: $75 spend, 30 outcomes, $2.50 CPO, 3.23% failed rate)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_253\"}, \"allocation_usd\": 110}], \"unallocated_budget_usd\": 30, \"decision_metrics\": [{\"ad_variant_id\": \"ad_24\", \"scope\": {\"scope_id\": \"scope_253\"}, \"spend_usd\": 90, \"qualifying_outcomes\": 17, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 5.29, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"failed_guide_deliver"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_433",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3238,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3333
+    },
+    {
+      "case_id": "case_433",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9265,
+      "output_tokens": 2114,
+      "thoughts_tokens": 2408,
+      "cached_tokens": 3239,
+      "total_tokens": 13787
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_433",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_253\"},\"allocation_usd\":110}]",
+    "unallocated_budget_usd": "30",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_253\"},\"spend_usd\":90,\"qualifying_outcomes\":17,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.29,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":5.56,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":1,\"denominator\":18}},{\"ad_variant_id\":\"ad_25\",\"scope\":{\"scope_id\":\"scope_254\"},\"spend_usd\":90,\"qualifying_outcomes\":13,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":6.92,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":7.14,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":1,\"denominator\":14}},{\"ad_variant_id\":\"ad_27\",\"scope\":{\"scope_id\":\"scope_255\"},\"spend_usd\":214,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":null,\"unit\":\"USD\",\"status\":\"unavailable\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":null,\"unit\":\"percent\",\"status\":\"unavailable\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":null}},{\"ad_variant_id\":\"ad_24\",\"scope\":{\"scope_id\":\"scope_256\"},\"spend_usd\":75,\"qualifying_outcomes\":30,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":2.5,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"failed_guide_delivery_rate\",\"value\":3.23,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":8,\"meets_limit\":true,\"numerator\":1,\"denominator\":31}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_24\",\"element\":\"first_line_copy\",\"reference\":\"ad_149 first line vs ad_24 baseline copy\",\"proposed_change\":\"Test prepending the platform-engineering-lead opening line 'Find out who owns each API before your next platform review.' (matching ad_149) while keeping the general PDF creative, remaining body copy, and 'Download' CTA unchanged.\",\"reason\":\"Isolates the impact of a role-specific first line for platform engineering leads without confounding the CTA (unlike ad_150, which switches to 'Learn More') or the guide edition.\",\"source_id\":\"ad_149\"}]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_24 (control: current copy)\",\"ad_149 (treatment: adds platform-review first line)\"],\"varied\":[\"first line of ad copy ('Find out who owns each API before your next platform review.')\"],\"held_fixed\":[\"general PDF guide creative (api-platform-guide-908447204974668.jpg)\",\"existing body copy\",\"Download CTA\",\"scope_253 (US Facebook desktop, platform engineering leads)\"],\"decision_rule\":\"Run the Accelerated slot ($22 total, 16 assigned users per arm out of 17 approved unique users/arm) starting 2026-02-22: 1 full delivery day (Feb 23) + 2 full review days settles on 2026-02-25. Standard ($28, 24/arm at 12/day = 2 delivery days + 2 review days) settles on 2026-02-26 and misses the Feb 25 deadline. Adopt ad_149 if it achieves a lower cost per unique confirmed intended guide download than ad_24 while keeping failed_guide_delivery_rate <= 8%; otherwise retain ad_24.\",\"estimated_cost_usd\":22,\"available_for_test_usd\":30,\"fits_budget\":true,\"fits_deadline\":true}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_433\",\"detail\":\"Case brief and request: $140 budget, cost_per_outcome objective, failed_guide_delivery_rate <= 8%, as_of 2026-02-22, decision_deadline 2026-02-25.\"},{\"source_id\":\"scope_253\",\"detail\":\"Only eligible bookable scope (US Facebook desktop, platform engineering leads), max_spend_usd = $110.\"},{\"source_id\":\"delivery_715\",\"detail\":\"ad_24 in scope_253: $90 spend, 17 confirmed unique guide downloads ($5.29 CPO), 1/18 = 5.56% failed delivery rate (<= 8%).\"},{\"source_id\":\"outcome-report_1486\",\"detail\":\"17 unique confirmed intended guide downloads for ad_24 in scope_253.\"},{\"source_id\":\"secondary-report_813\",\"detail\":\"1 failed guide delivery out of 18 attempts (5.56% <= 8%) for ad_24 in scope_253.\"},{\"source_id\":\"ad-limit_698\",\"detail\":\"Signed test inventory superseding provisional ad-limit_697: $110 cap on ad_24/scope_253; Standard ($28, 24/arm at 12/day + 2 review days -> settles Feb 26) vs Accelerated ($22, 16/arm at 16/day from 17 approved/arm + 2 review days -> settles Feb 25).\"},{\"source_id\":\"ad_149\",\"detail\":\"Treatment variant adding the platform-review first line while keeping the general PDF and Download CTA fixed.\"},{\"source_id\":\"scope_254\",\"detail\":\"Ineligible US Instagram FinServ scope (ad_25: $90 spend, 13 outcomes, $6.92 CPO, 7.14% failed rate).\"},{\"source_id\":\"scope_255\",\"detail\":\"Ineligible US LinkedIn scope (ad_27: $214 spend, confirmed download and failure metrics unavailable).\"},{\"source_id\":\"scope_256\",\"detail\":\"Ineligible Canada Facebook scope (ad_24: $75 spend, 30 outcomes, $2.50 CPO, 3.23% failed rate).\"}]",
+    "rationale": "As of 2026-02-22, the only eligible and bookable placement for Postman's US general-guide rollout is ad_24 in scope_253 (US Facebook desktop, platform engineering leads), which has confirmed performance of $5.29 cost per unique confirmed intended guide download (17 downloads on $90 spend) and a 5.56% failed guide delivery rate (1/18), meeting the <= 8% limit. Both scope_253 and signed ad-limit_698 cap spend on ad_24 at $110, so $110 is allocated to (ad_24, scope_253) and $30 remains in unallocated_budget_usd ($110 + $30 = $140). The other scopes (scope_254 US Instagram FinServ, scope_255 US LinkedIn with unavailable confirmed metrics, and scope_256 Canada Facebook) are ineligible. For the requested first-line A/B test keeping the general PDF and 'Download' CTA fixed, compare ad_24 (control) against ad_149 (which adds 'Find out who owns each API before your next platform review.' without altering the CTA or PDF). Under signed inventory (ad-limit_698, starting Feb 22 as day 0 with 2 full review days after delivery), Standard ($28 total, 24/arm at 12/day = 2 delivery days + 2 review days) settles on 2026-02-26 and misses the 2026-02-25 deadline. Accelerated ($22 total, 16/arm at 16/day from 17 approved unique users/arm = 1 delivery day + 2 review days) fits both the $30 unallocated budget ($22 <= $30) and the 2026-02-25 deadline, making it the largest feasible slot."
+  }
+}

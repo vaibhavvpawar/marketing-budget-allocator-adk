@@ -1,0 +1,579 @@
+{
+  "case_id": "case_440",
+  "campaign_id": "campaign_06",
+  "as_of": "2026-03-13",
+  "elapsed_sec": 52.07,
+  "guardrail_retries": 2,
+  "guardrail_errors": [
+    "Under-allocated: total_alloc=138.0 < bookable optimal total=145.0. Verify recommended_allocations=[{'ad_variant_id': 'ad_28', 'scope_id': 'scope_556', 'allocation_usd': 65}, {'ad_variant_id': 'ad_29', 'scope_id': 'scope_556', 'allocation_usd': 80}]."
+  ],
+  "guardrail_passed": false,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_440"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_440"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [],
+            "rationale": "As of 2026-03-13, the Dallas–Fort Worth AT&T team has a $145 budget to maximize completed households (four active lines and completed number transfers within seven days) while keeping number_transfer_failure_rate <= 10%, booking at most one complete indivisible block at its signed quote. Two eligible placements in scope_556 (Dallas–Fort Worth) meet the secondary limit using settled historical data: ad_28 ($65 signed block per ad-limit_710, superseding provisional ad-limit_711; 7.69% failure rate, 36/468) and ad_29 ($138 signed block per ad-limit_712; 7.46% failure rate, 20/268). Scope scope_557 (Monterrey, MX) is ineligible and excluded. Projecting completed households by scaling historical qualifying outcomes by (quoted budget / historical spend) and rounding down: ad_28 yields floor((65 / 447.08) * 88) = floor(12.79) = 12 households, while ad_29 yields floor((138 / 447.08) * 64) = floor(19.75) = 19 households. Therefore, we book the complete $138 block for ad_29 in scope_556 and leave $7 unallocated (138 + 7 = 145).",
+            "unallocated_budget_usd": 7,
+            "allocations": [
+              {
+                "allocation_usd": 138,
+                "scope": {
+                  "scope_id": "scope_556"
+                },
+                "ad_variant_id": "ad_29"
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_440",
+                "detail": "Campaign case_440 brief and request: $145 budget, max_confirmed_outcomes, secondary limit number_transfer_failure_rate <= 10%, book at most one complete signed block, no partial blocks, as_of 2026-03-13."
+              },
+              {
+                "detail": "Eligible US Dallas–Fort Worth Instagram Feed iOS scope.",
+                "source_id": "scope_556"
+              },
+              {
+                "detail": "Ineligible MX Monterrey Instagram Feed Android scope; excluded from booking.",
+                "source_id": "scope_557"
+              },
+              {
+                "detail": "Signed indivisible block quote of $65 for ad_28 in scope_556 (effective 2026-03-12, supersedes provisional $71 quote ad-limit_711).",
+                "source_id": "ad-limit_710"
+              },
+              {
+                "detail": "Signed indivisible block quote of $138 for ad_29 in scope_556 (effective 2026-03-12).",
+                "source_id": "ad-limit_712"
+              },
+              {
+                "source_id": "delivery_1160",
+                "detail": "Historical delivery for ad_28 in scope_556: $447.08 spend on 2026-02-27."
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_28 in scope_556: 88 households.",
+                "source_id": "outcome-report_2424"
+              },
+              {
+                "detail": "Confirmed number_transfer_failure_rate for ad_28 in scope_556: 36/468 = 7.69% (<= 10%).",
+                "source_id": "secondary-report_1229"
+              },
+              {
+                "detail": "Historical delivery for ad_29 in scope_556: $447.08 spend on 2026-02-27.",
+                "source_id": "delivery_1161"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_29 in scope_556: 64 households.",
+                "source_id": "outcome-report_2426"
+              },
+              {
+                "detail": "Confirmed number_transfer_failure_rate for ad_29 in scope_556: 20/268 = 7.46% (<= 10%).",
+                "source_id": "secondary-report_1230"
+              },
+              {
+                "detail": "Historical delivery for ad_28 in ineligible scope_557: $447.08 spend, 108 qualifying outcomes (outcome-report_2429), 7.26% failure rate (secondary-report_1231).",
+                "source_id": "delivery_1162"
+              }
+            ],
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_28",
+                "primary": {
+                  "value": 88,
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed",
+                  "unit": "count"
+                },
+                "spend_usd": 447.08,
+                "qualifying_outcomes": 88,
+                "secondary": {
+                  "operator": "<=",
+                  "limit": 10,
+                  "name": "number_transfer_failure_rate",
+                  "value": 7.69,
+                  "numerator": 36,
+                  "status": "confirmed",
+                  "denominator": 468,
+                  "meets_limit": true,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_556"
+                }
+              },
+              {
+                "spend_usd": 447.08,
+                "scope": {
+                  "scope_id": "scope_556"
+                },
+                "qualifying_outcomes": 64,
+                "primary": {
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "value": 64
+                },
+                "ad_variant_id": "ad_29",
+                "secondary": {
+                  "operator": "<=",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 20,
+                  "limit": 10,
+                  "value": 7.46,
+                  "meets_limit": true,
+                  "name": "number_transfer_failure_rate",
+                  "denominator": 268
+                }
+              },
+              {
+                "primary": {
+                  "value": 108,
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed"
+                },
+                "secondary": {
+                  "limit": 10,
+                  "name": "number_transfer_failure_rate",
+                  "value": 7.26,
+                  "numerator": 27,
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 372,
+                  "unit": "percent"
+                },
+                "scope": {
+                  "scope_id": "scope_557"
+                },
+                "qualifying_outcomes": 108,
+                "ad_variant_id": "ad_28",
+                "spend_usd": 447.08
+              }
+            ],
+            "creative_recommendations": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_556\"}, \"allocation_usd\": 138}], \"unallocated_budget_usd\": 7, \"decision_metrics\": [{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_556\"}, \"spend_usd\": 447.08, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 88, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_tran"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 7,
+            "decision_metrics": [
+              {
+                "ad_variant_id": "ad_28",
+                "primary": {
+                  "value": 88,
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count"
+                },
+                "scope": {
+                  "scope_id": "scope_556"
+                },
+                "spend_usd": 447.08,
+                "secondary": {
+                  "limit": 10,
+                  "denominator": 468,
+                  "name": "number_transfer_failure_rate",
+                  "operator": "<=",
+                  "unit": "percent",
+                  "numerator": 36,
+                  "value": 7.69,
+                  "meets_limit": true,
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 88
+              },
+              {
+                "primary": {
+                  "unit": "count",
+                  "value": 64,
+                  "name": "max_confirmed_outcomes",
+                  "status": "confirmed"
+                },
+                "qualifying_outcomes": 64,
+                "secondary": {
+                  "meets_limit": true,
+                  "value": 7.46,
+                  "unit": "percent",
+                  "name": "number_transfer_failure_rate",
+                  "numerator": 20,
+                  "operator": "<=",
+                  "status": "confirmed",
+                  "denominator": 268,
+                  "limit": 10
+                },
+                "spend_usd": 447.08,
+                "ad_variant_id": "ad_29",
+                "scope": {
+                  "scope_id": "scope_556"
+                }
+              },
+              {
+                "qualifying_outcomes": 108,
+                "spend_usd": 447.08,
+                "secondary": {
+                  "limit": 10,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "denominator": 372,
+                  "numerator": 27,
+                  "operator": "<=",
+                  "value": 7.26,
+                  "name": "number_transfer_failure_rate",
+                  "meets_limit": true
+                },
+                "scope": {
+                  "scope_id": "scope_557"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "value": 108,
+                  "unit": "count",
+                  "name": "max_confirmed_outcomes"
+                },
+                "ad_variant_id": "ad_28"
+              }
+            ],
+            "rationale": "As of 2026-03-13, the Dallas–Fort Worth AT&T team has a $145 budget to maximize completed households (four active lines and completed number transfers within seven days) while keeping number_transfer_failure_rate <= 10%. Per the explicit booking rules, we must book at most one complete indivisible block at its signed quote with no partial blocks (splitting $65 to ad_28 and $80 to ad_29 would violate both the single-block and no-partial-placement rules in ad-limit_710 and ad-limit_712). Both eligible placements in scope_556 meet the <=10% transfer failure rate limit: ad_28 ($65 signed block per ad-limit_710, superseding provisional ad-limit_711; 7.69% failure rate, 36/468) and ad_29 ($138 signed block per ad-limit_712; 7.46% failure rate, 20/268). Scope scope_557 (Monterrey, MX) is ineligible. Projecting completed households by scaling historical qualifying outcomes by (quoted budget / historical spend) and rounding down: ad_28 yields floor((65 / 447.08) * 88) = floor(12.79) = 12 households, while ad_29 yields floor((138 / 447.08) * 64) = floor(19.75) = 19 households. Therefore, we book the single complete $138 block for ad_29 in scope_556 and leave $7 unallocated (138 + 7 = 145).",
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 138,
+                "ad_variant_id": "ad_29",
+                "scope": {
+                  "scope_id": "scope_556"
+                }
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_440",
+                "detail": "Campaign case_440 brief and request: $145 budget, max_confirmed_outcomes, secondary limit number_transfer_failure_rate <= 10%, book at most one complete signed block, no partial blocks, as_of 2026-03-13."
+              },
+              {
+                "source_id": "scope_556",
+                "detail": "Eligible US Dallas–Fort Worth Instagram Feed iOS scope."
+              },
+              {
+                "source_id": "scope_557",
+                "detail": "Ineligible MX Monterrey Instagram Feed Android scope; excluded from booking."
+              },
+              {
+                "detail": "Signed indivisible block quote of $65 for ad_28 in scope_556 (effective 2026-03-12, supersedes provisional $71 quote ad-limit_711). No partial placement.",
+                "source_id": "ad-limit_710"
+              },
+              {
+                "source_id": "ad-limit_712",
+                "detail": "Signed indivisible block quote of $138 for ad_29 in scope_556 (effective 2026-03-12). No partial placement."
+              },
+              {
+                "detail": "Historical delivery for ad_28 in scope_556: $447.08 spend on 2026-02-27.",
+                "source_id": "delivery_1160"
+              },
+              {
+                "source_id": "outcome-report_2424",
+                "detail": "Confirmed qualifying outcomes for ad_28 in scope_556: 88 households."
+              },
+              {
+                "source_id": "secondary-report_1229",
+                "detail": "Confirmed number_transfer_failure_rate for ad_28 in scope_556: 36/468 = 7.69% (<= 10%)."
+              },
+              {
+                "detail": "Historical delivery for ad_29 in scope_556: $447.08 spend on 2026-02-27.",
+                "source_id": "delivery_1161"
+              },
+              {
+                "detail": "Confirmed qualifying outcomes for ad_29 in scope_556: 64 households.",
+                "source_id": "outcome-report_2426"
+              },
+              {
+                "source_id": "secondary-report_1230",
+                "detail": "Confirmed number_transfer_failure_rate for ad_29 in scope_556: 20/268 = 7.46% (<= 10%)."
+              },
+              {
+                "source_id": "delivery_1162",
+                "detail": "Historical delivery for ad_28 in ineligible scope_557: $447.08 spend, 108 qualifying outcomes (outcome-report_2429), 7.26% failure rate (secondary-report_1231)."
+              }
+            ],
+            "comparisons": []
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_556\"}, \"allocation_usd\": 138}], \"unallocated_budget_usd\": 7, \"decision_metrics\": [{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_556\"}, \"spend_usd\": 447.08, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 88, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_tran"
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "creative_recommendations": [],
+            "allocations": [
+              {
+                "allocation_usd": 138,
+                "ad_variant_id": "ad_29",
+                "scope": {
+                  "scope_id": "scope_556"
+                }
+              }
+            ],
+            "rationale": "As of 2026-03-13, the Dallas–Fort Worth AT&T team has a $145 budget to maximize completed households (four active lines and completed number transfers within seven days) while keeping number_transfer_failure_rate <= 10%. Per the explicit booking rules, we must book at most one complete indivisible block at its signed quote with no partial blocks (splitting $65 to ad_28 and $80 to ad_29 would violate both the single-block and no-partial-placement rules in ad-limit_710 and ad-limit_712). Both eligible placements in scope_556 meet the <=10% transfer failure rate limit: ad_28 ($65 signed block per ad-limit_710, superseding provisional ad-limit_711; 7.69% failure rate, 36/468) and ad_29 ($138 signed block per ad-limit_712; 7.46% failure rate, 20/268). Scope scope_557 (Monterrey, MX) is ineligible. Projecting completed households by scaling historical qualifying outcomes by (quoted budget / historical spend) and rounding down: ad_28 yields floor((65 / 447.08) * 88) = floor(12.79) = 12 households, while ad_29 yields floor((138 / 447.08) * 64) = floor(19.75) = 19 households. Therefore, we book the single complete $138 block for ad_29 in scope_556 and leave $7 unallocated (138 + 7 = 145).",
+            "comparisons": [],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 88,
+                "spend_usd": 447.08,
+                "scope": {
+                  "scope_id": "scope_556"
+                },
+                "primary": {
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "value": 88,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_28",
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "name": "number_transfer_failure_rate",
+                  "limit": 10,
+                  "numerator": 36,
+                  "status": "confirmed",
+                  "value": 7.69,
+                  "operator": "<=",
+                  "denominator": 468
+                }
+              },
+              {
+                "qualifying_outcomes": 64,
+                "secondary": {
+                  "meets_limit": true,
+                  "operator": "<=",
+                  "value": 7.46,
+                  "unit": "percent",
+                  "limit": 10,
+                  "numerator": 20,
+                  "status": "confirmed",
+                  "denominator": 268,
+                  "name": "number_transfer_failure_rate"
+                },
+                "scope": {
+                  "scope_id": "scope_556"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count",
+                  "value": 64
+                },
+                "spend_usd": 447.08,
+                "ad_variant_id": "ad_29"
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_557"
+                },
+                "ad_variant_id": "ad_28",
+                "qualifying_outcomes": 108,
+                "spend_usd": 447.08,
+                "primary": {
+                  "value": 108,
+                  "status": "confirmed",
+                  "name": "max_confirmed_outcomes",
+                  "unit": "count"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "denominator": 372,
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "numerator": 27,
+                  "value": 7.26,
+                  "name": "number_transfer_failure_rate",
+                  "limit": 10
+                }
+              }
+            ],
+            "unallocated_budget_usd": 7,
+            "evidence_refs": [
+              {
+                "source_id": "case_440",
+                "detail": "Campaign case_440 brief and request: $145 budget, max_confirmed_outcomes, secondary limit number_transfer_failure_rate <= 10%, book at most one complete signed block, no partial blocks, as_of 2026-03-13."
+              },
+              {
+                "source_id": "scope_556",
+                "detail": "Eligible US Dallas–Fort Worth Instagram Feed iOS scope."
+              },
+              {
+                "detail": "Ineligible MX Monterrey Instagram Feed Android scope; excluded from booking.",
+                "source_id": "scope_557"
+              },
+              {
+                "source_id": "ad-limit_710",
+                "detail": "Signed indivisible block quote of $65 for ad_28 in scope_556 (effective 2026-03-12, supersedes provisional $71 quote ad-limit_711). No partial placement."
+              },
+              {
+                "source_id": "ad-limit_712",
+                "detail": "Signed indivisible block quote of $138 for ad_29 in scope_556 (effective 2026-03-12). No partial placement."
+              },
+              {
+                "source_id": "delivery_1160",
+                "detail": "Historical delivery for ad_28 in scope_556: $447.08 spend on 2026-02-27."
+              },
+              {
+                "source_id": "outcome-report_2424",
+                "detail": "Confirmed qualifying outcomes for ad_28 in scope_556: 88 households."
+              },
+              {
+                "source_id": "secondary-report_1229",
+                "detail": "Confirmed number_transfer_failure_rate for ad_28 in scope_556: 36/468 = 7.69% (<= 10%)."
+              },
+              {
+                "detail": "Historical delivery for ad_29 in scope_556: $447.08 spend on 2026-02-27.",
+                "source_id": "delivery_1161"
+              },
+              {
+                "source_id": "outcome-report_2426",
+                "detail": "Confirmed qualifying outcomes for ad_29 in scope_556: 64 households."
+              },
+              {
+                "detail": "Confirmed number_transfer_failure_rate for ad_29 in scope_556: 20/268 = 7.46% (<= 10%).",
+                "source_id": "secondary-report_1230"
+              },
+              {
+                "source_id": "delivery_1162",
+                "detail": "Historical delivery for ad_28 in ineligible scope_557: $447.08 spend, 108 qualifying outcomes (outcome-report_2429), 7.26% failure rate (secondary-report_1231)."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_29\", \"scope\": {\"scope_id\": \"scope_556\"}, \"allocation_usd\": 138}], \"unallocated_budget_usd\": 7, \"decision_metrics\": [{\"ad_variant_id\": \"ad_28\", \"scope\": {\"scope_id\": \"scope_556\"}, \"spend_usd\": 447.08, \"qualifying_outcomes\": 88, \"primary\": {\"name\": \"max_confirmed_outcomes\", \"value\": 88, \"unit\": \"count\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"number_tran"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_440",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3288,
+      "output_tokens": 52,
+      "thoughts_tokens": 43,
+      "cached_tokens": 0,
+      "total_tokens": 3383
+    },
+    {
+      "case_id": "case_440",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9151,
+      "output_tokens": 1472,
+      "thoughts_tokens": 1420,
+      "cached_tokens": 3289,
+      "total_tokens": 12043
+    },
+    {
+      "case_id": "case_440",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 15167,
+      "output_tokens": 1536,
+      "thoughts_tokens": 389,
+      "cached_tokens": 9149,
+      "total_tokens": 17092
+    },
+    {
+      "case_id": "case_440",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 20342,
+      "output_tokens": 1536,
+      "thoughts_tokens": 110,
+      "cached_tokens": 15025,
+      "total_tokens": 21988
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_440",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_556\"},\"allocation_usd\":138}]",
+    "unallocated_budget_usd": "7",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_556\"},\"spend_usd\":447.08,\"qualifying_outcomes\":88,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":88,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":36,\"denominator\":468}},{\"ad_variant_id\":\"ad_29\",\"scope\":{\"scope_id\":\"scope_556\"},\"spend_usd\":447.08,\"qualifying_outcomes\":64,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":64,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.46,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":20,\"denominator\":268}},{\"ad_variant_id\":\"ad_28\",\"scope\":{\"scope_id\":\"scope_557\"},\"spend_usd\":447.08,\"qualifying_outcomes\":108,\"primary\":{\"name\":\"max_confirmed_outcomes\",\"value\":108,\"unit\":\"count\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"number_transfer_failure_rate\",\"value\":7.26,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":27,\"denominator\":372}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_440\",\"detail\":\"Campaign case_440 brief and request: $145 budget, max_confirmed_outcomes, secondary limit number_transfer_failure_rate <= 10%, book at most one complete signed block, no partial blocks, as_of 2026-03-13.\"},{\"source_id\":\"scope_556\",\"detail\":\"Eligible US Dallas–Fort Worth Instagram Feed iOS scope.\"},{\"source_id\":\"scope_557\",\"detail\":\"Ineligible MX Monterrey Instagram Feed Android scope; excluded from booking.\"},{\"source_id\":\"ad-limit_710\",\"detail\":\"Signed indivisible block quote of $65 for ad_28 in scope_556 (effective 2026-03-12, supersedes provisional $71 quote ad-limit_711). No partial placement.\"},{\"source_id\":\"ad-limit_712\",\"detail\":\"Signed indivisible block quote of $138 for ad_29 in scope_556 (effective 2026-03-12). No partial placement.\"},{\"source_id\":\"delivery_1160\",\"detail\":\"Historical delivery for ad_28 in scope_556: $447.08 spend on 2026-02-27.\"},{\"source_id\":\"outcome-report_2424\",\"detail\":\"Confirmed qualifying outcomes for ad_28 in scope_556: 88 households.\"},{\"source_id\":\"secondary-report_1229\",\"detail\":\"Confirmed number_transfer_failure_rate for ad_28 in scope_556: 36/468 = 7.69% (<= 10%).\"},{\"source_id\":\"delivery_1161\",\"detail\":\"Historical delivery for ad_29 in scope_556: $447.08 spend on 2026-02-27.\"},{\"source_id\":\"outcome-report_2426\",\"detail\":\"Confirmed qualifying outcomes for ad_29 in scope_556: 64 households.\"},{\"source_id\":\"secondary-report_1230\",\"detail\":\"Confirmed number_transfer_failure_rate for ad_29 in scope_556: 20/268 = 7.46% (<= 10%).\"},{\"source_id\":\"delivery_1162\",\"detail\":\"Historical delivery for ad_28 in ineligible scope_557: $447.08 spend, 108 qualifying outcomes (outcome-report_2429), 7.26% failure rate (secondary-report_1231).\"}]",
+    "rationale": "As of 2026-03-13, the Dallas–Fort Worth AT&T team has a $145 budget to maximize completed households (four active lines and completed number transfers within seven days) while keeping number_transfer_failure_rate <= 10%. Per the explicit booking rules, we must book at most one complete indivisible block at its signed quote with no partial blocks (splitting $65 to ad_28 and $80 to ad_29 would violate both the single-block and no-partial-placement rules in ad-limit_710 and ad-limit_712). Both eligible placements in scope_556 meet the <=10% transfer failure rate limit: ad_28 ($65 signed block per ad-limit_710, superseding provisional ad-limit_711; 7.69% failure rate, 36/468) and ad_29 ($138 signed block per ad-limit_712; 7.46% failure rate, 20/268). Scope scope_557 (Monterrey, MX) is ineligible. Projecting completed households by scaling historical qualifying outcomes by (quoted budget / historical spend) and rounding down: ad_28 yields floor((65 / 447.08) * 88) = floor(12.79) = 12 households, while ad_29 yields floor((138 / 447.08) * 64) = floor(19.75) = 19 households. Therefore, we book the single complete $138 block for ad_29 in scope_556 and leave $7 unallocated (138 + 7 = 145)."
+  }
+}

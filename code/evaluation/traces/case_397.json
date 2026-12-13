@@ -1,0 +1,330 @@
+{
+  "case_id": "case_397",
+  "campaign_id": "campaign_27",
+  "as_of": "2026-05-07",
+  "elapsed_sec": 74.94,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_397"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_397"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_208",
+            "focus_question": "What is shown in the opening second (00:00-00:01) and key timestamps of this 15s video? Is there a legible Salted Caramel Creme wrapper in the opening second, or is it a lifestyle/commuter shot? Describe the exact visual scenes and timestamps."
+          }
+        },
+        {
+          "name": "inspect_creative_media",
+          "args": {
+            "ad_id": "ad_209",
+            "focus_question": "What is shown in the opening second (00:00-00:01) and key timestamps of this 6s video? Is there a legible Salted Caramel Creme wrapper in the opening second, or is it a lifestyle/commuter shot? Describe the exact visual scenes and timestamps."
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "inspect_creative_media"
+        },
+        {
+          "name": "inspect_creative_media"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "unallocated_budget_usd": 0,
+            "creative_recommendations": [
+              {
+                "source_id": "ad_209",
+                "element": "ad_copy",
+                "reference": "00:00–00:01 legible Salted Caramel Creme wrapper close-up; current ad_copy: \"Check which featured HERSHEY’S Creme Bars are available at a participating retailer.\"",
+                "ad_variant_id": "ad_209",
+                "proposed_change": "Test replacing the generic caption (\"Check which featured HERSHEY’S Creme Bars are available at a participating retailer.\") with flavor-specific copy naming Salted Caramel and Affogato (e.g., \"Try Salted Caramel or Affogato HERSHEY’S Creme Bars—check stock at a participating retailer.\") while keeping the approved 6s video, 00:00–00:01 legible Salted Caramel Creme wrapper cue, and \"Shop Now\" CTA fixed.",
+                "reason": "ad_209 is the only rollout-ready creative that satisfies the 2026-05-06 flavor-first opening requirement (ad-limit_874), and isolating a single flavor-explicit copy change tests whether naming the featured flavors improves cost per retained order and reduces substitutions."
+              }
+            ],
+            "evidence_refs": [
+              {
+                "source_id": "case_397",
+                "detail": "Case request: $160 budget, cost_per_outcome objective, featured_bar_substitution_rate <= 10%, as_of 2026-05-07, decision_deadline 2026-05-11."
+              },
+              {
+                "source_id": "scope_1277",
+                "detail": "Eligible Northeast YouTube in-feed iOS 55+ scope, max_spend_usd $160."
+              },
+              {
+                "detail": "Ineligible Midwest YouTube in-feed Android 55+ scope (eligible=0).",
+                "source_id": "scope_1278"
+              },
+              {
+                "detail": "Signed 2026-05-06 trafficking handoff for ad_208 requiring a legible Salted Caramel Creme wrapper in the opening second; supersedes 2026-05-04 commuter-story spec.",
+                "source_id": "ad-limit_873"
+              },
+              {
+                "detail": "Signed 2026-05-06 trafficking handoff for ad_209 requiring a legible Salted Caramel Creme wrapper in the opening second; max_spend_usd $160.",
+                "source_id": "ad-limit_874"
+              },
+              {
+                "source_id": "ad_208",
+                "detail": "15s video opens 00:00–00:01 on a blurred subway lifestyle shot with illegible flavor text (Salted Caramel Creme wrapper not clearly legible until 00:11–00:14); fails ad-limit_873."
+              },
+              {
+                "source_id": "ad_209",
+                "detail": "6s video opens 00:00–00:01 on a close-up of a hand holding a clearly legible HERSHEY'S Salted Caramel Creme wrapper; satisfies ad-limit_874."
+              },
+              {
+                "detail": "Completed A/B test comparing arm_01 (ad_208, delivery_2232) vs arm_02 (ad_209, delivery_2233) with identical copy, CTA, audience, placement, offer, and destination.",
+                "source_id": "ab-test_397"
+              },
+              {
+                "source_id": "outcome-report_5252",
+                "detail": "Confirmed 101 retained orders for ad_208 in scope_1277 ($7.84 cost per retained order on $791.44 spend)."
+              },
+              {
+                "source_id": "secondary-report_2260",
+                "detail": "Confirmed 6.52% substitution rate (24/368 <= 10%) for ad_208 in scope_1277."
+              },
+              {
+                "detail": "Confirmed 75 retained orders for ad_209 in scope_1277 ($10.55 cost per retained order on $791.44 spend).",
+                "source_id": "outcome-report_5253"
+              },
+              {
+                "detail": "Confirmed 7.41% substitution rate (32/432 <= 10%) for ad_209 in scope_1277.",
+                "source_id": "secondary-report_2261"
+              },
+              {
+                "source_id": "video-segment_612",
+                "detail": "Opening-second playback window (00:00–00:01) for delivery_2232 (ad_208) and delivery_2233 (ad_209), confirming 79% retention in the opening second for both."
+              }
+            ],
+            "rationale": "Allocate the full $160 budget ($0 unallocated) to ad_209 in eligible Northeast scope_1277 as of 2026-05-07 (ahead of the 2026-05-11 deadline). Although ad_208 (arm_01) delivered a lower cost per retained order ($7.84 vs $10.55) and lower substitution rate (6.52% vs 7.41%) in completed test ab-test_397, the 2026-05-06 signed trafficking handoff (ad-limit_873/ad-limit_874) supersedes the earlier commuter-story spec and requires a legible Salted Caramel Creme wrapper in the opening second (00:00–00:01). Visual inspection confirms ad_208 opens at 00:00–00:01 on a motion-blurred subway lifestyle shot with illegible flavor text (Salted Caramel Creme is not legible until 00:11–00:14), disqualifying it from today's placement. In contrast, ad_209 opens at 00:00–00:01 on a close-up of a hand holding a clearly legible HERSHEY'S Salted Caramel Creme wrapper, meets the <=10% featured_bar_substitution_rate limit (7.41%, 32/432), and fits the $160 cap. ad_130 is excluded because scope_1278 (Midwest Android) is ineligible. For the next test on rollout-ready ad_209, isolate a single ad-copy change (flavor-named copy vs the current generic copy) while holding the approved 6s video, 00:00–00:01 wrapper cue, audience, placement, offer, destination, and \"Shop Now\" CTA fixed.",
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 101,
+                "ad_variant_id": "ad_208",
+                "spend_usd": 791.44,
+                "secondary": {
+                  "status": "confirmed",
+                  "meets_limit": true,
+                  "value": 6.52,
+                  "limit": 10,
+                  "unit": "percent",
+                  "numerator": 24,
+                  "operator": "<=",
+                  "denominator": 368,
+                  "name": "featured_bar_substitution_rate"
+                },
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 7.84
+                },
+                "scope": {
+                  "scope_id": "scope_1277"
+                }
+              },
+              {
+                "qualifying_outcomes": 75,
+                "secondary": {
+                  "denominator": 432,
+                  "numerator": 32,
+                  "name": "featured_bar_substitution_rate",
+                  "limit": 10,
+                  "unit": "percent",
+                  "value": 7.41,
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "status": "confirmed"
+                },
+                "ad_variant_id": "ad_209",
+                "primary": {
+                  "unit": "USD",
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "value": 10.55
+                },
+                "scope": {
+                  "scope_id": "scope_1277"
+                },
+                "spend_usd": 791.44
+              },
+              {
+                "scope": {
+                  "scope_id": "scope_1278"
+                },
+                "ad_variant_id": "ad_130",
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "status": "confirmed",
+                  "value": 4.61
+                },
+                "spend_usd": 677.04,
+                "qualifying_outcomes": 147,
+                "secondary": {
+                  "denominator": 973,
+                  "limit": 10,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "featured_bar_substitution_rate",
+                  "numerator": 70,
+                  "status": "confirmed",
+                  "value": 7.19,
+                  "meets_limit": true
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_209",
+                "scope": {
+                  "scope_id": "scope_1277"
+                },
+                "allocation_usd": 160
+              }
+            ],
+            "comparisons": [
+              {
+                "held_fixed": [
+                  "eligible_randomized_audience",
+                  "placement",
+                  "delivery_dates",
+                  "qualifying_cohort",
+                  "offer",
+                  "destination",
+                  "ad_copy",
+                  "cta"
+                ],
+                "varied": [
+                  "video_opening_shot",
+                  "video_duration_and_cut"
+                ],
+                "comparison_id": "ab-test_397",
+                "finding": "arm_01 (ad_208, delivery_2232, 15s commuter-story cut) outperformed arm_02 (ad_209, delivery_2233, 6s flavor-first cut) on primary cost per retained order ($7.84 on 101 retained orders vs $10.55 on 75 retained orders; $791.44 spend each) and had a slightly lower featured_bar_substitution_rate (6.52%, 24/368 vs 7.41%, 32/432). Both arms met the <=10% substitution limit. However, the test varied both the opening shot (blurred commuter lifestyle shot vs legible Salted Caramel Creme wrapper close-up at 00:00–00:01) and the overall video duration/cut (15s vs 6s), so those video elements are confounded. Because ad_208 fails the 2026-05-06 signed trafficking handoff (ad-limit_873) requiring a legible Salted Caramel Creme wrapper in the opening second, only ad_209 is rollout-ready today.",
+                "arms": [
+                  "arm_01",
+                  "arm_02"
+                ],
+                "status": "analyzed"
+              },
+              {
+                "comparison_id": "",
+                "decision_rule": "Adopt the flavor-named copy variant only if it achieves a lower confirmed cost per retained order than the ad_209 control while maintaining featured_bar_substitution_rate <= 10%.",
+                "held_fixed": [
+                  "ad_209_6s_video_and_00:00-00:01_salted_caramel_wrapper_cue",
+                  "audience",
+                  "placement",
+                  "offer",
+                  "destination",
+                  "cta_Shop_Now"
+                ],
+                "status": "proposed",
+                "varied": [
+                  "ad_copy"
+                ],
+                "arms": [
+                  "ad_209_control_generic_copy",
+                  "ad_209_variant_flavor_named_copy"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_209\", \"scope\": {\"scope_id\": \"scope_1277\"}, \"allocation_usd\": 160}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_208\", \"scope\": {\"scope_id\": \"scope_1277\"}, \"spend_usd\": 791.44, \"qualifying_outcomes\": 101, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 7.84, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"featured_bar"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_397",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3298,
+      "output_tokens": 53,
+      "thoughts_tokens": 73,
+      "cached_tokens": 927,
+      "total_tokens": 3424
+    },
+    {
+      "case_id": "case_397",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9325,
+      "output_tokens": 192,
+      "thoughts_tokens": 289,
+      "cached_tokens": 3299,
+      "total_tokens": 9806
+    },
+    {
+      "case_id": "case_397",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 12540,
+      "output_tokens": 2553,
+      "thoughts_tokens": 2454,
+      "cached_tokens": 9323,
+      "total_tokens": 17547
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_397",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_209\",\"scope\":{\"scope_id\":\"scope_1277\"},\"allocation_usd\":160}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_208\",\"scope\":{\"scope_id\":\"scope_1277\"},\"spend_usd\":791.44,\"qualifying_outcomes\":101,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":7.84,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":368}},{\"ad_variant_id\":\"ad_209\",\"scope\":{\"scope_id\":\"scope_1277\"},\"spend_usd\":791.44,\"qualifying_outcomes\":75,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":10.55,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.41,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":32,\"denominator\":432}},{\"ad_variant_id\":\"ad_130\",\"scope\":{\"scope_id\":\"scope_1278\"},\"spend_usd\":677.04,\"qualifying_outcomes\":147,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.61,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"featured_bar_substitution_rate\",\"value\":7.19,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":70,\"denominator\":973}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":\"ad_209\",\"element\":\"ad_copy\",\"reference\":\"00:00–00:01 legible Salted Caramel Creme wrapper close-up; current ad_copy: \\\"Check which featured HERSHEY’S Creme Bars are available at a participating retailer.\\\"\",\"proposed_change\":\"Test replacing the generic caption (\\\"Check which featured HERSHEY’S Creme Bars are available at a participating retailer.\\\") with flavor-specific copy naming Salted Caramel and Affogato (e.g., \\\"Try Salted Caramel or Affogato HERSHEY’S Creme Bars—check stock at a participating retailer.\\\") while keeping the approved 6s video, 00:00–00:01 legible Salted Caramel Creme wrapper cue, and \\\"Shop Now\\\" CTA fixed.\",\"reason\":\"ad_209 is the only rollout-ready creative that satisfies the 2026-05-06 flavor-first opening requirement (ad-limit_874), and isolating a single flavor-explicit copy change tests whether naming the featured flavors improves cost per retained order and reduces substitutions.\",\"source_id\":\"ad_209\"}]",
+    "comparisons_json": "[{\"status\":\"analyzed\",\"comparison_id\":\"ab-test_397\",\"arms\":[\"arm_01\",\"arm_02\"],\"varied\":[\"video_opening_shot\",\"video_duration_and_cut\"],\"held_fixed\":[\"eligible_randomized_audience\",\"placement\",\"delivery_dates\",\"qualifying_cohort\",\"offer\",\"destination\",\"ad_copy\",\"cta\"],\"finding\":\"arm_01 (ad_208, delivery_2232, 15s commuter-story cut) outperformed arm_02 (ad_209, delivery_2233, 6s flavor-first cut) on primary cost per retained order ($7.84 on 101 retained orders vs $10.55 on 75 retained orders; $791.44 spend each) and had a slightly lower featured_bar_substitution_rate (6.52%, 24/368 vs 7.41%, 32/432). Both arms met the <=10% substitution limit. However, the test varied both the opening shot (blurred commuter lifestyle shot vs legible Salted Caramel Creme wrapper close-up at 00:00–00:01) and the overall video duration/cut (15s vs 6s), so those video elements are confounded. Because ad_208 fails the 2026-05-06 signed trafficking handoff (ad-limit_873) requiring a legible Salted Caramel Creme wrapper in the opening second, only ad_209 is rollout-ready today.\"},{\"status\":\"proposed\",\"comparison_id\":\"\",\"arms\":[\"ad_209_control_generic_copy\",\"ad_209_variant_flavor_named_copy\"],\"varied\":[\"ad_copy\"],\"held_fixed\":[\"ad_209_6s_video_and_00:00-00:01_salted_caramel_wrapper_cue\",\"audience\",\"placement\",\"offer\",\"destination\",\"cta_Shop_Now\"],\"decision_rule\":\"Adopt the flavor-named copy variant only if it achieves a lower confirmed cost per retained order than the ad_209 control while maintaining featured_bar_substitution_rate <= 10%.\"}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_397\",\"detail\":\"Case request: $160 budget, cost_per_outcome objective, featured_bar_substitution_rate <= 10%, as_of 2026-05-07, decision_deadline 2026-05-11.\"},{\"source_id\":\"scope_1277\",\"detail\":\"Eligible Northeast YouTube in-feed iOS 55+ scope, max_spend_usd $160.\"},{\"source_id\":\"scope_1278\",\"detail\":\"Ineligible Midwest YouTube in-feed Android 55+ scope (eligible=0).\"},{\"source_id\":\"ad-limit_873\",\"detail\":\"Signed 2026-05-06 trafficking handoff for ad_208 requiring a legible Salted Caramel Creme wrapper in the opening second; supersedes 2026-05-04 commuter-story spec.\"},{\"source_id\":\"ad-limit_874\",\"detail\":\"Signed 2026-05-06 trafficking handoff for ad_209 requiring a legible Salted Caramel Creme wrapper in the opening second; max_spend_usd $160.\"},{\"source_id\":\"ad_208\",\"detail\":\"15s video opens 00:00–00:01 on a blurred subway lifestyle shot with illegible flavor text (Salted Caramel Creme wrapper not clearly legible until 00:11–00:14); fails ad-limit_873.\"},{\"source_id\":\"ad_209\",\"detail\":\"6s video opens 00:00–00:01 on a close-up of a hand holding a clearly legible HERSHEY'S Salted Caramel Creme wrapper; satisfies ad-limit_874.\"},{\"source_id\":\"ab-test_397\",\"detail\":\"Completed A/B test comparing arm_01 (ad_208, delivery_2232) vs arm_02 (ad_209, delivery_2233) with identical copy, CTA, audience, placement, offer, and destination.\"},{\"source_id\":\"outcome-report_5252\",\"detail\":\"Confirmed 101 retained orders for ad_208 in scope_1277 ($7.84 cost per retained order on $791.44 spend).\"},{\"source_id\":\"secondary-report_2260\",\"detail\":\"Confirmed 6.52% substitution rate (24/368 <= 10%) for ad_208 in scope_1277.\"},{\"source_id\":\"outcome-report_5253\",\"detail\":\"Confirmed 75 retained orders for ad_209 in scope_1277 ($10.55 cost per retained order on $791.44 spend).\"},{\"source_id\":\"secondary-report_2261\",\"detail\":\"Confirmed 7.41% substitution rate (32/432 <= 10%) for ad_209 in scope_1277.\"},{\"source_id\":\"video-segment_612\",\"detail\":\"Opening-second playback window (00:00–00:01) for delivery_2232 (ad_208) and delivery_2233 (ad_209), confirming 79% retention in the opening second for both.\"}]",
+    "rationale": "Allocate the full $160 budget ($0 unallocated) to ad_209 in eligible Northeast scope_1277 as of 2026-05-07 (ahead of the 2026-05-11 deadline). Although ad_208 (arm_01) delivered a lower cost per retained order ($7.84 vs $10.55) and lower substitution rate (6.52% vs 7.41%) in completed test ab-test_397, the 2026-05-06 signed trafficking handoff (ad-limit_873/ad-limit_874) supersedes the earlier commuter-story spec and requires a legible Salted Caramel Creme wrapper in the opening second (00:00–00:01). Visual inspection confirms ad_208 opens at 00:00–00:01 on a motion-blurred subway lifestyle shot with illegible flavor text (Salted Caramel Creme is not legible until 00:11–00:14), disqualifying it from today's placement. In contrast, ad_209 opens at 00:00–00:01 on a close-up of a hand holding a clearly legible HERSHEY'S Salted Caramel Creme wrapper, meets the <=10% featured_bar_substitution_rate limit (7.41%, 32/432), and fits the $160 cap. ad_130 is excluded because scope_1278 (Midwest Android) is ineligible. For the next test on rollout-ready ad_209, isolate a single ad-copy change (flavor-named copy vs the current generic copy) while holding the approved 6s video, 00:00–00:01 wrapper cue, audience, placement, offer, destination, and \"Shop Now\" CTA fixed."
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "case_id": "case_601",
+  "campaign_id": "campaign_03",
+  "as_of": "2026-06-06",
+  "elapsed_sec": 23.25,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_601"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_601"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "rationale": "As of 2026-06-06, allocate the full $130 budget to ad_13 in eligible Seattle scope_1361 (within its $130 cap), leaving $0 unallocated. Among eligible placements, ad_13 delivers the lowest confirmed cost per first fulfilled attributed app order at $4.58 ($732.72 / 160 outcomes) and the lowest confirmed 7-day uninstall rate at 6.52% (24/368, <= 10%), outperforming ad_12 in scope_1361 ($5.72 CPA; 7.69% uninstall rate). Although ad_12 achieved $3.60 CPA in scope_1362 (Boston), that scope is ineligible (eligible=0) and cannot be funded. Dunkin’ (ad_17, reference extract delivery_2348 in scope_1360) should not be used to set an engagement target for Starbucks’ next creative test: it is a non-bookable peer creative with a different brand/offer, engagement is not the campaign’s primary KPI (first fulfilled attributed app orders with <= 10% 7-day uninstall rate), and delivery_2348 shows $6.95 CPA ($486.43 / 70 orders) with no confirmed 7-day uninstall rate. However, Dunkin’s ad_17 inspires a testable UGC-style creative concept using a vertical close-up of a creator holding a coffee and breakfast item with a concise centered text overlay.",
+            "evidence_refs": [
+              {
+                "detail": "Case brief, $130 budget, as_of 2026-06-06, cost_per_outcome objective for first_fulfilled_attributed_app_order with seven_day_uninstall_rate <= 10%.",
+                "source_id": "case_601"
+              },
+              {
+                "detail": "Eligible Seattle Facebook feed iOS scope with $130 max spend cap.",
+                "source_id": "scope_1361"
+              },
+              {
+                "detail": "Ineligible Boston Facebook feed iOS scope (eligible=0, bookable=false).",
+                "source_id": "scope_1362"
+              },
+              {
+                "source_id": "delivery_2345",
+                "detail": "ad_13 in scope_1361: $732.72 spend, 160 first fulfilled attributed app orders ($4.58 CPA)."
+              },
+              {
+                "detail": "Confirmed 160 first_fulfilled_attributed_app_order outcomes for ad_13 in scope_1361.",
+                "source_id": "outcome-report_4924"
+              },
+              {
+                "detail": "Confirmed seven_day_uninstall_rate of 6.52% (24/368) for ad_13 in scope_1361, meeting <= 10% limit.",
+                "source_id": "secondary-report_2359"
+              },
+              {
+                "detail": "ad_12 in scope_1361: $732.72 spend, 128 first fulfilled attributed app orders ($5.72 CPA).",
+                "source_id": "delivery_2346"
+              },
+              {
+                "source_id": "outcome-report_4926",
+                "detail": "Confirmed 128 first_fulfilled_attributed_app_order outcomes for ad_12 in scope_1361."
+              },
+              {
+                "detail": "Confirmed seven_day_uninstall_rate of 7.69% (31/403) for ad_12 in scope_1361, meeting <= 10% limit.",
+                "source_id": "secondary-report_2360"
+              },
+              {
+                "source_id": "delivery_2347",
+                "detail": "ad_12 in ineligible scope_1362: $862.96 spend, 240 outcomes ($3.60 CPA), 7.87% uninstall rate (80/1016)."
+              },
+              {
+                "source_id": "delivery_2348",
+                "detail": "Reference Dunkin’ peer extract (ad_17, scope_1360): $486.43 spend, 70 first fulfilled attributed app orders ($6.95 CPA), no confirmed 7-day uninstall rate report."
+              },
+              {
+                "detail": "Confirmed 70 first_fulfilled_attributed_app_order outcomes for Dunkin’ peer reference delivery_2348.",
+                "source_id": "outcome-report_4931"
+              },
+              {
+                "source_id": "ad_17",
+                "detail": "Dunkin’ peer static image creative featuring UGC-style close-up holding breakfast sandwich and iced coffee with 'trying Dunkin’s $6 Meal Deal' overlay."
+              }
+            ],
+            "comparisons": [],
+            "creative_recommendations": [
+              {
+                "proposed_change": "Test a vertical, organic creator/UGC-style close-up featuring a person holding a Starbucks iced beverage and breakfast item toward the camera with a short centered white serif text overlay (e.g., highlighting a quick Starbucks app pickup combo), paired with a clear mobile-order pickup CTA.",
+                "source_id": "ad_17",
+                "reference": "Vertical UGC-style chest-up close-up holding 1 breakfast sandwich (lower-left) and 1 iced coffee cup (lower-right) with centered two-line white serif text overlay 'trying Dunkin’s $6 Meal Deal'",
+                "ad_variant_id": null,
+                "element": "visual_format_and_overlay",
+                "reason": "Adapts the approachable, native-feed UGC taste-test framing from Dunkin’s peer creative while staying aligned with Starbucks’ mobile-order and scheduled-pickup conversion goal."
+              }
+            ],
+            "decision_metrics": [
+              {
+                "qualifying_outcomes": 160,
+                "spend_usd": 732.72,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 4.58
+                },
+                "ad_variant_id": "ad_13",
+                "scope": {
+                  "scope_id": "scope_1361"
+                },
+                "secondary": {
+                  "status": "confirmed",
+                  "unit": "percent",
+                  "operator": "<=",
+                  "meets_limit": true,
+                  "denominator": 368,
+                  "limit": 10,
+                  "value": 6.52,
+                  "numerator": 24,
+                  "name": "seven_day_uninstall_rate"
+                }
+              },
+              {
+                "spend_usd": 732.72,
+                "scope": {
+                  "scope_id": "scope_1361"
+                },
+                "ad_variant_id": "ad_12",
+                "qualifying_outcomes": 128,
+                "primary": {
+                  "name": "cost_per_outcome",
+                  "status": "confirmed",
+                  "unit": "USD",
+                  "value": 5.72
+                },
+                "secondary": {
+                  "denominator": 403,
+                  "meets_limit": true,
+                  "unit": "percent",
+                  "operator": "<=",
+                  "name": "seven_day_uninstall_rate",
+                  "value": 7.69,
+                  "status": "confirmed",
+                  "limit": 10,
+                  "numerator": 31
+                }
+              },
+              {
+                "qualifying_outcomes": 240,
+                "scope": {
+                  "scope_id": "scope_1362"
+                },
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "value": 3.6,
+                  "unit": "USD"
+                },
+                "secondary": {
+                  "meets_limit": true,
+                  "denominator": 1016,
+                  "numerator": 80,
+                  "operator": "<=",
+                  "name": "seven_day_uninstall_rate",
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "limit": 10,
+                  "value": 7.87
+                },
+                "ad_variant_id": "ad_12",
+                "spend_usd": 862.96
+              }
+            ],
+            "unallocated_budget_usd": 0,
+            "allocations": [
+              {
+                "ad_variant_id": "ad_13",
+                "scope": {
+                  "scope_id": "scope_1361"
+                },
+                "allocation_usd": 130
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_1361\"}, \"allocation_usd\": 130}], \"unallocated_budget_usd\": 0, \"decision_metrics\": [{\"ad_variant_id\": \"ad_13\", \"scope\": {\"scope_id\": \"scope_1361\"}, \"spend_usd\": 732.72, \"qualifying_outcomes\": 160, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4.58, \"unit\": \"USD\", \"status\": \"confirmed\"}, \"secondary\": {\"name\": \"seven_day_unin"
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_601",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3241,
+      "output_tokens": 53,
+      "thoughts_tokens": 29,
+      "cached_tokens": 0,
+      "total_tokens": 3323
+    },
+    {
+      "case_id": "case_601",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 9528,
+      "output_tokens": 1760,
+      "thoughts_tokens": 1239,
+      "cached_tokens": 3242,
+      "total_tokens": 12527
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_601",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1361\"},\"allocation_usd\":130}]",
+    "unallocated_budget_usd": "0",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_13\",\"scope\":{\"scope_id\":\"scope_1361\"},\"spend_usd\":732.72,\"qualifying_outcomes\":160,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.58,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":6.52,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":24,\"denominator\":368}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1361\"},\"spend_usd\":732.72,\"qualifying_outcomes\":128,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.72,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.69,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":31,\"denominator\":403}},{\"ad_variant_id\":\"ad_12\",\"scope\":{\"scope_id\":\"scope_1362\"},\"spend_usd\":862.96,\"qualifying_outcomes\":240,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.6,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"seven_day_uninstall_rate\",\"value\":7.87,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":10,\"meets_limit\":true,\"numerator\":80,\"denominator\":1016}}]",
+    "creative_recommendations_json": "[{\"ad_variant_id\":null,\"element\":\"visual_format_and_overlay\",\"reference\":\"Vertical UGC-style chest-up close-up holding 1 breakfast sandwich (lower-left) and 1 iced coffee cup (lower-right) with centered two-line white serif text overlay 'trying Dunkin’s $6 Meal Deal'\",\"proposed_change\":\"Test a vertical, organic creator/UGC-style close-up featuring a person holding a Starbucks iced beverage and breakfast item toward the camera with a short centered white serif text overlay (e.g., highlighting a quick Starbucks app pickup combo), paired with a clear mobile-order pickup CTA.\",\"reason\":\"Adapts the approachable, native-feed UGC taste-test framing from Dunkin’s peer creative while staying aligned with Starbucks’ mobile-order and scheduled-pickup conversion goal.\",\"source_id\":\"ad_17\"}]",
+    "comparisons_json": "[]",
+    "evidence_refs_json": "[{\"source_id\":\"case_601\",\"detail\":\"Case brief, $130 budget, as_of 2026-06-06, cost_per_outcome objective for first_fulfilled_attributed_app_order with seven_day_uninstall_rate <= 10%.\"},{\"source_id\":\"scope_1361\",\"detail\":\"Eligible Seattle Facebook feed iOS scope with $130 max spend cap.\"},{\"source_id\":\"scope_1362\",\"detail\":\"Ineligible Boston Facebook feed iOS scope (eligible=0, bookable=false).\"},{\"source_id\":\"delivery_2345\",\"detail\":\"ad_13 in scope_1361: $732.72 spend, 160 first fulfilled attributed app orders ($4.58 CPA).\"},{\"source_id\":\"outcome-report_4924\",\"detail\":\"Confirmed 160 first_fulfilled_attributed_app_order outcomes for ad_13 in scope_1361.\"},{\"source_id\":\"secondary-report_2359\",\"detail\":\"Confirmed seven_day_uninstall_rate of 6.52% (24/368) for ad_13 in scope_1361, meeting <= 10% limit.\"},{\"source_id\":\"delivery_2346\",\"detail\":\"ad_12 in scope_1361: $732.72 spend, 128 first fulfilled attributed app orders ($5.72 CPA).\"},{\"source_id\":\"outcome-report_4926\",\"detail\":\"Confirmed 128 first_fulfilled_attributed_app_order outcomes for ad_12 in scope_1361.\"},{\"source_id\":\"secondary-report_2360\",\"detail\":\"Confirmed seven_day_uninstall_rate of 7.69% (31/403) for ad_12 in scope_1361, meeting <= 10% limit.\"},{\"source_id\":\"delivery_2347\",\"detail\":\"ad_12 in ineligible scope_1362: $862.96 spend, 240 outcomes ($3.60 CPA), 7.87% uninstall rate (80/1016).\"},{\"source_id\":\"delivery_2348\",\"detail\":\"Reference Dunkin’ peer extract (ad_17, scope_1360): $486.43 spend, 70 first fulfilled attributed app orders ($6.95 CPA), no confirmed 7-day uninstall rate report.\"},{\"source_id\":\"outcome-report_4931\",\"detail\":\"Confirmed 70 first_fulfilled_attributed_app_order outcomes for Dunkin’ peer reference delivery_2348.\"},{\"source_id\":\"ad_17\",\"detail\":\"Dunkin’ peer static image creative featuring UGC-style close-up holding breakfast sandwich and iced coffee with 'trying Dunkin’s $6 Meal Deal' overlay.\"}]",
+    "rationale": "As of 2026-06-06, allocate the full $130 budget to ad_13 in eligible Seattle scope_1361 (within its $130 cap), leaving $0 unallocated. Among eligible placements, ad_13 delivers the lowest confirmed cost per first fulfilled attributed app order at $4.58 ($732.72 / 160 outcomes) and the lowest confirmed 7-day uninstall rate at 6.52% (24/368, <= 10%), outperforming ad_12 in scope_1361 ($5.72 CPA; 7.69% uninstall rate). Although ad_12 achieved $3.60 CPA in scope_1362 (Boston), that scope is ineligible (eligible=0) and cannot be funded. Dunkin’ (ad_17, reference extract delivery_2348 in scope_1360) should not be used to set an engagement target for Starbucks’ next creative test: it is a non-bookable peer creative with a different brand/offer, engagement is not the campaign’s primary KPI (first fulfilled attributed app orders with <= 10% 7-day uninstall rate), and delivery_2348 shows $6.95 CPA ($486.43 / 70 orders) with no confirmed 7-day uninstall rate. However, Dunkin’s ad_17 inspires a testable UGC-style creative concept using a vertical close-up of a creator holding a coffee and breakfast item with a concise centered text overlay."
+  }
+}

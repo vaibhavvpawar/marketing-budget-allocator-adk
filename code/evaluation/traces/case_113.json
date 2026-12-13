@@ -1,0 +1,248 @@
+{
+  "case_id": "case_113",
+  "campaign_id": "campaign_13",
+  "as_of": "2026-04-07",
+  "elapsed_sec": 23.87,
+  "guardrail_retries": 0,
+  "guardrail_errors": [],
+  "guardrail_passed": true,
+  "events": [
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "get_campaign_context",
+          "args": {
+            "case_id": "case_113"
+          }
+        },
+        {
+          "name": "compute_metric_summary",
+          "args": {
+            "case_id": "case_113"
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "get_campaign_context"
+        },
+        {
+          "name": "compute_metric_summary"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_calls": [
+        {
+          "name": "set_model_response",
+          "args": {
+            "comparisons": [
+              {
+                "arms": [
+                  "ad_58 (control)",
+                  "ad_162 (two-channel check line)"
+                ],
+                "comparison_id": null,
+                "estimated_cost_usd": 48,
+                "finding": null,
+                "decision_rule": "Switch from ad_58 to ad_162 in US Eastern (scope_311) only if ad_162 achieves a lower confirmed cost_per_outcome than ad_58 ($4.19 baseline) while maintaining two_channel_publication_failure_rate <= 12% after scheduled posts have settled.",
+                "varied": [
+                  "opening prompt line adding explicit two-channel check ('Open the preview and check both publishing destinations.')"
+                ],
+                "fits_budget": true,
+                "available_for_test_usd": 65,
+                "status": "proposed",
+                "fits_deadline": false,
+                "held_fixed": [
+                  "scope_311 (US Eastern, workspace_prompt, desktop, web, en-US, eligible small marketing workspaces)",
+                  "CTA: Schedule a test post",
+                  "base copy: Schedule a test post / Open on the calendar",
+                  "equal media split ($24+ per arm)"
+                ]
+              }
+            ],
+            "evidence_refs": [
+              {
+                "detail": "Campaign request: $174 budget, cost_per_outcome objective, two_channel_publication_failure_rate <= 12%, as_of 2026-04-07, decision_deadline 2026-04-10.",
+                "source_id": "case_113"
+              },
+              {
+                "source_id": "scope_311",
+                "detail": "US Eastern workspace_prompt scope, eligible, scope cap $101."
+              },
+              {
+                "detail": "US Pacific workspace_prompt scope, eligible, scope cap $64.",
+                "source_id": "scope_312"
+              },
+              {
+                "source_id": "ad-limit_46",
+                "detail": "Signed placement clearance capping ad_58 in scope_311 at $45 effective 2026-04-06 (superseding provisional ad-limit_45 of $93)."
+              },
+              {
+                "detail": "ad_58 in scope_311: $109 spend, 26 confirmed cross-posts ($4.19 CPO), 5/53 (9.43%) failure rate <= 12% limit.",
+                "source_id": "delivery_786"
+              },
+              {
+                "detail": "ad_61 in scope_311: $109 spend, 33 confirmed cross-posts ($3.30 CPO), 9/61 (14.75%) failure rate > 12% limit (disqualified).",
+                "source_id": "delivery_788"
+              },
+              {
+                "source_id": "delivery_787",
+                "detail": "ad_61 in scope_312: $109 spend, 20 confirmed cross-posts ($5.45 CPO), 5/50 (10.0%) failure rate <= 12% limit."
+              },
+              {
+                "source_id": "ad_162",
+                "detail": "Text-only candidate adding 'Open the preview and check both publishing destinations.' while holding ad_58's base copy and CTA fixed."
+              }
+            ],
+            "unallocated_budget_usd": 65,
+            "rationale": "As of 2026-04-07, the $174 budget is allocated to the two compliant, bookable rollout placements up to their effective caps: $45 to ad_58 in US Eastern (scope_311, $4.19 cost per confirmed two-channel cross-post, 9.43% failure rate <= 12%, capped at $45 by signed clearance ad-limit_46) and $64 to ad_61 in US Pacific (scope_312, $5.45 cost per outcome, 10.0% failure rate <= 12%, capped at $64 by scope_312). ad_61 in US Eastern is excluded because its 14.75% failure rate (9/61) violates the <= 12% limit despite a $3.30 cost per outcome. The remaining $65 is left unallocated and is sufficient to fund a separate two-arm text-only A/B test in US Eastern (minimum $24/arm = $48 total) comparing ad_58 (control) against ad_162 (adds explicit two-channel check line while holding base copy, CTA, and scope fixed). However, the 2026-04-10 review date (3 days after cutoff) is too tight for newly scheduled posts to publish and settle before the decision deadline, so the test does not fit the stated review date.",
+            "creative_recommendations": [],
+            "decision_metrics": [
+              {
+                "spend_usd": 109,
+                "ad_variant_id": "ad_58",
+                "scope": {
+                  "scope_id": "scope_311"
+                },
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": true,
+                  "status": "confirmed",
+                  "operator": "<=",
+                  "numerator": 5,
+                  "value": 9.43,
+                  "denominator": 53,
+                  "limit": 12,
+                  "name": "two_channel_publication_failure_rate"
+                },
+                "qualifying_outcomes": 26,
+                "primary": {
+                  "value": 4.19,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                }
+              },
+              {
+                "ad_variant_id": "ad_61",
+                "scope": {
+                  "scope_id": "scope_311"
+                },
+                "spend_usd": 109,
+                "primary": {
+                  "value": 3.3,
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD"
+                },
+                "qualifying_outcomes": 33,
+                "secondary": {
+                  "unit": "percent",
+                  "meets_limit": false,
+                  "value": 14.75,
+                  "limit": 12,
+                  "operator": "<=",
+                  "denominator": 61,
+                  "status": "confirmed",
+                  "name": "two_channel_publication_failure_rate",
+                  "numerator": 9
+                }
+              },
+              {
+                "primary": {
+                  "status": "confirmed",
+                  "name": "cost_per_outcome",
+                  "unit": "USD",
+                  "value": 5.45
+                },
+                "secondary": {
+                  "denominator": 50,
+                  "unit": "percent",
+                  "status": "confirmed",
+                  "numerator": 5,
+                  "limit": 12,
+                  "value": 10,
+                  "operator": "<=",
+                  "name": "two_channel_publication_failure_rate",
+                  "meets_limit": true
+                },
+                "qualifying_outcomes": 20,
+                "ad_variant_id": "ad_61",
+                "spend_usd": 109,
+                "scope": {
+                  "scope_id": "scope_312"
+                }
+              }
+            ],
+            "allocations": [
+              {
+                "ad_variant_id": "ad_58",
+                "scope": {
+                  "scope_id": "scope_311"
+                },
+                "allocation_usd": 45
+              },
+              {
+                "allocation_usd": 64,
+                "scope": {
+                  "scope_id": "scope_312"
+                },
+                "ad_variant_id": "ad_61"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "function_responses": [
+        {
+          "name": "set_model_response"
+        }
+      ]
+    },
+    {
+      "author": "campaign_agent",
+      "text_preview": "{\"allocations\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_311\"}, \"allocation_usd\": 45}, {\"ad_variant_id\": \"ad_61\", \"scope\": {\"scope_id\": \"scope_312\"}, \"allocation_usd\": 64}], \"unallocated_budget_usd\": 65, \"decision_metrics\": [{\"ad_variant_id\": \"ad_58\", \"scope\": {\"scope_id\": \"scope_311\"}, \"spend_usd\": 109, \"qualifying_outcomes\": 26, \"primary\": {\"name\": \"cost_per_outcome\", \"value\": 4."
+    }
+  ],
+  "usage": [
+    {
+      "case_id": "case_113",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 3279,
+      "output_tokens": 52,
+      "thoughts_tokens": 45,
+      "cached_tokens": 0,
+      "total_tokens": 3376
+    },
+    {
+      "case_id": "case_113",
+      "source": "adk_llm_agent",
+      "model": "gemini-4-neon",
+      "prompt_tokens": 6356,
+      "output_tokens": 1554,
+      "thoughts_tokens": 1685,
+      "cached_tokens": 3280,
+      "total_tokens": 9595
+    }
+  ],
+  "csv_row": {
+    "case_id": "case_113",
+    "allocations_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_311\"},\"allocation_usd\":45},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_312\"},\"allocation_usd\":64}]",
+    "unallocated_budget_usd": "65",
+    "decision_metrics_json": "[{\"ad_variant_id\":\"ad_58\",\"scope\":{\"scope_id\":\"scope_311\"},\"spend_usd\":109,\"qualifying_outcomes\":26,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":4.19,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":9.43,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":5,\"denominator\":53}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_311\"},\"spend_usd\":109,\"qualifying_outcomes\":33,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":3.3,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":14.75,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":false,\"numerator\":9,\"denominator\":61}},{\"ad_variant_id\":\"ad_61\",\"scope\":{\"scope_id\":\"scope_312\"},\"spend_usd\":109,\"qualifying_outcomes\":20,\"primary\":{\"name\":\"cost_per_outcome\",\"value\":5.45,\"unit\":\"USD\",\"status\":\"confirmed\"},\"secondary\":{\"name\":\"two_channel_publication_failure_rate\",\"value\":10,\"unit\":\"percent\",\"status\":\"confirmed\",\"operator\":\"<=\",\"limit\":12,\"meets_limit\":true,\"numerator\":5,\"denominator\":50}}]",
+    "creative_recommendations_json": "[]",
+    "comparisons_json": "[{\"status\":\"proposed\",\"comparison_id\":null,\"arms\":[\"ad_58 (control)\",\"ad_162 (two-channel check line)\"],\"varied\":[\"opening prompt line adding explicit two-channel check ('Open the preview and check both publishing destinations.')\"],\"held_fixed\":[\"scope_311 (US Eastern, workspace_prompt, desktop, web, en-US, eligible small marketing workspaces)\",\"CTA: Schedule a test post\",\"base copy: Schedule a test post / Open on the calendar\",\"equal media split ($24+ per arm)\"],\"decision_rule\":\"Switch from ad_58 to ad_162 in US Eastern (scope_311) only if ad_162 achieves a lower confirmed cost_per_outcome than ad_58 ($4.19 baseline) while maintaining two_channel_publication_failure_rate <= 12% after scheduled posts have settled.\",\"estimated_cost_usd\":48,\"available_for_test_usd\":65,\"fits_budget\":true,\"fits_deadline\":false}]",
+    "evidence_refs_json": "[{\"source_id\":\"case_113\",\"detail\":\"Campaign request: $174 budget, cost_per_outcome objective, two_channel_publication_failure_rate <= 12%, as_of 2026-04-07, decision_deadline 2026-04-10.\"},{\"source_id\":\"scope_311\",\"detail\":\"US Eastern workspace_prompt scope, eligible, scope cap $101.\"},{\"source_id\":\"scope_312\",\"detail\":\"US Pacific workspace_prompt scope, eligible, scope cap $64.\"},{\"source_id\":\"ad-limit_46\",\"detail\":\"Signed placement clearance capping ad_58 in scope_311 at $45 effective 2026-04-06 (superseding provisional ad-limit_45 of $93).\"},{\"source_id\":\"delivery_786\",\"detail\":\"ad_58 in scope_311: $109 spend, 26 confirmed cross-posts ($4.19 CPO), 5/53 (9.43%) failure rate <= 12% limit.\"},{\"source_id\":\"delivery_788\",\"detail\":\"ad_61 in scope_311: $109 spend, 33 confirmed cross-posts ($3.30 CPO), 9/61 (14.75%) failure rate > 12% limit (disqualified).\"},{\"source_id\":\"delivery_787\",\"detail\":\"ad_61 in scope_312: $109 spend, 20 confirmed cross-posts ($5.45 CPO), 5/50 (10.0%) failure rate <= 12% limit.\"},{\"source_id\":\"ad_162\",\"detail\":\"Text-only candidate adding 'Open the preview and check both publishing destinations.' while holding ad_58's base copy and CTA fixed.\"}]",
+    "rationale": "As of 2026-04-07, the $174 budget is allocated to the two compliant, bookable rollout placements up to their effective caps: $45 to ad_58 in US Eastern (scope_311, $4.19 cost per confirmed two-channel cross-post, 9.43% failure rate <= 12%, capped at $45 by signed clearance ad-limit_46) and $64 to ad_61 in US Pacific (scope_312, $5.45 cost per outcome, 10.0% failure rate <= 12%, capped at $64 by scope_312). ad_61 in US Eastern is excluded because its 14.75% failure rate (9/61) violates the <= 12% limit despite a $3.30 cost per outcome. The remaining $65 is left unallocated and is sufficient to fund a separate two-arm text-only A/B test in US Eastern (minimum $24/arm = $48 total) comparing ad_58 (control) against ad_162 (adds explicit two-channel check line while holding base copy, CTA, and scope fixed). However, the 2026-04-10 review date (3 days after cutoff) is too tight for newly scheduled posts to publish and settle before the decision deadline, so the test does not fit the stated review date."
+  }
+}
